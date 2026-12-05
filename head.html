@@ -27,7 +27,7 @@
     <div class="scroll-progress" data-progress aria-hidden="true"></div>
   </header>
 
-  <main id="main">
+  <main id="main" class="platform-page">
     <section class="detail-hero" id="release" data-nav-section>
       <div class="frame detail-hero-inner">
         <div>
@@ -45,13 +45,37 @@
     <section class="section platform-lifecycle" id="lifecycle" aria-labelledby="lifecycle-title">
       <div class="frame">
         <div class="section-head"><h2 id="lifecycle-title">研发、认证与运营</h2></div>
-        <p class="lead-copy">HEAD 把三个阶段的场景、数据、模型版本与试验结果关联起来。研发中的发现可以成为认证测试的依据，运营中识别的问题也能反馈给下一轮研发。</p>
+        <p class="lead-copy">HEAD 把三个阶段的场景、数据、模型版本与试验结果关联起来。研发中的发现可以成为<span class="keep-together">认证测试</span>的依据，运营中识别的问题也能反馈给下一轮研发。</p>
         <div class="platform-stages">
-          <article><h3>研发</h3><p>探索研发方案，比较不同设计和算法在典型工况下的表现，并针对薄弱环节开展优化。</p></article>
-          <article><h3>认证</h3><p>开展系统测试与虚实协同验证，追溯测试场景、模型版本和结果，为认证提供验证证据。</p></article>
-          <article><h3>运营</h3><p>识别运行中出现的潜在风险，把薄弱工况和试验反馈带回研发流程，支持持续优化。</p></article>
+          <article>
+            <h3>研发</h3>
+            <figure class="platform-stage-media">
+              <img src="media/research-scene.webp" alt="路口仿真场景中绘有绿色的车辆规划轨迹" width="1450" height="725" loading="lazy" decoding="async">
+              <figcaption>路口仿真与轨迹验证</figcaption>
+            </figure>
+            <p>探索研发方案，比较不同设计和算法在<span class="keep-together">典型工况</span>下的表现，并针对薄弱环节开展优化。</p>
+          </article>
+          <article>
+            <h3>认证</h3>
+            <figure class="platform-stage-media">
+              <img src="media/trial.webp" alt="实车试验道路以及虚拟场景、驾驶视角和鸟瞰画面" width="1180" height="664" loading="lazy" decoding="async">
+              <figcaption>虚拟场景与实车协同试验</figcaption>
+            </figure>
+            <p>开展系统测试与虚实协同验证，追溯测试场景、<span class="keep-together">模型版本</span>和结果，为认证提供验证证据。</p>
+          </article>
+          <article>
+            <h3>运营</h3>
+            <figure class="platform-stage-media">
+              <img class="platform-diagnostic-image" src="media/diagnose.webp" alt="AutoDiagnose 工作台显示不同驾驶工况的测试结果和相关缺陷病例" width="1450" height="701" loading="lazy" decoding="async">
+              <figcaption>AutoDiagnose 工况诊断</figcaption>
+            </figure>
+            <p>识别运行中出现的潜在风险，把薄弱工况和试验反馈带回研发流程，支持持续优化。</p>
+          </article>
         </div>
-        <p class="lead-copy platform-scope">平台立足自动驾驶与具身智能，向特种车辆运动控制、底盘结构设计优化和能量管理策略优化拓展，协同提升算法、结构与系统性能。</p>
+        <div class="platform-scope">
+          <h3>应用方向</h3>
+          <p class="lead-copy">平台立足自动驾驶与具身智能，向特种车辆运动控制、底盘结构设计优化和能量管理策略优化拓展，协同提升算法、结构与系统性能。</p>
+        </div>
       </div>
     </section>
 
