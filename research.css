@@ -29,7 +29,7 @@
 .research-group summary { display: flex; align-items: baseline; gap: 12px; cursor: pointer; list-style: none; padding-block: 13px; }
 .research-group summary::-webkit-details-marker { display: none; }
 .research-group summary strong { font-size: 1.13rem; }
-.research-group summary span { font-size: .9rem; color: var(--muted); }
+.research-group summary > span { font-size: .9rem; color: var(--muted); }
 .research-group summary::after { content: "+"; margin-left: auto; color: var(--teal-dark); font-size: 1.15rem; font-weight: 720; }
 .research-group[open] summary::after { content: "−"; }
 .research-records { padding: 0 0 7px; }
