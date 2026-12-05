@@ -7,7 +7,22 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const smallScreen = matchMedia("(max-width: 820px)");
 const smallStory = matchMedia("(max-width: 600px)");
-const hasHover = matchMedia("(hover: hover) and (pointer: fine)");
+
+if ($("[data-home-overview]")) {
+  const hash = location.hash;
+  const formerSections = {
+    "#head-method": "head.html#head-method",
+    "#publications": "research.html#representative-papers",
+    "#members": "team.html#members",
+    "#join": "team.html#admissions",
+    "#wechat": "news.html#wechat",
+  };
+  let destination = formerSections[hash];
+  if (hash.startsWith("#direction-")) destination = `research.html${hash}`;
+  if (hash.startsWith("#member-")) destination = `team.html${hash}`;
+  if (hash.startsWith("#story-")) destination = `head.html${hash}`;
+  if (destination) location.replace(destination);
+}
 
 function protectChineseLineEnds(main) {
   const prose = "p, li, dd, dt, figcaption, h1, h2, h3, h4, summary";
@@ -132,45 +147,15 @@ if (gallery) {
 
 const menuButton = $("[data-menu]");
 const navigation = $("#main-navigation");
-const groups = $$(".nav-group");
-const triggers = groups.map(group => $(".nav-trigger", group));
-
-function setGroup(group, open) {
-  group.classList.toggle("is-open", open);
-  $(".nav-trigger", group).setAttribute("aria-expanded", String(open));
-}
-
-function openOnly(group) {
-  groups.forEach(item => setGroup(item, item === group));
-}
 
 function setNavigation(open) {
   navigation?.classList.toggle("is-open", open);
   menuButton?.setAttribute("aria-expanded", String(open));
-  if (!open) openOnly(null);
-}
-
-for (const group of groups) {
-  const trigger = $(".nav-trigger", group);
-  trigger.addEventListener("click", event => {
-    const mouseOnDesktop = event.detail > 0 && hasHover.matches && !smallScreen.matches;
-    const expanded = trigger.getAttribute("aria-expanded") === "true";
-    openOnly(mouseOnDesktop || !expanded ? group : null);
-  });
-  group.addEventListener("pointerenter", () => {
-    if (hasHover.matches && !smallScreen.matches) openOnly(group);
-  });
-  group.addEventListener("pointerleave", () => {
-    if (hasHover.matches && !smallScreen.matches && !group.matches(":focus-within")) setGroup(group, false);
-  });
-  group.addEventListener("focusout", event => {
-    if (!group.contains(event.relatedTarget)) setGroup(group, false);
-  });
 }
 
 menuButton?.addEventListener("click", () => setNavigation(menuButton.getAttribute("aria-expanded") !== "true"));
-$$("a", navigation ?? document).forEach(link => {
-  if (navigation?.contains(link)) link.addEventListener("click", () => setNavigation(false));
+navigation?.addEventListener("click", event => {
+  if (event.target.closest("a")) setNavigation(false);
 });
 
 document.addEventListener("pointerdown", event => {
@@ -178,20 +163,13 @@ document.addEventListener("pointerdown", event => {
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape" || opening?.open) return;
-  const openGroup = $(".nav-group.is-open");
-  if (openGroup) {
-    setGroup(openGroup, false);
-    $(".nav-trigger", openGroup).focus();
-  } else if (menuButton?.getAttribute("aria-expanded") === "true") {
+  if (menuButton?.getAttribute("aria-expanded") === "true") {
     setNavigation(false);
     menuButton.focus();
   }
 });
 smallScreen.addEventListener("change", () => setNavigation(false));
 
-const sections = $$("[data-nav-section]");
-const navLinks = $$(".navigation .nav-link");
-const relatedSection = { team: "about", publications: "research", method: "framework" };
 const progress = $("[data-progress]");
 const parallax = $$("[data-parallax]");
 const story = $("[data-story]");
@@ -206,7 +184,6 @@ const captions = {
   evolve: "AutoEvo · 诊断与迭代流程",
 };
 let activeStory = "learn";
-let activeSection = "";
 let lastStoryClick = -1000;
 let updateQueued = false;
 
@@ -229,29 +206,11 @@ for (const button of storyButtons) {
   });
 }
 
-function setActiveSection() {
-  let current = sections[0]?.id;
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top <= innerHeight * .32) current = section.id;
-  }
-  if (!navLinks.some(link => link.getAttribute("href") === `#${current}`)) {
-    current = relatedSection[current] ?? current;
-  }
-  if (activeSection === current) return;
-  activeSection = current;
-  navLinks.forEach(link => {
-    const target = link.dataset.section ?? (link.getAttribute("href")?.startsWith("#") ? link.hash.slice(1) : "");
-    if (target && target === current) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
-}
-
 function onScroll() {
   updateQueued = false;
   const height = innerHeight;
   const available = Math.max(document.documentElement.scrollHeight - height, 1);
   progress?.style.setProperty("--progress", String(Math.min(1, scrollY / available)));
-  setActiveSection();
 
   for (const item of parallax) {
     const bounds = item.parentElement.getBoundingClientRect();
@@ -391,14 +350,6 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     link.addEventListener("click", () => { memberDirectory.open = true; });
   });
   const memberAnchors = new Map(adloMembers.map(([name]) => [`#member-${encodeURIComponent(name)}`, name]));
-  for (const link of $$("[data-research-member]")) {
-    const fragment = `#member-${encodeURIComponent(link.dataset.researchMember)}`;
-    if (!memberAnchors.has(fragment)) continue;
-    link.href = fragment;
-    link.addEventListener("click", () => {
-      if (location.hash === fragment) revealMembers();
-    });
-  }
 
   function revealMembers() {
     const name = memberAnchors.get(location.hash);

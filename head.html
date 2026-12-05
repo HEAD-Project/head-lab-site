@@ -14,15 +14,19 @@
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header" data-header>
     <div class="header-inner frame">
-      <a class="header-identity" href="index.html"><span>同济大学</span><strong>HEAD实验室</strong></a>
-      <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="main-navigation" data-menu>菜单<span></span></button>
-      <nav class="navigation" id="main-navigation" aria-label="HEAD 专题导航">
-        <a class="nav-link" href="index.html">实验室首页</a><a class="nav-link" href="#release" aria-current="location">平台介绍</a><a class="nav-link" href="#framework">总体框架</a><a class="nav-link" href="#milestones">研发历程</a><a class="nav-link" href="news.html">实验室新闻</a>
+      <a class="header-identity" href="index.html" aria-label="同济大学 HEAD 实验室首页">
+        <img class="header-mark" src="media/head-logo.png" alt="" width="345" height="202">
+        <span class="header-name"><span>同济大学</span><strong>HEAD实验室</strong></span>
+      </a>
+      <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="main-navigation" data-menu>菜单<span aria-hidden="true"></span></button>
+      <nav class="navigation" id="main-navigation" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="head.html" aria-current="page">HEAD</a>
+        <a class="nav-link" href="team.html">团队概况</a>
+        <a class="nav-link" href="training.html">人才培养</a>
+        <a class="nav-link" href="research.html">科学研究</a>
+        <a class="nav-link" href="news.html">新闻动态</a>
       </nav>
-      <div class="header-actions">
-        <a class="join-nav" href="https://github.com/TJHuangteam/HEAD">GitHub 仓库</a>
-        <a class="header-logo" href="index.html" aria-label="HEAD 实验室首页"><img src="media/head-logo.png" alt="" width="345" height="202"></a>
-      </div>
     </div>
     <div class="scroll-progress" data-progress aria-hidden="true"></div>
   </header>
@@ -158,6 +162,32 @@
       </div>
     </section>
 
+    <section class="section head-section" aria-labelledby="head-workflow-title">
+      <div class="frame">
+        <div class="section-head"><h2 id="head-workflow-title">HEAD 工作流程</h2></div>
+        <div class="story" id="head-method" data-story>
+          <div class="story-display">
+            <div class="stage-choice" aria-label="研发思路">
+              <button type="button" data-story-choice="learn" aria-pressed="true">会学习</button>
+              <button type="button" data-story-choice="diagnose" aria-pressed="false">知不足</button>
+              <button type="button" data-story-choice="evolve" aria-pressed="false">能进化</button>
+            </div>
+            <div class="story-image">
+              <img src="media/learn.webp" data-story-visual="learn" alt="HEAD Engine 生成视景与驾驶规划" loading="lazy" width="1450" height="764">
+              <img src="media/diagnose.webp" data-story-visual="diagnose" alt="AutoDiagnose 历史诊断记录与场景证据" loading="lazy" width="1450" height="701" hidden>
+              <img src="media/evolve.webp" data-story-visual="evolve" alt="AutoEvo 的模型评测与诊断迭代进化流" loading="lazy" width="1450" height="767" hidden>
+            </div>
+            <div class="stage-caption"><span aria-hidden="true"></span><p data-story-caption>HEAD Engine · 生成视景与规划</p></div>
+          </div>
+          <div class="story-copy">
+            <article class="story-step is-current" data-story-step="learn" id="story-learn"><h3>会学习</h3><p>把人类驾驶经验和车辆运动等机理知识用于学习型<span class="keep-together">决策与控制</span>。模型在道路场景中的表现，为分析和训练<span class="keep-together">提供依据。</span></p></article>
+            <article class="story-step" data-story-step="diagnose" id="story-diagnose"><h3>知不足</h3><p>把行驶行为放回可复现的交通条件中对照，识别模型在哪类场景容易失效，确定优先改进的驾驶能力。</p></article>
+            <article class="story-step" data-story-step="evolve" id="story-evolve"><h3>能进化</h3><p>薄弱工况反馈给训练，评价未达预期的条件用于扩充测试场景。用一致的指标复测新旧模型，再决定是否<span class="keep-together">采用新版本。</span></p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section frame" id="milestones" data-nav-section>
       <div class="section-head"><div><p class="eyebrow">研发历程</p><h2>从试验原型到统一平台</h2></div></div>
       <p class="lead-copy">依托科技部、教育部等相关重大项目，团队历经五年持续攻关，从理论方法研究、场景与训练平台建设，逐步推进到模块化工具集成和闭环应用验证。</p>
@@ -171,11 +201,16 @@
 
     <section class="join-section" id="engineering">
       <div class="frame join-layout">
-        <div><p class="eyebrow">工程验证</p><h2>把试验里的问题带回研发</h2><p>团队以场景数据库、云端训练平台和实车试验资源支撑研发，在东风悦享等项目中开展算法研发与实车验证，并与吉利在星越 L、几何 C 等车型上联合调试。相关评价技术用于自动驾驶系统性能检测。</p><p>这些工程工作推动研究成果转化为可复用的软件能力，支持新能源汽车及其他自主智能系统的安全运行、环境适应和持续进化。</p><div class="join-actions"><a class="button primary" href="https://github.com/TJHuangteam/HEAD">查看 GitHub 项目</a><a class="button quiet" href="index.html#join">联系课题组</a></div></div>
+        <div><p class="eyebrow">工程验证</p><h2>把试验里的问题带回研发</h2><p>团队以场景数据库、云端训练平台和实车试验资源支撑研发，在东风悦享等项目中开展算法研发与实车验证，并与吉利在星越 L、几何 C 等车型上联合调试。相关评价技术用于自动驾驶系统性能检测。</p><p>这些工程工作推动研究成果转化为可复用的软件能力，支持新能源汽车及其他自主智能系统的安全运行、环境适应和持续进化。</p><div class="join-actions"><a class="button primary" href="https://github.com/TJHuangteam/HEAD">查看 GitHub 项目</a><a class="button quiet" href="team.html#admissions">联系课题组</a></div></div>
         <figure class="detail-trial"><img src="media/workshop.webp" alt="团队成员在试验车辆内开展联合调试" width="531" height="398" loading="lazy"><figcaption>团队实车联调</figcaption></figure>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="frame footer-inner"><a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a><div><a href="research.html">科研成果</a><a href="news.html">实验室新闻</a><a href="index.html#wechat">ADLO 公众号</a><a href="https://github.com/TJHuangteam/HEAD">HEAD 开源仓库</a></div></div></footer>
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
+      <p>同济大学 · 汽车与能源学院/自主智能中心</p>
+    </div>
+  </footer>
 </body>
 </html>

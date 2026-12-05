@@ -5,24 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081221">
   <meta name="description" content="同济大学 HEAD实验室的 ADLO 公众号文章、历史推送和团队报道。">
-  <title>实验室新闻 · HEAD实验室</title>
+  <title>新闻动态 · HEAD实验室</title>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="news.css">
   <script defer src="site.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header news-nav" data-header>
+  <header class="site-header" data-header>
     <div class="header-inner frame">
-      <a class="header-identity" href="index.html"><span>同济大学</span><strong>HEAD实验室</strong></a>
-      <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="main-navigation" data-menu>菜单<span></span></button>
-      <nav class="navigation" id="main-navigation" aria-label="新闻导航">
-        <a class="nav-link" href="index.html">实验室首页</a><a class="nav-link" href="#latest" aria-current="location">最新推送</a><a class="nav-link" href="#history">历史目录</a><a class="nav-link nav-head" href="head.html">HEAD 平台</a>
+      <a class="header-identity" href="index.html" aria-label="同济大学 HEAD 实验室首页">
+        <img class="header-mark" src="media/head-logo.png" alt="" width="345" height="202">
+        <span class="header-name"><span>同济大学</span><strong>HEAD实验室</strong></span>
+      </a>
+      <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="main-navigation" data-menu>菜单<span aria-hidden="true"></span></button>
+      <nav class="navigation" id="main-navigation" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="head.html">HEAD</a>
+        <a class="nav-link" href="team.html">团队概况</a>
+        <a class="nav-link" href="training.html">人才培养</a>
+        <a class="nav-link" href="research.html">科学研究</a>
+        <a class="nav-link" href="news.html" aria-current="page">新闻动态</a>
       </nav>
-      <div class="header-actions">
-        <a class="join-nav" href="index.html#wechat">ADLO 公众号</a>
-        <a class="header-logo" href="index.html" aria-label="HEAD 实验室首页"><img src="media/head-logo.png" alt="" width="345" height="202"></a>
-      </div>
     </div>
     <div class="scroll-progress" data-progress aria-hidden="true"></div>
   </header>
@@ -31,7 +35,7 @@
       <div class="frame news-masthead-grid">
         <div>
           <p class="eyebrow">自动驾驶学习与优化实验室 ADLO</p>
-          <h1>实验室新闻</h1>
+          <h1>新闻动态</h1>
           <p class="news-intro">浏览 ADLO 公众号的科研成果、学术会议和团队动态。</p>
           <a class="button quiet" href="#history">查看历史目录</a>
         </div>
@@ -153,7 +157,17 @@
         <article><time datetime="2024-04-22">2024 年 4 月</time><h3><a href="https://news.tongji.edu.cn/info/1003/87050.htm">团队获智能网联汽车算法挑战赛线下赛一等奖</a></h3><p>同济大学新闻网</p></article>
       </div>
     </section>
+    <section class="join-section news-wechat" aria-label="ADLO 公众号">
+      <div class="frame">
+        <aside class="wechat" id="wechat"><p class="eyebrow">微信公众号</p><h3>自动驾驶学习与优化实验室ADLO</h3><p>在微信中搜索公众号名称，查看原文与近期动态。</p><button type="button" class="button outline" data-copy="自动驾驶学习与优化实验室ADLO">复制公众号名称</button><span class="copy-status" role="status" data-copy-status></span></aside>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="frame footer-inner"><a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a><div><a href="news.html">实验室新闻</a><a href="index.html#wechat">ADLO 公众号</a><a href="head.html">HEAD 平台</a></div></div></footer>
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
+      <p>同济大学 · 汽车与能源学院/自主智能中心</p>
+    </div>
+  </footer>
 </body>
 </html>

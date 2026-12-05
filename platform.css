@@ -39,11 +39,6 @@
 .workbench-card li::marker { color: var(--teal-dark); }
 .engine-card > p, .engine-card .workbench-name span, .engine-card li::marker { color: #a6e1d6; }
 .engine-card ul { color: #d1e3ed; }
-@media (821px <= width <= 900px) {
-  .header-inner { gap: 8px; }
-  .navigation .nav-link { padding-inline: 5px; }
-  .join-nav { padding-inline: 10px; }
-}
 @media (max-width: 940px) {
   .workbench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
