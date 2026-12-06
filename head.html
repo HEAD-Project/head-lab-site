@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081221">
   <meta name="description" content="HEAD（Holistic Evolutionary Agent Development）通用自进化智能体研发平台。面向企业与科研院校，支持智能系统的全生命周期研发、验证与持续优化。">
-  <title>HEAD V1.0 · HEAD实验室</title>
+  <title>HEAD 平台 V1.0 · HEAD实验室</title>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="platform.css">
   <script defer src="site.js"></script>
@@ -29,8 +29,8 @@
           </div>
         </div>
         <div class="nav-item">
-          <a class="nav-link" href="head.html" aria-current="page">HEAD</a>
-          <button class="nav-expand" type="button" aria-label="HEAD章节" aria-expanded="false" aria-controls="nav-head-sections" data-nav-expand></button>
+          <a class="nav-link" href="head.html" aria-current="page">HEAD 平台</a>
+          <button class="nav-expand" type="button" aria-label="HEAD 平台章节" aria-expanded="false" aria-controls="nav-head-sections" data-nav-expand></button>
           <div class="nav-submenu" id="nav-head-sections">
             <a href="head.html#lifecycle">目标定位</a>
             <a href="head.html#method">理论突破</a>
@@ -93,7 +93,7 @@
       <div class="frame detail-hero-inner">
         <div>
           <p class="eyebrow hero-label"><span></span>HEAD 实验室 · 科研软件平台</p>
-          <h1>HEAD <small>V1.0</small></h1>
+          <h1><span class="detail-title">HEAD <span>平台</span></span> <small>V1.0</small></h1>
           <p class="detail-expansion" lang="en">Holistic Evolutionary Agent Development</p>
           <p class="detail-subtitle">通用自进化智能体研发平台</p>
           <p>面向企业与科研院校，HEAD 把难例构建、虚实测评、主动诊断和模型迭代接成一条研发流程。让智能系统会学习、知不足、能进化，并用可复现的试验检验每一次改进。</p>
@@ -103,7 +103,7 @@
       </div>
     </section>
 
-    <nav class="content-rail" aria-label="HEAD专题章节" data-scroll-nav>
+    <nav class="content-rail" aria-label="HEAD 平台专题章节" data-scroll-nav>
       <div class="frame content-rail-links">
         <a href="#lifecycle">目标定位</a>
         <a href="#method">理论突破</a>
@@ -117,11 +117,14 @@
 
     <section class="section platform-lifecycle" id="lifecycle" aria-labelledby="lifecycle-title">
       <div class="frame">
-        <div class="section-head"><div><p class="eyebrow">目标定位</p><h2 id="lifecycle-title">面向智能系统的研发、认证与运营</h2></div></div>
+        <header class="head-chapter-heading">
+          <h2 id="lifecycle-title">目标定位</h2>
+          <h3>面向智能系统的研发、认证与运营</h3>
+        </header>
         <p class="lead-copy">企业需要更早发现长尾风险，把试验结果用于改进模型。科研院校需要可复现的环境，比较算法在相同工况下的表现。HEAD 为两类用户提供共同的研发底座，把场景、数据、模型版本和试验结果关联起来。</p>
         <div class="platform-stages" data-reveal>
           <article>
-            <h3>研发</h3>
+            <h4>研发</h4>
             <figure class="platform-stage-media">
               <img src="media/research-scene.webp" alt="路口仿真场景中绘有绿色的车辆规划轨迹" width="1450" height="725" loading="lazy" decoding="async">
               <figcaption>路口仿真与轨迹验证</figcaption>
@@ -129,7 +132,7 @@
             <p>探索研发方案，比较不同设计和算法在<span class="keep-together">典型工况</span>下的表现，并针对薄弱环节开展优化。</p>
           </article>
           <article>
-            <h3>认证</h3>
+            <h4>认证</h4>
             <figure class="platform-stage-media">
               <img src="media/trial.webp" alt="实车试验道路以及虚拟场景、驾驶视角和鸟瞰画面" width="1180" height="664" loading="lazy" decoding="async">
               <figcaption>虚拟场景与实车协同试验</figcaption>
@@ -137,7 +140,7 @@
             <p>开展系统测试与虚实协同验证，追溯测试场景、<span class="keep-together">模型版本</span>和结果，为认证提供验证证据。</p>
           </article>
           <article>
-            <h3>运营</h3>
+            <h4>运营</h4>
             <figure class="platform-stage-media">
               <img class="platform-diagnostic-image" src="media/diagnose.webp" alt="AutoDiagnose 工作台显示不同驾驶工况的测试结果和相关缺陷病例" width="1450" height="701" loading="lazy" decoding="async">
               <figcaption>AutoDiagnose 工况诊断</figcaption>
@@ -146,27 +149,30 @@
           </article>
         </div>
         <div class="platform-scope">
-          <h3>应用方向</h3>
+          <h4>应用方向</h4>
           <p class="lead-copy">以自动驾驶为主要验证场景，面向具身智能、特种车辆运动控制、底盘结构设计优化和能量管理策略优化等问题拓展。</p>
         </div>
       </div>
     </section>
 
-    <section class="section method-detail" id="method">
+    <section class="section method-detail" id="method" aria-labelledby="method-title">
       <div class="frame">
-        <div class="section-head"><div><p class="eyebrow">理论突破</p><h2>会学习、知不足、能进化</h2></div></div>
+        <header class="head-chapter-heading">
+          <h2 id="method-title">理论突破</h2>
+          <h3>会学习、知不足、能进化</h3>
+        </header>
         <p class="lead-copy">HEAD 沿着<strong>单体自主发育、多体协同进化、群体共融共生</strong>的研究路线，探索智能系统在任务变化和动态环境中如何获取知识、辨识能力边界并持续演进。</p>
         <div class="head-theory">
           <article class="head-theory-row" data-reveal>
-            <div><p class="head-topic">会学习</p><h3>以驾驶技能表征复杂行为</h3><p>从真实轨迹中提取可解释、可组合的驾驶技能基元。用自适应变长分段表示持续时间不同的驾驶行为，再由 Skillformer 根据场景组合技能、生成轨迹。团队同时研究连续时间驾驶世界模型与虚实特征对齐，让仿真训练获得的策略可以在实车上接受验证。</p></div>
+            <div><p class="head-topic">会学习</p><h4>以驾驶技能表征复杂行为</h4><p>从真实轨迹中提取可解释、可组合的驾驶技能基元。用自适应变长分段表示持续时间不同的驾驶行为，再由 Skillformer 根据场景组合技能、生成轨迹。团队同时研究连续时间驾驶世界模型与虚实特征对齐，让仿真训练获得的策略可以在实车上接受验证。</p></div>
             <figure class="head-figure"><a href="media/head-skill-segmentation.webp" class="image-view" data-image-view="驾驶技能的自适应分段与轨迹预测" aria-label="查看大图：驾驶技能的自适应分段与轨迹预测"><img src="media/head-skill-segmentation.webp" alt="驾驶轨迹拆分为不同长度的技能片段，并对照分析模型预测" width="1440" height="810" loading="lazy" decoding="async"></a><figcaption>驾驶技能的自适应分段与轨迹预测</figcaption></figure>
           </article>
           <article class="head-theory-row" data-reveal>
-            <div><p class="head-topic">知不足</p><h3>主动辨识模型的能力边界</h3><p>用特征归因分析哪些场景变量与失效有关。把历史模型在各工况下的表现组织成病例响应矩阵，以少量实测推断未测工况的失效风险，再选择高价值场景补测，逐轮更新对能力边界的判断。</p></div>
+            <div><p class="head-topic">知不足</p><h4>主动辨识模型的能力边界</h4><p>用特征归因分析哪些场景变量与失效有关。把历史模型在各工况下的表现组织成病例响应矩阵，以少量实测推断未测工况的失效风险，再选择高价值场景补测，逐轮更新对能力边界的判断。</p></div>
             <figure class="head-figure"><a href="media/head-case-response.webp" class="image-view" data-image-view="历史病例响应与主动诊断方法" aria-label="查看大图：历史病例响应与主动诊断方法"><img src="media/head-case-response.webp" alt="从历史病例、实测反馈到缺陷诊断的研究流程" width="1318" height="739" loading="lazy" decoding="async"></a><figcaption>历史病例响应与主动诊断方法</figcaption></figure>
           </article>
           <article class="head-theory-row" data-reveal>
-            <div><p class="head-topic">能进化</p><h3>通过持续学习适应新工况</h3><p>根据已识别的缺陷生成针对性训练样本，研究类突触动态生长方法，让网络随任务变化增添学习能力。以新工况表现和历史工况回归结果共同检验每次更新，兼顾能力提升与既有知识保持。</p></div>
+            <div><p class="head-topic">能进化</p><h4>通过持续学习适应新工况</h4><p>根据已识别的缺陷生成针对性训练样本，研究类突触动态生长方法，让网络随任务变化增添学习能力。以新工况表现和历史工况回归结果共同检验每次更新，兼顾能力提升与既有知识保持。</p></div>
             <figure class="head-figure"><a href="media/head-continual-learning.webp" class="image-view" data-image-view="持续学习实验的阶段性结果" aria-label="查看大图：持续学习实验的阶段性结果"><img src="media/head-continual-learning.webp" alt="不同阶段持续学习过程的曲线对比" width="913" height="302" loading="lazy" decoding="async"></a><figcaption>持续学习实验的阶段性结果</figcaption></figure>
           </article>
         </div>
@@ -174,49 +180,57 @@
       </div>
     </section>
 
-    <section class="section frame head-technology" id="technology">
-      <div class="section-head"><div><p class="eyebrow">技术创新</p><h2>把诊断结果变成下一轮研发任务</h2></div></div>
+    <section id="technology" aria-labelledby="technology-title">
+      <div class="section frame head-technology-overview">
+        <header class="head-chapter-heading">
+          <h2 id="technology-title">技术创新</h2>
+          <h3>把诊断结果变成下一轮研发任务</h3>
+        </header>
         <p class="lead-copy">HEAD 以可复现的工况为起点，把模型的驾驶表现转化为可分析的证据，再用这些证据组织补测、训练和复测。</p>
-      <div class="head-tech-feature" data-reveal>
-        <figure class="head-figure"><a href="media/head-six-views.webp" class="image-view" data-image-view="世界模型生成的六视角驾驶画面" aria-label="查看大图：世界模型生成的六视角驾驶画面"><img src="media/head-six-views.webp" alt="同一路段的六路车载相机生成画面" width="1440" height="810" loading="lazy" decoding="async"></a><figcaption>世界模型生成的六视角驾驶画面</figcaption></figure>
-        <div><h3>可控的交互场景与生成式闭环</h3><p>融合交通交互先验和人类驾驶行为分布，用条件扩散生成不同风险层级的交互轨迹。结合多视角图像生成与三维高斯泼溅（3DGS）场景渲染，把路况与交通参与者的变化反馈给驾驶模型，支持闭环测评。</p></div>
-      </div>
-      <div class="head-tech-grid" data-reveal>
-        <article><h3>虚实协同验证</h3><p>用统一接口连接仿真、虚景在环与实车试验。由虚拟交通参与者或实物软目标构建可控工况，记录从感知、规划到车辆执行的反馈。</p></article>
-        <article><h3>诊断驱动的数据回流</h3><p>根据失效病例筛选难例、调整样本权重并扩展相似工况。保留场景、模型、样本池及评测记录的关联，供后续训练和复测追溯。</p></article>
-        <article><h3>受约束的模型迭代</h3><p>AutoEvo Harness 交互原型展示了证据传递、资源预算与关键动作审批。通过固定验证集比较候选版本，达到预设指标后才采用。</p></article>
-      </div>
-    </section>
-
-    <section class="section head-section" aria-labelledby="head-workflow-title">
-      <div class="frame">
-        <div class="section-head"><h2 id="head-workflow-title">一轮闭环如何运行</h2></div>
-        <div class="story" id="head-method" data-story>
-          <div class="story-display">
-            <div class="stage-choice" aria-label="闭环工作流程">
-              <button type="button" data-story-choice="learn" aria-pressed="true">会学习</button>
-              <button type="button" data-story-choice="diagnose" aria-pressed="false">知不足</button>
-              <button type="button" data-story-choice="evolve" aria-pressed="false">能进化</button>
-            </div>
-            <div class="story-image">
-              <img src="media/learn.webp" data-story-visual="learn" alt="HEAD-Engine 生成视景与驾驶规划" loading="lazy" width="1450" height="764">
-              <img src="media/diagnose.webp" data-story-visual="diagnose" alt="AutoDiagnose 历史诊断记录与场景证据" loading="lazy" width="1450" height="701" hidden>
-              <img src="media/evolve.webp" data-story-visual="evolve" alt="AutoEvo 的模型评测与诊断迭代进化流" loading="lazy" width="1450" height="767" hidden>
-            </div>
-            <div class="stage-caption"><span aria-hidden="true"></span><p data-story-caption>HEAD-Engine · 生成视景与规划</p></div>
-          </div>
-          <div class="story-copy">
-            <article class="story-step is-current" data-story-step="learn" id="story-learn"><h3>会学习</h3><p>在可复现的场景中运行驾驶模型，记录环境变化、模型输出和车辆轨迹，为后续对照提供依据。</p></article>
-            <article class="story-step" data-story-step="diagnose" id="story-diagnose"><h3>知不足</h3><p>结合初测结果与历史病例，找出容易触发失效的工况。优先复测风险较高的场景，把模型短板落实到下一轮训练任务。</p></article>
-            <article class="story-step" data-story-step="evolve" id="story-evolve"><h3>能进化</h3><p>补充难例、更新模型，再以同一套指标开展复测。根据目标工况的提升和历史工况的回归结果，判断候选版本能否采用。</p></article>
-          </div>
+        <div class="head-tech-feature" data-reveal>
+          <figure class="head-figure"><a href="media/head-six-views.webp" class="image-view" data-image-view="世界模型生成的六视角驾驶画面" aria-label="查看大图：世界模型生成的六视角驾驶画面"><img src="media/head-six-views.webp" alt="同一路段的六路车载相机生成画面" width="1440" height="810" loading="lazy" decoding="async"></a><figcaption>世界模型生成的六视角驾驶画面</figcaption></figure>
+          <div><h4>可控的交互场景与生成式闭环</h4><p>融合交通交互先验和人类驾驶行为分布，用条件扩散生成不同风险层级的交互轨迹。结合多视角图像生成与三维高斯泼溅（3DGS）场景渲染，把路况与交通参与者的变化反馈给驾驶模型，支持闭环测评。</p></div>
+        </div>
+        <div class="head-tech-grid" data-reveal>
+          <article><h4>虚实协同验证</h4><p>用统一接口连接仿真、虚景在环与实车试验。由虚拟交通参与者或实物软目标构建可控工况，记录从感知、规划到车辆执行的反馈。</p></article>
+          <article><h4>诊断驱动的数据回流</h4><p>根据失效病例筛选难例、调整样本权重并扩展相似工况。保留场景、模型、样本池及评测记录的关联，供后续训练和复测追溯。</p></article>
+          <article><h4>受约束的模型迭代</h4><p>AutoEvo Harness 交互原型展示了证据传递、资源预算与关键动作审批。通过固定验证集比较候选版本，达到预设指标后才采用。</p></article>
         </div>
       </div>
+
+      <section class="section head-section" aria-labelledby="head-workflow-title">
+        <div class="frame">
+          <div class="section-head"><h3 class="head-subsection-title" id="head-workflow-title">一轮闭环如何运行</h3></div>
+          <div class="story" id="head-method" data-story>
+            <div class="story-display">
+              <div class="stage-choice" aria-label="闭环工作流程">
+                <button type="button" data-story-choice="learn" aria-pressed="true">会学习</button>
+                <button type="button" data-story-choice="diagnose" aria-pressed="false">知不足</button>
+                <button type="button" data-story-choice="evolve" aria-pressed="false">能进化</button>
+              </div>
+              <div class="story-image">
+                <img src="media/learn.webp" data-story-visual="learn" alt="HEAD-Engine 生成视景与驾驶规划" loading="lazy" width="1450" height="764">
+                <img src="media/diagnose.webp" data-story-visual="diagnose" alt="AutoDiagnose 历史诊断记录与场景证据" loading="lazy" width="1450" height="701" hidden>
+                <img src="media/evolve.webp" data-story-visual="evolve" alt="AutoEvo 的模型评测与诊断迭代进化流" loading="lazy" width="1450" height="767" hidden>
+              </div>
+              <div class="stage-caption"><span aria-hidden="true"></span><p data-story-caption>HEAD-Engine · 生成视景与规划</p></div>
+            </div>
+            <div class="story-copy">
+              <article class="story-step is-current" data-story-step="learn" id="story-learn"><h4>会学习</h4><p>在可复现的场景中运行驾驶模型，记录环境变化、模型输出和车辆轨迹，为后续对照提供依据。</p></article>
+              <article class="story-step" data-story-step="diagnose" id="story-diagnose"><h4>知不足</h4><p>结合初测结果与历史病例，找出容易触发失效的工况。优先复测风险较高的场景，把模型短板落实到下一轮训练任务。</p></article>
+              <article class="story-step" data-story-step="evolve" id="story-evolve"><h4>能进化</h4><p>补充难例、更新模型，再以同一套指标开展复测。根据目标工况的提升和历史工况的回归结果，判断候选版本能否采用。</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
 
-    <section class="section head-units" id="workbenches">
+    <section class="section head-units" id="workbenches" aria-labelledby="workbenches-title">
       <div class="frame">
-        <div class="section-head"><div><p class="eyebrow">功能单元</p><h2>一个调度核心，五个研发模块</h2></div></div>
+        <header class="head-chapter-heading">
+          <h2 id="workbenches-title">功能单元</h2>
+          <h3>一个调度核心，五个研发模块</h3>
+        </header>
         <p class="lead-copy">HEAD-Engine 运行场景并统一调度评测。AutoScene、AutoOnboard、AutoData、AutoDiagnose 和 AutoEvo 分工协作，通过场景快照、模型及评测结果传递任务。</p>
         <div id="framework">
           <figure class="architecture-image head-figure"><a href="media/architecture.webp" class="image-view" data-image-view="HEAD-Engine 与五大模块的协作关系" aria-label="查看大图：HEAD-Engine 与五大模块的协作关系"><img src="media/architecture.webp" alt="HEAD-Engine 连接场景生成、虚实试验、数据管理、主动诊断和优化进化五个模块" width="1760" height="880" loading="lazy" decoding="async"></a><figcaption>HEAD-Engine 与五大模块的协作关系</figcaption></figure>
@@ -281,9 +295,12 @@
       </div>
     </section>
 
-    <section class="section frame head-history" id="milestones">
-      <div class="section-head"><div><p class="eyebrow">研发历程</p><h2>从虚实试验底座到统一平台</h2></div></div>
-        <p class="lead-copy">从 2022 年底确定技术路线，团队逐步完成学习型算法研究、虚实试验搭建、闭环验证与工具集成。</p>
+    <section class="section frame head-history" id="milestones" aria-labelledby="milestones-title">
+      <header class="head-chapter-heading">
+        <h2 id="milestones-title">研发历程</h2>
+        <h3>从虚实试验底座到统一平台</h3>
+      </header>
+      <p class="lead-copy">从 2022 年底确定技术路线，团队逐步完成学习型算法研究、虚实试验搭建、闭环验证与工具集成。</p>
       <div class="timeline">
         <details open><summary><time datetime="2022-12">2022.12–2024.01</time><strong>搭建虚实试验底座</strong></summary><p>研发学习型决策与控制算法，建立性能评测流程。以东风 E70 搭建实车与虚实结合平台，并开展星越 L 实车及车载 FPGA 联调。</p></details>
         <details><summary><time datetime="2024-02">2024.02–2025.01</time><strong>从失败案例出发迭代模型</strong></summary><p>人工筛选失败案例、微调模型，利用生成式场景扩充相近工况，在悦享小巴和几何 C 等车型上开展滚动验证。</p></details>
@@ -292,33 +309,39 @@
       </div>
     </section>
 
-    <section class="section head-version-section" id="versions">
+    <section class="section head-version-section" id="versions" aria-labelledby="versions-title">
       <div class="frame">
-        <div class="section-head"><div><p class="eyebrow">版本升级</p><h2>从人工微调到协同进化</h2></div></div>
+        <header class="head-chapter-heading">
+          <h2 id="versions-title">版本升级</h2>
+          <h3>从人工微调到协同进化</h3>
+        </header>
         <p class="lead-copy">三个软件版本记录了研发工作方式的变化。虚实底座阶段的代表模型规模为 0.07B，以下同时列出各版对应的代表模型规模。</p>
         <div class="head-versions">
           <article class="head-version">
-            <div><h3>V0.1</h3><time datetime="2025-01">2025 年 1 月</time></div>
-            <h4>人工介入的闭环迭代</h4><p>研发人员根据失败案例微调模型，扩充相似工况，并通过实车滚动复测检查改进。</p>
+            <div><h4>V0.1</h4><time datetime="2025-01">2025 年 1 月</time></div>
+            <p class="head-version-description">人工介入的闭环迭代</p><p>研发人员根据失败案例微调模型，扩充相似工况，并通过实车滚动复测检查改进。</p>
             <p class="head-model-scale">代表模型规模 <strong>0.1B</strong></p>
           </article>
           <article class="head-version">
-            <div><h3>V0.2</h3><time datetime="2025-12">2025 年 12 月</time></div>
-            <h4>诊断驱动的自动闭环</h4><p>将主动诊断、定向选场和持续学习接入迭代流程，用试验反馈指导控制策略优化。</p>
+            <div><h4>V0.2</h4><time datetime="2025-12">2025 年 12 月</time></div>
+            <p class="head-version-description">诊断驱动的自动闭环</p><p>将主动诊断、定向选场和持续学习接入迭代流程，用试验反馈指导控制策略优化。</p>
             <p class="head-model-scale">代表模型规模 <strong>0.3B</strong></p>
           </article>
           <article class="head-version is-latest">
-            <div><h3>V1.0</h3><time datetime="2026-11">2026 年 11 月</time></div>
-            <h4>多模块协同的通用平台</h4><p>集成 HEAD-Engine 与五个研发模块，统一编排场景、评测、数据与训练任务，并在 2026 国家工业软件大会上展示。</p>
+            <div><h4>V1.0</h4><time datetime="2026-11">2026 年 11 月</time></div>
+            <p class="head-version-description">多模块协同的通用平台</p><p>集成 HEAD-Engine 与五个研发模块，统一编排场景、评测、数据与训练任务，并在 2026 国家工业软件大会上展示。</p>
             <p class="head-model-scale">代表模型规模 <strong>1.0B</strong></p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section frame head-projects" id="engineering">
-      <div class="section-head"><div><p class="eyebrow">项目支撑</p><h2>科研项目与工程验证</h2></div></div>
-        <p class="lead-copy">国家科研项目支撑自进化方法、安全评价与仿真研究。高校和企业联合试验提供车型、硬件和实景，用来检验算法在真实工程条件下的表现。</p>
+    <section class="section frame head-projects" id="engineering" aria-labelledby="engineering-title">
+      <header class="head-chapter-heading">
+        <h2 id="engineering-title">项目支撑</h2>
+        <h3>科研项目与工程验证</h3>
+      </header>
+      <p class="lead-copy">国家科研项目支撑自进化方法、安全评价与仿真研究。高校和企业联合试验提供车型、硬件和实景，用来检验算法在真实工程条件下的表现。</p>
       <dl class="head-project-list">
         <div><dt>科技部重点研发计划</dt><dd><p>自进化学习型自动驾驶系统关键技术</p><p>工业复杂装备高可信一体化智能建模仿真技术</p></dd></div>
         <div><dt>国家自然科学基金联合基金重点项目</dt><dd><p>安全可信的智能系统自适应演进与评价</p></dd></div>
@@ -327,7 +350,7 @@
       </dl>
       <div class="head-field" data-reveal>
         <div>
-          <h3>联合试验与应用探索</h3>
+          <h4>联合试验与应用探索</h4>
           <ul>
             <li><strong>东风汽车</strong>　开展 E70、悦享小巴、奕派 007 多车型实车联调。</li>
             <li><strong>吉利汽车</strong>　以星越 L、几何 C 等车型开展实车验证，推进十辆实车规模化部署。</li>
@@ -347,7 +370,7 @@
   <footer class="site-footer">
     <div class="frame footer-inner">
       <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
-      <p>同济大学 · 汽车与能源学院/自主智能中心</p>
+      <p>同济大学 · 汽车与能源学院/自主智能无人系统科学中心</p>
     </div>
   </footer>
 </body>
