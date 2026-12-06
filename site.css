@@ -161,7 +161,8 @@ figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; padding-
 .text-link:hover { color: #003e36; border-color: currentColor; }
 .research-section, .team-section, .method-detail { background: var(--light); border-block: 1px solid #e3ebf2; }
 .research-section .section-head { margin-bottom: 15px; }
-.research-section .research-theme { margin-bottom: 19px; color: var(--teal-dark); font-size: clamp(1.35rem, 2.55vw, 1.95rem); font-weight: 720; }
+.research-section .research-theme { margin-bottom: 19px; color: var(--teal-dark); font-size: clamp(1.35rem, 2.55vw, 1.95rem); font-weight: 720; letter-spacing: normal; }
+.research-theme-separator { display: inline-block; margin-inline: .18em; }
 .direction-list { display: grid; gap: 8px; }
 .direction {
   --direction-pad: clamp(15px, 2.55vw, 33px);
@@ -274,7 +275,7 @@ figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; padding-
 .team-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px,4vw,56px); align-items: stretch; }
 .pi-card { display: grid; grid-template-columns: minmax(110px,.67fr) 1fr; align-items: center; gap: clamp(14px,2.5vw,31px); padding: clamp(14px,2.1vw,28px); border: 1px solid var(--line); background: white; }
 .pi-card img { width: 100%; height: auto; align-self: start; }
-.pi-card p { margin-top: 6px; }
+.pi-card p { margin-top: 6px; text-align: start; }
 .pi-card h4 { margin-top: 4px; font-size: 1.1rem; }
 .pi-card .eyebrow { margin-top: 0; margin-bottom: 8px; }
 .pi-card .text-link { display: inline-block; margin-top: 15px; }
