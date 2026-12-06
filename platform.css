@@ -8,9 +8,12 @@
 .detail-title > span { color: #c2eaed; font-size: .56em; letter-spacing: -.035em; }
 .detail-hero h1 small { display: inline-block; white-space: nowrap; }
 .detail-expansion { margin-top: 13px; color: #b6cce0; font-size: clamp(.95rem, 1.6vw, 1.15rem); font-weight: 550; line-height: 1.4; }
-.platform-page :is(.lead-copy, .platform-stages p, .head-theory-row p:not(.head-topic), .head-tech-feature p, .head-tech-grid p, .workbench-card li, .timeline details > p, .head-version > p, .head-field p, .detail-hero-inner > div > p:last-of-type) {
-  text-align: justify;
-  text-align-last: start;
+.platform-page :is(.lead-copy, .story-step p) { max-width: none; }
+.platform-page :is(h2, h3, h4, .story-step p) { text-wrap: pretty; }
+.prose-sentence {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: top;
 }
 .platform-page .section-head, .head-chapter-heading { margin-bottom: 19px; }
 .head-chapter-heading h2 {
@@ -37,7 +40,7 @@
 .platform-page #framework { scroll-margin-top: var(--chapter-bar); }
 .platform-page .content-rail-links { justify-content: space-between; }
 .platform-lifecycle { background: #f5f9fb; border-bottom: 1px solid var(--line); }
-.platform-lifecycle .lead-copy { max-width: 52rem; margin-bottom: 0; line-height: 1.75; }
+.platform-lifecycle .lead-copy { margin-bottom: 0; line-height: 1.75; }
 .platform-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 34px); margin-block: clamp(26px, 3.4vw, 43px); }
 .platform-stages article { border-top: 1px solid #93c4bd; padding-top: 12px; }
 .platform-stages h4 { margin-bottom: 12px; color: var(--teal-dark); }
@@ -48,7 +51,7 @@
 .platform-stage-media figcaption { padding-top: 7px; color: var(--muted); font-size: .875rem; }
 .platform-scope { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 5px 22px; border-top: 1px solid var(--line); padding-top: 16px; }
 .platform-scope h4 { font-size: 1rem; font-weight: 730; }
-.platform-scope .lead-copy { max-width: none; font-size: 1rem; }
+.platform-scope .lead-copy { font-size: 1rem; }
 
 .head-figure { min-width: 0; border: 1px solid var(--line); background: white; }
 .head-figure img { width: 100%; }
@@ -140,9 +143,13 @@
 @media (max-width: 940px) {
   .workbench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 850px) {
+  .head-tech-grid, .head-versions { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 760px) {
+  .platform-page .detail-hero-inner { grid-template-columns: minmax(0, 1fr); }
   .platform-page .content-rail-links { justify-content: flex-start; }
-  .platform-stages, .head-theory-row, .head-tech-feature, .head-tech-grid, .head-versions, .head-field { grid-template-columns: minmax(0, 1fr); }
+  .platform-stages, .head-theory-row, .head-tech-feature, .head-field { grid-template-columns: minmax(0, 1fr); }
   .head-field .head-figure { justify-self: start; }
   .head-tech-feature .head-figure { order: 1; }
   .head-history .timeline summary { grid-template-columns: auto minmax(0, 1fr) 15px; }
@@ -153,7 +160,7 @@
   .platform-stage-media { grid-column: 1; grid-row: 1 / span 2; margin-bottom: 0; }
   .platform-stages p { grid-column: 2; grid-row: 2; }
 }
-@media (max-width: 590px) {
+@media (max-width: 650px) {
   .workbench-grid, .head-project-list > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 539px) {
