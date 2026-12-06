@@ -144,7 +144,6 @@
 .outcome-statistics > div { border-top: 1px solid var(--line); padding-block: 10px; }
 .outcome-statistics dt { font-size: .9375rem; color: var(--muted); }
 .outcome-statistics dd { margin: 2px 0 0; color: var(--teal-dark); font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 740; font-variant-numeric: tabular-nums; }
-.training-outcomes .training-source { font-size: .875rem; }
 
 @media (max-width: 940px) {
   .training-journey, .training-outcomes { grid-template-columns: minmax(0, 1fr); }
