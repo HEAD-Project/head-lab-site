@@ -31,12 +31,68 @@
       </a>
       <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="main-navigation" data-menu>菜单<span aria-hidden="true"></span></button>
       <nav class="navigation" id="main-navigation" aria-label="主导航">
-        <a class="nav-link" href="index.html" aria-current="page">首页</a>
-        <a class="nav-link" href="head.html">HEAD</a>
-        <a class="nav-link" href="team.html">团队概况</a>
-        <a class="nav-link" href="training.html">人才培养</a>
-        <a class="nav-link" href="research.html">科学研究</a>
-        <a class="nav-link" href="news.html">新闻动态</a>
+        <div class="nav-item">
+          <a class="nav-link" href="index.html" aria-current="page">首页</a>
+          <button class="nav-expand" type="button" aria-label="首页章节" aria-expanded="false" aria-controls="nav-index-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-index-sections">
+            <a href="index.html#about">实验室简介</a>
+            <a href="index.html#site-topics">专题总览</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="head.html">HEAD</a>
+          <button class="nav-expand" type="button" aria-label="HEAD章节" aria-expanded="false" aria-controls="nav-head-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-head-sections">
+            <a href="head.html#release">平台介绍</a>
+            <a href="head.html#lifecycle">研发、认证与运营</a>
+            <a href="head.html#framework">总体框架</a>
+            <a href="head.html#workbenches">工作台功能</a>
+            <a href="head.html#head-method">工作流程</a>
+            <a href="head.html#milestones">研发历程</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="team.html">团队概况</a>
+          <button class="nav-expand" type="button" aria-label="团队概况章节" aria-expanded="false" aria-controls="nav-team-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-team-sections">
+            <a href="team.html#team">导师与团队</a>
+            <a href="team.html#members">组内成员</a>
+            <a href="team.html#admissions">招生与科研合作</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="training.html">人才培养</a>
+          <button class="nav-expand" type="button" aria-label="人才培养章节" aria-expanded="false" aria-controls="nav-training-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-training-sections">
+            <a href="training.html#philosophy">育人理念</a>
+            <a href="training.html#model">培养路线</a>
+            <a href="training.html#ecosystem">培养机制</a>
+            <a href="training.html#practice">创新实践</a>
+            <a href="training.html#outcomes">培养成果</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="research.html">科学研究</a>
+          <button class="nav-expand" type="button" aria-label="科学研究章节" aria-expanded="false" aria-controls="nav-research-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-research-sections">
+            <a href="research.html#research">研究方向</a>
+            <a href="research.html#representative-papers">代表性论文</a>
+            <a href="research.html#publications">论文目录</a>
+            <a href="research.html#patents">专利</a>
+            <a href="research.html#projects">科研项目</a>
+            <a href="research.html#honors">荣誉与交流</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="news.html">新闻动态</a>
+          <button class="nav-expand" type="button" aria-label="新闻动态章节" aria-expanded="false" aria-controls="nav-news-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-news-sections">
+            <a href="news.html#latest">最新推送</a>
+            <a href="news.html#articles">近期动态</a>
+            <a href="news.html#history">历史目录</a>
+            <a href="news.html#wechat">ADLO 公众号</a>
+          </div>
+        </div>
       </nav>
     </div>
     <div class="scroll-progress" data-progress aria-hidden="true"></div>
@@ -86,29 +142,29 @@
       </div>
     </section>
 
-    <section class="home-overviews frame" aria-label="专题总览">
-      <article class="home-overview" id="head" aria-labelledby="head-overview-title">
-        <img src="media/learn.webp" alt="HEAD-Engine 中的路口场景与规划轨迹" width="1450" height="764" loading="lazy" decoding="async">
+    <section class="home-overviews frame" id="site-topics" aria-label="专题总览">
+      <article class="home-overview" data-reveal id="head" aria-labelledby="head-overview-title">
+        <div class="overview-thumb"><img src="media/learn.webp" alt="HEAD-Engine 中的路口场景与规划轨迹" width="1450" height="764" loading="lazy" decoding="async"></div>
         <div class="home-overview-copy"><h2 id="head-overview-title">HEAD</h2><p>通用自进化智能体研发平台，支持从场景构建、测试诊断到模型迭代。</p></div>
         <a class="button overview-button" href="head.html">进入 HEAD 专题</a>
       </article>
-      <article class="home-overview" id="team" aria-labelledby="team-overview-title">
-        <img src="media/group-outdoors.webp" alt="实验室成员户外合照" width="1920" height="1280" loading="lazy" decoding="async">
+      <article class="home-overview" data-reveal id="team" aria-labelledby="team-overview-title">
+        <div class="overview-thumb parallax-media"><img src="media/group-outdoors.webp" alt="实验室成员户外合照" width="1920" height="1280" loading="lazy" decoding="async" data-parallax="0.055"></div>
         <div class="home-overview-copy"><h2 id="team-overview-title">团队概况</h2><p>了解课题组负责人、组内成员和招生信息。</p></div>
         <a class="button overview-button" href="team.html">进入团队概况</a>
       </article>
-      <article class="home-overview" id="training" aria-labelledby="training-overview-title">
-        <img src="media/training-practice.jpg" alt="学生在工程实践场地交流车辆方案" width="1706" height="1279" loading="lazy" decoding="async">
+      <article class="home-overview" data-reveal id="training" aria-labelledby="training-overview-title">
+        <div class="overview-thumb overview-diagram"><img src="media/training-ladder.png" alt="人才培养四阶段梯度示意图" width="1977" height="875" loading="lazy" decoding="async"></div>
         <div class="home-overview-copy"><h2 id="training-overview-title">人才培养</h2><p>了解实验室的育人理念与本研贯通培养模式。</p></div>
         <a class="button overview-button" href="training.html">进入人才培养</a>
       </article>
-      <article class="home-overview" id="research" aria-labelledby="research-overview-title">
-        <img src="media/research-scene.webp" alt="路口仿真与自主驾驶轨迹" width="1450" height="725" loading="lazy" decoding="async">
+      <article class="home-overview" data-reveal id="research" aria-labelledby="research-overview-title">
+        <div class="overview-thumb parallax-media"><img src="media/research-scene.webp" alt="路口仿真与自主驾驶轨迹" width="1450" height="725" loading="lazy" decoding="async" data-parallax="0.055"></div>
         <div class="home-overview-copy"><h2 id="research-overview-title">科学研究</h2><p>围绕单体·多体·群体开展研究，查看研究方向、论文与项目。</p></div>
         <a class="button overview-button" href="research.html">进入科学研究</a>
       </article>
-      <article class="home-overview" id="news" aria-labelledby="news-overview-title">
-        <img src="media/news/2026-innovation-competition-awards-cover.webp" alt="课题组创新创业竞赛报道" width="798" height="339" loading="lazy" decoding="async">
+      <article class="home-overview" data-reveal id="news" aria-labelledby="news-overview-title">
+        <div class="overview-thumb"><img src="media/news/2026-innovation-competition-awards-cover.webp" alt="课题组创新创业竞赛报道" width="798" height="339" loading="lazy" decoding="async"></div>
         <div class="home-overview-copy"><h2 id="news-overview-title">新闻动态</h2><p>浏览实验室的学术会议、科创实践与团队报道。</p></div>
         <a class="button overview-button" href="news.html">进入新闻动态</a>
       </article>

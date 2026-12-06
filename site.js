@@ -5,8 +5,9 @@ document.documentElement.classList.add("js");
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const smallScreen = matchMedia("(max-width: 820px)");
+const smallScreen = matchMedia("(max-width: 940px)");
 const smallStory = matchMedia("(max-width: 600px)");
+const hoverPointer = matchMedia("(hover: hover) and (pointer: fine)");
 
 if ($("[data-home-overview]")) {
   const hash = location.hash;
@@ -147,10 +148,34 @@ if (gallery) {
 
 const menuButton = $("[data-menu]");
 const navigation = $("#main-navigation");
+const navItems = $$(".nav-item", navigation ?? document);
+
+function openSubmenu(activeItem = null) {
+  for (const item of navItems) {
+    const open = item === activeItem;
+    item.classList.toggle("is-open", open);
+    $("[data-nav-expand]", item).setAttribute("aria-expanded", String(open));
+  }
+}
 
 function setNavigation(open) {
   navigation?.classList.toggle("is-open", open);
   menuButton?.setAttribute("aria-expanded", String(open));
+  if (!open) openSubmenu();
+}
+
+for (const item of navItems) {
+  const button = $("[data-nav-expand]", item);
+  button.addEventListener("click", () => openSubmenu(item.classList.contains("is-open") ? null : item));
+  item.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "touch" && hoverPointer.matches && !smallScreen.matches) openSubmenu(item);
+  });
+  item.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "touch" && hoverPointer.matches && !smallScreen.matches && item.classList.contains("is-open") && !item.contains(document.activeElement)) openSubmenu();
+  });
+  item.addEventListener("focusout", event => {
+    if (item.classList.contains("is-open") && !item.contains(event.relatedTarget)) openSubmenu();
+  });
 }
 
 menuButton?.addEventListener("click", () => setNavigation(menuButton.getAttribute("aria-expanded") !== "true"));
@@ -162,8 +187,12 @@ document.addEventListener("pointerdown", event => {
   if (!event.target.closest("[data-header]")) setNavigation(false);
 });
 document.addEventListener("keydown", event => {
-  if (event.key !== "Escape" || opening?.open) return;
-  if (menuButton?.getAttribute("aria-expanded") === "true") {
+  if (event.key !== "Escape" || opening?.open || event.target.closest?.("dialog[open]")) return;
+  const openItem = $(".nav-item.is-open");
+  if (openItem) {
+    openSubmenu();
+    $("[data-nav-expand]", openItem).focus();
+  } else if (menuButton?.getAttribute("aria-expanded") === "true") {
     setNavigation(false);
     menuButton.focus();
   }
@@ -172,6 +201,74 @@ smallScreen.addEventListener("change", () => setNavigation(false));
 
 const progress = $("[data-progress]");
 const parallax = $$("[data-parallax]");
+const scrollTracks = $$("[data-scroll-nav]").map(nav => ({
+  nav,
+  active: null,
+  entries: $$('a[href^="#"]', nav).flatMap(link => {
+    const target = document.getElementById(link.hash.slice(1));
+    return target ? [{ link, target }] : [];
+  }),
+})).filter(track => track.entries.length);
+
+function updateScrollTracks(height, atBottom) {
+  for (const track of scrollTracks) {
+    const isRoute = track.nav.classList.contains("route-nav");
+    const pivot = height * (isRoute ? .43 : .34);
+    let next = track.entries[0];
+    for (const entry of track.entries) {
+      if (atBottom || entry.target.getBoundingClientRect().top <= pivot) next = entry;
+    }
+    if (track.active === next) continue;
+    for (const entry of track.entries) {
+      if (entry === next) entry.link.setAttribute("aria-current", "location");
+      else entry.link.removeAttribute("aria-current");
+      if (isRoute) entry.target.toggleAttribute("data-scroll-current", entry === next);
+    }
+    if (isRoute) {
+      const index = track.entries.indexOf(next);
+      track.nav.style.setProperty("--track-progress", index / Math.max(track.entries.length - 1, 1));
+    }
+    track.active = next;
+  }
+}
+
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("has-entered");
+      reveal.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -7%" });
+  $$("[data-reveal]").forEach(item => reveal.observe(item));
+}
+
+const viewableImages = $$("[data-image-view]");
+if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showModal" in HTMLDialogElement.prototype) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "image-dialog";
+  dialog.setAttribute("aria-labelledby", "image-dialog-caption");
+  dialog.innerHTML = '<div class="image-dialog-top"><p id="image-dialog-caption"></p><form method="dialog"><button type="submit" autofocus>关闭</button></form></div><img alt="">';
+  document.body.append(dialog);
+  const fullImage = $("img", dialog);
+  const caption = $("#image-dialog-caption", dialog);
+  let opener;
+  for (const link of viewableImages) {
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      fullImage.alt = $("img", link)?.alt ?? "";
+      caption.textContent = link.dataset.imageView;
+      fullImage.src = link.href;
+      dialog.showModal();
+    });
+  }
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+}
 const story = $("[data-story]");
 const storySteps = story ? $$("[data-story-step]", story) : [];
 const storyImages = story ? $$("[data-story-visual]", story) : [];
@@ -211,6 +308,7 @@ function onScroll() {
   const height = innerHeight;
   const available = Math.max(document.documentElement.scrollHeight - height, 1);
   progress?.style.setProperty("--progress", String(Math.min(1, scrollY / available)));
+  updateScrollTracks(height, scrollY >= available - 2);
 
   for (const item of parallax) {
     const bounds = item.parentElement.getBoundingClientRect();
@@ -218,7 +316,7 @@ function onScroll() {
       item.style.removeProperty("--offset");
     } else if (bounds.bottom >= 0 && bounds.top < height) {
       const offset = (height / 2 - (bounds.top + bounds.height / 2)) * Number(item.dataset.parallax);
-      const travel = item.classList.contains("detail-photo") ? 11 : Math.min(34, bounds.height * .055);
+      const travel = item.classList.contains("detail-photo") ? 11 : Math.min(18, bounds.height * .03);
       item.style.setProperty("--offset", `${Math.max(-travel, Math.min(travel, offset))}px`);
     }
   }

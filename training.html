@@ -7,6 +7,7 @@
   <meta name="description" content="同济大学 HEAD 实验室的育人理念、本研贯通培养模式和科研实践。">
   <title>人才培养 · HEAD实验室</title>
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="training.css">
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -19,48 +20,271 @@
       </a>
       <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="main-navigation" data-menu>菜单<span aria-hidden="true"></span></button>
       <nav class="navigation" id="main-navigation" aria-label="主导航">
-        <a class="nav-link" href="index.html">首页</a>
-        <a class="nav-link" href="head.html">HEAD</a>
-        <a class="nav-link" href="team.html">团队概况</a>
-        <a class="nav-link" href="training.html" aria-current="page">人才培养</a>
-        <a class="nav-link" href="research.html">科学研究</a>
-        <a class="nav-link" href="news.html">新闻动态</a>
+        <div class="nav-item">
+          <a class="nav-link" href="index.html">首页</a>
+          <button class="nav-expand" type="button" aria-label="首页章节" aria-expanded="false" aria-controls="nav-index-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-index-sections">
+            <a href="index.html#about">实验室简介</a>
+            <a href="index.html#site-topics">专题总览</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="head.html">HEAD</a>
+          <button class="nav-expand" type="button" aria-label="HEAD章节" aria-expanded="false" aria-controls="nav-head-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-head-sections">
+            <a href="head.html#release">平台介绍</a>
+            <a href="head.html#lifecycle">研发、认证与运营</a>
+            <a href="head.html#framework">总体框架</a>
+            <a href="head.html#workbenches">工作台功能</a>
+            <a href="head.html#head-method">工作流程</a>
+            <a href="head.html#milestones">研发历程</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="team.html">团队概况</a>
+          <button class="nav-expand" type="button" aria-label="团队概况章节" aria-expanded="false" aria-controls="nav-team-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-team-sections">
+            <a href="team.html#team">导师与团队</a>
+            <a href="team.html#members">组内成员</a>
+            <a href="team.html#admissions">招生与科研合作</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="training.html" aria-current="page">人才培养</a>
+          <button class="nav-expand" type="button" aria-label="人才培养章节" aria-expanded="false" aria-controls="nav-training-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-training-sections">
+            <a href="training.html#philosophy">育人理念</a>
+            <a href="training.html#model">培养路线</a>
+            <a href="training.html#ecosystem">培养机制</a>
+            <a href="training.html#practice">创新实践</a>
+            <a href="training.html#outcomes">培养成果</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="research.html">科学研究</a>
+          <button class="nav-expand" type="button" aria-label="科学研究章节" aria-expanded="false" aria-controls="nav-research-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-research-sections">
+            <a href="research.html#research">研究方向</a>
+            <a href="research.html#representative-papers">代表性论文</a>
+            <a href="research.html#publications">论文目录</a>
+            <a href="research.html#patents">专利</a>
+            <a href="research.html#projects">科研项目</a>
+            <a href="research.html#honors">荣誉与交流</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="news.html">新闻动态</a>
+          <button class="nav-expand" type="button" aria-label="新闻动态章节" aria-expanded="false" aria-controls="nav-news-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-news-sections">
+            <a href="news.html#latest">最新推送</a>
+            <a href="news.html#articles">近期动态</a>
+            <a href="news.html#history">历史目录</a>
+            <a href="news.html#wechat">ADLO 公众号</a>
+          </div>
+        </div>
       </nav>
     </div>
     <div class="scroll-progress" data-progress aria-hidden="true"></div>
   </header>
-  <main id="main">
-    <section class="topic-hero">
+  <main id="main" class="training-page" data-chaptered>
+    <section class="topic-hero training-hero" id="training-top">
       <div class="frame topic-hero-grid">
         <div>
           <h1>人才培养</h1>
-          <p>以立德树人为根本任务，把本科科研入门与研究生科研攻关贯通起来，按学生的基础和志趣安排项目与指导。</p>
-          <div class="topic-links"><a href="#philosophy">育人理念</a><a href="#model">培养模式</a></div>
+          <p>以立德树人为根本任务，让学生从基础科研训练起步，在课程、项目和真实工程问题中逐步承担更多研究责任。</p>
         </div>
-        <figure><img src="media/training-practice.jpg" width="1706" height="1279" alt="学生和指导人员在工程实践场地讨论车辆方案"><figcaption>学生工程实践</figcaption></figure>
+        <figure class="training-cover">
+          <a class="image-view" href="media/training-ladder.png" target="_blank" rel="noopener" data-image-view="创新人才梯度培养建设思路" aria-label="放大查看创新人才梯度培养建设思路">
+            <img src="media/training-ladder.png" alt="四阶段培养梯度，从本科生素养锻炼、硕士生任务攻坚、博士生前沿探索，到博士后问题定义" width="1977" height="875" fetchpriority="high">
+          </a>
+          <figcaption>创新人才梯度培养建设思路</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section frame training-philosophy" id="philosophy" aria-labelledby="philosophy-title">
+    <nav class="content-rail" aria-label="人才培养章节" data-scroll-nav>
+      <div class="frame content-rail-links">
+        <a href="#philosophy">育人理念</a>
+        <a href="#model">培养路线</a>
+        <a href="#ecosystem">培养机制</a>
+        <a href="#practice">创新实践</a>
+        <a href="#outcomes">培养成果</a>
+      </div>
+    </nav>
+
+    <section class="section frame training-philosophy" id="philosophy" aria-labelledby="philosophy-title" data-reveal>
       <div>
         <h2 id="philosophy-title">育人理念</h2>
         <ul class="training-values"><li>以德润心</li><li>以情塑人</li><li>以智启道</li><li>以责护航</li></ul>
-        <p>通过定期交流和点对点指导了解学生的兴趣与基础，在课程、科研项目和工程实践中培养学生独立思考、协作和解决问题的能力。</p>
+        <p>团队坚持因材施教，通过定期交流和点对点指导了解学生的志趣与基础。围绕实际问题，学生经历调研、计划、实践、测试和改进，在合作中形成独立科研能力。</p>
       </div>
-      <figure><img src="media/training-mentoring.png" width="532" height="334" loading="lazy" decoding="async" alt="两人在桌前就材料进行面对面交流"><figcaption>点对点交流与指导</figcaption></figure>
+      <figure>
+        <a class="image-view" href="media/training-mentoring.png" target="_blank" rel="noopener" data-image-view="点对点交流与指导" aria-label="放大查看点对点交流与指导">
+          <img src="media/training-mentoring.png" alt="两人在桌前就材料开展面对面交流" width="532" height="334" loading="lazy" decoding="async">
+        </a>
+        <figcaption>点对点交流与指导</figcaption>
+      </figure>
     </section>
 
     <section class="section training-model" id="model" aria-labelledby="model-title">
       <div class="frame">
         <div class="section-head"><h2 id="model-title">本研贯通培养模式</h2></div>
-        <p class="lead-copy">分层各司其职、分段贯通递进。不同阶段的成员围绕同一研究任务协作，项目难度和自主程度随培养阶段逐步提高。</p>
-        <dl class="training-stages">
-          <div><dt>本科生</dt><dd>从导师带着做基础项目起步，过渡到半自主训练和自主科创。通过大学生创新训练计划、算法和创新创业竞赛积累经验，高年级可提前参与硕博课题。</dd></div>
-          <div><dt>硕士生</dt><dd>研一兼顾课程与课题，参与本科生指导。研二明确研究或实践方向，研三深化论文工作，衔接就业或继续深造。</dd></div>
-          <div><dt>博士生</dt><dd>跟踪学术前沿，完善技术路线，分解科研任务并带动本硕协作。围绕已有成果开展理论研究与技术攻关。</dd></div>
-          <div><dt>博士后</dt><dd>跟踪国家战略与行业需求，凝练科学问题，界定课题范围，制定研究路线并统筹科研资源。</dd></div>
-        </dl>
+        <p class="lead-copy">分层各司其职、分段贯通递进。四个阶段围绕同一研究任务开展协作，逐步从执行具体任务过渡到定义课题和组织科研。</p>
+        <div class="training-journey">
+          <figure class="training-route">
+            <figcaption><h3>培养路线图</h3><p>点击阶段可查看对应的培养任务。</p></figcaption>
+            <nav class="route-nav" aria-label="培养阶段" data-scroll-nav>
+              <a href="#undergraduate" aria-current="location"><span class="route-dot" aria-hidden="true"></span><span class="route-label"><strong>本科生</strong><span>素养锻炼</span></span><span class="route-outcome">从基础训练到自主科创</span></a>
+              <a href="#masters"><span class="route-dot" aria-hidden="true"></span><span class="route-label"><strong>硕士生</strong><span>任务攻坚</span></span><span class="route-outcome">从课程课题到产出成果</span></a>
+              <a href="#doctorate"><span class="route-dot" aria-hidden="true"></span><span class="route-label"><strong>博士生</strong><span>前沿探索</span></span><span class="route-outcome">从技术攻关到带领协作</span></a>
+              <a href="#postdoc"><span class="route-dot" aria-hidden="true"></span><span class="route-label"><strong>博士后</strong><span>问题定义</span></span><span class="route-outcome">从战略需求到组织科研</span></a>
+            </nav>
+          </figure>
+          <div class="training-chapters">
+          <article class="training-chapter" id="undergraduate" data-stage-panel>
+            <p class="eyebrow">素养锻炼</p>
+            <h3>本科生</h3>
+            <dl class="chapter-plan">
+              <div><dt>大一</dt><dd><h4>基础项目手把手</h4><p>通过创新人才培养计划学习如何提出问题、开展调研和制定研究计划。</p></dd></div>
+              <div><dt>大二</dt><dd><h4>强化项目半自主</h4><p>参加「同车行」或大学生创新实践训练计划，在指导下完成设计、实施和测试。</p></dd></div>
+              <div><dt>大三</dt><dd><h4>创新项目全自主</h4><p>自主选择方向，参与算法和创新创业赛事，尝试把项目成果整理为专利或论文。</p></dd></div>
+              <div><dt>大四</dt><dd><h4>科研任务前置</h4><p>提前参与硕士、博士课题，围绕其中的具体问题完成毕业设计或后续研究准备。</p></dd></div>
+            </dl>
+            <figure>
+              <a class="image-view parallax-media" href="media/training-practice.jpg" target="_blank" rel="noopener" data-image-view="本科阶段的工程实践" aria-label="放大查看本科阶段的工程实践">
+                <img src="media/training-practice.jpg" alt="学生与指导人员在工程实践场地讨论车辆方案" width="1706" height="1279" loading="lazy" decoding="async" data-parallax="0.06">
+              </a>
+              <figcaption>本科阶段的工程实践</figcaption>
+            </figure>
+          </article>
+          <article class="training-chapter" id="masters" data-stage-panel>
+            <p class="eyebrow">任务攻坚</p>
+            <h3>硕士生</h3>
+            <dl class="chapter-plan">
+              <div><dt>研一</dt><dd><h4>课程课题、指导本科</h4><p>完成学位课程，启动论文研究，并指导本科生承担适合其阶段的基础任务。</p></dd></div>
+              <div><dt>研二</dt><dd><h4>明确去向、有的放矢</h4><p>集中进行技术攻关。按就业或深造方向，在科技企业或科研院所开展实习实践。</p></dd></div>
+              <div><dt>研三</dt><dd><h4>深入研究、衔接未来</h4><p>继续验证并完善论文成果，做好就业或继续深造的准备。</p></dd></div>
+            </dl>
+            <figure>
+              <a class="image-view" href="media/training-vehicle.png" target="_blank" rel="noopener" data-image-view="试验车辆和传感器布置" aria-label="放大查看试验车辆和传感器布置">
+                <img src="media/training-vehicle.png" alt="自动驾驶试验车辆的传感器与设备安装位置示意" width="649" height="412" loading="lazy" decoding="async">
+              </a>
+              <figcaption>试验车辆和传感器布置</figcaption>
+            </figure>
+          </article>
+          <article class="training-chapter" id="doctorate" data-stage-panel>
+            <p class="eyebrow">前沿探索</p>
+            <h3>博士生</h3>
+            <dl class="chapter-plan">
+              <div><dt>前沿</dt><dd><h4>跟踪前沿、调整路线</h4><p>跟踪国际学术进展，在导师引导下自主选题，结合研究证据调整技术路线。</p></dd></div>
+              <div><dt>协作</dt><dd><h4>带领团队、分解任务</h4><p>把研究问题拆成可执行任务，与硕士生、本科生协作，带领团队参加算法挑战赛和论文研究。</p></dd></div>
+              <div><dt>攻关</dt><dd><h4>凝练成果、纵深探索</h4><p>从已有成果中凝练科学问题，继续开展理论研究和技术攻关，探索成果应用。</p></dd></div>
+            </dl>
+            <figure>
+              <a class="image-view parallax-media" href="media/training-research.png" target="_blank" rel="noopener" data-image-view="课题讨论与团队协作" aria-label="放大查看课题讨论与团队协作">
+                <img src="media/training-research.png" alt="科研团队成员在会议桌前使用电脑讨论" width="646" height="436" loading="lazy" decoding="async" data-parallax="0.06">
+              </a>
+              <figcaption>课题讨论与团队协作</figcaption>
+            </figure>
+          </article>
+          <article class="training-chapter" id="postdoc" data-stage-panel>
+            <p class="eyebrow">问题定义</p>
+            <h3>博士后</h3>
+            <dl class="chapter-plan">
+              <div><dt>需求</dt><dd><h4>跟踪战略、把握需求</h4><p>跟踪国家战略与行业发展需求，识别值得深入研究的方向。</p></dd></div>
+              <div><dt>问题</dt><dd><h4>发现问题、定义课题</h4><p>从实际需求中凝练科学问题，界定研究范围、目标和技术挑战。</p></dd></div>
+              <div><dt>路线</dt><dd><h4>制定路线、统筹资源</h4><p>制定实施方案，组织博士、硕士和本科团队完成国家项目与企业项目，参与课题申报和成果转化。</p></dd></div>
+            </dl>
+            <figure>
+              <a class="image-view" href="media/training-scenario.png" target="_blank" rel="noopener" data-image-view="团队研究中的仿真场景" aria-label="放大查看团队研究中的仿真场景">
+                <img src="media/training-scenario.png" alt="带有车辆框和轨迹标记的自动驾驶仿真场景俯视图" width="866" height="558" loading="lazy" decoding="async">
+              </a>
+              <figcaption>团队研究中的仿真场景</figcaption>
+            </figure>
+          </article>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section class="section frame training-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title" data-reveal>
+      <div class="section-head"><h2 id="ecosystem-title">双创培养机制</h2></div>
+      <p class="lead-copy">同济大学把项目、课程与竞赛贯穿基础、实践、创新三个阶段。汽车与能源学院还通过学术引领、创新实践、校企联合和国际接轨，为学生提供不同的成长路径。</p>
+      <div class="training-table-wrap" tabindex="0" role="region" aria-label="三纵三横培养表">
+        <table class="training-table">
+          <caption>「三纵三横」双创人才培养</caption>
+          <thead><tr><th scope="col">阶段</th><th scope="col">项目</th><th scope="col">课程</th><th scope="col">竞赛</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">基础</th><td>大学生创新训练计划</td><td>基础实验、专业实验</td><td>数模、力学、程序设计竞赛</td></tr>
+            <tr><th scope="row">实践</th><td>机器人社团、大学生车队</td><td>课程设计、专业实习</td><td>iCAN、工程创意竞赛</td></tr>
+            <tr><th scope="row">创新</th><td>科研课题、企业命题</td><td>AI 工程实践、毕业设计</td><td>国创赛、「挑战杯」</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="training-support">
+        <a href="#training-seminar"><h3>学术引领</h3><p>依托导师指导、科研项目和学术论坛，培养研究兴趣与方法。</p></a>
+        <a href="#training-lab"><h3>创新实践</h3><p>依托 Auto-Inno Lab、创新车队与「同车行」计划开展工程训练。</p></a>
+        <a href="#training-partnership"><h3>校企联合</h3><p>通过联合课题、实习及卓越工程师培养，把产业问题带进教学。</p></a>
+        <a href="#training-global"><h3>国际接轨</h3><p>通过国际联培、双学位项目、短期交流与学术研讨拓展研究视野。</p></a>
+      </div>
+    </section>
+
+    <section class="section training-practice" id="practice" aria-labelledby="practice-title">
+      <div class="frame">
+        <div class="section-head"><h2 id="practice-title">创新实践现场</h2></div>
+        <div class="training-gallery" data-reveal>
+          <figure id="training-seminar">
+            <a class="image-view parallax-media" href="media/training-exchange.jpg" target="_blank" rel="noopener" data-image-view="课程与项目交流" aria-label="放大查看课程与项目交流">
+              <img src="media/training-exchange.jpg" alt="师生在室内交流活动现场听取介绍" width="3968" height="2976" loading="lazy" decoding="async" data-parallax="0.06">
+            </a>
+            <figcaption>课程与项目交流</figcaption>
+          </figure>
+          <figure id="training-lab">
+            <a class="image-view parallax-media" href="media/training-autoinno.jpg" target="_blank" rel="noopener" data-image-view="Auto-Inno Lab 与学生车队" aria-label="放大查看Auto-Inno Lab 与学生车队">
+              <img src="media/training-autoinno.jpg" alt="同济大学大学生汽车科技创新实践基地前的学生车队合照" width="606" height="371" loading="lazy" decoding="async" data-parallax="0.06">
+            </a>
+            <figcaption>Auto-Inno Lab 与学生车队</figcaption>
+          </figure>
+          <figure id="training-projects">
+            <a class="image-view parallax-media" href="media/training-projects.jpg" target="_blank" rel="noopener" data-image-view="「同车行」项目展示" aria-label="放大查看「同车行」项目展示">
+              <img src="media/training-projects.jpg" alt="同车行创新人才培育计划现场的学生展台" width="1080" height="720" loading="lazy" decoding="async" data-parallax="0.06">
+            </a>
+            <figcaption>「同车行」项目展示</figcaption>
+          </figure>
+          <figure id="training-partnership">
+            <a class="image-view parallax-media" href="media/training-industry.jpg" target="_blank" rel="noopener" data-image-view="校企项目与交流" aria-label="放大查看校企项目与交流">
+              <img src="media/training-industry.jpg" alt="校企交流材料中的会议现场" width="619" height="413" loading="lazy" decoding="async" data-parallax="0.06">
+            </a>
+            <figcaption>校企项目与交流</figcaption>
+          </figure>
+          <figure id="training-global">
+            <a class="image-view parallax-media" href="media/training-international.png" target="_blank" rel="noopener" data-image-view="国际学术交流" aria-label="放大查看国际学术交流">
+              <img src="media/training-international.png" alt="国际学术交流活动参加人员合影" width="1080" height="720" loading="lazy" decoding="async" data-parallax="0.06">
+            </a>
+            <figcaption>国际学术交流</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section frame training-outcomes" id="outcomes" aria-labelledby="outcomes-title" data-reveal>
+      <div>
+        <h2 id="outcomes-title">培养成果</h2>
+        <p>研究团队在中国国际大学生创新大赛、「挑战杯」和自动驾驶控制 Benchmark 挑战赛等赛事中积累了项目成果。</p>
+        <dl class="outcome-statistics">
+          <div><dt>本科生国家级竞赛奖项</dt><dd>11 项</dd></div>
+          <div><dt>本科生省部级竞赛奖项</dt><dd>30 余项</dd></div>
+          <div><dt>研究生国家级竞赛奖项</dt><dd>8 项</dd></div>
+          <div><dt>研究生省部级竞赛奖项</dt><dd>9 项</dd></div>
+        </dl>
+        <p class="training-source">竞赛数据和实践图片来自 2025 年 12 月《同济创新创业教育探索与实践》宣讲材料。</p>
+      </div>
+      <figure>
+        <a class="image-view" href="media/training-research-results.jpg" target="_blank" rel="noopener" data-image-view="博士生培养材料中的科研结果对照" aria-label="放大查看博士生培养材料中的科研结果对照">
+          <img src="media/training-research-results.jpg" alt="由多组三行曲线和分组柱状图组成的科研结果对照图" width="1173" height="787" loading="lazy" decoding="async">
+        </a>
+        <figcaption>博士生培养材料中的科研结果对照</figcaption>
+      </figure>
     </section>
   </main>
   <footer class="site-footer">
