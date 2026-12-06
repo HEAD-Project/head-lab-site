@@ -206,6 +206,17 @@ document.addEventListener("keydown", event => {
 });
 smallScreen.addEventListener("change", () => setNavigation(false));
 
+const backToTop = document.createElement("button");
+backToTop.className = "back-to-top";
+backToTop.type = "button";
+backToTop.innerHTML = '<span>返回顶部</span><span aria-hidden="true">↑</span>';
+backToTop.hidden = true;
+document.body.append(backToTop);
+backToTop.addEventListener("click", () => {
+  $(".header-identity")?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+});
+
 const progress = $("[data-progress]");
 const parallax = $$("[data-parallax]");
 const scrollTracks = $$("[data-scroll-nav]").map(nav => ({
@@ -234,7 +245,7 @@ function updateScrollTracks(height, atBottom) {
     if (isRoute) {
       const index = track.entries.indexOf(next);
       track.nav.style.setProperty("--track-progress", index / Math.max(track.entries.length - 1, 1));
-    } else if (track.nav.closest(".platform-page")) {
+    } else if (track.nav.classList.contains("content-rail")) {
       const rail = next.link.parentElement;
       const { left, right } = next.link.getBoundingClientRect();
       const bounds = rail.getBoundingClientRect();
@@ -272,6 +283,9 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
+      if (link.matches("[data-story-visual]") && performance.now() < manualStoryUntil) {
+        storySteps[activeStory].card.scrollIntoView({ block: "center", behavior: "instant" });
+      }
       fullImage.alt = $("img", link)?.alt ?? "";
       caption.textContent = link.dataset.imageView;
       fullImage.src = link.href;
@@ -284,37 +298,77 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
   dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
 }
 const story = $("[data-story]");
-const storySteps = story ? $$("[data-story-step]", story) : [];
-const storyImages = story ? $$("[data-story-visual]", story) : [];
+const storyWide = matchMedia("(min-width: 761px) and (min-height: 580px)");
+const storySteps = story ? $$("[data-story-step]", story).map(step => ({
+  step,
+  card: $("[data-story-card]", step),
+})) : [];
+const storyVisuals = story ? $$("[data-story-visual]", story) : [];
 const storyButtons = story ? $$("[data-story-choice]", story) : [];
 const storyCaption = story && $("[data-story-caption]", story);
-const storyDisplay = story && $(".story-display", story);
-const captions = {
-  learn: "HEAD-Engine · 生成视景与规划",
-  diagnose: "AutoDiagnose · 驾驶能力诊断",
-  evolve: "AutoEvo · 诊断与迭代流程",
-};
-let activeStory = "learn";
-let lastStoryClick = -1000;
+let activeStory = 0;
+let lastStoryChange = -Infinity;
+let manualStoryUntil = 0;
+let storyTimer = 0;
 let updateQueued = false;
 
-function chooseStory(key) {
-  if (key === activeStory) return;
-  activeStory = key;
-  storySteps.forEach(step => step.classList.toggle("is-current", step.dataset.storyStep === key));
-  storyImages.forEach(image => { image.hidden = image.dataset.storyVisual !== key; });
-  storyButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.storyChoice === key)));
-  if (storyCaption) storyCaption.textContent = captions[key];
+function selectStory(index) {
+  if (index === activeStory) return;
+  activeStory = index;
+  lastStoryChange = performance.now();
+  const key = storySteps[index].step.dataset.storyStep;
+  for (const { step } of storySteps) step.classList.toggle("is-current", step.dataset.storyStep === key);
+  for (const visual of storyVisuals) {
+    const current = visual.dataset.storyVisual === key;
+    visual.classList.toggle("is-current", current);
+    visual.setAttribute("aria-hidden", String(!current));
+    visual.tabIndex = current ? 0 : -1;
+    if (current) storyCaption.textContent = visual.dataset.imageView;
+  }
+  for (const button of storyButtons) button.setAttribute("aria-pressed", String(button.dataset.storyChoice === key));
+}
+
+function scheduleStoryCheck(delay) {
+  if (storyTimer) return;
+  storyTimer = setTimeout(() => {
+    storyTimer = 0;
+    queueScrollUpdate();
+  }, delay);
 }
 
 for (const button of storyButtons) {
   button.addEventListener("click", () => {
-    const key = button.dataset.storyChoice;
-    const step = storySteps.find(item => item.dataset.storyStep === key);
-    lastStoryClick = performance.now();
-    chooseStory(key);
-    step?.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+    const index = storySteps.findIndex(({ step }) => step.dataset.storyStep === button.dataset.storyChoice);
+    const reduced = reducedMotion.matches;
+    manualStoryUntil = performance.now() + (reduced ? 0 : 900);
+    selectStory(index);
+    storySteps[index].card.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
+    if (!reduced) scheduleStoryCheck(900);
   });
+}
+
+function updateStory(height) {
+  if (!story || !storyWide.matches) return;
+  const { top, bottom, height: distance } = story.getBoundingClientRect();
+  if (top > height || bottom < 0) return;
+  const pivot = height * .63;
+  story.style.setProperty("--story-progress", String(Math.max(0, Math.min(1, (pivot - top) / distance))));
+  const now = performance.now();
+  if (now < manualStoryUntil) {
+    scheduleStoryCheck(manualStoryUntil - now);
+    return;
+  }
+
+  // Wait for each text card to reach the reading area and ignore tiny scroll reversals.
+  let next = 0;
+  for (const [index, { card }] of storySteps.entries()) {
+    const threshold = pivot + (index <= activeStory ? 26 : -26);
+    if (card.getBoundingClientRect().top <= threshold) next = index;
+  }
+  if (next === activeStory) return;
+  const wait = 520 - (now - lastStoryChange);
+  if (wait > 0 && !reducedMotion.matches) scheduleStoryCheck(wait);
+  else selectStory(next);
 }
 
 function onScroll() {
@@ -322,6 +376,7 @@ function onScroll() {
   const height = innerHeight;
   const available = Math.max(document.documentElement.scrollHeight - height, 1);
   progress?.style.setProperty("--progress", String(Math.min(1, scrollY / available)));
+  backToTop.hidden = scrollY < height * 1.45;
   updateScrollTracks(height, scrollY >= available - 2);
 
   for (const item of parallax) {
@@ -335,14 +390,7 @@ function onScroll() {
     }
   }
 
-  if (storyDisplay && performance.now() - lastStoryClick > 620) {
-    const pivot = smallStory.matches ? Math.max(height * .54, storyDisplay.getBoundingClientRect().bottom + 16) : height * .55;
-    let next = storySteps[0]?.dataset.storyStep;
-    for (const step of storySteps) {
-      if (step.getBoundingClientRect().top < pivot) next = step.dataset.storyStep;
-    }
-    if (next) chooseStory(next);
-  }
+  updateStory(height);
 }
 
 function queueScrollUpdate() {
@@ -353,6 +401,7 @@ function queueScrollUpdate() {
 window.addEventListener("scroll", queueScrollUpdate, { passive: true });
 window.addEventListener("resize", queueScrollUpdate, { passive: true });
 reducedMotion.addEventListener("change", queueScrollUpdate);
+storyWide.addEventListener("change", queueScrollUpdate);
 queueScrollUpdate();
 
 const filters = $$("[data-paper-filter]");
