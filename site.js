@@ -149,8 +149,10 @@ if (gallery) {
 const menuButton = $("[data-menu]");
 const navigation = $("#main-navigation");
 const navItems = $$(".nav-item", navigation ?? document);
+let hoverOpenedItem = null;
 
-function openSubmenu(activeItem = null) {
+function openSubmenu(activeItem = null, openedByHover = false) {
+  hoverOpenedItem = openedByHover ? activeItem : null;
   for (const item of navItems) {
     const open = item === activeItem;
     item.classList.toggle("is-open", open);
@@ -166,9 +168,14 @@ function setNavigation(open) {
 
 for (const item of navItems) {
   const button = $("[data-nav-expand]", item);
-  button.addEventListener("click", () => openSubmenu(item.classList.contains("is-open") ? null : item));
+  button.addEventListener("click", () => {
+    const isPinned = item.classList.contains("is-open") && hoverOpenedItem !== item;
+    openSubmenu(isPinned ? null : item);
+  });
   item.addEventListener("pointerenter", event => {
-    if (event.pointerType !== "touch" && hoverPointer.matches && !smallScreen.matches) openSubmenu(item);
+    if (event.pointerType !== "touch" && hoverPointer.matches && !smallScreen.matches && !item.classList.contains("is-open")) {
+      openSubmenu(item, true);
+    }
   });
   item.addEventListener("pointerleave", event => {
     if (event.pointerType !== "touch" && hoverPointer.matches && !smallScreen.matches && item.classList.contains("is-open") && !item.contains(document.activeElement)) openSubmenu();
@@ -227,6 +234,13 @@ function updateScrollTracks(height, atBottom) {
     if (isRoute) {
       const index = track.entries.indexOf(next);
       track.nav.style.setProperty("--track-progress", index / Math.max(track.entries.length - 1, 1));
+    } else if (track.nav.closest(".platform-page")) {
+      const rail = next.link.parentElement;
+      const { left, right } = next.link.getBoundingClientRect();
+      const bounds = rail.getBoundingClientRect();
+      if (left < bounds.left || right > bounds.right) {
+        rail.scrollBy({ left: left - bounds.left, behavior: reducedMotion.matches ? "instant" : "smooth" });
+      }
     }
     track.active = next;
   }
@@ -276,7 +290,7 @@ const storyButtons = story ? $$("[data-story-choice]", story) : [];
 const storyCaption = story && $("[data-story-caption]", story);
 const storyDisplay = story && $(".story-display", story);
 const captions = {
-  learn: "HEAD Engine · 生成视景与规划",
+  learn: "HEAD-Engine · 生成视景与规划",
   diagnose: "AutoDiagnose · 驾驶能力诊断",
   evolve: "AutoEvo · 诊断与迭代流程",
 };
