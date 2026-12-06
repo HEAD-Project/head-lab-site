@@ -8,13 +8,6 @@
 .detail-title > span { color: #c2eaed; font-size: .56em; letter-spacing: -.035em; }
 .detail-hero h1 small { display: inline-block; white-space: nowrap; }
 .detail-expansion { margin-top: 13px; color: #b6cce0; font-size: clamp(.95rem, 1.6vw, 1.15rem); font-weight: 550; line-height: 1.4; }
-.platform-page :is(.lead-copy, .story-step p) { max-width: none; }
-.platform-page :is(h2, h3, h4, .story-step p) { text-wrap: pretty; }
-.prose-sentence {
-  display: inline-block;
-  max-inline-size: 100%;
-  vertical-align: top;
-}
 .platform-page .section-head, .head-chapter-heading { margin-bottom: 19px; }
 .head-chapter-heading h2 {
   margin: 0 0 clamp(8px, 1.15vw, 15px);
@@ -64,9 +57,11 @@
   gap: clamp(21px, 4vw, 62px);
 }
 .head-theory-row { padding-block: clamp(19px, 3.1vw, 39px); border-bottom: 1px solid var(--line); }
-.head-theory-row .head-topic { margin-bottom: 6px; color: var(--teal-dark); font-weight: 750; }
-.head-theory-row h4, .head-tech-feature h4, .head-tech-grid h4, .head-field h4 { margin-bottom: 9px; }
-.head-theory-row p:not(.head-topic), .head-tech-feature p, .head-tech-grid p, .head-field p { color: var(--muted); line-height: 1.75; }
+.head-theory-heading { margin-bottom: 12px; padding: 8px 14px; border-inline-start: 3px solid #77b9ae; background: #e8f3f1; }
+.head-theory-heading h4 { color: #075e55; font-size: clamp(1.28rem, 2vw, 1.65rem); }
+.head-theory-heading .head-topic-description { margin-top: 2px; color: #344f61; font-size: clamp(1rem, 1.3vw, 1.12rem); font-weight: 650; text-align: start; }
+.head-tech-feature h4, .head-tech-grid h4, .head-field h4 { margin-bottom: 9px; }
+.head-theory-row p, .head-tech-feature p, .head-tech-grid p, .head-field p { color: var(--muted); line-height: 1.75; }
 .head-reference { margin-top: 20px; }
 .head-reference a { color: var(--teal-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .head-technology-overview { padding-bottom: clamp(47px, 6vw, 84px); }

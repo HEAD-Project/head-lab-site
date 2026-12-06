@@ -90,14 +90,13 @@
   transition: border-color .22s ease, box-shadow .22s ease;
 }
 .training-chapter[data-scroll-current] { border-left-color: var(--teal-dark); box-shadow: 0 13px 24px #13344c12; }
-.training-chapter .eyebrow { margin-bottom: 3px; }
 .training-chapter h3 { font-size: clamp(1.35rem, 2.8vw, 2.2rem); }
 .chapter-plan { margin: 15px 0 21px; border-top: 1px solid var(--line); }
 .chapter-plan > div { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: 4px 15px; border-bottom: 1px solid var(--line); padding: 11px 0; }
 .chapter-plan dt { color: var(--teal-dark); font-weight: 700; }
 .chapter-plan dd { margin: 0; }
-.chapter-plan h4 { margin: 0; font-size: 1rem; line-height: 1.55; }
-.chapter-plan p { margin-top: 3px; color: var(--muted); text-align: justify; text-align-last: start; }
+.chapter-plan h4 { font-size: 1.08rem; line-height: 1.45; }
+.chapter-plan p { margin-top: 3px; color: var(--muted); }
 .training-chapter figure img { width: 100%; aspect-ratio: 2.15; object-fit: contain; background: #edf4f7; }
 .training-chapter .parallax-media img { object-fit: cover; }
 .training-chapter figcaption, .training-gallery figcaption, .training-outcomes figcaption { padding-top: 7px; }
@@ -126,7 +125,7 @@
 }
 .training-support a:is(:hover, :focus-visible) { border-color: var(--teal-dark); background: #e9f5f3; transform: translateY(-3px); }
 .training-support h3 { color: #075f55; font-size: clamp(1rem, 1.65vw, 1.35rem); text-wrap: pretty; }
-.training-support p { margin-top: 5px; color: var(--muted); text-align: start; }
+.training-support p { margin-top: 5px; color: var(--muted); }
 
 .training-practice { background: #f1f7fa; border-block: 1px solid #d7e5eb; }
 .training-gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }

@@ -6,7 +6,7 @@
 .research-hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(24px, 4.6vw, 68px); }
 .research-hero h1 { font-size: clamp(2.7rem, 5.4vw, 5rem); letter-spacing: -.052em; line-height: 1.08; }
 .research-hero .eyebrow { color: var(--teal); }
-.research-hero p:not(.eyebrow) { max-width: 29rem; margin-top: 16px; color: #bfd5e6; font-size: 1.06rem; }
+.research-hero p:not(.eyebrow) { margin-top: 16px; color: #bfd5e6; font-size: 1.06rem; }
 .research-hero figure { border: 1px solid #597f92a3; background: #102c40; padding: 8px; }
 .research-hero figure img { width: 100%; aspect-ratio: 2.05; object-fit: contain; background: #071725; }
 .research-hero figcaption { color: #c5dae7; padding: 7px 5px 2px; }
@@ -18,7 +18,7 @@
 .research-tint { background: var(--light); }
 .research-content .section-head { align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 18px; }
 .research-content .section-head h2 { font-size: clamp(1.85rem, 3.6vw, 3.25rem); }
-.research-lead { max-width: 48rem; color: var(--muted); margin-bottom: 17px; }
+.research-lead { color: var(--muted); margin-bottom: 17px; }
 .research-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 13px 0 15px; }
 .research-tools label { font-weight: 670; }
 .research-tools input { min-height: 44px; width: min(27rem, 100%); padding: 7px 11px; border: 1px solid #9cb1c3; border-radius: 4px; font: inherit; color: var(--ink); }
