@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#081221">
   <meta name="description" content="了解同济大学 HEAD 实验室的课题组负责人、组内成员、招生和科研合作。">
   <title>团队概况 · HEAD实验室</title>
-  <link rel="stylesheet" href="site.css?v=02229276e3">
-  <script defer src="members.js"></script>
-  <script defer src="site.js?v=6928014f8b"></script>
+  <link rel="stylesheet" href="site.css?v=03c0472a76">
+  <script defer src="members.js?v=5e8c4ad394"></script>
+  <script defer src="site.js?v=fe97f8ab20"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -111,7 +111,7 @@
           <article class="pi-card"><img src="media/huang.webp" alt="黄岩军教授" loading="lazy" width="567" height="850"><div><h3>课题组负责人</h3><h4>黄岩军</h4><p>同济大学教授、博士生导师</p><p class="secondary-copy">研究方向包括人工智能、自动驾驶决策与控制、车辆系统优化。</p></div></article>
           <figure class="team-photo"><a class="image-view parallax-media" href="media/team.webp" target="_blank" rel="noopener" data-image-view="智能网联汽车算法挑战赛现场" aria-label="放大查看团队现场照片"><img src="media/team.webp" alt="课题组参加智能网联汽车算法挑战赛的现场照片" loading="lazy" width="1080" height="721" data-parallax="0.065"></a><figcaption>智能网联汽车算法挑战赛现场 · 同济大学新闻网</figcaption></figure>
         </div>
-        <details class="member-directory" id="members">
+        <details class="member-directory" id="members" open>
           <summary><span>组内成员名录</span><span class="member-total" data-member-total></span></summary>
           <div class="member-controls">
             <label>按姓名搜索<input type="search" data-member-search placeholder="输入姓名"></label>
@@ -122,9 +122,10 @@
               <button type="button" data-member-filter="master" aria-pressed="false">硕士</button>
             </div>
           </div>
+          <p class="member-directory-note">点击成员卡片查看个人资料</p>
           <p class="member-status" data-member-status role="status"></p>
           <div data-member-list></div>
-          <noscript><p>启用 JavaScript 可搜索与筛选组内成员</p></noscript>
+          <noscript><p>启用 JavaScript 可查看和筛选成员资料</p></noscript>
         </details>
       </div>
     </section>
@@ -137,6 +138,19 @@
       </div>
     </section>
   </main>
+  <dialog class="member-profile" id="member-profile" aria-labelledby="member-profile-name">
+    <div class="member-profile-content">
+      <header class="member-profile-header">
+        <img class="member-profile-photo" width="120" height="145" alt="" data-profile-photo>
+        <div class="member-profile-identity">
+          <h2 id="member-profile-name"></h2>
+          <p data-profile-degree></p>
+        </div>
+        <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+      </header>
+      <dl class="member-profile-fields" data-profile-fields></dl>
+    </div>
+  </dialog>
   <footer class="site-footer">
     <div class="frame footer-inner">
       <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
