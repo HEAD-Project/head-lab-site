@@ -119,13 +119,12 @@ main :where(p, li, dd):lang(zh) { text-align: justify; text-align-last: start; }
 .hero-content { position: relative; z-index: 2; padding-block: 10px; }
 .hero-label { color: #a9c4d9; display: flex; align-items: center; gap: 11px; margin-bottom: 23px; }
 .hero-label > span:first-child { flex: 0 0 25px; height: 1px; background: var(--teal); }
-.hero-affiliation { letter-spacing: .025em; }
+.hero-affiliation { letter-spacing: .025em; text-align: start; }
 .hero h1 { font-size: clamp(2.55rem, 5.4vw, 5rem); line-height: 1.08; letter-spacing: -.046em; font-weight: 790; }
 .hero h1 > span { margin-inline-start: .13em; color: #b9e5e6; font-size: .86em; letter-spacing: -.04em; }
 .hero-expansion { margin-top: 16px; color: #bdd6e8; font-size: clamp(.875rem, 1.35vw, 1.0625rem); line-height: 1.5; }
 .hero-subtitle { margin-top: 6px; font-size: clamp(1.08rem, 1.55vw, 1.32rem); font-weight: 650; color: #deecf7; }
-.hero-introduction { margin-top: 21px; color: #c5d5e5; font-size: 1rem; line-height: 1.82; }
-.hero-introduction p + p { margin-top: 10px; }
+.hero-content .hero-introduction { margin-top: 21px; color: #c5d5e5; font-size: 1rem; line-height: 1.82; text-align: start; overflow-wrap: normal; }
 .hero-actions, .join-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 33px; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; border-radius: 5px; padding: 11px 20px; font-size: .94rem; font-weight: 740; border: 1px solid transparent; transition: background .18s, border-color .18s, color .18s; }
 .primary { background: var(--teal); color: #0a2b2a; }
