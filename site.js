@@ -454,6 +454,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
   const list = $("[data-member-list]", memberDirectory);
   const search = $("[data-member-search]", memberDirectory);
   const buttons = $$("[data-member-filter]", memberDirectory);
+  const rosterButtons = $$("[data-member-state]", memberDirectory);
   const total = $("[data-member-total]", memberDirectory);
   const status = $("[data-member-status]", memberDirectory);
   const dialog = $("#member-profile");
@@ -461,6 +462,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
   const profileName = $("#member-profile-name", dialog);
   const profileDegree = $("[data-profile-degree]", dialog);
   const profileFields = $("[data-profile-fields]", dialog);
+  const profileEmpty = $("[data-profile-empty]", dialog);
   const categories = [
     { id: "postdoc", title: "博士后", degrees: ["博士后"] },
     { id: "doctor", title: "博士", degrees: ["博士", "硕转博"] },
@@ -477,9 +479,16 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     if (member.previousName) memberAnchors.set(memberHash(member.previousName), member);
   }
   let memberFilter = "all";
+  let memberState = "current";
   let activeMember;
   let profileOpener;
 
+  const rosterCounts = { current: 0, alumni: 0 };
+  for (const member of adloMembers) rosterCounts[member.status] += 1;
+  rosterButtons.forEach(button => {
+    const count = $("[data-member-state-count]", button);
+    count.textContent = rosterCounts[button.dataset.memberState] + " 位";
+  });
   total.textContent = adloMembers.length + " 位成员";
 
   function memberHash(name) {
@@ -490,6 +499,24 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     return member.year ? member.degree + " · " + member.year + " 级" : member.degree;
   }
 
+  function createMemberPortrait(member, detailed = false) {
+    if (!member.photo) {
+      const initial = document.createElement("span");
+      initial.className = "member-initial";
+      initial.textContent = member.name[0];
+      initial.setAttribute("aria-hidden", "true");
+      return initial;
+    }
+    const image = document.createElement("img");
+    image.src = member.photo;
+    image.alt = detailed ? member.name + "的照片" : "";
+    image.width = detailed ? 120 : 64;
+    image.height = detailed ? 145 : 78;
+    if (!detailed) image.loading = "lazy";
+    image.decoding = "async";
+    return image;
+  }
+
   function createMemberCard(member) {
     const item = document.createElement("li");
     item.id = "member-" + member.name;
@@ -498,14 +525,6 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     card.className = "member-card";
     card.href = memberHash(member.name);
     card.setAttribute("aria-haspopup", "dialog");
-
-    const image = document.createElement("img");
-    image.src = member.photo;
-    image.alt = "";
-    image.width = 64;
-    image.height = 78;
-    image.loading = "lazy";
-    image.decoding = "async";
 
     const text = document.createElement("span");
     const name = document.createElement("strong");
@@ -519,7 +538,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     descriptor.append(degree, cohort);
 
     text.append(name, descriptor);
-    card.append(image, text);
+    card.append(createMemberPortrait(member), text);
     item.append(card);
     return item;
   }
@@ -530,7 +549,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     let count = 0;
     for (const group of memberGroups) {
       if (memberFilter !== "all" && memberFilter !== group.id) continue;
-      const matches = group.members.filter(member => member.name.includes(term));
+      const matches = group.members.filter(member => member.status === memberState && member.name.includes(term));
       if (!matches.length) continue;
 
       const section = document.createElement("section");
@@ -557,16 +576,28 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     renderMembers();
   }
 
+  function updateMemberState(state) {
+    memberState = state;
+    rosterButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.memberState === state)));
+    updateFilter("all");
+  }
+
   function setProfile(member) {
+    const contact = [
+      member.wechat && "微信：" + member.wechat,
+      member.email && "邮箱：" + member.email,
+    ].filter(Boolean).join("\n");
     const fields = [
-      ["研究方向", member.research],
       ["教育经历", member.education],
+      ["研究方向", member.research],
+      ["联系方式", contact],
+      ["生日", member.birthday],
+      ["家乡", member.hometown],
       ["成果与荣誉", member.achievements],
       ["兴趣爱好", member.interests],
-    ];
+    ].filter(([, content]) => content);
     const fragment = document.createDocumentFragment();
     for (const [title, content] of fields) {
-      if (!content) continue;
       const group = document.createElement("div");
       const label = document.createElement("dt");
       const description = document.createElement("dd");
@@ -575,11 +606,12 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
       group.append(label, description);
       fragment.append(group);
     }
-    portrait.src = member.photo;
-    portrait.alt = member.name + "的照片";
+    portrait.replaceChildren(createMemberPortrait(member, true));
     profileName.textContent = member.name;
     profileDegree.textContent = memberDescriptor(member);
     profileFields.replaceChildren(fragment);
+    profileFields.hidden = fields.length === 0;
+    profileEmpty.hidden = fields.length > 0 || member.status === "alumni";
     activeMember = member;
   }
 
@@ -594,7 +626,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     let item = document.getElementById("member-" + member.name);
     if (!item) {
       search.value = "";
-      updateFilter("all");
+      updateMemberState(member.status);
       item = document.getElementById("member-" + member.name);
     }
     if (activeMember !== member) setProfile(member);
@@ -634,6 +666,9 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
   window.addEventListener("hashchange", syncProfile);
   window.addEventListener("popstate", syncProfile);
   search.addEventListener("input", renderMembers);
+  rosterButtons.forEach(button => {
+    button.addEventListener("click", () => updateMemberState(button.dataset.memberState));
+  });
   buttons.forEach(button => {
     button.addEventListener("click", () => updateFilter(button.dataset.memberFilter));
   });

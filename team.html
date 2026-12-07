@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#081221">
   <meta name="description" content="了解同济大学 HEAD 实验室的课题组负责人、组内成员、招生和科研合作。">
   <title>团队概况 · HEAD实验室</title>
-  <link rel="stylesheet" href="site.css?v=03c0472a76">
-  <script defer src="members.js?v=5277e0eff5"></script>
-  <script defer src="site.js?v=0952138c2f"></script>
+  <link rel="stylesheet" href="site.css?v=39e94377e0">
+  <script defer src="members.js?v=5426eac8c1"></script>
+  <script defer src="site.js?v=de6b4c75bb"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -113,6 +113,10 @@
         </div>
         <details class="member-directory" id="members" open>
           <summary><span>组内成员名录</span><span class="member-total" data-member-total></span></summary>
+          <div class="member-state-tabs" role="group" aria-label="按成员状态切换">
+            <button type="button" data-member-state="current" aria-pressed="true">在读<span data-member-state-count></span></button>
+            <button type="button" data-member-state="alumni" aria-pressed="false">已毕业<span data-member-state-count></span></button>
+          </div>
           <div class="member-controls">
             <label>按姓名搜索<input type="search" data-member-search placeholder="输入姓名"></label>
             <div class="member-filters" aria-label="按培养类别筛选">
@@ -141,7 +145,7 @@
   <dialog class="member-profile" id="member-profile" aria-labelledby="member-profile-name">
     <div class="member-profile-content">
       <header class="member-profile-header">
-        <img class="member-profile-photo" width="120" height="145" alt="" data-profile-photo>
+        <div class="member-profile-photo" data-profile-photo></div>
         <div class="member-profile-identity">
           <h2 id="member-profile-name"></h2>
           <p data-profile-degree></p>
@@ -149,6 +153,7 @@
         <form method="dialog"><button type="submit" autofocus>关闭</button></form>
       </header>
       <dl class="member-profile-fields" data-profile-fields></dl>
+      <p class="member-profile-empty" data-profile-empty hidden>详细资料待补充</p>
     </div>
   </dialog>
   <footer class="site-footer">
