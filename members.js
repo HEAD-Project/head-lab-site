@@ -114,7 +114,7 @@ const adloMembers = [
     "research": "驾驶技能驱动端到端自动驾驶",
     "achievements": "中国科协青年科技人才培育工程博士生、中国汽车工程学会“汽车新青年先锋博士生”、中国科协指导遴选的“未来科学家”，ITW奖学金、上汽大通奖学金、苏州工业园区奖学金，中国智能车未来挑战赛第一名、全国大学生创新体验竞赛国家级一等奖、iCAN大学生创新创业大赛国家级一等奖、中国国际大学生创新大赛上海赛区金奖",
     "interests": "乒乓球、围棋、吉他",
-    "photo": "media/members/aa02be45a5e0bc8b.webp"
+    "photo": "media/members/067e5b39768030dc.webp"
   },
   {
     "name": "耿家恒",
@@ -196,14 +196,15 @@ const adloMembers = [
     "photo": "media/members/5c4870452c5433d3.webp"
   },
   {
-    "name": "万驰",
+    "name": "万弛",
     "degree": "硕士",
     "year": "2025",
     "education": "本科：重庆大学车辆工程，硕士：同济大学车辆工程",
     "research": "端到端自动驾驶",
     "achievements": "全国大学生智能车竞赛ros讯飞组一等奖",
     "interests": "CityWalk，旅行",
-    "photo": "media/members/4ab9eb36ccd78a84.webp"
+    "photo": "media/members/4ab9eb36ccd78a84.webp",
+    "previousName": "万驰"
   },
   {
     "name": "吴政飞",

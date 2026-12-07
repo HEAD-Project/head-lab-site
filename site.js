@@ -472,15 +472,18 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
       .filter(member => category.degrees.includes(member.degree))
       .sort((first, second) => Number(second.year) - Number(first.year)),
   }));
-  const memberAnchors = new Map(adloMembers.map(member => [memberHash(member), member]));
+  const memberAnchors = new Map(adloMembers.map(member => [memberHash(member.name), member]));
+  for (const member of adloMembers) {
+    if (member.previousName) memberAnchors.set(memberHash(member.previousName), member);
+  }
   let memberFilter = "all";
   let activeMember;
   let profileOpener;
 
   total.textContent = adloMembers.length + " 位成员";
 
-  function memberHash(member) {
-    return "#member-" + encodeURIComponent(member.name);
+  function memberHash(name) {
+    return "#member-" + encodeURIComponent(name);
   }
 
   function memberDescriptor(member) {
@@ -493,7 +496,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
 
     const card = document.createElement("a");
     card.className = "member-card";
-    card.href = memberHash(member);
+    card.href = memberHash(member.name);
     card.setAttribute("aria-haspopup", "dialog");
 
     const image = document.createElement("img");
