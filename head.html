@@ -96,7 +96,7 @@
           <p class="detail-expansion" lang="en">Holistic Evolutionary Agent Design</p>
           <p class="detail-subtitle">通用自进化智能体设计平台</p>
           <p>面向企业与科研院校，HEAD 把难例构建、虚实测评、主动诊断和模型迭代接成一条研发流程。让智能系统会学习、知不足、能进化，并用可复现的试验检验每一次改进。</p>
-          <div class="hero-actions"><a class="button primary" href="#workbenches">查看六个工作台</a><a class="button quiet" href="https://github.com/TJHuangteam/HEAD">查看 GitHub 公开项目</a></div>
+          <div class="hero-actions"><a class="button primary" href="#workbenches">查看六个工作台</a></div>
         </div>
         <figure><div class="detail-photo" data-parallax="-0.12"><img src="media/learn.webp" alt="HEAD-Engine 中的生成图像、路口场景和模型轨迹" width="1450" height="764"></div><figcaption>HEAD-Engine 的生成视景与驾驶规划</figcaption></figure>
       </div>
@@ -164,15 +164,15 @@
         <div class="head-theory">
           <article class="head-theory-row" data-reveal>
             <div><header class="head-theory-heading"><h4>会学习</h4><p class="head-topic-description">以驾驶技能表征复杂行为</p></header><p>从真实轨迹中提取可解释、可组合的驾驶技能基元。用自适应变长分段表示持续时间不同的驾驶行为，再由 Skillformer 根据场景组合技能、生成轨迹。团队同时研究连续时间驾驶世界模型与虚实特征对齐，让仿真训练获得的策略可以在实车上接受验证。</p></div>
-            <figure class="head-figure"><a href="media/head-skill-segmentation.webp" class="image-view" data-image-view="驾驶技能的自适应分段与轨迹预测" aria-label="查看大图：驾驶技能的自适应分段与轨迹预测"><img src="media/head-skill-segmentation.webp" alt="驾驶轨迹拆分为不同长度的技能片段，并对照分析模型预测" width="1440" height="810" loading="lazy" decoding="async"></a><figcaption>驾驶技能的自适应分段与轨迹预测</figcaption></figure>
+            <figure class="head-figure"><a href="media/head-theory-skill-prediction.png" class="image-view" data-image-view="连续驾驶技能学习与轨迹预测" aria-label="查看大图：连续驾驶技能学习与轨迹预测"><img src="media/head-theory-skill-prediction.png" alt="从 nuPlan 场景离线学习连续驾驶技能并自适应分段，再根据历史信息在线估计技能和预测轨迹" width="1128" height="532" loading="lazy" decoding="async"></a><figcaption>连续驾驶技能学习与轨迹预测</figcaption></figure>
           </article>
           <article class="head-theory-row" data-reveal>
             <div><header class="head-theory-heading"><h4>知不足</h4><p class="head-topic-description">主动辨识模型的能力边界</p></header><p>用特征归因分析哪些场景变量与失效有关。把历史模型在各工况下的表现组织成病例响应矩阵，以少量实测推断未测工况的失效风险，再选择高价值场景补测，逐轮更新对能力边界的判断。</p></div>
-            <figure class="head-figure"><a href="media/head-case-response.webp" class="image-view" data-image-view="历史病例响应与主动诊断方法" aria-label="查看大图：历史病例响应与主动诊断方法"><img src="media/head-case-response.webp" alt="从历史病例、实测反馈到缺陷诊断的研究流程" width="1318" height="739" loading="lazy" decoding="async"></a><figcaption>历史病例响应与主动诊断方法</figcaption></figure>
+            <figure class="head-figure"><a href="media/head-theory-feature-attribution.png" class="image-view" data-image-view="基于正定 Shapley 值的特征归因与缺陷诊断" aria-label="查看大图：基于正定 Shapley 值的特征归因与缺陷诊断"><img src="media/head-theory-feature-attribution.png" alt="提取驾驶技能，并用正定 Shapley 值分析特征贡献与模型缺陷" width="1783" height="698" loading="lazy" decoding="async"></a><figcaption>基于正定 Shapley 值的特征归因与缺陷诊断</figcaption></figure>
           </article>
           <article class="head-theory-row" data-reveal>
             <div><header class="head-theory-heading"><h4>能进化</h4><p class="head-topic-description">通过持续学习适应新工况</p></header><p>根据已识别的缺陷生成针对性训练样本，研究类突触动态生长方法，让网络随任务变化增添学习能力。以新工况表现和历史工况回归结果共同检验每次更新，兼顾能力提升与既有知识保持。</p></div>
-            <figure class="head-figure"><a href="media/head-continual-learning.webp" class="image-view" data-image-view="持续学习实验的阶段性结果" aria-label="查看大图：持续学习实验的阶段性结果"><img src="media/head-continual-learning.webp" alt="不同阶段持续学习过程的曲线对比" width="913" height="302" loading="lazy" decoding="async"></a><figcaption>持续学习实验的阶段性结果</figcaption></figure>
+            <figure class="head-figure"><a href="media/head-theory-continual-evolution.png" class="image-view" data-image-view="持续学习与缺陷诊断闭环" aria-label="查看大图：持续学习与缺陷诊断闭环"><img src="media/head-theory-continual-evolution.png" alt="在动态环境中衔接高价值用例生成、缺陷诊断、性能分析与持续学习" width="1114" height="632" loading="lazy" decoding="async"></a><figcaption>持续学习与缺陷诊断闭环</figcaption></figure>
           </article>
         </div>
         <p class="head-reference"><a href="research.html#representative-papers">查看研究方向相关论文</a></p>
@@ -402,7 +402,6 @@
         <figure class="head-figure"><a href="media/head-vehicle-hardware.webp" class="image-view" data-image-view="车载硬件联合调试" aria-label="查看大图：车载硬件联合调试"><img src="media/head-vehicle-hardware.webp" alt="试验车内用于车载硬件联调的设备和连接线路" width="1387" height="1040" loading="lazy" decoding="async"></a><figcaption>车载硬件联合调试</figcaption></figure>
       </div>
       <div class="head-source-links">
-        <a class="button primary" href="https://github.com/TJHuangteam/HEAD">GitHub 公开项目</a>
         <a class="button quiet" href="team.html#admissions">科研合作</a>
       </div>
     </section>

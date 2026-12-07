@@ -8,7 +8,7 @@
 .research-hero .eyebrow { color: var(--teal); }
 .research-hero p:not(.eyebrow) { margin-top: 16px; color: #bfd5e6; font-size: 1.06rem; }
 .research-hero figure { border: 1px solid #597f92a3; background: #102c40; padding: 8px; }
-.research-hero figure img { width: 100%; aspect-ratio: 2.05; object-fit: contain; background: #071725; }
+.research-hero figure img { width: 100%; height: auto; }
 .research-hero figcaption { color: #c5dae7; padding: 7px 5px 2px; }
 .research-summary { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-top: 25px; }
 .research-summary a { padding: 6px 0; border-bottom: 1px solid #7eb9c486; font-weight: 675; }

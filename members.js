@@ -116,7 +116,7 @@ const adloMembers = [
     "hometown": "吉林省吉林市",
     "birthday": "7 月 5 日",
     "wechat": "13634407512",
-    "email": "shuo_yang@tongji.edu.cj"
+    "email": "shuo_yang@tongji.edu.cn"
   },
   {
     "name": "李欣城",
