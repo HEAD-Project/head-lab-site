@@ -359,7 +359,16 @@ const adloMembers = [
     "name": "田智宇",
     "degree": "硕士",
     "year": "2024",
-    "status": "current"
+    "status": "current",
+    "education": "本科：中南大学车辆工程\n硕士：同济大学车辆工程",
+    "research": "个性化自动驾驶",
+    "achievements": "同济大学社会活动奖学金\n同济大学优秀学生干部",
+    "interests": "篮球",
+    "photo": "media/members/8b1c110b99da4740.webp",
+    "hometown": "江苏省泰州市",
+    "birthday": "11 月 28 日",
+    "wechat": "t18051181128",
+    "email": "tianzhiyu1128@163.com"
   },
   {
     "name": "杜昊洋",
