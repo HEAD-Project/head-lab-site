@@ -4,10 +4,10 @@
   --head-item-size: clamp(1.125rem, 1.75vw, 1.4rem);
 }
 .platform-page .detail-hero h1 { font-size: clamp(3.1rem, 7.35vw, 6.4rem); }
-.detail-title { white-space: nowrap; }
-.detail-title > span { color: #c2eaed; font-size: .56em; letter-spacing: -.035em; }
 .detail-hero h1 small { display: inline-block; white-space: nowrap; }
 .detail-expansion { margin-top: 13px; color: #b6cce0; font-size: clamp(.95rem, 1.6vw, 1.15rem); font-weight: 550; line-height: 1.4; }
+.detail-intro { display: grid; gap: 12px; margin-top: clamp(18px, 2.4vw, 30px); color: #bfd3e8; }
+.detail-intro > p { line-height: 1.72; text-align: start; overflow-wrap: normal; }
 .platform-page .section-head, .head-chapter-heading { margin-bottom: 19px; }
 .head-chapter-heading h2 {
   margin: 0 0 clamp(8px, 1.15vw, 15px);
