@@ -120,9 +120,18 @@ const adloMembers = [
   },
   {
     "name": "李欣城",
-    "degree": "博士",
-    "year": "2021",
-    "status": "current"
+    "degree": "硕士",
+    "year": "2026",
+    "status": "current",
+    "education": "本科：吉林大学汽车工程学院工业设计专业\n硕士：同济大学车辆工程",
+    "research": "自动驾驶闭环自学习",
+    "achievements": "本科期间获国家奖学金",
+    "interests": "音乐、篮球",
+    "photo": "media/members/8b229c4d609e0705.webp",
+    "hometown": "吉林省长春市",
+    "birthday": "3 月 2 日",
+    "wechat": "13756651675",
+    "email": "lixincheng0302@163.com"
   },
   {
     "name": "李时珍",
