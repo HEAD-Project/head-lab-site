@@ -9,6 +9,10 @@ const paperGroups = [...document.querySelectorAll("[data-research-paper-year]")]
     text: [...record.children].map(child => child.textContent).join(" ").toLocaleLowerCase().replace(/\s+/g, " "),
   })),
 }));
+const paperCollections = [...document.querySelectorAll("[data-paper-collection]")].map(collection => ({
+  collection,
+  groups: paperGroups.filter(group => collection.contains(group.section)),
+}));
 
 searchTools.hidden = false;
 let wasSearching = false;
@@ -30,6 +34,33 @@ search.addEventListener("input", () => {
     total += count;
   }
 
+  for (const { collection, groups } of paperCollections) {
+    collection.hidden = groups.every(group => group.section.hidden);
+  }
+
   status.textContent = searching ? (total ? `找到 ${total} 篇论文` : "没有匹配的论文") : "";
   wasSearching = searching;
 });
+
+function revealLinkedPaper(hash) {
+  if (!hash.startsWith("#paper-")) return;
+  const record = document.getElementById(hash.slice(1));
+  const group = record?.closest("[data-research-paper-year]");
+  if (!group) return;
+  if (record.hidden) {
+    search.value = "";
+    search.dispatchEvent(new Event("input"));
+  }
+  group.open = true;
+}
+
+for (const link of document.querySelectorAll(".direction-papers a[href^='#paper-']")) {
+  link.addEventListener("click", () => revealLinkedPaper(link.hash));
+}
+window.addEventListener("hashchange", () => {
+  revealLinkedPaper(window.location.hash);
+  if (window.location.hash.startsWith("#paper-")) {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }
+});
+revealLinkedPaper(window.location.hash);

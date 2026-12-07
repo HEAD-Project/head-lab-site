@@ -13,7 +13,7 @@ if ($("[data-home-overview]")) {
   const hash = location.hash;
   const formerSections = {
     "#head-method": "head.html#head-method",
-    "#publications": "research.html#representative-papers",
+    "#publications": "research.html#publications",
     "#members": "team.html#members",
     "#join": "team.html#admissions",
     "#wechat": "news.html#wechat",
@@ -403,18 +403,6 @@ window.addEventListener("resize", queueScrollUpdate, { passive: true });
 reducedMotion.addEventListener("change", queueScrollUpdate);
 storyWide.addEventListener("change", queueScrollUpdate);
 queueScrollUpdate();
-
-const filters = $$("[data-paper-filter]");
-const papers = $$("[data-paper]");
-const resultStatus = $("[data-paper-status]");
-for (const filter of filters) {
-  filter.addEventListener("click", () => {
-    const category = filter.dataset.paperFilter;
-    filters.forEach(item => item.setAttribute("aria-pressed", String(item === filter)));
-    papers.forEach(paper => { paper.hidden = category !== "all" && paper.dataset.paper !== category; });
-    if (resultStatus) resultStatus.textContent = `显示 ${papers.filter(paper => !paper.hidden).length} 篇论文`;
-  });
-}
 
 const copyButton = $("[data-copy]");
 if (copyButton) {
