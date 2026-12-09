@@ -320,6 +320,7 @@ figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; padding-
 .member-card strong { display: block; color: var(--ink); font-size: 1.05rem; line-height: 1.35; white-space: nowrap; }
 .member-card-degree { display: flex; flex-wrap: wrap; column-gap: 7px; margin-top: 5px; color: var(--muted); font-size: .875rem; line-height: 1.35; }
 .member-card-degree > span { white-space: nowrap; }
+.member-card-destination { grid-column: 1 / -1; color: var(--teal-dark); font-size: .875rem; line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
 
 .member-profile { position: fixed; inset: 0; margin: auto; width: min(730px, calc(100% - 28px)); max-height: calc(100dvh - 36px); padding: 0; border: 1px solid #b9cbd9; border-radius: 12px; background: white; color: var(--ink); overscroll-behavior: contain; overflow: auto; }
 .member-profile::backdrop { background: #071727bd; }

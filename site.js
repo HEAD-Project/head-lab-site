@@ -527,6 +527,12 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
 
     text.append(name, descriptor);
     card.append(createMemberPortrait(member), text);
+    if (member.graduationDestination) {
+      const destination = document.createElement("span");
+      destination.className = "member-card-destination";
+      destination.textContent = member.graduationDestination;
+      card.append(destination);
+    }
     item.append(card);
     return item;
   }
@@ -576,6 +582,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
       member.email && "邮箱：" + member.email,
     ].filter(Boolean).join("\n");
     const fields = [
+      ["毕业去向", member.graduationDestination],
       ["教育经历", member.education],
       ["研究方向", member.research],
       ["联系方式", contact],

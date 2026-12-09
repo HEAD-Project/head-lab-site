@@ -34,7 +34,8 @@ const adloMembers = [
     "name": "谷宇霄",
     "degree": "硕士",
     "year": "2021",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · Momenta"
   },
   {
     "name": "戢杨杰",
@@ -53,55 +54,64 @@ const adloMembers = [
     "name": "赵治玮",
     "degree": "硕士",
     "year": "2021",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 地平线"
   },
   {
     "name": "阮鑫耀",
     "degree": "硕士",
     "year": "2020",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 绍兴招商服务局"
   },
   {
     "name": "李咸宁",
     "degree": "硕士",
     "year": "2020",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "升学 · 纽约大学博士"
   },
   {
     "name": "唐昕月",
     "degree": "硕士",
     "year": "2021",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 蔚来"
   },
   {
     "name": "杨紫茹",
     "degree": "硕士",
     "year": "2021",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · Momenta"
   },
   {
     "name": "王俐文",
     "degree": "硕士",
     "year": "2021",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · Momenta"
   },
   {
     "name": "周泽纬",
     "degree": "硕士",
     "year": "2020",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "升学 · UCLA 博士"
   },
   {
     "name": "崔志浩",
     "degree": "硕士",
     "year": "2021",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 华为"
   },
   {
     "name": "袁康",
     "degree": "博士",
     "year": "2020",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 杭州智元研究院"
   },
   {
     "name": "杨硕",
@@ -137,7 +147,8 @@ const adloMembers = [
     "name": "李时珍",
     "degree": "硕士",
     "year": "2022",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 小米"
   },
   {
     "name": "邢家铭",
@@ -158,19 +169,22 @@ const adloMembers = [
     "name": "马振禹",
     "degree": "硕士",
     "year": "2022",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 星动纪元"
   },
   {
     "name": "韦登伟",
     "degree": "硕士",
     "year": "2022",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 华为"
   },
   {
     "name": "王兆一",
     "degree": "硕士",
     "year": "2022",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "升学 · 港科博士"
   },
   {
     "name": "周上航",
@@ -220,13 +234,15 @@ const adloMembers = [
     "name": "张馨雨",
     "degree": "硕士",
     "year": "2023",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "升学 · 港中深博士"
   },
   {
     "name": "孙恒阳",
     "degree": "硕士",
     "year": "2023",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 地平线"
   },
   {
     "name": "李尚文",
@@ -247,7 +263,8 @@ const adloMembers = [
     "name": "陈诗阳",
     "degree": "硕士",
     "year": "2023",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 百度"
   },
   {
     "name": "白玉龙",
@@ -268,13 +285,15 @@ const adloMembers = [
     "name": "李朋",
     "degree": "硕士",
     "year": "2023",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 轻舟智航"
   },
   {
     "name": "汪琦涵",
     "degree": "硕士",
     "year": "2023",
-    "status": "alumni"
+    "status": "alumni",
+    "graduationDestination": "工作 · 酷睿程"
   },
   {
     "name": "孙嘉晨",
