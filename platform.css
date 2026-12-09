@@ -4,10 +4,21 @@
   --head-item-size: clamp(1.125rem, 1.75vw, 1.4rem);
 }
 .platform-page .detail-hero h1 { font-size: clamp(3.1rem, 7.35vw, 6.4rem); }
+.platform-page .detail-hero-inner { grid-template-columns: minmax(0, 1fr); gap: clamp(22px, 3.2vw, 48px); }
 .detail-hero h1 small { display: inline-block; white-space: nowrap; }
 .detail-expansion { margin-top: 13px; color: #b6cce0; font-size: clamp(.95rem, 1.6vw, 1.15rem); font-weight: 550; line-height: 1.4; }
 .detail-intro { display: grid; gap: 12px; margin-top: clamp(18px, 2.4vw, 30px); color: #bfd3e8; }
 .detail-intro > p { line-height: 1.72; text-align: start; overflow-wrap: normal; }
+.detail-hero-media img { width: 100%; }
+.detail-hero-media figcaption { margin-top: 8px; }
+@media (min-width: 1080px) {
+  .platform-page .detail-hero-inner {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+  }
+  .detail-hero-media { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .detail-hero-media img { height: 100%; min-height: 0; object-fit: contain; }
+}
 .platform-page .section-head, .head-chapter-heading { margin-bottom: 19px; }
 .head-chapter-heading h2 {
   margin: 0 0 clamp(8px, 1.15vw, 15px);
@@ -294,7 +305,6 @@
   .head-tech-grid, .head-versions { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .platform-page .detail-hero-inner { grid-template-columns: minmax(0, 1fr); }
   .platform-page .content-rail-links { justify-content: flex-start; }
   .platform-stages, .head-theory-row, .head-tech-feature, .head-field { grid-template-columns: minmax(0, 1fr); }
   .head-field .head-figure { justify-self: start; }
