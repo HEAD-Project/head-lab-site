@@ -462,9 +462,9 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
       .filter(member => category.degrees.includes(member.degree))
       .sort((first, second) => Number(second.year) - Number(first.year)),
   }));
-  const memberAnchors = new Map(adloMembers.map(member => [memberHash(member.name), member]));
+  const memberAnchors = new Map(adloMembers.map(member => [memberHash(memberId(member)), member]));
   for (const member of adloMembers) {
-    if (member.previousName) memberAnchors.set(memberHash(member.previousName), member);
+    if (member.previousName) memberAnchors.set(memberHash("member-" + member.previousName), member);
   }
   let memberFilter = "all";
   let memberState = "current";
@@ -477,10 +477,14 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     const count = $("[data-member-state-count]", button);
     count.textContent = rosterCounts[button.dataset.memberState] + " 位";
   });
-  total.textContent = adloMembers.length + " 位成员";
+  total.textContent = new Set(adloMembers.map(member => member.name)).size + " 位成员";
 
-  function memberHash(name) {
-    return "#member-" + encodeURIComponent(name);
+  function memberId(member) {
+    return member.profileId ?? "member-" + member.name;
+  }
+
+  function memberHash(id) {
+    return "#" + encodeURIComponent(id);
   }
 
   function memberDescriptor(member) {
@@ -507,11 +511,11 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
 
   function createMemberCard(member) {
     const item = document.createElement("li");
-    item.id = "member-" + member.name;
+    item.id = memberId(member);
 
     const card = document.createElement("a");
     card.className = "member-card";
-    card.href = memberHash(member.name);
+    card.href = memberHash(item.id);
     card.setAttribute("aria-haspopup", "dialog");
 
     const text = document.createElement("span");
@@ -618,11 +622,12 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
       return;
     }
 
-    let item = document.getElementById("member-" + member.name);
+    const id = memberId(member);
+    let item = document.getElementById(id);
     if (!item) {
       search.value = "";
       updateMemberState(member.status);
-      item = document.getElementById("member-" + member.name);
+      item = document.getElementById(id);
     }
     if (activeMember !== member) setProfile(member);
     if (!dialog.open) {
@@ -646,7 +651,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
   dialog.addEventListener("close", () => {
     const card = profileOpener?.isConnected
       ? profileOpener
-      : document.getElementById("member-" + activeMember?.name)?.querySelector(".member-card");
+      : activeMember && document.getElementById(memberId(activeMember))?.querySelector(".member-card");
     profileOpener = undefined;
     if (memberAnchors.has(location.hash)) {
       if (history.state?.memberProfile) history.back();

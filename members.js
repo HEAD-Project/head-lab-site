@@ -114,6 +114,22 @@ const adloMembers = [
     "graduationDestination": "工作 · 杭州智元研究院"
   },
   {
+    "name": "李蒙",
+    "degree": "博士",
+    "year": "2020",
+    "status": "alumni",
+    "profileId": "member-alumni-李蒙",
+    "graduationDestination": "博士后 · 同济大学汽车与能源学院"
+  },
+  {
+    "name": "杨硕",
+    "degree": "博士",
+    "year": "2021",
+    "status": "alumni",
+    "profileId": "member-alumni-杨硕",
+    "graduationDestination": "博士后 · 同济大学汽车与能源学院"
+  },
+  {
     "name": "杨硕",
     "degree": "博士后",
     "year": "2025",
