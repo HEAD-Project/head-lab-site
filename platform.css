@@ -47,11 +47,8 @@
 .platform-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 34px); margin-block: clamp(26px, 3.4vw, 43px); }
 .platform-stages article { border-top: 1px solid #93c4bd; padding-top: 12px; }
 .platform-stages h4 { margin-bottom: 12px; color: var(--teal-dark); }
-.platform-stages p { color: var(--muted); line-height: 1.75; text-align: start; }
-.platform-stage-media { margin-bottom: 10px; }
-.platform-stage-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); background: white; }
-.platform-stage-media .platform-diagnostic-image { object-position: left center; }
-.platform-stage-media figcaption { padding-top: 7px; color: var(--muted); font-size: .875rem; }
+.platform-stage-media video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--line); background: #0c1824; }
+.platform-stage-media figcaption { padding-top: 9px; color: var(--muted); font-size: .9375rem; line-height: 1.6; text-wrap: balance; }
 .platform-scope { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 5px 22px; border-top: 1px solid var(--line); padding-top: 16px; }
 .platform-scope h4 { font-size: 1rem; font-weight: 730; }
 .platform-scope .lead-copy { font-size: 1rem; }
@@ -310,12 +307,6 @@
   .head-field .head-figure { justify-self: start; }
   .head-tech-feature .head-figure { order: 1; }
   .head-history .timeline summary { grid-template-columns: auto minmax(0, 1fr) 15px; }
-}
-@media (540px <= width <= 760px) {
-  .platform-stages article { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; column-gap: 22px; }
-  .platform-stages h4 { grid-column: 2; grid-row: 1; margin-bottom: 8px; }
-  .platform-stage-media { grid-column: 1; grid-row: 1 / span 2; margin-bottom: 0; }
-  .platform-stages p { grid-column: 2; grid-row: 2; }
 }
 @media (max-width: 650px) {
   .workbench-grid, .head-project-list > div { grid-template-columns: minmax(0, 1fr); }
