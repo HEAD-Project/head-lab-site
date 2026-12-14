@@ -155,7 +155,6 @@ main :where(p, li, dd):lang(zh) { text-align: justify; text-align-last: start; }
 .overview-diagram { background: white; }
 .overview-diagram img { object-fit: contain; }
 .home-overview h2 { font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.22; letter-spacing: -.025em; }
-.home-overview p { margin-top: 7px; color: var(--muted); text-align: start; }
 .overview-button { color: var(--teal-dark); border-color: #9dbeb9; background: white; }
 .overview-button:is(:hover, :focus-visible) { border-color: var(--teal-dark); background: #edf6f5; }
 .overview-button::after { content: "→" / ""; margin-inline-start: 8px; transition: transform .2s ease; }
