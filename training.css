@@ -125,7 +125,7 @@
 }
 .training-support a:is(:hover, :focus-visible) { border-color: var(--teal-dark); background: #e9f5f3; transform: translateY(-3px); }
 .training-support h3 { color: #075f55; font-size: clamp(1rem, 1.65vw, 1.35rem); text-wrap: pretty; }
-.training-support p { margin-top: 5px; color: var(--muted); text-align: start; }
+.training-support p { margin-top: 5px; color: var(--muted); }
 
 .training-practice { background: #f1f7fa; border-block: 1px solid #d7e5eb; }
 .training-gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
@@ -164,6 +164,13 @@
   .route-outcome { grid-column: 2; font-size: .8125rem; }
   .training-gallery { grid-template-columns: minmax(0, 1fr); }
   .chapter-plan > div { grid-template-columns: 2.65rem minmax(0, 1fr); gap: 3px 7px; }
-  .training-table :is(th, td) { padding-inline: 10px; }
   .training-outcomes { gap: 20px; }
+}
+@media (max-width: 620px) {
+  .training-table { display: block; min-width: 0; }
+  .training-table :is(caption, tbody, tbody tr, tbody th) { display: block; }
+  .training-table thead { position: absolute; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .training-table tbody th { background: #f4f8fb; padding: 8px 12px; }
+  .training-table td { display: grid; grid-template-columns: 3em minmax(0, 1fr); padding: 7px 12px; }
+  .training-table td::before { content: attr(data-label); color: var(--ink); font-weight: 650; }
 }

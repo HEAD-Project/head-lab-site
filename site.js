@@ -25,48 +25,24 @@ if ($("[data-home-overview]")) {
   if (destination) location.replace(destination);
 }
 
-function protectChineseLineEnds(main) {
-  const prose = "p, li, dd, dt, figcaption, h1, h2, h3, h4, summary";
-  // Keep clause endings and short expressions such as “3 篇” on the same line.
-  const protectedTail = /(?:\p{Script=Han}{2,4}|\b[A-Za-z0-9][A-Za-z0-9%+–—.-]{0,8}[ \u00a0]?\p{Script=Han})(?:[，。！？；：、）》」』】”’]+|(?=\s*$))/gu;
-  const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
-    acceptNode(node) {
-      const parent = node.parentElement;
-      if (!parent?.closest(prose) || parent.closest(".keep-together, code, pre, script, style")) {
-        return NodeFilter.FILTER_REJECT;
-      }
-      // Keep an inline phrase from becoming a separate flex or grid item.
-      return /\b(?:flex|grid)\b/.test(getComputedStyle(parent).display)
-        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-    },
-  });
-  const textNodes = [];
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) textNodes.push(node);
-
-  for (const node of textNodes) {
-    const content = node.data;
-    const matches = [...content.matchAll(protectedTail)];
-    if (!matches.length) continue;
-
-    const fragment = document.createDocumentFragment();
-    let offset = 0;
-    for (const match of matches) {
-      const phrase = match[0];
-      const { index } = match;
-      fragment.append(content.slice(offset, index));
-      const span = document.createElement("span");
-      span.className = "keep-together";
-      span.textContent = phrase;
-      fragment.append(span);
-      offset = index + phrase.length;
-    }
-    fragment.append(content.slice(offset));
-    node.replaceWith(fragment);
+// Protect only the end of a block. Grouping each clause leaves gaps within justified prose.
+function protectParagraphEnds() {
+  const tails = [];
+  for (const block of $$("main :is(p, li, dd, .direction-summary):lang(zh)")) {
+    const node = block.lastChild;
+    if (node?.nodeType !== Node.TEXT_NODE || block.matches(".story-trace li, .news-meta, .eyebrow")) continue;
+    const tail = node.data.match(/\p{Script=Han}{2,3}[。！？）】》”’]*\s*$/u);
+    if (tail?.index && !/flex|grid/.test(getComputedStyle(block).display)) tails.push([node, tail.index]);
+  }
+  for (const [node, index] of tails) {
+    const end = node.splitText(index);
+    const span = document.createElement("span");
+    span.className = "keep-together";
+    end.replaceWith(span);
+    span.append(end);
   }
 }
-
-const mainContent = $("main");
-if (mainContent) protectChineseLineEnds(mainContent);
+protectParagraphEnds();
 
 const opening = $("[data-opening]");
 const gallery = $("[data-hero-gallery]");
