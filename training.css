@@ -223,7 +223,6 @@
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "prize date" "event event" "project proof";
   gap: 10px 8px;
 }
 .student-awards strong { grid-area: prize; color: var(--teal-dark); }
@@ -251,39 +250,45 @@
               linear-gradient(45deg, transparent 42%, currentColor 43% 60%, transparent 61%) right bottom / 6px 6px no-repeat;
 }
 .student-awards a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
-.award-gold { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 22px); }
-.award-gold article {
+.award-featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 22px); }
+.award-featured article {
+  grid-template-areas: "prize date" "event event" "project proof";
   grid-template-rows: auto 1fr auto;
   padding: 20px clamp(16px, 1.8vw, 26px) 12px;
   border-top: 3px solid #b68b43;
   background: #faf7ef;
 }
-.award-gold strong { grid-column: 1 / -1; justify-self: start; display: flex; align-items: center; gap: 8px; color: #875a17; font-size: 1.0625rem; white-space: nowrap; }
-.award-gold svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-.award-gold h4 { font-size: clamp(1.0625rem, 1.45vw, 1.25rem); }
-.award-first { margin-top: 18px; }
-.award-first article { padding: 11px 0; border-bottom: 1px solid var(--line); }
-/* Keep the floating return control clear of the certificate links. */
+.award-featured strong { grid-column: 1 / -1; justify-self: start; display: flex; align-items: center; gap: 8px; color: #875a17; font-size: 1.0625rem; white-space: nowrap; }
+.award-featured svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.award-featured h4 { font-size: clamp(1.0625rem, 1.45vw, 1.25rem); }
+.award-list { margin-top: 18px; }
+.award-list article {
+  grid-template-columns: 7.5em minmax(0, 1fr) auto;
+  grid-template-areas: "prize event date";
+  column-gap: clamp(12px, 2.5vw, 38px);
+  padding: 17px clamp(16px, 1.8vw, 26px);
+  border-bottom: 1px solid var(--line);
+}
+/* Keep dates aligned with the certificate links, clear of the return control. */
 @media (max-width: 1510px) {
   .back-to-top { padding-inline: 8px; inset-inline-end: max(8px, env(safe-area-inset-right)); }
   .back-to-top span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 1120px) {
-  .student-awards a { margin-inline-end: 16px; }
-}
-@media (min-width: 901px) {
-  .award-first article {
-    grid-template-columns: 7.5em minmax(0, 1fr) 8.1em 5em 6em;
-    grid-template-areas: "prize event project date proof";
-    column-gap: clamp(12px, 2.5vw, 38px);
-    padding-inline: clamp(16px, 1.8vw, 26px);
-  }
+  .student-awards :is(a, time) { margin-inline-end: 16px; }
 }
 @media (max-width: 900px) {
-  .award-gold { grid-template-columns: minmax(0, 1fr); }
-  .student-awards article { row-gap: 5px; }
-  .student-awards article { padding: 16px 16px 8px; }
-  .student-awards a { margin-inline-end: 30px; }
+  .award-featured { grid-template-columns: minmax(0, 1fr); }
+  .award-featured article { row-gap: 5px; padding: 16px 16px 8px; }
+  .student-awards :is(a, time) { margin-inline-end: 30px; }
+}
+@media (max-width: 660px) {
+  .award-list article {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "prize date" "event event";
+    padding: 14px 16px;
+    row-gap: 5px;
+  }
 }
 
 @media (max-width: 940px) {
