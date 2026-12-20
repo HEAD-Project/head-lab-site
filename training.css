@@ -273,7 +273,7 @@
 }
 @media (min-width: 901px) {
   .award-first article {
-    grid-template-columns: 7.5em minmax(0, 1fr) 6em 5em 6em;
+    grid-template-columns: 7.5em minmax(0, 1fr) 8.1em 5em 6em;
     grid-template-areas: "prize event project date proof";
     column-gap: clamp(12px, 2.5vw, 38px);
     padding-inline: clamp(16px, 1.8vw, 26px);
