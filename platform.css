@@ -47,7 +47,6 @@
   line-height: 1.4;
 }
 .platform-page #framework { scroll-margin-top: var(--chapter-bar); }
-.platform-page .content-rail-links { justify-content: space-between; }
 .platform-lifecycle { background: #f5f9fb; border-bottom: 1px solid var(--line); }
 .platform-lifecycle .lead-copy { margin-bottom: 0; line-height: 1.75; }
 .platform-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 34px); margin-top: clamp(26px, 3.4vw, 43px); }
@@ -448,7 +447,6 @@
   .head-tech-grid, .head-versions { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .platform-page .content-rail-links { justify-content: flex-start; }
   .platform-stages, .head-theory-row, .head-tech-feature, .head-field { grid-template-columns: minmax(0, 1fr); }
   .head-field { padding: clamp(16px, 4vw, 26px); gap: 20px; }
   .field-partners > div { gap: 12px; padding-block: 12px; }

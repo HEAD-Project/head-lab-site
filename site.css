@@ -9,7 +9,7 @@
   --teal: #71e7d1;
   --teal-dark: #067364;
   --header: 74px;
-  --chapter-bar: 50px;
+  --chapter-bar: 78px;
   --frame: 1270px;
   font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   font-size: 16px;
@@ -239,11 +239,148 @@ html:has(.site-search[open]) { overflow: hidden; }
   .search-hit strong { font-size: .95rem; }
 }
 
-.content-rail { position: sticky; top: var(--header); z-index: 10; border-bottom: 1px solid #d4e3e8; background: #f5fafbf5; backdrop-filter: blur(13px); }
-.content-rail-links { display: flex; align-items: stretch; gap: clamp(16px, 2.6vw, 38px); min-height: var(--chapter-bar); padding-block: 2px; overflow-x: auto; scrollbar-width: thin; }
-.content-rail a { display: flex; flex: none; align-items: center; min-height: 44px; padding: 0 1px; border-bottom: 2px solid transparent; color: #4f6478; font-size: .9375rem; font-weight: 650; white-space: nowrap; }
-.content-rail a:hover, .content-rail a[aria-current] { color: var(--teal-dark); border-color: var(--teal-dark); }
-.content-rail a:focus-visible { outline-offset: -3px; }
+/* Shared sticky chapter navigation. */
+.content-rail {
+  position:sticky;
+  top:var(--header);
+  z-index:10;
+  -webkit-backdrop-filter:blur(13px);
+  backdrop-filter:blur(13px);
+  background:rgb(255 255 255 / .96);
+  box-shadow:0 1px 0 #11385815, 0 6px 22px #10344c0c;
+}
+.content-rail-links {
+  display:grid;
+  min-height:var(--chapter-bar);
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(max-content, 1fr);
+  gap:clamp(4px, 1vw, 14px);
+  padding-block:10px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.content-rail a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  /* Offset the extra document scroll padding when tabbing inside the sticky bar. */
+  scroll-margin-top:-24px;
+  white-space:nowrap;
+  justify-content:center;
+  gap:clamp(8px, .85vw, 14px);
+  padding:0 4px;
+  border-radius:7px;
+  color:#203d53;
+  font-size:clamp(1.05rem, 1.42vw, 1.3rem);
+  font-weight:680;
+  letter-spacing:.035em;
+  transition:color .22s, background-color .22s, box-shadow .25s;
+}
+.content-rail svg {
+  flex:none;
+  width:1.4em;
+  height:1.4em;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.45;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  color:#187e79;
+  transition:transform .26s, color .22s;
+}
+.content-rail a:focus-visible { outline-offset:-3px; }
+.content-rail + section[id] { scroll-margin-top:calc(var(--chapter-bar) - 25px); }
+.chapter-step { display:none; }
+.content-rail a:is(:hover,:focus-visible) {
+  color:#06675c;
+  background-color:#e0f5f1;
+}
+.content-rail a[aria-current] {
+  background:linear-gradient(113deg, #11415a, #086f6c);
+  color:white;
+  box-shadow:0 4px 12px #073f4b24;
+}
+.content-rail a[aria-current] svg { color:#8af2db; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .content-rail a:hover svg { transform:translateY(-2px) scale(1.09); }
+}
+@media(max-width:900px) {
+  :root { --chapter-bar:68px; }
+  .content-rail-links { padding-block:8px; }
+  .content-rail a { gap:6px; font-size:1rem; letter-spacing:0; }
+}
+/* Long chapter lists switch to the stacked format sooner to keep all links in reach. */
+@media (min-width:681px) and (max-width:1120px) and (min-height:501px) {
+  .content-rail-links:has(> :nth-child(7)) { padding-block:6px; gap:3px; }
+  .content-rail-links:has(> :nth-child(7)) a {
+    flex-direction:column;
+    font-size:clamp(.9rem, 1.8vw, 1.05rem);
+    line-height:1.3;
+    gap:4px;
+    padding-inline:3px;
+  }
+}
+@media(max-width:680px) {
+  :root { --chapter-bar:72px; }
+  .content-rail .content-rail-links { width:calc(100% - 16px); padding-block:6px; gap:3px; }
+  .content-rail a {
+    flex-direction:column;
+    gap:4px;
+    font-size:clamp(.78rem, 3.6vw, .95rem);
+    line-height:1.3;
+    border-radius:5px;
+    padding-inline:3px;
+  }
+  .content-rail svg { width:22px; height:22px; }
+}
+@media(max-height:500px) {
+  :root { --chapter-bar:48px; }
+  .content-rail .content-rail-links { padding-block:2px; gap:3px; }
+  .content-rail svg { display:none; }
+}
+
+@media (max-width:640px) {
+  .content-rail .content-rail-links:has(> :nth-child(7)) {
+    --visible:4;
+    width:calc(100% - 44px);
+    grid-auto-columns:calc((100% + 3px) / var(--visible) - 3px);
+    scroll-snap-type:x mandatory;
+  }
+  .content-rail-links:has(> :nth-child(7)) a { scroll-snap-align:start; padding-inline:1px; }
+  .content-rail-links:has(> :nth-child(7)) a:last-child { scroll-snap-align:end; letter-spacing:-.035em; padding-inline:0; font-size:clamp(.74rem, 3.45vw, .91rem); }
+  .chapter-step {
+    display:grid;
+    position:absolute;
+    inset-block:0;
+    place-items:center;
+    width:22px;
+    padding:0;
+    color:#136963;
+    border:none;
+    background:transparent;
+    outline-offset:-3px;
+  }
+  .chapter-step::before {
+    content:"";
+    width:7px;
+    height:7px;
+    border:solid currentColor;
+    border-width:2px 2px 0 0;
+    transform:rotate(45deg);
+  }
+  .chapter-step:first-child { left:0; }
+  .chapter-step:first-child::before { transform:rotate(-135deg); }
+  .chapter-step:last-child { right:0; }
+  .chapter-step:disabled { visibility:hidden; }
+}
+@media (min-width:475px) and (max-width:640px) {
+  .content-rail .content-rail-links:has(> :nth-child(7)) { --visible:5; }
+}
+@media (min-width:560px) and (max-width:640px) {
+  .content-rail .content-rail-links:has(> :nth-child(7)) { --visible:6; }
+}
+
 .back-to-top {
   position: fixed;
   z-index: 14;
@@ -266,7 +403,7 @@ html:has(.site-search[open]) { overflow: hidden; }
 }
 .back-to-top:hover { background: #175646; border-color: #268b77; }
 .back-to-top span:last-child { font-size: 1.1rem; line-height: 1; }
-[data-chaptered] :where(section[id], figure[id], .member-directory, [data-story], [data-stage-panel], .workbench-card, .case-panel, .research-record, .direction, h4[id], .history-support, .news-history-list li, #student-awards-title, #student-album) { scroll-margin-top: var(--chapter-bar); }
+[data-chaptered] :where(section[id], figure[id], .member-directory, [data-story], [data-stage-panel], .workbench-card, .case-panel, .research-record, .direction, h4[id], .history-support, .news-history-list li, #wechat, #student-awards-title, #student-album) { scroll-margin-top: var(--chapter-bar); }
 [data-reveal].has-entered:not(:focus-within) { animation: content-enter .48s cubic-bezier(.22,.65,.3,1) both; }
 @keyframes content-enter { from { opacity: .62; transform: translateY(11px); } to { opacity: 1; transform: none; } }
 .parallax-media { display: block; overflow: hidden; }

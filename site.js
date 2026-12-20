@@ -205,15 +205,81 @@ const scrollTracks = $$("[data-scroll-nav]").map(nav => ({
   }),
 })).filter(track => track.entries.length);
 
+function revealChapter(link, instant = false) {
+  const rail = link.parentElement;
+  const { left, right } = link.getBoundingClientRect();
+  const bounds = rail.getBoundingClientRect();
+  if (left < bounds.left - 1 || right > bounds.right + 1) {
+    const distance = (left + right - bounds.left - bounds.right) / 2;
+    rail.scrollBy({ left: distance, behavior: instant || reducedMotion.matches ? "instant" : "smooth" });
+  }
+}
+
+for (const track of scrollTracks) {
+  if (!track.nav.classList.contains("content-rail")) continue;
+  const rail = $(".content-rail-links", track.nav);
+  if (track.entries.length > 6) {
+    const step = direction => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "chapter-step";
+      button.setAttribute("aria-label", direction < 0 ? "显示前面的章节" : "显示后面的章节");
+      button.addEventListener("click", () => rail.scrollBy({
+        left: direction * rail.clientWidth,
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+      }));
+      return button;
+    };
+    const prev = step(-1), next = step(1);
+    track.nav.prepend(prev);
+    track.nav.append(next);
+    const updateSteps = () => {
+      prev.disabled = rail.scrollLeft < 1;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+    };
+    rail.addEventListener("scroll", updateSteps, { passive: true });
+    window.addEventListener("resize", updateSteps, { passive: true });
+    updateSteps();
+  }
+  rail.addEventListener("focusin", event => {
+    if (event.target.matches("a:focus-visible")) revealChapter(event.target, true);
+  });
+  // Keep the selected chapter in view while a long jump scrolls past other sections.
+  let timer;
+  const settle = () => {
+    if (!track.requested) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      track.requested = null;
+      queueScrollUpdate();
+    }, 160);
+  };
+  rail.addEventListener("click", event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a");
+    if (!link) return;
+    track.requested = track.entries.find(entry => entry.link === link);
+    settle();
+    queueScrollUpdate();
+  });
+  window.addEventListener("scroll", settle, { passive:true });
+}
+
 function updateScrollTracks(height, atBottom) {
   for (const track of scrollTracks) {
     const isRoute = track.nav.classList.contains("route-nav");
-    const pivot = height * (isRoute ? .43 : .34);
-    let next = track.entries[0];
-    for (const entry of track.entries) {
-      if (atBottom || entry.target.getBoundingClientRect().top <= pivot) next = entry;
+    // Fragment navigation leaves 24px below the two sticky bars, even in landscape.
+    const pivot = isRoute ? height * .43
+      : Math.max(height * .34, (pageHeader?.offsetHeight || 0) + track.nav.offsetHeight + 25);
+    let next = track.requested || track.entries[0];
+    if (!track.requested) {
+      for (const entry of track.entries) {
+        if (atBottom || entry.target.getBoundingClientRect().top <= pivot) next = entry;
+      }
     }
-    if (track.active === next) continue;
+    const resized = track.width !== track.nav.clientWidth;
+    track.width = track.nav.clientWidth;
+    if (track.active === next && !resized) continue;
     for (const entry of track.entries) {
       if (entry === next) entry.link.setAttribute("aria-current", "location");
       else entry.link.removeAttribute("aria-current");
@@ -223,12 +289,7 @@ function updateScrollTracks(height, atBottom) {
       const index = track.entries.indexOf(next);
       track.nav.style.setProperty("--track-progress", index / Math.max(track.entries.length - 1, 1));
     } else if (track.nav.classList.contains("content-rail")) {
-      const rail = next.link.parentElement;
-      const { left, right } = next.link.getBoundingClientRect();
-      const bounds = rail.getBoundingClientRect();
-      if (left < bounds.left || right > bounds.right) {
-        rail.scrollBy({ left: left - bounds.left, behavior: reducedMotion.matches ? "instant" : "smooth" });
-      }
+      revealChapter(next.link, resized);
     }
     track.active = next;
   }

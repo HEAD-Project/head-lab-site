@@ -62,20 +62,93 @@
   const player = album.querySelector(".album-player");
   const video = player.querySelector("video");
   const start = player.querySelector(".album-start");
-  start.hidden = false;
-  video.controls = false;
-  start.addEventListener("click", () => {
-    video.controls = true;
-    start.hidden = true;
-    video.focus({ preventScroll: true });
-    video.play().catch(() => {
-      if (player.hidden) return;
-      start.hidden = false;
-      video.controls = false;
-    });
-  });
   const full = main.querySelector("img");
   const caption = album.querySelector(".album-main figcaption");
+  const controls = album.querySelector(".report-controls");
+  const play = controls.querySelector("[data-play]");
+  const seek = controls.querySelector("[data-progress-report]");
+  const sound = controls.querySelector("[data-sound]");
+  const level = controls.querySelector("[data-level]");
+  const fullscreen = controls.querySelector("[data-fullscreen]");
+  const current = controls.querySelector(".report-time");
+  const total = controls.querySelector(".report-total");
+  const clock = seconds => Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+
+  // Keep the controls off the subtitles in the inline view.
+  function setPlayerActive(running) {
+    controls.hidden = !running;
+    caption.hidden = running;
+    start.hidden = running;
+  }
+  function updateButton(button, alternate, label) {
+    button.classList.toggle("alternate", alternate);
+    button.title = label;
+    button.setAttribute("aria-label", label);
+  }
+  function updateSound() {
+    const silent = video.muted || video.volume === 0;
+    updateButton(sound, silent, silent ? "取消静音" : "静音");
+    level.value = video.muted ? 0 : video.volume;
+  }
+  function togglePlay() {
+    if (!video.paused) return video.pause();
+    video.play().catch(() => {
+      if (player.hidden) return;
+      // Keep the browser controls available for platforms with limited media APIs.
+      video.controls = true;
+      setPlayerActive(false);
+      start.hidden = true;
+    });
+  }
+  video.controls = false;
+  start.hidden = false;
+  start.addEventListener("click", () => {
+    setPlayerActive(true);
+    play.focus({ preventScroll:true });
+    togglePlay();
+  });
+  play.addEventListener("click", togglePlay);
+  video.addEventListener("click", () => { if (!video.controls) togglePlay(); });
+  video.addEventListener("play", () => updateButton(play, false, "暂停"));
+  video.addEventListener("pause", () => updateButton(play, true, "继续播放"));
+  video.addEventListener("ended", () => {
+    setPlayerActive(false);
+    video.load();
+  });
+  video.addEventListener("loadedmetadata", () => {
+    seek.max = video.duration;
+    total.textContent = clock(Math.round(video.duration));
+  });
+  video.addEventListener("timeupdate", () => {
+    current.textContent = clock(video.currentTime);
+    seek.value = video.currentTime;
+    seek.setAttribute("aria-valuetext", current.textContent + " / " + total.textContent);
+  });
+  seek.addEventListener("input", () => {
+    if (video.readyState) video.currentTime = Number(seek.value);
+  });
+  sound.addEventListener("click", () => {
+    if (!video.volume) { video.volume = 1; video.muted = false; }
+    else video.muted = !video.muted;
+  });
+  level.addEventListener("input", () => {
+    video.volume = Number(level.value);
+    video.muted = !video.volume;
+  });
+  video.addEventListener("volumechange", updateSound);
+  updateSound();
+  fullscreen.hidden = !(video.requestFullscreen || video.webkitEnterFullscreen);
+  fullscreen.addEventListener("click", async () => {
+    video.controls = true;
+    try {
+      if (video.requestFullscreen) await video.requestFullscreen();
+      else video.webkitEnterFullscreen();
+    } catch { video.controls = false; }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    video.controls = document.fullscreenElement === video;
+  });
+  video.addEventListener("webkitendfullscreen", () => { video.controls = false; });
   const counter = album.querySelector(".album-controls span");
   const photos = [...album.querySelectorAll(".album-thumb")].map((figure, n) => {
     const source = figure.querySelector("a");
@@ -88,7 +161,7 @@
     button.append(thumb);
     source.replaceWith(button);
     button.addEventListener("click", () => show(n));
-    return { src: thumb.src, alt: thumb.alt, caption: label.textContent, label, button, isVideo };
+    return { src: thumb.src, alt: thumb.alt, caption: label.textContent, label, button, isVideo, id: figure.id };
   });
   let active = 0;
   function show(index) {
@@ -96,6 +169,7 @@
     const photo = photos[active];
     if (!photo.isVideo) {
       video.pause();
+      setPlayerActive(false);
       main.href = full.src = photo.src;
       full.alt = photo.alt;
       main.dataset.imageView = photo.caption;
@@ -111,7 +185,7 @@
   album.querySelector("[data-previous]").addEventListener("click", () => show(active - 1));
   album.querySelector("[data-next]").addEventListener("click", () => show(active + 1));
   album.addEventListener("keydown", e => {
-    if (e.target === video || !["ArrowRight","ArrowLeft"].includes(e.key)) return;
+    if (e.target === video || controls.contains(e.target) || !["ArrowRight","ArrowLeft"].includes(e.key)) return;
     e.preventDefault();
     show(active + (e.key === "ArrowLeft" ? -1 : 1));
     photos[active].button.focus({preventScroll:true});
@@ -131,8 +205,9 @@
     origin = null;
   });
   function openAlbumItem() {
-    const match = location.hash.match(/^#album-photo-(\d+)$/);
-    if (match && photos[Number(match[1])]) show(Number(match[1]));
+    const target = location.hash.slice(1);
+    const index = target ? photos.findIndex(photo => photo.id === target) : -1;
+    if (index >= 0) show(index);
     else if (location.hash === "#student-album") show(0);
     else return;
     requestAnimationFrame(() => album.scrollIntoView({ block: "start", behavior: "instant" }));
