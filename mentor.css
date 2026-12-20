@@ -1,3 +1,27 @@
+.team-section.section { padding-block:clamp(42px, 4.8vw, 76px); }
+.team-section .section-head {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  row-gap:clamp(6px, .55vw, 9px);
+  align-items:baseline;
+  margin-bottom:clamp(22px, 2.1vw, 32px);
+}
+.team-section .section-head h2, .join-section h2 {
+  font-size:clamp(2rem, 3vw, 2.75rem);
+  font-weight:730;
+  letter-spacing:-.015em;
+  line-height:1.22;
+}
+.team-section .section-head h2 { grid-column:1 / -1; }
+.team-section .section-head p:lang(zh) {
+  color:#506577;
+  font-size:clamp(1rem, 1.26vw, 1.15rem);
+  line-height:1.55;
+  text-align:start;
+}
+.team-section .section-head .text-link { padding:0; border-bottom:0; }
+.team-section .section-head .text-link:is(:hover,:focus-visible) { color:#008677; }
+
 /* One full-size activity photo, its caption and four keyboard-selectable previews. */
 .mentor-gallery {
   position: relative;

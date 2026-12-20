@@ -57,6 +57,21 @@
   window.addEventListener("hashchange", revealLinkedPanel);
   window.addEventListener("load", revealLinkedPanel, {once: true});
 
+  // The quotes represent the group. The linked student is a separate introduction.
+  const spotlight = document.querySelector("[data-student-spotlight]");
+  if (spotlight && typeof adloMembers !== "undefined") {
+    const students = adloMembers.filter(({status, degree}) =>
+      status === "current" && ["博士", "硕转博", "硕士"].includes(degree)
+    );
+    const student = students[Math.floor(Math.random() * students.length)];
+    if (student) {
+      const degree = student.degree === "硕士" ? "硕士生" : "博士生";
+      const cohort = student.year ? student.year + " 级" : "";
+      spotlight.href = "team.html#" + encodeURIComponent(student.profileId ?? "member-" + student.name);
+      spotlight.textContent = student.name + " · " + cohort + degree;
+    }
+  }
+
   const album = document.querySelector("[data-album]");
   const main = album.querySelector(".album-main a");
   const full = main.querySelector("img");
@@ -71,7 +86,7 @@
     button.append(thumb);
     source.replaceWith(button);
     button.addEventListener("click", () => show(n));
-    return { src: thumb.src, alt: thumb.alt, caption: source.dataset.imageView, button };
+    return { src: thumb.src, alt: thumb.alt, caption: source.dataset.imageView, label: figure.querySelector('figcaption'), button };
   });
   let active = 0;
   function show(index) {
@@ -79,7 +94,8 @@
     const photo = photos[active];
     main.href = full.src = photo.src;
     full.alt = photo.alt;
-    main.dataset.imageView = caption.textContent = photo.caption;
+    main.dataset.imageView = photo.caption;
+    caption.replaceChildren(...photo.label.cloneNode(true).childNodes);
     main.setAttribute("aria-label", "放大查看" + photo.caption);
     counter.textContent = [active + 1, photos.length].map(n => String(n).padStart(2, "0")).join(" / ");
     photos.forEach(({button}, n) => button.setAttribute("aria-pressed", String(n === active)));
