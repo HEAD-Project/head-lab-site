@@ -39,10 +39,10 @@
             <a href="head.html#method">理论突破</a>
             <a href="head.html#technology">技术创新</a>
             <a href="head.html#workbenches">功能单元</a>
-            <a href="head.html#teaching">教学辅助</a>
             <a href="head.html#milestones">研发历程</a>
             <a href="head.html#versions">版本升级</a>
             <a href="head.html#engineering">项目支撑</a>
+            <a href="head.html#teaching">教学课程</a>
           </div>
         </div>
         <div class="nav-item">
@@ -117,10 +117,10 @@
         <a href="#method">理论突破</a>
         <a href="#technology">技术创新</a>
         <a href="#workbenches">功能单元</a>
-        <a href="#teaching">教学辅助</a>
         <a href="#milestones">研发历程</a>
         <a href="#versions">版本升级</a>
         <a href="#engineering">项目支撑</a>
+        <a href="#teaching">教学课程</a>
       </div>
     </nav>
 
@@ -338,126 +338,6 @@
       </div>
     </section>
 
-    <section class="section head-teaching" id="teaching" aria-labelledby="teaching-title">
-      <div class="frame">
-        <header class="head-chapter-heading">
-          <h2 id="teaching-title">教学辅助</h2>
-          <h3>HEAD 软硬件一体化教具方案</h3>
-        </header>
-        <p class="lead-copy">HEAD 教具方案将仿真与评测软件同智能小车、缩比沙盘和车载计算平台结合起来。中学生用同一帧雷达数据观察参数变化的影响，本科生在同一路线上对比仿真与实车轨迹，研究生用同一组场景验证驾驶策略的改进效果。</p>
-        <div class="teaching-labs" data-reveal>
-          <article aria-labelledby="school-title">
-            <h4 id="school-title"><span>中学</span>激光雷达与环境感知</h4>
-            <div class="teaching-kit">
-              <a class="image-view" id="school-software" href="media/teaching/parameter-lab.png" data-image-view="HEAD 参数实验台 · 同一帧激光数据在两种栅格下的对比" aria-label="放大查看 HEAD 参数实验台">
-                <img src="media/teaching/parameter-lab.png" alt="HEAD 参数实验台叠加显示两种栅格边长下的激光扫描端点" width="1064" height="599" loading="lazy" decoding="async">
-              </a>
-              <a class="image-view" id="school-hardware" href="media/teaching/car.png" data-image-view="智能小车 · 传感器与车载控制器" aria-label="放大查看智能小车的硬件组成">
-                <img src="media/teaching/car.png" alt="小车上激光雷达、摄像头、轮速计、惯性测量单元和主控板的安装位置" width="1706" height="1184" loading="lazy" decoding="async">
-              </a>
-              <fieldset>
-                <legend class="visually-hidden">切换中学教具图片</legend>
-                <label><input type="radio" name="school-view" value="software" aria-controls="school-software"><strong>软件</strong>HEAD 参数实验台</label>
-                <label><input type="radio" name="school-view" value="hardware" aria-controls="school-hardware" checked><strong>硬件</strong>智能小车与激光雷达</label>
-              </fieldset>
-            </div>
-            <p>用小车的激光雷达扫描墙角和细柱。在实验台上，把同一帧数据分别画在边长为 <span class="keep-together">5 cm</span> 和 <span class="keep-together">2 cm</span> 的网格里，叠加两幅图。网格越细，轮廓就越准确吗？</p>
-          </article>
-          <article aria-labelledby="undergrad-title">
-            <h4 id="undergrad-title"><span>本科</span>路径跟踪与车辆控制</h4>
-            <div class="teaching-kit">
-              <a class="image-view" id="undergrad-software" href="media/teaching/webots.png" data-image-view="Webots 仿真 · 路口、车道与缩比小车" aria-label="放大查看 Webots 中的仿真场地">
-                <img src="media/teaching/webots.png" alt="Webots 仿真场地中的小车、道路标线和信号灯" width="1268" height="714" loading="lazy" decoding="async">
-              </a>
-              <a class="image-view" id="undergrad-hardware" href="media/teaching/chassis.png" data-image-view="智能小车 · 底盘及传感器安装结构" aria-label="放大查看教学小车底盘结构">
-                <img src="media/teaching/chassis.png" alt="课程中的小车底盘三维结构图，展示车轮、雷达及安装支架" width="1036" height="655" loading="lazy" decoding="async">
-              </a>
-              <fieldset>
-                <legend class="visually-hidden">切换本科教具图片</legend>
-                <label><input type="radio" name="undergrad-view" value="software" aria-controls="undergrad-software" checked><strong>软件</strong>Webots 仿真与 ROS 2 控制</label>
-                <label><input type="radio" name="undergrad-view" value="hardware" aria-controls="undergrad-hardware"><strong>硬件</strong>小车底盘、轮速计与缩比沙盘</label>
-              </fieldset>
-            </div>
-            <p>在仿真中调试纯追踪控制程序，标定轮速计后让小车在沙盘上沿同一路线行驶。固定车速，调整最小前视距离，比较仿真与实车过弯时的横向偏差。</p>
-          </article>
-          <article aria-labelledby="graduate-title">
-            <h4 id="graduate-title"><span>研究生</span>失效诊断与策略验证</h4>
-            <div class="teaching-kit">
-              <a class="image-view" id="graduate-software" href="media/head-autodata.webp" data-image-view="AutoData · 同一场景下的多版本轨迹对比" aria-label="放大查看 AutoData 多版本轨迹回放">
-                <img src="media/head-autodata.webp" alt="AutoData 同步回放同一场景下四个版本的车辆轨迹" width="1440" height="900" loading="lazy" decoding="async">
-              </a>
-              <a class="image-view" id="graduate-hardware" href="media/head-vehicle-hardware.webp" data-image-view="试验车 · 工控机与 FPGA 车载计算装置" aria-label="放大查看试验车的计算设备">
-                <img src="media/head-vehicle-hardware.webp" alt="试验车上的工控机、交换机与 FPGA 车载计算装置" width="1387" height="1040" loading="lazy" decoding="async">
-              </a>
-              <fieldset>
-                <legend class="visually-hidden">切换研究生教具图片</legend>
-                <label><input type="radio" name="graduate-view" value="software" aria-controls="graduate-software" checked><strong>软件</strong>AutoDiagnose 与 AutoData</label>
-                <label><input type="radio" name="graduate-view" value="hardware" aria-controls="graduate-hardware"><strong>硬件</strong>试验车与车载计算平台</label>
-              </fieldset>
-            </div>
-            <p>在仿真中改变邻车切入距离和相对速度，找出避让失效的工况。在车载计算平台上复测新旧策略，同步回放轨迹，比较制动时刻和最小车间距。</p>
-          </article>
-        </div>
-        <div class="teaching-practice" data-teaching-routes>
-          <div class="teaching-brief">
-            <h3>沙盘实训<span class="course-divider"> · </span><span class="keep-together">从车位 01 到车位 02</span></h3>
-            <p>以同济大学《智能电动车辆控制》课程为例，学生用激光雷达建图、定位，再让小车沿三条难度递增的路线行驶。各组记录通行时间、碰撞次数和泊车位置，结合录像分析偏离路线的原因。</p>
-            <div class="teaching-choices" role="group" aria-label="选择沙盘实训路线" hidden>
-              <button type="button" data-route="short" aria-pressed="true" aria-controls="course-short">单环短程</button>
-              <button type="button" data-route="inner" aria-pressed="false" aria-controls="course-inner">干道内切</button>
-              <button type="button" data-route="multi" aria-pressed="false" aria-controls="course-multi">多环交叉</button>
-            </div>
-            <div class="teaching-tasks" aria-live="polite">
-              <article id="course-short">
-                <h4>单环短程 · 循迹与泊车</h4>
-                <p>从中心路口右转，沿北外环驶向东侧直道。放置一个障碍物，检查小车绕行后能否回到参考路径，并在车位内停稳。</p>
-              </article>
-              <article id="course-inner">
-                <h4>干道内切 · 路口转向</h4>
-                <p>沿南外环驶入双向干道，在中心路口左转。分别在南、东两段直道设置障碍，观察小车绕行后能否靠右行驶，转弯时是否越线。</p>
-              </article>
-              <article id="course-multi">
-                <h4>多环交叉 · 连续避障</h4>
-                <p>穿过多个路口，依次应对三处障碍。观察小车如何从纯追踪切换到 Nav2 局部避障，绕行后能否恢复循迹。通道受阻时，检查小车能否停车等待。</p>
-              </article>
-            </div>
-          </div>
-          <figure class="teaching-route">
-            <div class="teaching-map">
-              <img src="media/teaching/sandbox.jpeg" width="3713" height="2475" alt="课程沙盘底图，起点车位 01 在右下方，终点车位 02 在右上方" loading="lazy" decoding="async">
-              <svg viewBox="0 0 1000 666.58" aria-hidden="true">
-                <defs>
-                  <path id="course-path-short" d="M795 480 V370 Q795 307 733 307 H712 Q655 307 655 250 V122 Q655 62 715 62 H864 Q936 62 936 134 V300 Q936 355 882 355 H844 Q795 355 795 306 V186"/>
-                  <path id="course-path-inner" d="M795 480 V427 Q795 367 849 367 H879 Q936 367 936 424 V530 Q936 605 860 605 H136 Q62 605 62 530 V426 Q62 368 120 368 H589 Q655 368 655 300 V122 Q655 62 715 62 H864 Q936 62 936 134 V277 Q936 312 897 312 H842 Q795 312 795 265 V186"/>
-                  <path id="course-path-multi" d="M795 480 V370 Q795 307 733 307 H122 Q62 307 62 247 V135 Q62 62 136 62 H524 Q586 62 586 125 V546 Q586 605 523 605 H382 Q323 605 323 546 V427 Q323 368 384 368 H875 Q936 368 936 426 V536 Q936 605 870 605 H717 Q655 605 655 544 V122 Q655 62 715 62 H864 Q936 62 936 134 V260 Q936 306 890 306 H844 Q795 306 795 259 V186"/>
-                </defs>
-                <g class="course-drawing">
-                  <use href="#course-path-short" class="course-shadow"/>
-                  <use href="#course-path-short" class="course-line"/>
-                </g>
-                <g class="course-arrows" fill="#072e39" stroke="#60fbe5" stroke-width="3" stroke-linejoin="round"></g>
-                <g class="course-markers">
-                  <circle cx="795" cy="480" r="13" fill="#33e0be"/><circle cx="795" cy="186" r="13" fill="#ff815c"/>
-                </g>
-                <g class="course-labels">
-                  <rect x="721" y="502" width="148" height="47" rx="10" fill="#075447"/>
-                  <rect x="721" y="117" width="148" height="47" rx="10" fill="#96391e"/>
-                  <text x="795" y="536">起点 01</text>
-                  <text x="795" y="151">终点 02</text>
-                </g>
-                <circle class="course-cursor" cx="795" cy="480" r="15" fill="#ffffff" visibility="hidden"/>
-              </svg>
-            </div>
-            <figcaption>
-              <button type="button" class="course-play" hidden>演示路线</button>
-              <input class="course-progress" type="range" min="0" max="1000" value="0" aria-label="路线演示进度" hidden>
-              <span>参考路线示意</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <section class="section frame head-history" id="milestones" aria-labelledby="milestones-title">
       <header class="head-chapter-heading">
         <h2 id="milestones-title">研发历程</h2>
@@ -662,6 +542,126 @@
           </dl>
         </div>
         <figure class="head-figure"><a href="media/head-vehicle-hardware.webp" class="image-view" data-image-view="车载硬件联合调试" aria-label="查看大图：车载硬件联合调试"><img src="media/head-vehicle-hardware.webp" alt="试验车内用于车载硬件联调的设备和连接线路" width="1387" height="1040" loading="lazy" decoding="async"></a><figcaption>车载硬件联合调试</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section head-teaching" id="teaching" aria-labelledby="teaching-title">
+      <div class="frame">
+        <header class="head-chapter-heading">
+          <h2 id="teaching-title">教学课程</h2>
+          <h3>HEAD 软硬件一体化教具方案</h3>
+        </header>
+        <p class="lead-copy">HEAD 教具方案将仿真与评测软件同智能小车、缩比沙盘和车载计算平台结合起来。中学生用同一帧雷达数据观察参数变化的影响，本科生在同一路线上对比仿真与实车轨迹，研究生用同一组场景验证驾驶策略的改进效果。</p>
+        <div class="teaching-labs" data-reveal>
+          <article aria-labelledby="school-title">
+            <h4 id="school-title"><span>中学</span>激光雷达与环境感知</h4>
+            <div class="teaching-kit">
+              <a class="image-view" id="school-software" href="media/teaching/parameter-lab.png" data-image-view="HEAD 参数实验台 · 同一帧激光数据在两种栅格下的对比" aria-label="放大查看 HEAD 参数实验台">
+                <img src="media/teaching/parameter-lab.png" alt="HEAD 参数实验台叠加显示两种栅格边长下的激光扫描端点" width="1064" height="599" loading="lazy" decoding="async">
+              </a>
+              <a class="image-view" id="school-hardware" href="media/teaching/car.png" data-image-view="智能小车 · 传感器与车载控制器" aria-label="放大查看智能小车的硬件组成">
+                <img src="media/teaching/car.png" alt="小车上激光雷达、摄像头、轮速计、惯性测量单元和主控板的安装位置" width="1706" height="1184" loading="lazy" decoding="async">
+              </a>
+              <fieldset>
+                <legend class="visually-hidden">切换中学教具图片</legend>
+                <label><input type="radio" name="school-view" value="software" aria-controls="school-software"><strong>软件</strong>HEAD 参数实验台</label>
+                <label><input type="radio" name="school-view" value="hardware" aria-controls="school-hardware" checked><strong>硬件</strong>智能小车与激光雷达</label>
+              </fieldset>
+            </div>
+            <p>用小车的激光雷达扫描墙角和细柱。在实验台上，把同一帧数据分别画在边长为 <span class="keep-together">5 cm</span> 和 <span class="keep-together">2 cm</span> 的网格里，叠加两幅图。网格越细，轮廓就越准确吗？</p>
+          </article>
+          <article aria-labelledby="undergrad-title">
+            <h4 id="undergrad-title"><span>本科</span>路径跟踪与车辆控制</h4>
+            <div class="teaching-kit">
+              <a class="image-view" id="undergrad-software" href="media/teaching/webots.png" data-image-view="Webots 仿真 · 路口、车道与缩比小车" aria-label="放大查看 Webots 中的仿真场地">
+                <img src="media/teaching/webots.png" alt="Webots 仿真场地中的小车、道路标线和信号灯" width="1268" height="714" loading="lazy" decoding="async">
+              </a>
+              <a class="image-view" id="undergrad-hardware" href="media/teaching/chassis.png" data-image-view="智能小车 · 底盘及传感器安装结构" aria-label="放大查看教学小车底盘结构">
+                <img src="media/teaching/chassis.png" alt="课程中的小车底盘三维结构图，展示车轮、雷达及安装支架" width="1036" height="655" loading="lazy" decoding="async">
+              </a>
+              <fieldset>
+                <legend class="visually-hidden">切换本科教具图片</legend>
+                <label><input type="radio" name="undergrad-view" value="software" aria-controls="undergrad-software" checked><strong>软件</strong>Webots 仿真与 ROS 2 控制</label>
+                <label><input type="radio" name="undergrad-view" value="hardware" aria-controls="undergrad-hardware"><strong>硬件</strong>小车底盘、轮速计与缩比沙盘</label>
+              </fieldset>
+            </div>
+            <p>在仿真中调试纯追踪控制程序，标定轮速计后让小车在沙盘上沿同一路线行驶。固定车速，调整最小前视距离，比较仿真与实车过弯时的横向偏差。</p>
+          </article>
+          <article aria-labelledby="graduate-title">
+            <h4 id="graduate-title"><span>研究生</span>失效诊断与策略验证</h4>
+            <div class="teaching-kit">
+              <a class="image-view" id="graduate-software" href="media/head-autodata.webp" data-image-view="AutoData · 同一场景下的多版本轨迹对比" aria-label="放大查看 AutoData 多版本轨迹回放">
+                <img src="media/head-autodata.webp" alt="AutoData 同步回放同一场景下四个版本的车辆轨迹" width="1440" height="900" loading="lazy" decoding="async">
+              </a>
+              <a class="image-view" id="graduate-hardware" href="media/head-vehicle-hardware.webp" data-image-view="试验车 · 工控机与 FPGA 车载计算装置" aria-label="放大查看试验车的计算设备">
+                <img src="media/head-vehicle-hardware.webp" alt="试验车上的工控机、交换机与 FPGA 车载计算装置" width="1387" height="1040" loading="lazy" decoding="async">
+              </a>
+              <fieldset>
+                <legend class="visually-hidden">切换研究生教具图片</legend>
+                <label><input type="radio" name="graduate-view" value="software" aria-controls="graduate-software" checked><strong>软件</strong>AutoDiagnose 与 AutoData</label>
+                <label><input type="radio" name="graduate-view" value="hardware" aria-controls="graduate-hardware"><strong>硬件</strong>试验车与车载计算平台</label>
+              </fieldset>
+            </div>
+            <p>在仿真中改变邻车切入距离和相对速度，找出避让失效的工况。在车载计算平台上复测新旧策略，同步回放轨迹，比较制动时刻和最小车间距。</p>
+          </article>
+        </div>
+        <div class="teaching-practice" data-teaching-routes>
+          <div class="teaching-brief">
+            <h3>沙盘实训<span class="course-divider"> · </span><span class="keep-together">从车位 01 到车位 02</span></h3>
+            <p>以同济大学《智能电动车辆控制》课程为例，学生用激光雷达建图、定位，再让小车沿三条难度递增的路线行驶。各组记录通行时间、碰撞次数和泊车位置，结合录像分析偏离路线的原因。</p>
+            <div class="teaching-choices" role="group" aria-label="选择沙盘实训路线" hidden>
+              <button type="button" data-route="short" aria-pressed="true" aria-controls="course-short">单环短程</button>
+              <button type="button" data-route="inner" aria-pressed="false" aria-controls="course-inner">干道内切</button>
+              <button type="button" data-route="multi" aria-pressed="false" aria-controls="course-multi">多环交叉</button>
+            </div>
+            <div class="teaching-tasks" aria-live="polite">
+              <article id="course-short">
+                <h4>单环短程 · 循迹与泊车</h4>
+                <p>从中心路口右转，沿北外环驶向东侧直道。放置一个障碍物，检查小车绕行后能否回到参考路径，并在车位内停稳。</p>
+              </article>
+              <article id="course-inner">
+                <h4>干道内切 · 路口转向</h4>
+                <p>沿南外环驶入双向干道，在中心路口左转。分别在南、东两段直道设置障碍，观察小车绕行后能否靠右行驶，转弯时是否越线。</p>
+              </article>
+              <article id="course-multi">
+                <h4>多环交叉 · 连续避障</h4>
+                <p>穿过多个路口，依次应对三处障碍。观察小车如何从纯追踪切换到 Nav2 局部避障，绕行后能否恢复循迹。通道受阻时，检查小车能否停车等待。</p>
+              </article>
+            </div>
+          </div>
+          <figure class="teaching-route">
+            <div class="teaching-map">
+              <img src="media/teaching/sandbox.jpeg" width="3713" height="2475" alt="课程沙盘底图，起点车位 01 在右下方，终点车位 02 在右上方" loading="lazy" decoding="async">
+              <svg viewBox="0 0 1000 666.58" aria-hidden="true">
+                <defs>
+                  <path id="course-path-short" d="M795 480 V370 Q795 307 733 307 H712 Q655 307 655 250 V122 Q655 62 715 62 H864 Q936 62 936 134 V300 Q936 355 882 355 H844 Q795 355 795 306 V186"/>
+                  <path id="course-path-inner" d="M795 480 V427 Q795 367 849 367 H879 Q936 367 936 424 V530 Q936 605 860 605 H136 Q62 605 62 530 V426 Q62 368 120 368 H589 Q655 368 655 300 V122 Q655 62 715 62 H864 Q936 62 936 134 V277 Q936 312 897 312 H842 Q795 312 795 265 V186"/>
+                  <path id="course-path-multi" d="M795 480 V370 Q795 307 733 307 H122 Q62 307 62 247 V135 Q62 62 136 62 H524 Q586 62 586 125 V546 Q586 605 523 605 H382 Q323 605 323 546 V427 Q323 368 384 368 H875 Q936 368 936 426 V536 Q936 605 870 605 H717 Q655 605 655 544 V122 Q655 62 715 62 H864 Q936 62 936 134 V260 Q936 306 890 306 H844 Q795 306 795 259 V186"/>
+                </defs>
+                <g class="course-drawing">
+                  <use href="#course-path-short" class="course-shadow"/>
+                  <use href="#course-path-short" class="course-line"/>
+                </g>
+                <g class="course-arrows" fill="#072e39" stroke="#60fbe5" stroke-width="3" stroke-linejoin="round"></g>
+                <g class="course-markers">
+                  <circle cx="795" cy="480" r="13" fill="#33e0be"/><circle cx="795" cy="186" r="13" fill="#ff815c"/>
+                </g>
+                <g class="course-labels">
+                  <rect x="721" y="502" width="148" height="47" rx="10" fill="#075447"/>
+                  <rect x="721" y="117" width="148" height="47" rx="10" fill="#96391e"/>
+                  <text x="795" y="536">起点 01</text>
+                  <text x="795" y="151">终点 02</text>
+                </g>
+                <circle class="course-cursor" cx="795" cy="480" r="15" fill="#ffffff" visibility="hidden"/>
+              </svg>
+            </div>
+            <figcaption>
+              <button type="button" class="course-play" hidden>演示路线</button>
+              <input class="course-progress" type="range" min="0" max="1000" value="0" aria-label="路线演示进度" hidden>
+              <span>参考路线示意</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   </main>
