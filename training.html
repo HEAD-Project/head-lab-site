@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081221">
-  <meta name="description" content="同济大学 HEAD 实验室的育人理念、本研贯通培养模式和科研实践。">
+  <meta name="description" content="同济大学 HEAD 实验室人才培养。从师生对谈、本研贯通、课程实践到竞赛和学术成果，了解学生如何在团队中成长。">
   <title>人才培养 · HEAD实验室</title>
   <link rel="stylesheet" href="site.css?v=2ef05d7f6d">
-  <link rel="stylesheet" href="training.css?v=65b5f73314">
+  <link rel="stylesheet" href="training.css?v=8130129916">
   <script defer src="site.js?v=c099260eb0"></script>
+  <script defer src="training.js?v=4a6469baed"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -55,11 +56,11 @@
           <a class="nav-link" href="training.html" aria-current="page">人才培养</a>
           <button class="nav-expand" type="button" aria-label="人才培养章节" aria-expanded="false" aria-controls="nav-training-sections" data-nav-expand></button>
           <div class="nav-submenu" id="nav-training-sections">
-            <a href="training.html#philosophy">育人理念</a>
-            <a href="training.html#model">培养路线</a>
-            <a href="training.html#ecosystem">培养机制</a>
-            <a href="training.html#practice">创新实践</a>
-            <a href="training.html#outcomes">培养成果</a>
+            <a href="training.html#philosophy">看见学生</a>
+            <a href="training.html#model">引领学生</a>
+            <a href="training.html#ecosystem">托举学生</a>
+            <a href="training.html#outcomes">成就学生</a>
+            <a href="training.html#companionship">陪伴学生</a>
           </div>
         </div>
         <div class="nav-item">
@@ -88,43 +89,82 @@
     <div class="scroll-progress" data-progress aria-hidden="true"></div>
   </header>
   <main id="main" class="training-page" data-chaptered>
-    <section class="topic-hero training-hero" id="training-top">
-      <div class="frame topic-hero-grid">
-        <div>
-          <h1>人才培养</h1>
-          <p>以立德树人为根本任务，让学生从基础科研训练起步，在课程、项目和真实工程问题中逐步承担更多研究责任。</p>
+    <section class="edu-hero" id="training-top" aria-labelledby="training-title">
+      <div class="frame edu-intro">
+        <div class="intro-copy">
+          <h1 id="training-title">人才培养</h1>
+          <p class="values"><span>以德润心 · 以情塑人</span> · <span>以智启道 · 以责护航</span></p>
+          <p>在 HEAD 实验室，本科生、硕士生、博士生和博士后围绕同一课题协作。从动手做第一次实验，到独立提出科学问题，再到带领团队攻关，每个人也在这个过程中学会指导同伴。</p>
         </div>
-        <figure class="training-cover">
-          <a class="image-view" href="media/training-organized-model.png?v=f7d3c78300" target="_blank" rel="noopener" data-image-view="有组织人才培养模式" aria-label="放大查看有组织人才培养模式">
-            <img src="media/training-organized-model.png?v=f7d3c78300" alt="本科到博士后分层递进。素养锻炼，系统训练基础科研能力。任务攻坚，强化创新任务攻关能力。前沿探索，设计方案微调技术路线。问题定义，引领热点锚定课题内容。" width="1774" height="887" fetchpriority="high">
+        <nav class="petal-nav" aria-label="人才培养五个主题">
+          <svg viewBox="0 0 720 342" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="选择花瓣进入对应章节">
+            <defs>
+              <linearGradient id="petal-0" x2="0" y2="1"><stop stop-color="#70efdc"/><stop offset="1" stop-color="#20bda3" stop-opacity=".24"/></linearGradient>
+              <linearGradient id="petal-1" x2="0" y2="1"><stop stop-color="#599ecd"/><stop offset="1" stop-color="#2861a1" stop-opacity=".25"/></linearGradient>
+              <linearGradient id="petal-2" x2="0" y2="1"><stop stop-color="#407bc0"/><stop offset="1" stop-color="#29598d" stop-opacity=".22"/></linearGradient>
+            </defs>
+          <a href="#philosophy" class="petal" aria-label="看见学生，读懂个体差异，回应真实需求">
+            <path d="M360 320Q102 347 30 175Q256 137 360 320Z" fill="url(#petal-2)"/>
+            <text class="petal-text" x="77" y="149">看见学生</text>
+            <text class="petal-num" x="132" y="217">01</text>
+            <g transform="translate(112 226)"><path d="M2 20Q20 -3 38 20Q20 43 2 20ZM5 11Q20 0 35 11" /><circle cx="20" cy="20" r="6"/><path d="M20 17q-3 0-3 3"/></g>
           </a>
-          <figcaption>有组织人才培养模式</figcaption>
-        </figure>
+          <a href="#model" class="petal" aria-label="引领学生，锚定成长方向，搭建培养阶梯">
+            <path d="M360 320Q161 280 172 75Q355 110 360 320Z" fill="url(#petal-1)"/>
+            <text class="petal-text" x="193" y="51">引领学生</text>
+            <text class="petal-num" x="242" y="137">02</text>
+            <g transform="translate(222 146)"><path d="M8 37V4m0 3c8-9 17 4 26-3v18c-9 7-17-6-26 2"/></g>
+          </a>
+          <a href="#ecosystem" class="petal" aria-label="托举学生，整合平台资源，提供实践机会">
+            <path d="M360 320Q212 180 360 46Q508 180 360 320Z" fill="url(#petal-0)"/>
+            <text class="petal-text" x="360" y="25">托举学生</text>
+            <text class="petal-num" x="360" y="116">03</text>
+            <g transform="translate(340 125)"><path d="M18 36l-10-3-6-12V8q4-3 5 3l1 8 6 6-5-6q-1-5 4-3l5 5zM22 36l10-3 6-12V8q-4-3-5 3l-1 8-6 6 5-6q1-5-4-3l-5 5z"/><path d="M20 15C6 6 17 1 20 7c3-6 14-1 0 8Z"/></g>
+          </a>
+          <a href="#outcomes" class="petal" aria-label="成就学生，以赛促研促创，推动成果落地">
+            <path d="M360 320Q365 110 548 75Q559 280 360 320Z" fill="url(#petal-1)"/>
+            <text class="petal-text" x="527" y="51">成就学生</text>
+            <text class="petal-num" x="478" y="137">04</text>
+            <g transform="translate(458 146)"><circle cx="20" cy="15" r="12"/><path d="M14 15l4 4 8-8M11 24L5 36l7-3 4 5 4-11 4 11 4-5 7 3-6-12"/></g>
+          </a>
+          <a href="#companionship" class="petal" aria-label="陪伴学生，亦师亦友，陪伴学生成长">
+            <path d="M360 320Q464 137 690 175Q618 347 360 320Z" fill="url(#petal-2)"/>
+            <text class="petal-text" x="643" y="149">陪伴学生</text>
+            <text class="petal-num" x="588" y="217">05</text>
+            <g transform="translate(568 226)"><circle cx="14" cy="13" r="7"/><circle cx="28" cy="20" r="6"/><path d="M16 35a12 10 0 0 1 23 0ZM16 30H1q1-11 14-10"/></g>
+          </a>
+          </svg>
+        </nav>
       </div>
     </section>
-
     <nav class="content-rail" aria-label="人才培养章节" data-scroll-nav>
       <div class="frame content-rail-links">
-        <a href="#philosophy">育人理念</a>
-        <a href="#model">培养路线</a>
-        <a href="#ecosystem">培养机制</a>
-        <a href="#practice">创新实践</a>
-        <a href="#outcomes">培养成果</a>
+        <a href="#philosophy">看见学生</a>
+        <a href="#model">引领学生</a>
+        <a href="#ecosystem">托举学生</a>
+        <a href="#outcomes">成就学生</a>
+        <a href="#companionship">陪伴学生</a>
       </div>
     </nav>
 
-    <section class="section frame training-philosophy" id="philosophy" aria-labelledby="philosophy-title" data-reveal>
-      <div>
-        <h2 id="philosophy-title">育人理念</h2>
-        <ul class="training-values"><li>以德润心</li><li>以情塑人</li><li>以智启道</li><li>以责护航</li></ul>
-        <p>团队坚持因材施教，通过定期交流和点对点指导了解学生的志趣与基础。围绕实际问题，学生经历调研、计划、实践、测试和改进，在合作中形成独立科研能力。</p>
-      </div>
-      <figure>
-        <a class="image-view" href="media/training-mentoring.png" target="_blank" rel="noopener" data-image-view="点对点交流与指导" aria-label="放大查看点对点交流与指导">
-          <img src="media/training-mentoring.png" alt="两人在桌前就材料开展面对面交流" width="532" height="334" loading="lazy" decoding="async">
-        </a>
-        <figcaption>点对点交流与指导</figcaption>
-      </figure>
+<section class="edu-section " id="philosophy" aria-labelledby="philosophy-title"><div class="frame">
+      <header class="edu-heading"><h2 id="philosophy-title"><span aria-hidden="true">01</span>看见学生</h2><p>从学生最想问的问题开始</p></header>
+      <div data-switch class="switcher student-questions">
+  <div class="switch-choices" aria-label="选择一个培养阶段">
+    <a id="tab-starting" href="#starting">本科生</a>
+    <a id="tab-choosing" href="#choosing">硕士生</a>
+    <a id="tab-exploring" href="#exploring">博士生</a>
+  </div>
+  <div id="starting" class="switch-panel">
+    <figure class="edu-photo "><a class="image-view" href="media/training-mentoring.png" data-image-view="面对面讨论研究计划" aria-label="放大查看面对面讨论研究计划"><img src="media/training-mentoring.png" width="532" height="334" alt="面对面讨论研究计划" loading="lazy" decoding="async"></a><figcaption>面对面讨论研究计划</figcaption></figure><div class="answer"><h3>第一次做科研，从哪里开始？</h3><p>从一项能亲手完成的实验入手。跟着导师和研究生查资料、定计划，再自己设计对照实验，学会解释两次测试结果为何不同。</p></div>
+  </div>
+  <div id="choosing" class="switch-panel">
+    <figure class="edu-photo "><a class="image-view" href="media/education/simulator.png" data-image-view="课题组成员在驾驶模拟器前开展实验" aria-label="放大查看课题组成员在驾驶模拟器前开展实验"><img src="media/education/simulator.png" width="539" height="404" alt="课题组成员在驾驶模拟器前开展实验" loading="lazy" decoding="async"></a><figcaption>课题组成员在驾驶模拟器前开展实验</figcaption></figure><div class="answer"><h3>写论文、找工作、读博，怎么安排？</h3><p>先把论文中要验证的问题梳理清楚，再结合个人意愿选择实践机会。想进企业的同学接触工程项目，准备深造的同学到科研院所体会研究工作。</p></div>
+  </div>
+  <div id="exploring" class="switch-panel">
+    <figure class="edu-photo "><a class="image-view" href="media/training-research.png" data-image-view="研究生围绕课题进展开展讨论" aria-label="放大查看研究生围绕课题进展开展讨论"><img src="media/training-research.png" width="646" height="436" alt="研究生围绕课题进展开展讨论" loading="lazy" decoding="async"></a><figcaption>研究生围绕课题进展开展讨论</figcaption></figure><div class="answer"><h3>研究没有现成答案，下一步怎么走？</h3><p>把暂时解释不了的现象带到组会。和导师、同伴一起比较不同假设，找出还缺哪一组实验，再决定是修改方法，还是重新界定问题。</p></div>
+  </div>
+</div>
       <figure class="mentoring-quote">
         <svg class="mentoring-mark" viewBox="0 0 66 52" aria-hidden="true" focusable="false">
           <path fill="currentColor" d="M0 52V35C0 18 9 6 26 0l3 7C18 13 14 21 14 29h13v23Zm37 0V35C37 18 46 6 63 0l3 7C55 13 51 21 51 29h13v23Z"/>
@@ -132,89 +172,85 @@
         <blockquote><span>先有<strong>15</strong>年的顶层规划，</span><span>学生才有<strong>15</strong>年的成长路径。</span></blockquote>
         <figcaption><strong>黄岩军</strong><span>同济大学汽车与能源学院副院长</span></figcaption>
       </figure>
-    </section>
+    </div></section>
 
-    <section class="section training-model" id="model" aria-labelledby="model-title">
-      <div class="frame">
-        <div class="section-head"><h2 id="model-title">本研贯通培养模式</h2></div>
-        <p class="lead-copy">分层各司其职、分段贯通递进。四个阶段围绕同一研究任务开展协作，逐步从执行具体任务过渡到定义课题和组织科研。</p>
-        <div class="training-journey">
-          <figure class="training-route">
-            <figcaption><h3>培养路线图</h3><p>点击阶段可查看对应的培养任务</p></figcaption>
-            <nav class="route-nav" aria-label="培养阶段" data-scroll-nav>
-              <a href="#undergraduate" aria-current="location"><span class="route-dot" aria-hidden="true"></span><span class="route-label"><strong>本科生</strong><span>素养锻炼</span></span><span class="route-outcome">从基础训练到自主科创</span></a>
-              <a href="#masters"><span class="route-dot" aria-hidden="true"></span><span class="route-label"><strong>硕士生</strong><span>任务攻坚</span></span><span class="route-outcome">从课程课题到产出成果</span></a>
-              <a href="#doctorate"><span class="route-dot" aria-hidden="true"></span><span class="route-label"><strong>博士生</strong><span>前沿探索</span></span><span class="route-outcome">从技术攻关到带领协作</span></a>
-              <a href="#postdoc"><span class="route-dot" aria-hidden="true"></span><span class="route-label"><strong>博士后</strong><span>问题定义</span></span><span class="route-outcome">从战略需求到组织科研</span></a>
-            </nav>
-          </figure>
-          <div class="training-chapters">
-          <article class="training-chapter" id="undergraduate" data-stage-panel>
-            <header class="heading-with-tag"><h3>本科生</h3><span class="heading-tag">素养锻炼</span></header>
-            <dl class="chapter-plan">
-              <div><dt>大一</dt><dd><h4>基础项目手把手</h4><p>通过创新人才培养计划学习如何提出问题、开展调研和制定研究计划</p></dd></div>
-              <div><dt>大二</dt><dd><h4>强化项目半自主</h4><p>在导师和研究生指导下设计实验方案，完成测试并分析结果</p></dd></div>
-              <div><dt>大三</dt><dd><h4>创新项目全自主</h4><p>自主选择方向，参与算法和创新创业赛事，尝试把项目成果整理为专利或论文</p></dd></div>
-              <div><dt>大四</dt><dd><h4>科研任务前置</h4><p>提前参与硕士、博士课题，围绕其中的具体问题完成毕业设计或后续研究准备</p></dd></div>
-            </dl>
-            <figure>
-              <a class="image-view parallax-media" href="media/training-practice.jpg" target="_blank" rel="noopener" data-image-view="本科阶段的工程实践" aria-label="放大查看本科阶段的工程实践">
-                <img src="media/training-practice.jpg" alt="学生与指导人员在工程实践场地讨论车辆方案" width="1706" height="1279" loading="lazy" decoding="async" data-parallax="0.06">
-              </a>
-              <figcaption>本科阶段的工程实践</figcaption>
-            </figure>
-          </article>
-          <article class="training-chapter" id="masters" data-stage-panel>
-            <header class="heading-with-tag"><h3>硕士生</h3><span class="heading-tag">任务攻坚</span></header>
-            <dl class="chapter-plan">
-              <div><dt>研一</dt><dd><h4>课程课题、指导本科</h4><p>完成学位课程，启动论文研究，并指导本科生承担适合其阶段的基础任务</p></dd></div>
-              <div><dt>研二</dt><dd><h4>明确去向、有的放矢</h4><p>集中进行技术攻关。按就业或深造方向，在科技企业或科研院所开展实习实践。</p></dd></div>
-              <div><dt>研三</dt><dd><h4>深入研究、衔接未来</h4><p>继续验证并完善论文成果，做好就业或继续深造的准备</p></dd></div>
-            </dl>
-            <figure>
-              <a class="image-view" href="media/training-vehicle.png" target="_blank" rel="noopener" data-image-view="试验车辆和传感器布置" aria-label="放大查看试验车辆和传感器布置">
-                <img src="media/training-vehicle.png" alt="自动驾驶试验车辆的传感器与设备安装位置示意" width="649" height="412" loading="lazy" decoding="async">
-              </a>
-              <figcaption>试验车辆和传感器布置</figcaption>
-            </figure>
-          </article>
-          <article class="training-chapter" id="doctorate" data-stage-panel>
-            <header class="heading-with-tag"><h3>博士生</h3><span class="heading-tag">前沿探索</span></header>
-            <dl class="chapter-plan">
-              <div><dt>前沿</dt><dd><h4>跟踪前沿、调整路线</h4><p>跟踪国际学术进展，在导师引导下自主选题，结合研究证据调整技术路线</p></dd></div>
-              <div><dt>协作</dt><dd><h4>带领团队、分解任务</h4><p>把研究问题拆成可执行任务，与硕士生、本科生协作，带领团队参加算法挑战赛和论文研究</p></dd></div>
-              <div><dt>攻关</dt><dd><h4>凝练成果、纵深探索</h4><p>从已有成果中凝练科学问题，继续开展理论研究和技术攻关，探索成果应用</p></dd></div>
-            </dl>
-            <figure>
-              <a class="image-view parallax-media" href="media/training-research.png" target="_blank" rel="noopener" data-image-view="课题讨论与团队协作" aria-label="放大查看课题讨论与团队协作">
-                <img src="media/training-research.png" alt="科研团队成员在会议桌前使用电脑讨论" width="646" height="436" loading="lazy" decoding="async" data-parallax="0.06">
-              </a>
-              <figcaption>课题讨论与团队协作</figcaption>
-            </figure>
-          </article>
-          <article class="training-chapter" id="postdoc" data-stage-panel>
-            <header class="heading-with-tag"><h3>博士后</h3><span class="heading-tag">问题定义</span></header>
-            <dl class="chapter-plan">
-              <div><dt>需求</dt><dd><h4>跟踪战略、把握需求</h4><p>跟踪国家战略与行业发展需求，识别值得深入研究的方向</p></dd></div>
-              <div><dt>问题</dt><dd><h4>发现问题、定义课题</h4><p>从实际需求中凝练科学问题，界定研究范围、目标和技术挑战</p></dd></div>
-              <div><dt>路线</dt><dd><h4>制定路线、统筹资源</h4><p>制定实施方案，组织博士、硕士和本科团队完成国家项目与企业项目，参与课题申报和成果转化</p></dd></div>
-            </dl>
-            <figure>
-              <a class="image-view" href="media/training-scenario.png" target="_blank" rel="noopener" data-image-view="团队研究中的仿真场景" aria-label="放大查看团队研究中的仿真场景">
-                <img src="media/training-scenario.png" alt="带有车辆框和轨迹标记的自动驾驶仿真场景俯视图" width="866" height="558" loading="lazy" decoding="async">
-              </a>
-              <figcaption>团队研究中的仿真场景</figcaption>
-            </figure>
-          </article>
-          </div>
+<section class="edu-section edu-pale" id="model" aria-labelledby="model-title"><div class="frame">
+      <header class="edu-heading"><h2 id="model-title"><span aria-hidden="true">02</span>引领学生</h2><p>在课题里学会独立，在团队里学会担当</p></header>
+      <div class="roadmap">
+        <div>
+          <h3>本研贯通的培养阶梯</h3>
+          <p>同一项研究，有人第一次动手做实验，有人设计技术路线，也有人负责定义问题。随着研究经验的积累，学生逐步接过组织团队、指导同伴的责任。</p>
+          <figure class="edu-photo "><a class="image-view" href="media/training-organized-model.png?v=f7d3c78300" data-image-view="有组织人才培养模式" aria-label="放大查看有组织人才培养模式"><img src="media/training-organized-model.png?v=f7d3c78300" width="1774" height="887" alt="从本科到博士后分层递进。前沿探索，设计方案微调技术路线。问题定义，引领热点锚定课题内容。" loading="lazy" decoding="async"></a><figcaption>有组织人才培养模式</figcaption></figure>
         </div>
+        <div data-switch class="switcher stage-path">
+  <div class="switch-choices" aria-label="查看各学段培养任务">
+    <a id="tab-undergraduate" href="#undergraduate">本科生<small>素养锻炼</small></a>
+    <a id="tab-masters" href="#masters">硕士生<small>任务攻坚</small></a>
+    <a id="tab-doctorate" href="#doctorate">博士生<small>前沿探索</small></a>
+    <a id="tab-postdoc" href="#postdoc">博士后<small>问题定义</small></a>
+  </div>
+  <div id="undergraduate" class="switch-panel">
+    <h4>第一次独立完成一项实验</h4><dl><div><dt>大一</dt><dd>参加创新人才培养计划，跟随导师开展调研、提出问题、制定实验计划。</dd></div><div><dt>大二</dt><dd>参加大学生创新实践训练计划，在指导下设计方案，独立完成测试。</dd></div><div><dt>大三</dt><dd>自主组队参加算法或创业竞赛，将研究成果整理为论文或专利申请。</dd></div><div><dt>大四</dt><dd>提前参与硕博课题，选择其中一项具体任务开展毕业设计。</dd></div></dl>
+  </div>
+  <div id="masters" class="switch-panel">
+    <h4>独立解决问题，也学会指导别人</h4><dl><div><dt>研一</dt><dd>完成学位课程，启动论文研究，指导本科生开展基础实验。</dd></div><div><dt>研二</dt><dd>集中攻关论文中的关键问题。根据就业或深造意向，可选择到科技企业或科研院所实习 3 至 4 个月。</dd></div><div><dt>研三</dt><dd>补充验证实验，完善论文，衔接工作或下一阶段研究。</dd></div></dl>
+  </div>
+  <div id="doctorate" class="switch-panel">
+    <h4>设计方案微调技术路线</h4><dl><div><dt>选题</dt><dd>对照国际学术进展与已有实验，确定需要验证的科学假设。</dd></div><div><dt>带队</dt><dd>将课题分解为相互关联的任务，指导本科生、硕士生协作攻关。</dd></div><div><dt>验证</dt><dd>根据实验结果调整技术路线，凝练研究成果，继续探索理论或应用问题。</dd></div></dl>
+  </div>
+  <div id="postdoc" class="switch-panel">
+    <h4>引领热点锚定课题内容</h4><dl><div><dt>需求</dt><dd>结合国家战略与行业技术需求，识别值得长期投入的研究方向。</dd></div><div><dt>定义</dt><dd>从工程需求中提炼科学问题，明确研究对象、评价指标和适用范围。</dd></div><div><dt>组织</dt><dd>设计研究方案，统筹人员和试验资源，组织项目申报、联合攻关与成果转化。</dd></div></dl>
+  </div>
+</div>
       </div>
-    </section>
+      <div class="service">
+        <article>
+          <figure class="edu-photo "><a class="image-view" href="media/news/tongji-fic-student-appointments-273c74dbbb00ed0e7a498f96.webp" data-image-view="张昊博在同济大学同创未来俱乐部启动仪式上发言" aria-label="放大查看张昊博在同济大学同创未来俱乐部启动仪式上发言"><img src="media/news/tongji-fic-student-appointments-273c74dbbb00ed0e7a498f96.webp" width="692" height="460" alt="张昊博在同济大学同创未来俱乐部启动仪式上发言" loading="lazy" decoding="async"></a><figcaption>张昊博在同济大学同创未来俱乐部启动仪式上发言</figcaption></figure>
+          <div><h3>把参赛经验带给更多同学</h3>
+          <p>张昊博和刘昌杰曾带队参加全国性赛事。两人分别担任同济大学同创未来俱乐部主席团主席、竞赛部部长兼大区经理，把技术验证、项目展示和答辩的经验带给更多同学。</p>
+          <a class="text-link" href="news-tongji-fic-student-appointments.html">了解同创未来俱乐部</a></div>
+        </article>
+        <article>
+          <figure class="edu-photo "><a class="image-view" href="media/education/campus-industry.png" data-image-view="校企共建活动中的师生合影" aria-label="放大查看校企共建活动中的师生合影"><img src="media/education/campus-industry.png" width="590" height="354" alt="校企共建活动中的师生合影" loading="lazy" decoding="async"></a><figcaption>校企共建活动中的师生合影</figcaption></figure>
+          <div><h3>在服务同学中学会担当</h3>
+          <p>课题组有 11 名学生担任党支书、团支书等学生干部。硕士生田智宇曾任学院研究生会主席和社区辅导员，从策划活动、协调分工到回应同学的日常需求，在服务中学习组织与沟通。</p>
+          <a class="text-link" href="news-2026-scholarship-students.html">阅读同学们的成长经历</a></div>
+        </article>
+      </div>
+    </div></section>
 
-    <section class="section frame training-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title" data-reveal>
-      <div class="section-head"><h2 id="ecosystem-title">双创培养机制</h2></div>
-      <p class="lead-copy">从智能小车的路径跟踪实验到自动驾驶系统的安全验证，学生在课程中学习算法，在项目中设计对照试验，再通过竞赛展示研究成果。</p>
-      <div class="training-table-wrap" tabindex="0" role="region" aria-label="三纵三横培养表">
+<section class="edu-section " id="ecosystem" aria-labelledby="ecosystem-title"><div class="frame">
+      <header class="edu-heading"><h2 id="ecosystem-title"><span aria-hidden="true">03</span>托举学生</h2><p>把课程、实验平台和真实项目交到学生手中</p></header>
+      <div class="resource-grid">
+        <article>
+          <figure class="edu-photo textbook"><a class="image-view" href="media/education/autonomous-systems.jpg" data-image-view="《自主智能系统基础》教材" aria-label="放大查看《自主智能系统基础》教材"><img src="media/education/autonomous-systems.jpg" width="357" height="232" alt="教育部人工智能领域“101 计划”教材《自主智能系统基础》封面" loading="lazy" decoding="async"></a></figure>
+          <h3>跨学科课程与教材</h3>
+          <p>黄岩军教授牵头建设人工智能与智能驾驶相关的 7 门核心课程，参编教育部人工智能领域“101 计划”教材《自主智能系统基础》第 1、4、7 章。</p>
+        </article>
+        <article>
+          <figure class="edu-photo "><a class="image-view" href="media/teaching/webots.png" data-image-view="Webots 中的缩比小车与路口仿真" aria-label="放大查看Webots 中的缩比小车与路口仿真"><img src="media/teaching/webots.png" width="1268" height="714" alt="在仿真道路上开展小车循迹与避障实验" loading="lazy" decoding="async"></a></figure>
+          <h3>HEAD 虚实结合实验</h3>
+          <p>同一段弯道，小车在仿真和沙盘上能否走出相同轨迹？学生在 Webots 中调试路径跟踪算法，再将程序部署到小车上，比较两次实验的偏差。</p>
+          <a href="head.html#teaching" class="text-link">查看 HEAD 教学方案</a>
+        </article>
+        <article>
+          <figure class="edu-photo road-trial"><a class="image-view" href="media/trial.webp" data-image-view="实车道路试验与虚拟场景同步对照" aria-label="放大查看实车道路试验与虚拟场景同步对照"><img src="media/trial.webp" width="1180" height="664" alt="实车道路试验与虚拟场景同步对照" loading="lazy" decoding="async"></a></figure>
+          <h3>从课堂走到试验场</h3>
+          <p>企业在真实车型上遇到的问题可以成为研究选题。以驾驶技能学习为例，博士生崔艺馨参与开发 HEAD 平台，并在东风 E70、吉利星越 L 上完成实车部署与验证。</p>
+          <a href="head.html#engineering" class="text-link">了解联合试验项目</a>
+        </article>
+      </div>
+      <div class="forum-band">
+        <div>
+          <h3>把一篇论文讲给同伴听</h3>
+          <p>三分钟能把一篇论文讲清楚吗？在「3 分钟论文交流」中，同学们要讲清研究解决了什么问题、方法如何验证，还有哪些疑问值得继续讨论。</p>
+          <p>「同车行大讲堂」「研途护航计划」和创新人才培育活动，为学生提供了与同行交流、了解学科前沿和规划升学就业的机会。</p>
+        </div>
+        <figure class="edu-photo "><a class="image-view" href="media/mentor/ceai-2024.jpg" data-image-view="师生参加首届中国具身智能会议" aria-label="放大查看师生参加首届中国具身智能会议"><img src="media/mentor/ceai-2024.jpg" width="562" height="373" alt="师生参加首届中国具身智能会议" loading="lazy" decoding="async"></a><figcaption>师生参加首届中国具身智能会议</figcaption></figure>
+      </div>
+      <details class="edu-matrix">
+        <summary>项目、课程与竞赛如何衔接？</summary>
+              <div class="training-table-wrap" tabindex="0" role="region" aria-label="三纵三横培养表">
         <table class="training-table">
           <caption>「三纵三横」双创人才培养</caption>
           <thead><tr><th scope="col">阶段</th><th scope="col">项目</th><th scope="col">课程</th><th scope="col">竞赛</th></tr></thead>
@@ -225,53 +261,49 @@
           </tbody>
         </table>
       </div>
-      <div class="training-support">
-        <a href="research.html#research"><h3>课题研究</h3><p>从实验室研究方向中选题，结合论文梳理研究方法</p></a>
-        <a href="head.html#teaching"><h3>课程实验</h3><p>调试小车控制程序，对比仿真与沙盘实测轨迹</p></a>
-        <a href="head.html#engineering"><h3>联合试验</h3><p>结合车企的实车试验，检验算法在不同车型上的表现</p></a>
-        <a href="#practice"><h3>创新实践</h3><p>以 ApeX 项目为例，了解团队如何复现高风险交通场景</p></a>
-      </div>
-    </section>
 
-    <section class="section training-practice" id="practice" aria-labelledby="practice-title">
-      <div class="frame practice-case" data-reveal>
-        <div class="practice-intro">
-          <h2 id="practice-title">创新实践</h2>
-          <h3><span class="keep-together">ApeX 高阶智驾</span><span class="keep-together">主动缺陷诊断系统</span></h3>
-          <p>路测中偶发的险情，怎样在试验场里反复重现？课题组的 ApeX 团队从测试数据中找出驾驶系统容易失效的条件，据此生成高风险场景。</p>
-          <p>团队将假车、假人和非机动车分别装在自研运动基座上，让它们按设定的轨迹运动，复现复杂的交通场景，检验车辆能否及时避让。</p>
-          <dl>
-            <div><dt>项目成员</dt><dd><span class="keep-together">崔艺馨、路东源、吴楠、</span><span class="keep-together">王奕智、梁成</span></dd></div>
-            <div><dt>指导教师</dt><dd>黄岩军、杨硕</dd></div>
-          </dl>
-          <a class="button overview-button" href="news-2026-ican-national-first-prize.html">查看项目报道</a>
+      </details>
+    </div></section>
+
+<section class="edu-section edu-pale" id="outcomes" aria-labelledby="outcomes-title"><div class="frame">
+      <header class="edu-heading"><h2 id="outcomes-title"><span aria-hidden="true">04</span>成就学生</h2><p>让研究走进田间、试验场和更广阔的学术舞台</p></header>
+      <div data-switch class="switcher student-work">
+  <div class="switch-choices" aria-label="查看学生项目">
+    <a id="tab-farm" href="#farm">智绘农稷</a>
+    <a id="tab-evaluation" href="#evaluation">慧测智行</a>
+    <a id="tab-practice" href="#practice">ApeX</a>
+    <a id="tab-diagnosis" href="#diagnosis">能诊慧断</a>
+  </div>
+  <div id="farm" class="switch-panel">
+    <figure class="edu-photo "><a class="image-view" href="media/education/field-trial.jpg" data-image-view="田间试验中的无人农机" aria-label="放大查看田间试验中的无人农机"><img src="media/education/field-trial.jpg" width="600" height="338" alt="田间试验中的无人农机" loading="lazy" decoding="async"></a><figcaption>田间试验中的无人农机</figcaption></figure><div class="project-copy"><h4>智绘农稷 · 绿色智慧无人农机</h4><p>田地里没有车道线，地块边界也不规则。张昊博和同伴把自动驾驶研究带到农田，围绕感知、定位和路径规划开展试验，让农机在复杂地形中沿预定路线作业。</p><p>「智绘农稷」获第十四届“挑战杯”全国总决赛金奖和中国国际大学生创新大赛（2024）金奖。</p><a class="text-link" href="news-tongji-fic-student-appointments.html">走近学生创业团队</a></div>
+  </div>
+  <div id="evaluation" class="switch-panel">
+    <figure class="edu-photo "><a class="image-view" href="media/education/vehicle-evaluation.png" data-image-view="「慧测智行」测试系统操作界面" aria-label="放大查看「慧测智行」测试系统操作界面"><img src="media/education/vehicle-evaluation.png" width="874" height="480" alt="「慧测智行」测试系统操作界面" loading="lazy" decoding="async"></a><figcaption>「慧测智行」测试系统操作界面</figcaption></figure><div class="project-copy"><h4>慧测智行 · 高级别自动驾驶测评</h4><p>路测中遇到的复杂情况，能否在试验环境中再次出现？研究生团队围绕场景复现和车辆表现评估，开发了「慧测智行」高级别自动驾驶测试系统。</p><p>项目获中国国际大学生创新大赛（2024）银奖。</p><a class="text-link" href="research.html#honors">查看科研与竞赛成果</a></div>
+  </div>
+  <div id="practice" class="switch-panel">
+    <figure class="edu-photo "><a class="image-view" href="media/news/2026-ican-national-first-prize-dd9fea83966c.webp" data-image-view="ApeX 团队在 iCAN 全国总决赛现场" aria-label="放大查看ApeX 团队在 iCAN 全国总决赛现场"><img src="media/news/2026-ican-national-first-prize-dd9fea83966c.webp" width="918" height="612" alt="ApeX 团队在 iCAN 全国总决赛现场" loading="lazy" decoding="async"></a><figcaption>ApeX 团队在 iCAN 全国总决赛现场</figcaption></figure><div class="project-copy"><h4>ApeX · 高阶智驾主动缺陷诊断</h4><p>崔艺馨、路东源、吴楠、王奕智、梁成在黄岩军、杨硕指导下，将假车、假人和非机动车装在自研运动基座上，按照预设轨迹复现交通险情，检验车辆能否及时避让。</p><p>项目获第二十届 iCAN 大学生创新创业大赛全国一等奖。</p><a class="text-link" href="news-2026-ican-national-first-prize.html">阅读全国总决赛报道</a></div>
+  </div>
+  <div id="diagnosis" class="switch-panel">
+    <figure class="edu-photo "><a class="image-view" href="media/news/2026-innovation-competition-awards-a2b0a5e9aabc36fb716da770.webp" data-image-view="「能诊慧断」团队在国创赛上海赛区决赛现场" aria-label="放大查看「能诊慧断」团队在国创赛上海赛区决赛现场"><img src="media/news/2026-innovation-competition-awards-a2b0a5e9aabc36fb716da770.webp" width="761" height="507" alt="「能诊慧断」团队在国创赛上海赛区决赛现场" loading="lazy" decoding="async"></a><figcaption>「能诊慧断」团队在国创赛上海赛区决赛现场</figcaption></figure><div class="project-copy"><h4>能诊慧断 · 自动驾驶安全风险诊断</h4><p>在新车量产前，怎样找出系统在什么情况下容易失效？团队分析测试数据，生成针对性的高风险场景，再利用运动基座控制多个交通目标，通过实车试验复核诊断结果。</p><p>项目获中国国际大学生创新大赛（2026）上海赛区金奖。</p><a class="text-link" href="news-2026-innovation-competition-awards.html">阅读上海赛区报道</a></div>
+  </div>
+</div>
+      <div class="beyond-contest">
+        <figure class="edu-photo "><a class="image-view" href="media/education/farm-competition.jpg" data-image-view="央视《新闻联播》报道国创赛现场" aria-label="放大查看央视《新闻联播》报道国创赛现场"><img src="media/education/farm-competition.jpg" width="709" height="325" alt="央视《新闻联播》报道国创赛现场" loading="lazy" decoding="async"></a><figcaption>央视《新闻联播》报道国创赛现场</figcaption></figure>
+        <figure class="edu-photo "><a class="image-view" href="media/education/project-exchange.jpg" data-image-view="学生向西班牙首相介绍项目" aria-label="放大查看学生向西班牙首相介绍项目"><img src="media/education/project-exchange.jpg" width="488" height="325" alt="学生向西班牙首相介绍项目" loading="lazy" decoding="async"></a><figcaption>学生向西班牙首相介绍项目</figcaption></figure>
+        <div><h3>从样机到产品</h3>
+          <p>展示样机时，学生要向不同背景的观众讲清技术原理。回到田间，定位是否稳定、轨迹跟踪是否准确，都要靠一次次试验回答。张昊博和团队已将研究成果应用到 5 款智慧绿色农机上。</p>
         </div>
-        <figure>
-          <a class="image-view" href="media/news/2026-ican-national-first-prize-dd9fea83966c.webp" data-image-view="ApeX 团队 · 第二十届 iCAN 大学生创新创业大赛全国总决赛" aria-label="放大查看 ApeX 团队全国总决赛合影">
-            <img src="media/news/2026-ican-national-first-prize-dd9fea83966c.webp" alt="ApeX 项目成员在 iCAN 全国总决赛现场展示同济大学校旗" width="918" height="612" loading="lazy" decoding="async">
-          </a>
-          <figcaption>ApeX 团队获第二十届 iCAN <span class="keep-together">大学生创新创业大赛全国一等奖</span></figcaption>
-        </figure>
       </div>
-    </section>
-
-    <section class="section frame training-outcomes" id="outcomes" aria-labelledby="outcomes-title" data-reveal>
-      <div>
-        <h2 id="outcomes-title">培养成果</h2>
-        <p><span class="keep-together">2024 年，</span>「智绘农稷」获「挑战杯」全国总决赛和中国国际大学生创新大赛两项金奖。<span class="keep-together">2025 年，</span>「知耘」获中国国际大学生创新大赛金奖。</p>
-        <dl class="outcome-statistics">
+      <div class="award-intro">
+        <h3>竞赛获奖</h3>
+        <p>2024 年，「智绘农稷」获两项全国金奖。2025 年，「知耘」凭借人工智能在无人农业中的应用，获中国国际大学生创新大赛金奖。</p>
+      </div>
+              <dl class="outcome-statistics">
           <div><dt>本科生国家级竞赛奖项</dt><dd>11 项</dd></div>
           <div><dt>本科生省部级竞赛奖项</dt><dd>30 余项</dd></div>
           <div><dt>研究生国家级竞赛奖项</dt><dd>8 项</dd></div>
           <div><dt>研究生省部级竞赛奖项</dt><dd>9 项</dd></div>
         </dl>
-      </div>
-      <figure>
-        <a class="image-view" href="media/news/2026-innovation-competition-awards-a2b0a5e9aabc36fb716da770.webp" target="_blank" rel="noopener" data-image-view="「能诊慧断」项目成员在中国国际大学生创新大赛（2026）上海赛区决赛现场合影" aria-label="放大查看能诊慧断项目竞赛合影">
-          <img src="media/news/2026-innovation-competition-awards-a2b0a5e9aabc36fb716da770.webp" alt="「能诊慧断」项目成员在中国国际大学生创新大赛（2026）上海赛区决赛现场合影" width="761" height="507" loading="lazy" decoding="async">
-        </a>
-        <figcaption>「能诊慧断」团队获<span class="keep-together">中国国际大学生创新大赛</span><span class="keep-together">（2026）上海赛区金奖</span></figcaption>
-      </figure>
       <section class="student-awards" aria-labelledby="student-awards-title">
         <h3 id="student-awards-title">代表性奖项</h3>
         <svg class="award-symbols" width="0" height="0" aria-hidden="true">
@@ -325,7 +357,74 @@
           </article>
         </div>
       </section>
-    </section>
+      <div class="student-profiles">
+        <h3>学生的研究与选择</h3>
+        <div class="student-pair">
+          <article>
+            <figure class="edu-photo "><a class="image-view" href="media/members/c2c8fcb6c81e80fc.webp" data-image-view="杜嘉彤" aria-label="放大查看杜嘉彤"><img src="media/members/c2c8fcb6c81e80fc.webp" width="640" height="427" alt="杜嘉彤" loading="lazy" decoding="async"></a></figure>
+            <div><h4>杜嘉彤 <small>2022 级博士生</small></h4>
+              <p>围绕端到端自动驾驶开展研究，主持国家自然科学基金青年学生基础研究项目（博士研究生）。作为学生第一作者，获 IEEE TIV 年度最佳论文奖。</p>
+              <a class="text-link" href="news-aaai-2027-paper-acceptance.html">阅读合作研究成果</a>
+            </div>
+          </article>
+          <article>
+            <figure class="edu-photo "><a class="image-view" href="media/news/2026-scholarship-students-5ee8b0f75be0214dce81ae6f.webp" data-image-view="张昊博" aria-label="放大查看张昊博"><img src="media/news/2026-scholarship-students-5ee8b0f75be0214dce81ae6f.webp" width="426" height="426" alt="张昊博" loading="lazy" decoding="async"></a></figure>
+            <div><h4>张昊博 <small>2025 级博士生</small></h4>
+              <p>研究非结构化环境中的自动驾驶，带队参加“挑战杯”和中国国际大学生创新大赛。创办科技企业后，他继续探索智能农机的生产和应用，获评上海市最美大学生。</p>
+              <a class="text-link" href="news-2026-scholarship-students.html">了解更多学生故事</a>
+            </div>
+          </article>
+        </div>
+        <div class="growth-record">
+          <div><h4>学术研究</h4><p>2 名博士生获国家自然科学基金青年学生基础研究项目资助。团队在 IEEE TIV 和 IFAC CEP 上各有 1 篇论文获最佳论文奖。</p></div>
+          <div><h4>奖学金与荣誉</h4><p>学生累计获国家奖学金 28 次、上海市优秀毕业生 18 人次、同济大学优秀毕业生 13 人次。</p></div>
+          <div><h4>毕业去向</h4><p>有同学到香港科技大学、纽约大学等高校继续深造，也有同学加入地平线、华为、Momenta 等企业。</p><a class="text-link" href="team.html#members">查看成员与毕业去向</a></div>
+        </div>
+      </div>
+    </div></section>
+
+<section class="edu-section " id="companionship" aria-labelledby="companionship-title"><div class="frame">
+      <header class="edu-heading"><h2 id="companionship-title"><span aria-hidden="true">05</span>陪伴学生</h2><p>从课堂到赛场，也在每一次平常的相聚里</p></header>
+      <div class="album" data-album>
+        <div class="album-feature">
+          <figure class="edu-photo album-main"><a class="image-view" href="media/education/team-outdoors.jpg" data-image-view="课题组户外活动" aria-label="放大查看课题组户外活动"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="师生在户外一起准备午餐" loading="lazy" decoding="async"></a><figcaption>课题组户外活动</figcaption></figure>
+          <div class="album-controls">
+            <button type="button" data-previous aria-label="上一张照片">←</button>
+            <span aria-live="polite" aria-atomic="true">01 / 08</span>
+            <button type="button" data-next aria-label="下一张照片">→</button>
+          </div>
+        </div>
+        <div class="album-grid" aria-label="师生活动相册">
+          <figure class="edu-photo album-thumb"><a class="image-view" href="media/education/team-outdoors.jpg" data-image-view="课题组户外活动" aria-label="放大查看课题组户外活动"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="师生在户外一起准备午餐" loading="lazy" decoding="async"></a><figcaption>课题组户外活动</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/education/xgame-team.jpg" data-image-view="X-GAME 竞赛颁奖现场" aria-label="放大查看X-GAME 竞赛颁奖现场"><img src="media/education/xgame-team.jpg" width="1600" height="1067" alt="智能网联汽车方向算法赛一等奖颁奖现场" loading="lazy" decoding="async"></a><figcaption>X-GAME 竞赛颁奖现场</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/mentor/science-camp-2024.png" data-image-view="科学营开营第一课" aria-label="放大查看科学营开营第一课"><img src="media/mentor/science-camp-2024.png" width="1080" height="720" alt="黄岩军教授在上海营开营式上讲授《汽车人的中国梦》" loading="lazy" decoding="async"></a><figcaption>科学营开营第一课</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/education/student-report.png" data-image-view="师生同台分享科创经历" aria-label="放大查看师生同台分享科创经历"><img src="media/education/student-report.png" width="514" height="256" alt="学生与导师在舞台上展示无人农机" loading="lazy" decoding="async"></a><figcaption>师生同台分享科创经历</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/education/algorithm-award.jpg" data-image-view="智能网联汽车算法挑战赛" aria-label="放大查看智能网联汽车算法挑战赛"><img src="media/education/algorithm-award.jpg" width="1280" height="854" alt="参赛团队代表在领奖台上合影" loading="lazy" decoding="async"></a><figcaption>智能网联汽车算法挑战赛</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/education/awards-ceremony.jpg" data-image-view="同济大学学生荣誉颁奖现场" aria-label="放大查看同济大学学生荣誉颁奖现场"><img src="media/education/awards-ceremony.jpg" width="514" height="340" alt="师生在同济大学学生荣誉颁奖现场合影" loading="lazy" decoding="async"></a><figcaption>同济大学学生荣誉颁奖现场</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/group-teachers-day.jpg" data-image-view="教师节合影" aria-label="放大查看教师节合影"><img src="media/group-teachers-day.jpg" width="1707" height="1280" alt="教师节师生在同济大学大厅合影" loading="lazy" decoding="async"></a><figcaption>教师节合影</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/mentor/jme-forum.jpg" data-image-view="青年科学家论坛" aria-label="放大查看青年科学家论坛"><img src="media/mentor/jme-forum.jpg" width="1919" height="1279" alt="JME 学院第五届青年科学家论坛现场合影" loading="lazy" decoding="async"></a><figcaption>青年科学家论坛</figcaption></figure>
+        </div>
+      </div>
+      <div class="voices-end">
+        <figure class="edu-photo "><a class="image-view" href="media/education/mentor-discussion.jpg" data-image-view="黄岩军教授在交流现场" aria-label="放大查看黄岩军教授在交流现场"><img src="media/education/mentor-discussion.jpg" width="512" height="473" alt="黄岩军教授在交流现场" loading="lazy" decoding="async"></a></figure>
+        <div><h3>我们眼中的黄老师</h3>
+          <div data-switch class="switcher voices">
+  <div class="switch-choices" aria-label="学生眼中的黄老师">
+    <a id="tab-voice-1" href="#voice-1">以德润心</a>
+    <a id="tab-voice-2" href="#voice-2">以情塑人</a>
+    <a id="tab-voice-3" href="#voice-3">以智启道</a>
+    <a id="tab-voice-4" href="#voice-4">以责护航</a>
+  </div>
+  <div id="voice-1" class="switch-panel">
+    <blockquote>“他教会我们，做科研先学做人，比论文更重要的是责任与温度。”</blockquote>
+  </div>
+  <div id="voice-2" class="switch-panel">
+    <blockquote>“他总能接住我们的迷茫，愿意陪我们走过科研道路上的低谷期。”</blockquote>
+  </div>
+  <div id="voice-3" class="switch-panel">
+    <blockquote>“他不只给课题，更教我们怎么发现问题、拆解问题、解决问题。”</blockquote>
+  </div>
+  <div id="voice-4" class="switch-panel">
+    <blockquote>“他把我们未来放心上，也引导我们把科研做在祖国需要的地方。”</blockquote>
+  </div>
+</div>
+          <p class="credit">摘自课题组学生在同济大学 2026 年度“我心目中的好导师”评选中的分享</p>
+        </div>
+      </div>
+    </div></section>
   </main>
   <footer class="site-footer">
     <div class="frame footer-inner">
