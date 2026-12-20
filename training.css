@@ -19,6 +19,65 @@
 .training-cover figcaption { padding: 7px 40px 0 1px; }
 .training-page .section { padding-block: clamp(54px, 7vw, 95px); }
 
+.training-philosophy { row-gap: clamp(30px, 3.4vw, 48px); }
+.mentoring-quote {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 2.3vw, 36px);
+  padding: clamp(26px, 3vw, 42px) clamp(24px, 3.3vw, 48px);
+  border-block: 1px solid #c2e0dc;
+  background: linear-gradient(100deg, #e5f5f1, #f3f8fa);
+}
+.mentoring-mark { width: clamp(40px, 4vw, 58px); color: #329d94; }
+.mentoring-quote blockquote {
+  margin: 0;
+  color: #10364a;
+  font: 700 clamp(1.23rem, 2.24vw, 2rem)/1.6 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+}
+.mentoring-quote blockquote span { display: inline-block; white-space: nowrap; }
+.mentoring-quote blockquote strong {
+  margin-inline: .08em;
+  color: #007566;
+  font: bold 1.48em/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.04em;
+}
+.mentoring-quote figcaption {
+  display: grid;
+  gap: 2px;
+  padding: 0 0 0 clamp(20px, 2.3vw, 34px);
+  border-left: 1px solid #a6cecb;
+  color: #436172;
+  font-size: .95rem;
+  line-height: 1.55;
+  text-align: end;
+}
+.mentoring-quote figcaption strong { font-size: 1.18rem; color: #153c50; letter-spacing: .06em; }
+@media (max-width: 1000px) {
+  .mentoring-quote { grid-template-columns: auto minmax(0, 1fr); gap: 15px 20px; }
+  .mentoring-quote blockquote { font-size: clamp(1.25rem, 3.1vw, 1.75rem); }
+  .mentoring-quote figcaption {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 2px 12px;
+    padding: 0;
+    border: 0;
+  }
+}
+@media (max-width: 710px) {
+  .mentoring-quote { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px clamp(14px, 5vw, 32px); }
+  .mentoring-mark { width: 35px; }
+  .mentoring-quote blockquote { font-size: clamp(1.08rem, 5.5vw, 1.7rem); line-height: 1.75; }
+  .mentoring-quote blockquote span { display: block; }
+  .mentoring-quote figcaption { display: grid; gap: 1px; font-size: .9rem; margin-top: 5px; }
+  .mentoring-quote figcaption strong { font-size: 1.06rem; }
+}
+
 .training-model {
   background: linear-gradient(174deg, #eaf5f8, #f5f8fb 75%);
   border-block: 1px solid #d7e5eb;
