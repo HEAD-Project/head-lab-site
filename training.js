@@ -57,18 +57,24 @@
   window.addEventListener("hashchange", revealLinkedPanel);
   window.addEventListener("load", revealLinkedPanel, {once: true});
 
-  // The quotes represent the group. The linked student is a separate introduction.
-  const spotlight = document.querySelector("[data-student-spotlight]");
-  if (spotlight && typeof adloMembers !== "undefined") {
+  // Sample profile links once per page load. The quotations belong to the group.
+  const profileTemplate = document.getElementById("student-spotlight");
+  if (profileTemplate && typeof adloMembers !== "undefined") {
+    const excluded = new Set(["张昊博", "李欣城"]);
     const students = adloMembers.filter(({ status, degree, name }) =>
-      status === "current" && ["博士", "硕转博", "硕士"].includes(degree) && name !== "张昊博"
+      status === "current" && ["博士", "硕转博", "硕士"].includes(degree) && !excluded.has(name)
     );
-    const student = students[Math.floor(Math.random() * students.length)];
-    if (student) {
+    for (const panel of document.querySelectorAll(".voices .switch-panel")) {
+      if (!students.length) break;
+      const [student] = students.splice(Math.floor(Math.random() * students.length), 1);
+      const profile = profileTemplate.content.cloneNode(true);
+      const link = profile.querySelector("[data-student-spotlight]");
       const degree = student.degree === "硕士" ? "硕士生" : "博士生";
       const cohort = student.year ? student.year + " 级" : "";
-      spotlight.href = "team.html#" + encodeURIComponent(student.profileId ?? "member-" + student.name);
-      spotlight.textContent = student.name + " · " + cohort + degree;
+      link.href = "team.html#" + encodeURIComponent(student.profileId ?? "member-" + student.name);
+      link.title = "查看" + student.name + "的个人资料";
+      link.append(student.name + " · " + cohort + degree);
+      panel.append(profile);
     }
   }
 

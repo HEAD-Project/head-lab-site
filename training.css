@@ -412,7 +412,7 @@
 }
 .image-dialog img[src$="/mentor-discussion.jpg"] { max-height:none; }
 .voices-end .credit { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline; font-size:.9rem; line-height:1.65; color:#c6dae4; margin-top:18px; }
-.voices-end .credit a { color:var(--teal); font-weight:600; }
+.voices-end .credit a { display:inline-flex; align-items:center; gap:7px; color:var(--teal); font-weight:600; }
 .voices-end .credit a:is(:hover,:focus-visible) { color:#fff; text-shadow:0 0 10px #79e6d485; }
 .voices-end > div { container-type:inline-size; }
 .voices-end h3 { display:flex; align-items:center; justify-content:space-between; gap:16px; }
