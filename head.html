@@ -8,7 +8,7 @@
   <title>HEAD V1.0 · HEAD实验室</title>
   <link rel="stylesheet" href="site.css?v=2ef05d7f6d">
   <link rel="stylesheet" href="platform.css?v=fe2575be9f">
-  <link rel="stylesheet" href="teaching.css?v=5e023fe477">
+  <link rel="stylesheet" href="teaching.css?v=835825f216">
   <script defer src="site.js?v=c099260eb0"></script>
   <script defer src="lifecycle.js"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
@@ -342,36 +342,66 @@
       <div class="frame">
         <header class="head-chapter-heading">
           <h2 id="teaching-title">教学辅助</h2>
-          <h3>HEAD 智能小车教具方案</h3>
+          <h3>HEAD 软硬件一体化教具方案</h3>
         </header>
-        <p class="lead-copy">HEAD 教具方案面向智能车辆、交通与自动化专业，将参数实验台、仿真环境和缩比沙盘上的智能小车结合起来。以同济大学《智能电动车辆控制》课程为例，教师围绕同一路线设计对照实验，学生从轮速计标定入手，逐步完成建图、定位、路径跟踪与自主避障，并对照仿真与实车轨迹分析误差。</p>
+        <p class="lead-copy">HEAD 教具方案将仿真与评测软件同智能小车、缩比沙盘和车载计算平台结合起来。中学生用同一帧雷达数据观察参数变化的影响，本科生在同一路线上对比仿真与实车轨迹，研究生用同一组场景验证驾驶策略的改进效果。</p>
         <div class="teaching-labs" data-reveal>
-          <article>
-            <a class="image-view" href="media/teaching/parameter-lab.png" data-image-view="HEAD 参数实验台 · 同一帧激光数据在两种栅格下的对比" aria-label="放大查看 HEAD 参数实验台">
-              <img src="media/teaching/parameter-lab.png" alt="HEAD 参数实验台叠加显示两种栅格边长下的激光扫描端点" width="1064" height="599" loading="lazy" decoding="async">
-            </a>
-            <h4>HEAD 参数实验台</h4>
-            <p>用同一帧激光数据，把栅格边长从 <span class="keep-together">5 cm</span> 调到 <span class="keep-together">2 cm</span>。同样面积内的栅格数增至原来的 <span class="keep-together">6.25 倍</span>，墙角和细柱的轮廓一定更清晰吗？</p>
+          <article aria-labelledby="school-title">
+            <h4 id="school-title"><span>中学</span>激光雷达与环境感知</h4>
+            <div class="teaching-kit">
+              <a class="image-view" id="school-software" href="media/teaching/parameter-lab.png" data-image-view="HEAD 参数实验台 · 同一帧激光数据在两种栅格下的对比" aria-label="放大查看 HEAD 参数实验台">
+                <img src="media/teaching/parameter-lab.png" alt="HEAD 参数实验台叠加显示两种栅格边长下的激光扫描端点" width="1064" height="599" loading="lazy" decoding="async">
+              </a>
+              <a class="image-view" id="school-hardware" href="media/teaching/car.png" data-image-view="智能小车 · 传感器与车载控制器" aria-label="放大查看智能小车的硬件组成">
+                <img src="media/teaching/car.png" alt="小车上激光雷达、摄像头、轮速计、惯性测量单元和主控板的安装位置" width="1706" height="1184" loading="lazy" decoding="async">
+              </a>
+              <fieldset>
+                <legend class="visually-hidden">切换中学教具图片</legend>
+                <label><input type="radio" name="school-view" value="software" aria-controls="school-software"><strong>软件</strong>HEAD 参数实验台</label>
+                <label><input type="radio" name="school-view" value="hardware" aria-controls="school-hardware" checked><strong>硬件</strong>智能小车与激光雷达</label>
+              </fieldset>
+            </div>
+            <p>用小车的激光雷达扫描墙角和细柱。在实验台上，把同一帧数据分别画在边长为 <span class="keep-together">5 cm</span> 和 <span class="keep-together">2 cm</span> 的网格里，叠加两幅图。网格越细，轮廓就越准确吗？</p>
           </article>
-          <article>
-            <a class="image-view" href="media/teaching/webots.png" data-image-view="Webots 仿真 · 路口、车道与缩比小车" aria-label="放大查看 Webots 中的仿真场地">
-              <img src="media/teaching/webots.png" alt="Webots 仿真场地中的小车、道路标线和信号灯" width="1268" height="714" loading="lazy" decoding="async">
-            </a>
-            <h4>Webots 仿真与 ROS 2 控制</h4>
-            <p>录制一条包含弯道的参考路径，用 <span class="keep-together">ROS 2</span> 运行纯追踪控制算法。固定车速，只改变最小前视距离，比较小车的横向偏差与转向振荡。</p>
+          <article aria-labelledby="undergrad-title">
+            <h4 id="undergrad-title"><span>本科</span>路径跟踪与车辆控制</h4>
+            <div class="teaching-kit">
+              <a class="image-view" id="undergrad-software" href="media/teaching/webots.png" data-image-view="Webots 仿真 · 路口、车道与缩比小车" aria-label="放大查看 Webots 中的仿真场地">
+                <img src="media/teaching/webots.png" alt="Webots 仿真场地中的小车、道路标线和信号灯" width="1268" height="714" loading="lazy" decoding="async">
+              </a>
+              <a class="image-view" id="undergrad-hardware" href="media/teaching/chassis.png" data-image-view="智能小车 · 底盘及传感器安装结构" aria-label="放大查看教学小车底盘结构">
+                <img src="media/teaching/chassis.png" alt="课程中的小车底盘三维结构图，展示车轮、雷达及安装支架" width="1036" height="655" loading="lazy" decoding="async">
+              </a>
+              <fieldset>
+                <legend class="visually-hidden">切换本科教具图片</legend>
+                <label><input type="radio" name="undergrad-view" value="software" aria-controls="undergrad-software" checked><strong>软件</strong>Webots 仿真与 ROS 2 控制</label>
+                <label><input type="radio" name="undergrad-view" value="hardware" aria-controls="undergrad-hardware"><strong>硬件</strong>小车底盘、轮速计与缩比沙盘</label>
+              </fieldset>
+            </div>
+            <p>在仿真中调试纯追踪控制程序，标定轮速计后让小车在沙盘上沿同一路线行驶。固定车速，调整最小前视距离，比较仿真与实车过弯时的横向偏差。</p>
           </article>
-          <article>
-            <a class="image-view" href="media/teaching/car.png" data-image-view="智能小车 · 传感器与车载控制器" aria-label="放大查看智能小车的硬件组成">
-              <img src="media/teaching/car.png" alt="小车上激光雷达、摄像头、轮速计、惯性测量单元和主控板的安装位置" width="1706" height="1184" loading="lazy" decoding="async">
-            </a>
-            <h4>智能小车与缩比沙盘</h4>
-            <p>标定轮速计后，用激光雷达完成 SLAM 建图与 AMCL 定位。对照参考路径和实车轨迹，检查小车从哪里开始偏离、偏了多远。</p>
+          <article aria-labelledby="graduate-title">
+            <h4 id="graduate-title"><span>研究生</span>失效诊断与策略验证</h4>
+            <div class="teaching-kit">
+              <a class="image-view" id="graduate-software" href="media/head-autodata.webp" data-image-view="AutoData · 同一场景下的多版本轨迹对比" aria-label="放大查看 AutoData 多版本轨迹回放">
+                <img src="media/head-autodata.webp" alt="AutoData 同步回放同一场景下四个版本的车辆轨迹" width="1440" height="900" loading="lazy" decoding="async">
+              </a>
+              <a class="image-view" id="graduate-hardware" href="media/head-vehicle-hardware.webp" data-image-view="试验车 · 工控机与 FPGA 车载计算装置" aria-label="放大查看试验车的计算设备">
+                <img src="media/head-vehicle-hardware.webp" alt="试验车上的工控机、交换机与 FPGA 车载计算装置" width="1387" height="1040" loading="lazy" decoding="async">
+              </a>
+              <fieldset>
+                <legend class="visually-hidden">切换研究生教具图片</legend>
+                <label><input type="radio" name="graduate-view" value="software" aria-controls="graduate-software" checked><strong>软件</strong>AutoDiagnose 与 AutoData</label>
+                <label><input type="radio" name="graduate-view" value="hardware" aria-controls="graduate-hardware"><strong>硬件</strong>试验车与车载计算平台</label>
+              </fieldset>
+            </div>
+            <p>在仿真中改变邻车切入距离和相对速度，找出避让失效的工况。在车载计算平台上复测新旧策略，同步回放轨迹，比较制动时刻和最小车间距。</p>
           </article>
         </div>
         <div class="teaching-practice" data-teaching-routes>
           <div class="teaching-brief">
             <h3>沙盘实训<span class="course-divider"> · </span><span class="keep-together">从车位 01 到车位 02</span></h3>
-            <p>三条路线的起点和终点相同，途经的路口和障碍物逐步增加。学生分组记录通行时间、碰撞次数和泊车位置，再结合录像分析哪一段最容易偏离路线。</p>
+            <p>以同济大学《智能电动车辆控制》课程为例，学生用激光雷达建图、定位，再让小车沿三条难度递增的路线行驶。各组记录通行时间、碰撞次数和泊车位置，结合录像分析偏离路线的原因。</p>
             <div class="teaching-choices" role="group" aria-label="选择沙盘实训路线" hidden>
               <button type="button" data-route="short" aria-pressed="true" aria-controls="course-short">单环短程</button>
               <button type="button" data-route="inner" aria-pressed="false" aria-controls="course-inner">干道内切</button>
