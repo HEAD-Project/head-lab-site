@@ -576,13 +576,18 @@
 .voices .switch-choices a[aria-selected="true"] { color:#092d39; background:#82e4d1; }
 .voices .switch-panel { padding-top:clamp(18px,3.6cqi,28px); }
 .voices blockquote {
-  margin:0;
-  font:600 clamp(1.14rem,3.23cqi,1.7rem)/1.65 "Songti SC","STSong",SimSun,serif;
-  text-wrap:balance;
-  line-break:strict;
+  margin: 0;
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: clamp(1.08rem, 3.08cqi, 1.5rem);
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: .018em;
+  color: #edf6fb;
+  text-wrap: balance;
+  line-break: strict;
 }
 @container (max-width: 565px) {
-  .voices blockquote { font-size:clamp(1rem,5.78cqi,1.52rem); }
+  .voices blockquote { font-size: clamp(1rem, 5cqi, 1.24rem); line-height: 1.78; }
 }
 @container (max-width: 398px) {
   .voices .switch-choices { padding:3px; gap:1px; }
