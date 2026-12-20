@@ -135,8 +135,22 @@
 
 /* The five petals double as chapter links. */
 .edu-hero {
+  position: relative;
+  isolation: isolate;
   color: #fff;
-  background: linear-gradient(90deg, #061829ed 0%, #0a2538e6 34%, #0b2a3cfa 62%, #071e30 100%), url("media/education/study-hall.jpg") left center / auto 100% no-repeat #0a2236;
+  background: linear-gradient(90deg, #061829, #0a2538 34%, #0b2a3c 62%, #071e30);
+}
+.edu-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 38% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("media/education/study-hall.jpg") left center / cover no-repeat;
+  opacity: .105;
+  --photo-fade: linear-gradient(90deg, #000a, #000 44%, #000e 54%, #0008 70%, #0002 86%, transparent 99%);
+  -webkit-mask-image: var(--photo-fade);
+  mask-image: var(--photo-fade);
 }
 .edu-intro {
   display: grid;
@@ -494,6 +508,10 @@
   .student-work .switch-panel { gap:var(--gutter); }
 }
 @media (max-width:800px) {
+  .edu-hero::before {
+    right: 0;
+    --photo-fade: linear-gradient(180deg, #000a, #000 30%, #0009 49%, #0002 66%, transparent 80%);
+  }
   .edu-intro { grid-template-columns:1fr; gap:30px; padding-block:34px 22px; }
   .petal-nav { width:min(100%,530px); margin-inline:auto; }
   .intro-copy .values:lang(zh) { margin:12px 0; font-size:1rem; }
