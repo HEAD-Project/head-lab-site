@@ -60,8 +60,8 @@
   // The quotes represent the group. The linked student is a separate introduction.
   const spotlight = document.querySelector("[data-student-spotlight]");
   if (spotlight && typeof adloMembers !== "undefined") {
-    const students = adloMembers.filter(({status, degree}) =>
-      status === "current" && ["博士", "硕转博", "硕士"].includes(degree)
+    const students = adloMembers.filter(({ status, degree, name }) =>
+      status === "current" && ["博士", "硕转博", "硕士"].includes(degree) && name !== "张昊博"
     );
     const student = students[Math.floor(Math.random() * students.length)];
     if (student) {
