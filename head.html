@@ -7,7 +7,7 @@
   <meta name="description" content="HEAD 是面向智能系统性能自主进化的软件工具，集建模、仿真、测评、诊断、优化于一体，支持智能系统研发、认证与运行。">
   <title>HEAD V1.0 · HEAD实验室</title>
   <link rel="stylesheet" href="site.css?v=2ef05d7f6d">
-  <link rel="stylesheet" href="platform.css?v=fe2575be9f">
+  <link rel="stylesheet" href="platform.css?v=aa61c46550">
   <link rel="stylesheet" href="teaching.css?v=835825f216">
   <script defer src="site.js?v=c099260eb0"></script>
   <script defer src="lifecycle.js"></script>
@@ -461,14 +461,126 @@
     <section class="section frame head-history" id="milestones" aria-labelledby="milestones-title">
       <header class="head-chapter-heading">
         <h2 id="milestones-title">研发历程</h2>
-        <h3>从虚实试验底座到统一平台</h3>
+        <h3>从虚实试验平台到多智能体协同</h3>
       </header>
-      <p class="lead-copy">2021 年 12 月，团队启动 HEAD 研发，先后开展学习型算法研究、虚实试验平台搭建、闭环验证与软件工具集成。</p>
-      <div class="timeline">
-        <details open><summary><time datetime="2021-12">2021.12–2024.01</time><strong>搭建虚实试验底座</strong></summary><p>研发学习型决策与控制算法，建立性能评测流程。以东风 E70 搭建实车与虚实结合平台，并开展星越 L 实车及车载 FPGA 联调。</p></details>
-        <details><summary><time datetime="2024-02">2024.02–2025.01</time><strong>从失败案例出发迭代模型</strong></summary><p>人工筛选失败案例、微调模型，利用生成式场景扩充相近工况，在悦享小巴和几何 C 等车型上开展滚动验证。</p></details>
-        <details><summary><time datetime="2025-02">2025.02–2025.12</time><strong>开展诊断与自动闭环验证</strong></summary><p>将缺陷诊断与动态生长持续学习纳入迭代，开展控制策略的自进化验证，并推进奕派 007 联调及吉利多车部署。</p></details>
-        <details><summary><time datetime="2026-02">2026.02–2026.11</time><strong>集成平台与可视化进化工作流</strong></summary><p>由 HEAD-Engine 协调五类研发智能体，将世界模型生成的场景、定向评测和模型迭代接入可视化工作流，并开展虚实协同与软目标集群试验。</p></details>
+      <p class="lead-copy">2021 年 5 月，团队启动 HEAD 研发，从实车与仿真联合试验起步，逐步将失效诊断、策略训练和回归验证接入同一套工作流。</p>
+      <div class="history-track" data-reveal>
+        <article class="history-phase" aria-labelledby="history-01">
+          <div class="phase-period">
+            <span class="phase-index" aria-hidden="true">01</span>
+            <span><time datetime="2021-05">2021.05</time>—<time datetime="2023-05">2023.05</time></span>
+          </div>
+          <div class="phase-heading">
+            <h4 id="history-01">夯实底座</h4>
+            <span>模型 <strong>0.07B</strong></span>
+          </div>
+          <p class="phase-milestone">搭建虚实试验平台</p>
+          <fieldset class="phase-gallery">
+            <legend class="visually-hidden">夯实底座阶段图像</legend>
+            <div class="phase-choices">
+              <label><input class="visually-hidden" type="radio" name="view-01" value="trial" aria-controls="history-01-0" checked>硬件联调</label>
+              <label><input class="visually-hidden" type="radio" name="view-01" value="system" aria-controls="history-01-1">虚实平台</label>
+            </div>
+            <a id="history-01-0" class="image-view trial-view" href="media/head-vehicle-hardware.webp" data-image-view="夯实底座 · 硬件联调" aria-label="放大查看硬件联调">
+              <img src="media/history/fpga.jpg" width="566" height="261" loading="lazy" decoding="async" alt="试验车上的工控机、交换机和 FPGA 车载计算装置">
+            </a>
+            <a id="history-01-1" class="image-view system-view" href="media/history/testbed.jpg" data-image-view="夯实底座 · 虚实平台" aria-label="放大查看虚实平台">
+              <img src="media/history/testbed.jpg" width="399" height="249" loading="lazy" decoding="async" alt="东风 E70 实车与仿真环境间的数据传递和车辆控制流程">
+            </a>
+          </fieldset>
+          <ul>
+            <li>研发并评测学习型决策控制算法</li>
+            <li>基于东风 E70 开展虚实试验</li>
+            <li>开展星越 L 实车及 FPGA 联调</li>
+          </ul>
+        </article>
+        <article class="history-phase" aria-labelledby="history-02">
+          <div class="phase-period">
+            <span class="phase-index" aria-hidden="true">02</span>
+            <span><time datetime="2023-06">2023.06</time>—<time datetime="2024-05">2024.05</time></span>
+          </div>
+          <div class="phase-heading">
+            <h4 id="history-02">人工介入</h4>
+            <span>模型 <strong>0.1B</strong></span>
+          </div>
+          <p class="phase-milestone">发布 HEAD V0.1</p>
+          <fieldset class="phase-gallery">
+            <legend class="visually-hidden">人工介入阶段图像</legend>
+            <div class="phase-choices">
+              <label><input class="visually-hidden" type="radio" name="view-02" value="trial" aria-controls="history-02-0" checked>实车调试</label>
+              <label><input class="visually-hidden" type="radio" name="view-02" value="system" aria-controls="history-02-1">V0.1 界面</label>
+            </div>
+            <a id="history-02-0" class="image-view trial-view" href="media/history/road-test.jpg" data-image-view="人工介入 · 实车调试" aria-label="放大查看实车调试">
+              <img src="media/history/road-test.jpg" width="531" height="192" loading="lazy" decoding="async" alt="研发人员在车内开展夜间实车调试">
+            </a>
+            <a id="history-02-1" class="image-view system-view" href="media/history/v01.jpg" data-image-view="人工介入 · V0.1 界面" aria-label="放大查看V0.1 界面">
+              <img src="media/history/v01.jpg" width="261" height="227" loading="lazy" decoding="async" alt="HEAD V0.1 早期软件的场景选择、模型导入和训练界面">
+            </a>
+          </fieldset>
+          <ul>
+            <li>人工筛选失效案例并微调模型</li>
+            <li>生成相似场景，开展持续学习</li>
+            <li>在悦享小巴与几何 C 上复测</li>
+          </ul>
+        </article>
+        <article class="history-phase" aria-labelledby="history-03">
+          <div class="phase-period">
+            <span class="phase-index" aria-hidden="true">03</span>
+            <span><time datetime="2024-06">2024.06</time>—<time datetime="2025-12">2025.12</time></span>
+          </div>
+          <div class="phase-heading">
+            <h4 id="history-03">自动闭环</h4>
+            <span>模型 <strong>0.3B</strong></span>
+          </div>
+          <p class="phase-milestone">发布 HEAD V0.2</p>
+          <fieldset class="phase-gallery">
+            <legend class="visually-hidden">自动闭环阶段图像</legend>
+            <div class="phase-choices">
+              <label><input class="visually-hidden" type="radio" name="view-03" value="trial" aria-controls="history-03-0" checked>实车云平台</label>
+              <label><input class="visually-hidden" type="radio" name="view-03" value="system" aria-controls="history-03-1">V0.2 界面</label>
+            </div>
+            <a id="history-03-0" class="image-view trial-view" href="media/history/cloud.jpg" data-image-view="自动闭环 · 实车云平台" aria-label="放大查看实车云平台">
+              <img src="media/history/cloud.jpg" width="566" height="261" loading="lazy" decoding="async" alt="实车云平台上的场景数据、车辆状态和试验记录">
+            </a>
+            <a id="history-03-1" class="image-view system-view" href="media/history/v02.jpg" data-image-view="自动闭环 · V0.2 界面" aria-label="放大查看V0.2 界面">
+              <img src="media/history/v02.jpg" width="261" height="227" loading="lazy" decoding="async" alt="HEAD V0.2 的算法参数配置和任务运行界面">
+            </a>
+          </fieldset>
+          <ul>
+            <li>引入动态生长学习与缺陷诊断</li>
+            <li>接入武理云，验证策略自进化</li>
+            <li>联调奕派 007 及吉利 10 辆实车</li>
+          </ul>
+        </article>
+        <article class="history-phase" aria-labelledby="history-04">
+          <div class="phase-period">
+            <span class="phase-index" aria-hidden="true">04</span>
+            <span><time datetime="2026-01">2026.01</time>—<time datetime="2026-12">2026.12</time></span>
+          </div>
+          <div class="phase-heading">
+            <h4 id="history-04">通用集成</h4>
+            <span>模型 <strong>1.0B</strong></span>
+          </div>
+          <p class="phase-milestone">发布 HEAD V1.0</p>
+          <fieldset class="phase-gallery">
+            <legend class="visually-hidden">通用集成阶段图像</legend>
+            <div class="phase-choices">
+              <label><input class="visually-hidden" type="radio" name="view-04" value="trial" aria-controls="history-04-0" checked>世界模型场景</label>
+              <label><input class="visually-hidden" type="radio" name="view-04" value="system" aria-controls="history-04-1">V1.0 架构</label>
+            </div>
+            <a id="history-04-0" class="image-view trial-view" href="media/history/world-model.jpg" data-image-view="通用集成 · 世界模型场景" aria-label="放大查看世界模型场景">
+              <img src="media/history/world-model.jpg" width="727" height="263" loading="lazy" decoding="async" alt="世界模型生成的同一路口六个视角的驾驶画面">
+            </a>
+            <a id="history-04-1" class="image-view system-view" href="media/architecture.webp" data-image-view="通用集成 · V1.0 架构" aria-label="放大查看V1.0 架构">
+              <img src="media/architecture.webp" width="1760" height="880" loading="lazy" decoding="async" alt="HEAD-Engine 统一调度五类研发智能体的架构图">
+            </a>
+          </fieldset>
+          <ul>
+            <li>以可视化工作流协调六个工作台</li>
+            <li>用世界模型生成场景并定向评测</li>
+            <li>开展实物软目标集群试验</li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -478,20 +590,20 @@
           <h2 id="versions-title">版本升级</h2>
           <h3>从人工微调到协同进化</h3>
         </header>
-        <p class="lead-copy">三个软件版本记录了研发工作方式的变化。虚实底座阶段的代表模型规模为 0.07B，以下同时列出各版对应的代表模型规模。</p>
+        <p class="lead-copy">早期版本由研发人员筛选案例、微调模型。随着诊断与验证流程逐步自动化，研发人员可以在可视化工作流中编排多个智能体的任务。</p>
         <div class="head-versions">
           <article class="head-version">
-            <div><h4>V0.1</h4><time datetime="2024-05">2024 年 5 月</time></div>
+            <div><h4>V0.1</h4><time datetime="2024-05">2024 年 5 月发布</time></div>
             <p class="head-version-description">人工介入的闭环迭代</p><p>研发人员根据失败案例微调模型，扩充相似工况，并通过实车滚动复测检查改进。</p>
             <p class="head-model-scale">代表模型规模 <strong>0.1B</strong></p>
           </article>
           <article class="head-version">
-            <div><h4>V0.2</h4><time datetime="2025-12">2025 年 12 月</time></div>
+            <div><h4>V0.2</h4><time datetime="2025-12">2025 年 12 月发布</time></div>
             <p class="head-version-description">诊断驱动的自动闭环</p><p>将主动诊断、定向选场和持续学习接入迭代流程，用试验反馈指导控制策略优化。</p>
             <p class="head-model-scale">代表模型规模 <strong>0.3B</strong></p>
           </article>
           <article class="head-version is-latest">
-            <div><h4>V1.0</h4><time datetime="2026-11">2026 年 11 月</time></div>
+            <div><h4>V1.0</h4><time datetime="2026-11">2026 年 11 月发布</time></div>
             <p class="head-version-description">“1+5”多智能体协同</p><p>HEAD-Engine 调度五类研发智能体，贯通场景构建、试验、数据分析、诊断与优化。平台在 2026 国家工业软件大会上展示。</p>
             <p class="head-model-scale">代表模型规模 <strong>1.0B</strong></p>
           </article>
