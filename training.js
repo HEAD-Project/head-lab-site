@@ -58,7 +58,22 @@
   window.addEventListener("load", revealLinkedPanel, {once: true});
 
   const album = document.querySelector("[data-album]");
-  const main = album.querySelector(".album-main a");
+  const main = album.querySelector(".album-photo");
+  const player = album.querySelector(".album-player");
+  const video = player.querySelector("video");
+  const start = player.querySelector(".album-start");
+  start.hidden = false;
+  video.controls = false;
+  start.addEventListener("click", () => {
+    video.controls = true;
+    start.hidden = true;
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {
+      if (player.hidden) return;
+      start.hidden = false;
+      video.controls = false;
+    });
+  });
   const full = main.querySelector("img");
   const caption = album.querySelector(".album-main figcaption");
   const counter = album.querySelector(".album-controls span");
@@ -67,28 +82,36 @@
     const thumb = source.querySelector("img");
     const button = document.createElement("button");
     button.type = "button";
-    button.setAttribute("aria-label", "切换到" + source.dataset.imageView);
+    const isVideo = figure.hasAttribute("data-video");
+    const label = figure.querySelector("figcaption");
+    button.setAttribute("aria-label", "切换到" + (isVideo ? "视频，" : "") + label.textContent);
     button.append(thumb);
     source.replaceWith(button);
     button.addEventListener("click", () => show(n));
-    return { src: thumb.src, alt: thumb.alt, caption: source.dataset.imageView, label: figure.querySelector('figcaption'), button };
+    return { src: thumb.src, alt: thumb.alt, caption: label.textContent, label, button, isVideo };
   });
   let active = 0;
   function show(index) {
     active = (index + photos.length) % photos.length;
     const photo = photos[active];
-    main.href = full.src = photo.src;
-    full.alt = photo.alt;
-    main.dataset.imageView = photo.caption;
+    if (!photo.isVideo) {
+      video.pause();
+      main.href = full.src = photo.src;
+      full.alt = photo.alt;
+      main.dataset.imageView = photo.caption;
+      main.style.setProperty("--album-image", 'url("' + photo.src + '")');
+      main.setAttribute("aria-label", "放大查看" + photo.caption);
+    }
+    player.hidden = !photo.isVideo;
+    main.hidden = photo.isVideo;
     caption.replaceChildren(...photo.label.cloneNode(true).childNodes);
-    main.setAttribute("aria-label", "放大查看" + photo.caption);
     counter.textContent = [active + 1, photos.length].map(n => String(n).padStart(2, "0")).join(" / ");
     photos.forEach(({button}, n) => button.setAttribute("aria-pressed", String(n === active)));
   }
   album.querySelector("[data-previous]").addEventListener("click", () => show(active - 1));
   album.querySelector("[data-next]").addEventListener("click", () => show(active + 1));
   album.addEventListener("keydown", e => {
-    if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+    if (e.target === video || !["ArrowRight","ArrowLeft"].includes(e.key)) return;
     e.preventDefault();
     show(active + (e.key === "ArrowLeft" ? -1 : 1));
     photos[active].button.focus({preventScroll:true});
@@ -107,5 +130,14 @@
     }
     origin = null;
   });
+  function openAlbumItem() {
+    const match = location.hash.match(/^#album-photo-(\d+)$/);
+    if (match && photos[Number(match[1])]) show(Number(match[1]));
+    else if (location.hash === "#student-album") show(0);
+    else return;
+    requestAnimationFrame(() => album.scrollIntoView({ block: "start", behavior: "instant" }));
+  }
   show(0);
+  openAlbumItem();
+  window.addEventListener("hashchange", openAlbumItem);
 })();

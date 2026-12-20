@@ -31,7 +31,15 @@
       });
     });
     group.hidden = false;
-    select(0);
+    function showLinkedCase() {
+      const index = panels.findIndex(panel => "#" + panel.id === location.hash);
+      if (index < 0) return false;
+      select(index);
+      requestAnimationFrame(() => panels[index].scrollIntoView({ block: "start", behavior: "instant" }));
+      return true;
+    }
+    if (!showLinkedCase()) select(0);
+    window.addEventListener("hashchange", showLinkedCase);
   }
 
   const cases = document.querySelector(".case-nav");

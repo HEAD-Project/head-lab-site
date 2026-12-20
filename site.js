@@ -83,7 +83,8 @@ if (gallery) {
 
   function setRotation(enabled) {
     rotating = enabled;
-    pause.textContent = enabled ? "暂停" : "播放";
+    pause.classList.toggle("paused", !enabled);
+    pause.title = enabled ? "暂停轮播" : "播放轮播";
     pause.setAttribute("aria-label", enabled ? "暂停轮播" : "播放轮播");
     schedulePhoto();
   }
@@ -193,7 +194,7 @@ backToTop.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
 });
 
-const progress = $("[data-progress]");
+const pageHeader = $("[data-header]");
 const parallax = $$("[data-parallax]");
 const scrollTracks = $$("[data-scroll-nav]").map(nav => ({
   nav,
@@ -351,7 +352,7 @@ function onScroll() {
   updateQueued = false;
   const height = innerHeight;
   const available = Math.max(document.documentElement.scrollHeight - height, 1);
-  progress?.style.setProperty("--progress", String(Math.min(1, scrollY / available)));
+  pageHeader?.style.setProperty("--glass", String(Math.max(0, Math.min(1, scrollY / 42))));
   backToTop.hidden = scrollY < height * 1.45;
   updateScrollTracks(height, scrollY >= available - 2);
 
@@ -412,6 +413,18 @@ if ($(".direction-list")) {
   openLinkedDirection();
   window.addEventListener("hashchange", openLinkedDirection);
 }
+
+function revealSearchTarget() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  if (target.matches(".workbench-card")) target.querySelector("details").open = true;
+  else if (target.matches("#patents .research-record, .news-history-list li")) target.closest("details").open = true;
+  else if (target.matches("#members")) target.open = true;
+  else return;
+  requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
+}
+revealSearchTarget();
+window.addEventListener("hashchange", revealSearchTarget);
 
 const memberDirectory = $("#members");
 if (memberDirectory && typeof adloMembers !== "undefined") {

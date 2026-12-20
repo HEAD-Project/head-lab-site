@@ -6,14 +6,15 @@
   <meta name="theme-color" content="#081221">
   <meta name="description" content="HEAD 是面向智能系统性能自主进化的软件工具，集建模、仿真、测评、诊断、优化于一体，支持智能系统研发、认证与运行。">
   <title>HEAD V1.0 · HEAD实验室</title>
-  <link rel="stylesheet" href="site.css?v=2ef05d7f6d">
-  <link rel="stylesheet" href="platform.css?v=fa868f3136">
+  <link rel="stylesheet" href="site.css?v=6c819562c1">
+  <link rel="stylesheet" href="platform.css?v=c42e7a3aa3">
   <link rel="stylesheet" href="teaching.css?v=835825f216">
   <link rel="stylesheet" href="cases.css?v=d747a86666">
-  <script defer src="site.js?v=c099260eb0"></script>
+  <script defer src="site.js?v=9b7aebe798"></script>
+  <script defer src="search.js?v=5b2e76a060"></script>
   <script defer src="lifecycle.js"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
-  <script defer src="cases.js?v=806a508c02"></script>
+  <script defer src="cases.js?v=78dcffafcd"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -89,8 +90,8 @@
           </div>
         </div>
       </nav>
+      <button type="button" class="search-trigger" aria-label="站内搜索" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="站内搜索 (Ctrl+K)" data-site-search hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索</span></button>
     </div>
-    <div class="scroll-progress" data-progress aria-hidden="true"></div>
   </header>
 
   <main id="main" class="platform-page" data-chaptered>
@@ -107,7 +108,7 @@
           </div>
         </div>
         <figure class="detail-hero-media">
-          <a class="workbench-preview" href="media/platform/tongji-east-demo.png" data-image-view="HEAD-Engine 工作台 · Tongji_East_Demo 场景预览" aria-label="放大查看 HEAD-Engine 工作台场景预览">
+          <a class="hero-preview" href="media/platform/tongji-east-demo.png" data-image-view="HEAD-Engine 工作台 · Tongji_East_Demo 场景预览" aria-label="放大查看 HEAD-Engine 工作台场景预览">
             <img src="media/platform/tongji-east-demo.png" alt="HEAD-Engine 工作台中的 Tongji_East_Demo 路口场景预览，左侧显示交通参与者，右侧显示道路概览和运行配置" width="1920" height="916" fetchpriority="high">
           </a>
           <figcaption>
@@ -292,7 +293,7 @@
         </div>
         <div class="head-units-heading"><h3>调度核心与智能体分工</h3><p>六个工作台共提供 58 类、150 项功能。展开卡片可查看各自的分工。</p></div>
         <div class="workbench-grid">
-          <article class="workbench-card">
+          <article class="workbench-card" id="workbench-head-engine">
             <figure class="head-figure"><a href="media/learn.webp" class="image-view" data-image-view="HEAD-Engine 生成视景与规划" aria-label="查看大图：HEAD-Engine 生成视景与规划"><img src="media/learn.webp" alt="生成的相机画面和路口内的规划轨迹" width="1450" height="764" loading="lazy" decoding="async"></a><figcaption>HEAD-Engine 生成视景与规划</figcaption></figure>
             <details>
               <summary><span class="workbench-name"><strong>HEAD-Engine</strong><span>35 项</span></span><span class="workbench-role">调度核心 · 任务编排与闭环评测</span></summary>
@@ -301,7 +302,7 @@
               </ul>
             </details>
           </article>
-          <article class="workbench-card">
+          <article class="workbench-card" id="workbench-autoscene">
             <figure class="head-figure"><a href="media/head-autoscene.webp" class="image-view" data-image-view="AutoScene 地图与场景编辑" aria-label="查看大图：AutoScene 地图与场景编辑"><img src="media/head-autoscene.webp" alt="工作台上的路口地图及交通参与者设置" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>AutoScene 地图与场景编辑</figcaption></figure>
             <details>
               <summary><span class="workbench-name"><strong>AutoScene</strong><span>20 项</span></span><span class="workbench-role">场景生成智能体 · 构建测试工况</span></summary>
@@ -310,7 +311,7 @@
               </ul>
             </details>
           </article>
-          <article class="workbench-card">
+          <article class="workbench-card" id="workbench-autoonboard">
             <figure class="head-figure"><a href="media/head-autoonboard.webp" class="image-view" data-image-view="AutoOnboard 驾驶视图" aria-label="查看大图：AutoOnboard 驾驶视图"><img src="media/head-autoonboard.webp" alt="工作台中的车辆驾驶视图与主车规划路线" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>AutoOnboard 驾驶视图</figcaption></figure>
             <details>
               <summary><span class="workbench-name"><strong>AutoOnboard</strong><span>18 项</span></span><span class="workbench-role">虚实试验智能体 · 接入驾驶模型</span></summary>
@@ -319,7 +320,7 @@
               </ul>
             </details>
           </article>
-          <article class="workbench-card">
+          <article class="workbench-card" id="workbench-autodata">
             <figure class="head-figure"><a href="media/head-autodata.webp" class="image-view" data-image-view="AutoData 同场景轨迹对比" aria-label="查看大图：AutoData 同场景轨迹对比"><img src="media/head-autodata.webp" alt="同一场景四个版本的轨迹同步对比界面" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>AutoData 同场景轨迹对比</figcaption></figure>
             <details>
               <summary><span class="workbench-name"><strong>AutoData</strong><span>19 项</span></span><span class="workbench-role">数据管理智能体 · 追溯试验记录</span></summary>
@@ -328,7 +329,7 @@
               </ul>
             </details>
           </article>
-          <article class="workbench-card">
+          <article class="workbench-card" id="workbench-autodiagnose">
             <figure class="head-figure"><a href="media/diagnose.webp" class="image-view" data-image-view="AutoDiagnose 驾驶能力诊断" aria-label="查看大图：AutoDiagnose 驾驶能力诊断"><img src="media/diagnose.webp" alt="模型在不同工况下的表现、诊断结果与场景证据" width="1450" height="701" loading="lazy" decoding="async"></a><figcaption>AutoDiagnose 驾驶能力诊断</figcaption></figure>
             <details>
               <summary><span class="workbench-name"><strong>AutoDiagnose</strong><span>24 项</span></span><span class="workbench-role">主动诊断智能体 · 辨识能力边界</span></summary>
@@ -337,7 +338,7 @@
               </ul>
             </details>
           </article>
-          <article class="workbench-card">
+          <article class="workbench-card" id="workbench-autoevo">
             <figure class="head-figure"><a href="media/evolve.webp" class="image-view" data-image-view="AutoEvo 可视化进化工作流" aria-label="查看大图：AutoEvo 可视化进化工作流"><img src="media/evolve.webp" alt="工作台上的评测、诊断与训练节点" width="1450" height="767" loading="lazy" decoding="async"></a><figcaption>AutoEvo 可视化进化工作流</figcaption></figure>
             <details>
               <summary><span class="workbench-name"><strong>AutoEvo</strong><span>34 项</span></span><span class="workbench-role">策略优化智能体 · 训练与复测</span></summary>

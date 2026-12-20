@@ -7,11 +7,12 @@
   <meta name="description" content="同济大学汽车与能源学院/自主智能无人系统科学中心 HEAD 实验室（Holistic Evolutionary Agent Design (HEAD) Lab）。了解通用自进化智能体设计平台、科研成果与团队。">
   <title>HEAD实验室 · 同济大学</title>
   <link rel="preload" href="media/group-teachers-day.jpg" as="image">
-  <link rel="stylesheet" href="site.css?v=2ef05d7f6d">
+  <link rel="stylesheet" href="site.css?v=6c819562c1">
   <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="bulletin.css?v=4e4ed05ce5">
   <script type="module" src="opening.js"></script>
-  <script defer src="site.js?v=c099260eb0"></script>
+  <script defer src="site.js?v=9b7aebe798"></script>
+  <script defer src="search.js?v=5b2e76a060"></script>
   <script defer src="bulletin.js?v=9c5c1fc624"></script>
 </head>
 <body>
@@ -97,8 +98,8 @@
           </div>
         </div>
       </nav>
+      <button type="button" class="search-trigger" aria-label="站内搜索" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="站内搜索 (Ctrl+K)" data-site-search hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索</span></button>
     </div>
-    <div class="scroll-progress" data-progress aria-hidden="true"></div>
   </header>
 
   <main id="main" data-home-overview>
@@ -125,10 +126,10 @@
           </div>
           <figcaption class="hero-gallery-footer">
             <div class="hero-gallery-info"><span data-gallery-caption>教师节合照</span><span class="hero-gallery-position" data-gallery-position hidden aria-hidden="true"></span></div>
-            <div class="hero-gallery-controls" data-gallery-controls hidden>
-              <button type="button" data-gallery-prev>上一张</button>
-              <button type="button" data-gallery-next>下一张</button>
-              <button type="button" data-gallery-pause aria-label="暂停轮播">暂停</button>
+            <div class="hero-gallery-controls" data-gallery-controls role="group" aria-label="合照轮播控制" hidden>
+              <button type="button" data-gallery-prev aria-label="上一张" title="上一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+              <button type="button" data-gallery-pause aria-label="暂停轮播"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.25"/><path class="pause-icon" d="M10 8.8v6.4m4-6.4v6.4"/><path class="play-icon" d="M10 8v8l6-4Z" fill="currentColor" stroke="none"/></svg></button>
+              <button type="button" data-gallery-next aria-label="下一张" title="下一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
             </div>
             <span class="visually-hidden" role="status" data-gallery-status></span>
           </figcaption>

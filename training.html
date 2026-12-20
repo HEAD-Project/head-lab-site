@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#081221">
   <meta name="description" content="同济大学 HEAD 实验室人才培养。从师生对谈、本研贯通、课程实践到竞赛和学术成果，了解学生如何在团队中成长。">
   <title>人才培养 · HEAD实验室</title>
-  <link rel="stylesheet" href="site.css?v=2ef05d7f6d">
-  <link rel="stylesheet" href="training.css?v=1e87e7fecd">
-  <script defer src="site.js?v=c099260eb0"></script>
-  <script defer src="training.js?v=ca7e2f0cae"></script>
+  <link rel="stylesheet" href="site.css?v=6c819562c1">
+  <link rel="stylesheet" href="training.css?v=1274465e5a">
+  <script defer src="site.js?v=9b7aebe798"></script>
+  <script defer src="search.js?v=5b2e76a060"></script>
+  <script defer src="training.js?v=ea76e88dcc"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -85,8 +86,8 @@
           </div>
         </div>
       </nav>
+      <button type="button" class="search-trigger" aria-label="站内搜索" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="站内搜索 (Ctrl+K)" data-site-search hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索</span></button>
     </div>
-    <div class="scroll-progress" data-progress aria-hidden="true"></div>
   </header>
   <main id="main" class="training-page" data-chaptered>
     <section class="edu-hero" id="training-top" aria-labelledby="training-title">
@@ -383,17 +384,41 @@
 
 <section class="edu-section " id="companionship" aria-labelledby="companionship-title"><div class="frame">
       <header class="edu-heading"><h2 id="companionship-title"><span aria-hidden="true">05</span>陪伴学生</h2><p><span class="keep-together">从课堂到赛场，</span><wbr><span class="keep-together">也在每一次平常的相聚里</span></p></header>
-      <div class="album" data-album>
+      <div class="album" data-album id="student-album">
         <div class="album-feature">
-          <figure class="edu-photo album-main"><a class="image-view" href="media/education/team-outdoors.jpg" data-image-view="课题组户外活动" aria-label="放大查看课题组户外活动"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="师生在户外一起准备午餐" loading="lazy" decoding="async"></a><figcaption>课题组户外活动</figcaption></figure>
-          <div class="album-controls">
-            <button type="button" data-previous aria-label="上一张照片">←</button>
-            <span aria-live="polite" aria-atomic="true">01 / 08</span>
-            <button type="button" data-next aria-label="下一张照片">→</button>
-          </div>
+          <figure class="edu-photo album-main">
+            <div class="album-player">
+              <video controls playsinline preload="none" width="960" height="544" poster="media/education/student-report.png" src="media/education/student-report-2024.mp4" aria-label="2024年同济大学优秀学生报告会，师生同台分享">
+                <a href="media/education/student-report-2024.mp4">打开报告会视频</a>
+              </video>
+              <button type="button" class="album-start" hidden aria-label="播放报告会视频">
+                <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M9 5.8a1.5 1.5 0 0 1 2.23-1.3l17 10.2a1.5 1.5 0 0 1 0 2.6l-17 10.2A1.5 1.5 0 0 1 9 26.2Z"/></svg>
+              </button>
+            </div>
+            <a class="image-view album-photo" hidden href="media/education/team-outdoors.jpg" data-image-view="课题组户外活动" aria-label="放大查看课题组户外活动"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="师生在户外一起准备午餐" loading="lazy" decoding="async"></a>
+            <figcaption aria-live="polite"><span class="keep-together">2024年同济大学</span><wbr><span class="keep-together">优秀学生报告会，</span><wbr><span class="keep-together">师生同台分享</span></figcaption>
+            <div class="album-controls" role="group" aria-label="切换师生活动">
+              <button type="button" data-previous aria-label="上一项"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+              <span aria-live="polite" aria-atomic="true">01 / 14</span>
+              <button type="button" data-next aria-label="下一项"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+          </figure>
         </div>
         <div class="album-grid" aria-label="师生活动相册">
-          <figure class="edu-photo album-thumb"><a class="image-view" href="media/education/team-outdoors.jpg" data-image-view="课题组户外活动" aria-label="放大查看课题组户外活动"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="师生在户外一起准备午餐" loading="lazy" decoding="async"></a><figcaption>课题组户外活动</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/education/xgame-team.jpg" data-image-view="X-GAME 竞赛颁奖现场" aria-label="放大查看X-GAME 竞赛颁奖现场"><img src="media/education/xgame-team.jpg" width="1600" height="1067" alt="智能网联汽车方向算法赛一等奖颁奖现场" loading="lazy" decoding="async"></a><figcaption>X-GAME 竞赛颁奖现场</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/mentor/science-camp-2024.png" data-image-view="科学营开营第一课" aria-label="放大查看科学营开营第一课"><img src="media/mentor/science-camp-2024.png" width="1080" height="720" alt="黄岩军教授在上海营开营式上讲授《汽车人的中国梦》" loading="lazy" decoding="async"></a><figcaption>科学营开营第一课</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/education/student-report.png" data-image-view="2024年同济大学优秀学生报告会，师生同台分享" aria-label="放大查看2024年同济大学优秀学生报告会，师生同台分享"><img src="media/education/student-report.png" width="514" height="256" alt="2024年同济大学优秀学生报告会上，导师与学生同台分享无人农机项目经历" loading="lazy" decoding="async"></a><figcaption><span class="keep-together">2024年同济大学</span><wbr><span class="keep-together">优秀学生报告会，</span><wbr><span class="keep-together">师生同台分享</span></figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/education/algorithm-award.jpg" data-image-view="智能网联汽车算法挑战赛" aria-label="放大查看智能网联汽车算法挑战赛"><img src="media/education/algorithm-award.jpg" width="1280" height="854" alt="参赛团队代表在领奖台上合影" loading="lazy" decoding="async"></a><figcaption>智能网联汽车算法挑战赛</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/education/awards-ceremony.jpg" data-image-view="同济大学学生荣誉颁奖现场" aria-label="放大查看同济大学学生荣誉颁奖现场"><img src="media/education/awards-ceremony.jpg" width="514" height="340" alt="师生在同济大学学生荣誉颁奖现场合影" loading="lazy" decoding="async"></a><figcaption>同济大学学生荣誉颁奖现场</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/group-teachers-day.jpg" data-image-view="教师节合影" aria-label="放大查看教师节合影"><img src="media/group-teachers-day.jpg" width="1707" height="1280" alt="教师节师生在同济大学大厅合影" loading="lazy" decoding="async"></a><figcaption>教师节合影</figcaption></figure><figure class="edu-photo album-thumb"><a class="image-view" href="media/mentor/jme-forum.jpg" data-image-view="青年科学家论坛" aria-label="放大查看青年科学家论坛"><img src="media/mentor/jme-forum.jpg" width="1919" height="1279" alt="JME 学院第五届青年科学家论坛现场合影" loading="lazy" decoding="async"></a><figcaption>青年科学家论坛</figcaption></figure>
+          <figure class="edu-photo album-thumb" data-video><a href="media/education/student-report-2024.mp4" aria-label="播放2024年同济大学优秀学生报告会，师生同台分享"><img src="media/education/student-report.png" width="514" height="256" alt="2024年同济大学优秀学生报告会上，导师与学生同台分享无人农机项目经历" loading="lazy" decoding="async"></a><figcaption><span class="keep-together">2024年同济大学</span><wbr><span class="keep-together">优秀学生报告会，</span><wbr><span class="keep-together">师生同台分享</span></figcaption></figure>
+          <figure id="album-photo-1" class="edu-photo album-thumb"><a class="image-view" href="media/education/team-outdoors.jpg" data-image-view="课题组户外活动" aria-label="放大查看课题组户外活动"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="师生在户外一起准备午餐" loading="lazy" decoding="async"></a><figcaption>课题组户外活动</figcaption></figure>
+          <figure id="album-photo-2" class="edu-photo album-thumb"><a class="image-view" href="media/education/xgame-team.jpg" data-image-view="X-GAME 竞赛颁奖现场" aria-label="放大查看X-GAME 竞赛颁奖现场"><img src="media/education/xgame-team.jpg" width="1600" height="1067" alt="智能网联汽车方向算法赛一等奖颁奖现场" loading="lazy" decoding="async"></a><figcaption>X-GAME 竞赛颁奖现场</figcaption></figure>
+          <figure id="album-photo-3" class="edu-photo album-thumb"><a class="image-view" href="media/mentor/science-camp-2024.png" data-image-view="科学营开营第一课" aria-label="放大查看科学营开营第一课"><img src="media/mentor/science-camp-2024.png" width="1080" height="720" alt="黄岩军教授在上海营开营式上讲授《汽车人的中国梦》" loading="lazy" decoding="async"></a><figcaption>科学营开营第一课</figcaption></figure>
+          <figure id="album-photo-4" class="edu-photo album-thumb"><a class="image-view" href="media/education/algorithm-award.jpg" data-image-view="智能网联汽车算法挑战赛" aria-label="放大查看智能网联汽车算法挑战赛"><img src="media/education/algorithm-award.jpg" width="1280" height="854" alt="参赛团队代表在领奖台上合影" loading="lazy" decoding="async"></a><figcaption>智能网联汽车算法挑战赛</figcaption></figure>
+          <figure id="album-photo-5" class="edu-photo album-thumb"><a class="image-view" href="media/education/awards-ceremony.jpg" data-image-view="同济大学学生荣誉颁奖现场" aria-label="放大查看同济大学学生荣誉颁奖现场"><img src="media/education/awards-ceremony.jpg" width="514" height="340" alt="师生在同济大学学生荣誉颁奖现场合影" loading="lazy" decoding="async"></a><figcaption>同济大学学生荣誉颁奖现场</figcaption></figure>
+          <figure id="album-photo-6" class="edu-photo album-thumb"><a class="image-view" href="media/group-teachers-day.jpg" data-image-view="教师节合影" aria-label="放大查看教师节合影"><img src="media/group-teachers-day.jpg" width="1707" height="1280" alt="教师节师生在同济大学大厅合影" loading="lazy" decoding="async"></a><figcaption>教师节合影</figcaption></figure>
+          <figure id="album-photo-7" class="edu-photo album-thumb"><a class="image-view" href="media/mentor/jme-forum.jpg" data-image-view="青年科学家论坛" aria-label="放大查看青年科学家论坛"><img src="media/mentor/jme-forum.jpg" width="1919" height="1279" alt="JME 学院第五届青年科学家论坛现场合影" loading="lazy" decoding="async"></a><figcaption>青年科学家论坛</figcaption></figure>
+          <figure id="album-photo-8" class="edu-photo album-thumb"><a class="image-view" href="media/education/tongji-campus.png" data-image-view="同济校园合影" aria-label="放大查看同济校园合影"><img src="media/education/tongji-campus.png" width="342" height="257" alt="课题组师生在同济大学校名石前合影" loading="lazy" decoding="async"></a><figcaption>同济校园合影</figcaption></figure>
+          <figure id="album-photo-9" class="edu-photo album-thumb"><a class="image-view" href="media/education/classroom-group.png" data-image-view="课堂合影" aria-label="放大查看课堂合影"><img src="media/education/classroom-group.png" width="342" height="257" alt="同学们在教室里合影" loading="lazy" decoding="async"></a><figcaption>课堂合影</figcaption></figure>
+          <figure id="album-photo-10" class="edu-photo album-thumb"><a class="image-view" href="media/education/lab-gathering.png" data-image-view="实验室日常" aria-label="放大查看实验室日常"><img src="media/education/lab-gathering.png" width="342" height="257" alt="师生在实验室里合影" loading="lazy" decoding="async"></a><figcaption>实验室日常</figcaption></figure>
+          <figure id="album-photo-11" class="edu-photo album-thumb"><a class="image-view" href="media/education/classroom-gathering.png" data-image-view="课后留影" aria-label="放大查看课后留影"><img src="media/education/classroom-gathering.png" width="342" height="256" alt="师生在教室前排合影" loading="lazy" decoding="async"></a><figcaption>课后留影</figcaption></figure>
+          <figure id="album-photo-12" class="edu-photo album-thumb"><a class="image-view" href="media/education/campus-walk.png" data-image-view="草坪上的交流" aria-label="放大查看草坪上的交流"><img src="media/education/campus-walk.png" width="342" height="257" alt="师生在校园草坪上边走边聊" loading="lazy" decoding="async"></a><figcaption>草坪上的交流</figcaption></figure>
+          <figure id="album-photo-13" class="edu-photo album-thumb"><a class="image-view" href="media/education/dorm-gathering.png" data-image-view="宿舍留影" aria-label="放大查看宿舍留影"><img src="media/education/dorm-gathering.png" width="390" height="292" alt="老师和同学们在学生宿舍合影" loading="lazy" decoding="async"></a><figcaption>宿舍留影</figcaption></figure>
         </div>
       </div>
       <div class="voices-end">

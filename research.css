@@ -3,16 +3,26 @@
   color: #edf8ff;
   background: radial-gradient(ellipse at 80% 40%, #153e53, transparent 62%), linear-gradient(120deg, #081423, #0c2135);
 }
-.research-hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(24px, 4.6vw, 68px); }
+.research-hero-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: end; gap: clamp(24px, 4.6vw, 68px); }
 .research-hero h1 { font-size: clamp(2.7rem, 5.4vw, 5rem); letter-spacing: -.052em; line-height: 1.08; }
 .research-hero .eyebrow { color: var(--teal); }
 .research-hero p:not(.eyebrow) { margin-top: 16px; color: #bfd5e6; font-size: 1.06rem; }
-.research-hero figure { border: 1px solid #597f92a3; background: #102c40; padding: 8px; }
-.research-hero figure img { width: 100%; height: auto; }
-.research-hero figcaption { color: #c5dae7; padding: 7px 5px 2px; }
-.research-summary { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-top: 25px; }
-.research-summary a { padding: 6px 0; border-bottom: 1px solid #7eb9c486; font-weight: 675; }
-.research-summary a:hover { color: var(--teal); border-color: var(--teal); }
+.research-hero figure { position: relative; min-width: 0; }
+.research-hero figcaption, .research-summary { line-height: 1.8rem; }
+.research-summary { display: flex; flex-wrap: wrap; gap: 9px clamp(14px, 1.5vw, 22px); margin-top: 28px; }
+.research-summary a { color: #e4f2fc; font-weight: 640; font-size: clamp(.91rem, 1.28vw, 1rem); }
+.research-summary a:is(:hover, :focus-visible) { color: var(--teal); }
+@media (max-width: 1099px) {
+  .research-summary { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 8px 24px; }
+}
+@media (max-width: 820px) {
+  .research-hero-grid { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  .research-summary { display: flex; margin-top: 18px; }
+}
+@media (max-width: 530px) {
+  .research-summary { display: grid; }
+  .research-hero figcaption { line-height: 1.55; }
+}
 
 .research-content { padding-block: clamp(48px, 6.6vw, 90px); }
 .research-tint { background: var(--light); }
