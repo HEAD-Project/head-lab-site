@@ -9,9 +9,11 @@
   <link rel="stylesheet" href="site.css?v=2ef05d7f6d">
   <link rel="stylesheet" href="platform.css?v=dcd17023c5">
   <link rel="stylesheet" href="teaching.css?v=835825f216">
+  <link rel="stylesheet" href="cases.css?v=d747a86666">
   <script defer src="site.js?v=c099260eb0"></script>
   <script defer src="lifecycle.js"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
+  <script defer src="cases.js?v=806a508c02"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -38,11 +40,11 @@
             <a href="head.html#lifecycle">目标定位</a>
             <a href="head.html#method">理论突破</a>
             <a href="head.html#technology">技术创新</a>
-            <a href="head.html#workbenches">功能单元</a>
+            <a href="head.html#workbenches">功能模块</a>
             <a href="head.html#milestones">研发历程</a>
-            <a href="head.html#versions">版本升级</a>
-            <a href="head.html#engineering">项目支撑</a>
+            <a href="head.html#applications">应用案例</a>
             <a href="head.html#teaching">教学课程</a>
+            <a href="head.html#benchmark">Benchmark</a>
           </div>
         </div>
         <div class="nav-item">
@@ -116,11 +118,11 @@
         <a href="#lifecycle">目标定位</a>
         <a href="#method">理论突破</a>
         <a href="#technology">技术创新</a>
-        <a href="#workbenches">功能单元</a>
+        <a href="#workbenches">功能模块</a>
         <a href="#milestones">研发历程</a>
-        <a href="#versions">版本升级</a>
-        <a href="#engineering">项目支撑</a>
+        <a href="#applications">应用案例</a>
         <a href="#teaching">教学课程</a>
+        <a href="#benchmark">Benchmark</a>
       </div>
     </nav>
 
@@ -271,7 +273,7 @@
     <section class="section head-units" id="workbenches" aria-labelledby="workbenches-title">
       <div class="frame">
         <header class="head-chapter-heading">
-          <h2 id="workbenches-title">功能单元</h2>
+          <h2 id="workbenches-title">功能模块</h2>
           <h3><span class="keep-together">“1+5”</span>多智能体协同架构</h3>
         </header>
         <p class="lead-copy">“1”指统一调度与闭环执行核心 HEAD-Engine，“5”指场景生成、虚实试验、数据管理、主动诊断和策略优化五类研发智能体。HEAD-Engine 根据任务需要调度智能体。各智能体共享场景、模型版本和评测记录，使每次策略调整都能追溯到具体的失效工况。</p>
@@ -341,9 +343,9 @@
     <section class="section frame head-history" id="milestones" aria-labelledby="milestones-title">
       <header class="head-chapter-heading">
         <h2 id="milestones-title">研发历程</h2>
-        <h3>从虚实试验平台到多智能体协同</h3>
+        <h3 id="versions">从虚实试验平台到多智能体协同</h3>
       </header>
-      <p class="lead-copy">2021 年 5 月，团队启动 HEAD 研发，从实车与仿真联合试验起步，逐步将失效诊断、策略训练和回归验证接入同一套工作流。</p>
+      <p class="lead-copy">2021 年 5 月，团队从实车与仿真联合试验起步。早期由研发人员筛选失效案例并微调模型，随后将主动诊断、场景选择、持续学习和回归验证接入自动化流程。如今，研发人员可以通过可视化工作流编排多个智能体的任务。</p>
       <div class="history-track" data-reveal>
         <article class="history-phase" aria-labelledby="history-01">
           <div class="phase-period">
@@ -372,6 +374,7 @@
             <li>研发并评测学习型决策控制算法</li>
             <li>基于东风 E70 开展虚实试验</li>
             <li>开展星越 L 实车及 FPGA 联调</li>
+            <li>打通仿真平台与实车的数据传递</li>
           </ul>
         </article>
         <article class="history-phase" aria-labelledby="history-02">
@@ -383,7 +386,7 @@
             <h4 id="history-02">人工介入</h4>
             <span>模型 <strong>0.1B</strong></span>
           </div>
-          <p class="phase-milestone">发布 HEAD V0.1</p>
+          <p class="phase-milestone"><time datetime="2024-05">2024.05</time> 发布 HEAD V0.1</p>
           <fieldset class="phase-gallery">
             <legend class="visually-hidden">人工介入阶段图像</legend>
             <div class="phase-choices">
@@ -400,7 +403,8 @@
           <ul>
             <li>人工筛选失效案例并微调模型</li>
             <li>生成相似场景，开展持续学习</li>
-            <li>在悦享小巴与几何 C 上复测</li>
+            <li>在悦享小巴与几何 C 上验证策略</li>
+            <li>通过实车滚动复测评估改进效果</li>
           </ul>
         </article>
         <article class="history-phase" aria-labelledby="history-03">
@@ -412,7 +416,7 @@
             <h4 id="history-03">自动闭环</h4>
             <span>模型 <strong>0.3B</strong></span>
           </div>
-          <p class="phase-milestone">发布 HEAD V0.2</p>
+          <p class="phase-milestone"><time datetime="2025-12">2025.12</time> 发布 HEAD V0.2</p>
           <fieldset class="phase-gallery">
             <legend class="visually-hidden">自动闭环阶段图像</legend>
             <div class="phase-choices">
@@ -428,6 +432,7 @@
           </fieldset>
           <ul>
             <li>引入动态生长学习与缺陷诊断</li>
+            <li>根据复测结果优化控制策略</li>
             <li>接入武理云，验证策略自进化</li>
             <li>联调奕派 007 及吉利 10 辆实车</li>
           </ul>
@@ -441,7 +446,7 @@
             <h4 id="history-04">通用集成</h4>
             <span>模型 <strong>1.0B</strong></span>
           </div>
-          <p class="phase-milestone">发布 HEAD V1.0</p>
+          <p class="phase-milestone"><time datetime="2026-11">2026.11</time> 发布 HEAD V1.0</p>
           <fieldset class="phase-gallery">
             <legend class="visually-hidden">通用集成阶段图像</legend>
             <div class="phase-choices">
@@ -456,92 +461,174 @@
             </a>
           </fieldset>
           <ul>
-            <li>以可视化工作流协调六个工作台</li>
+            <li>HEAD-Engine 调度五类研发智能体</li>
             <li>用世界模型生成场景并定向评测</li>
             <li>开展实物软目标集群试验</li>
+            <li>亮相 2026 国家工业软件大会</li>
           </ul>
         </article>
       </div>
-    </section>
 
-    <section class="section head-version-section" id="versions" aria-labelledby="versions-title">
-      <div class="frame">
-        <header class="head-chapter-heading">
-          <h2 id="versions-title">版本升级</h2>
-          <h3>从人工微调到协同进化</h3>
-        </header>
-        <p class="lead-copy">早期版本由研发人员筛选案例、微调模型。随着诊断与验证流程逐步自动化，研发人员可以在可视化工作流中编排多个智能体的任务。</p>
-        <div class="head-versions">
-          <article class="head-version">
-            <div><h4>V0.1</h4><time datetime="2024-05">2024 年 5 月发布</time></div>
-            <p class="head-version-description">人工介入的闭环迭代</p><p>研发人员根据失败案例微调模型，扩充相似工况，并通过实车滚动复测检查改进。</p>
-            <p class="head-model-scale">代表模型规模 <strong>0.1B</strong></p>
-          </article>
-          <article class="head-version">
-            <div><h4>V0.2</h4><time datetime="2025-12">2025 年 12 月发布</time></div>
-            <p class="head-version-description">诊断驱动的自动闭环</p><p>将主动诊断、定向选场和持续学习接入迭代流程，用试验反馈指导控制策略优化。</p>
-            <p class="head-model-scale">代表模型规模 <strong>0.3B</strong></p>
-          </article>
-          <article class="head-version is-latest">
-            <div><h4>V1.0</h4><time datetime="2026-11">2026 年 11 月发布</time></div>
-            <p class="head-version-description">“1+5”多智能体协同</p><p>HEAD-Engine 调度五类研发智能体，贯通场景构建、试验、数据分析、诊断与优化。平台在 2026 国家工业软件大会上展示。</p>
-            <p class="head-model-scale">代表模型规模 <strong>1.0B</strong></p>
-          </article>
+      <div id="engineering" class="history-support">
+        <h3 class="head-subsection-title">科研项目与工程验证</h3>
+        <p class="lead-copy">国家科研项目支撑自进化方法、安全评价与仿真研究。高校和企业联合试验提供车型、硬件和实景，用来检验算法在真实工程条件下的表现。</p>
+        <dl class="head-project-list">
+          <div>
+            <dt>科技部重点研发计划</dt>
+            <dd>
+              <p>自进化学习型自动驾驶系统关键技术</p>
+              <p>工业复杂装备高可信一体化<span class="keep-together">智能建模仿真技术</span></p>
+              <p>开放环境下安全可信的人机共驾系统</p>
+            </dd>
+          </div>
+          <div>
+            <dt>国家自然科学基金项目</dt>
+            <dd class="grant-titles">
+              <p><strong>联合重点</strong><span>安全可信的智能系统自适应演进与评价</span></p>
+              <p><strong>青C</strong><span>驾驶技能驱动的端到端自动驾驶方法</span></p>
+              <p><strong>青C</strong><span>端到端自动驾驶模型的多尺度语义级缺陷诊断</span></p>
+              <p><strong>博士生项目</strong><span>端到端自动驾驶安全关键场景生成与闭环验证</span></p>
+            </dd>
+          </div>
+          <div>
+            <dt>教育部前沿科学中心领军团队</dt>
+            <dd><p>复杂环境下智能系统<span class="keep-together">自主进化方法与应用</span></p></dd>
+          </div>
+          <div>
+            <dt>企业合作项目</dt>
+            <dd>
+              <p>地平线 · 通用人工智能的<span class="keep-together">自动驾驶技术研究</span></p>
+              <p>零一汽车 · 规模化高价值<span class="keep-together">场景生成及闭环验证</span></p>
+              <p>东风汽车 · <span class="keep-together">L4 级自动驾驶项目</span></p>
+            </dd>
+          </div>
+        </dl>
+        <div class="head-field" data-reveal>
+          <div class="field-overview">
+            <div class="field-heading">
+              <h4>联合试验与应用探索</h4>
+              <a class="button overview-button" href="team.html#admissions">科研合作</a>
+            </div>
+            <p>团队开展实车虚景在环和实物软目标集群试验，覆盖单车联调、虚实对抗与实车实景验证。</p>
+            <dl class="field-partners">
+              <div><dt>东风汽车</dt><dd>开展 E70、<span class="keep-together">悦享小巴</span>、<span class="keep-together">奕派 007</span> 等车型的实车联调</dd></div>
+              <div><dt>吉利汽车</dt><dd>在<span class="keep-together">星越 L</span>、<span class="keep-together">几何 C</span> 上验证算法，<span class="keep-together">推进 10 辆实车</span>的规模化部署</dd></div>
+              <div><dt>吉林大学</dt><dd>联合调试车载 FPGA <span class="keep-together">硬件加速装置</span></dd></div>
+              <div><dt>智己汽车</dt><dd>研究驾驶风格辨识与<span class="keep-together">个性化偏好学习</span></dd></div>
+            </dl>
+          </div>
+          <figure class="head-figure"><a href="media/head-vehicle-hardware.webp" class="image-view" data-image-view="车载硬件联合调试" aria-label="查看大图：车载硬件联合调试"><img src="media/head-vehicle-hardware.webp" alt="试验车内用于车载硬件联调的设备和连接线路" width="1387" height="1040" loading="lazy" decoding="async"></a><figcaption>车载硬件联合调试</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="section frame head-projects" id="engineering" aria-labelledby="engineering-title">
-      <header class="head-chapter-heading">
-        <h2 id="engineering-title">项目支撑</h2>
-        <h3>科研项目与工程验证</h3>
-      </header>
-      <p class="lead-copy">国家科研项目支撑自进化方法、安全评价与仿真研究。高校和企业联合试验提供车型、硬件和实景，用来检验算法在真实工程条件下的表现。</p>
-      <dl class="head-project-list">
-        <div>
-          <dt>科技部重点研发计划</dt>
-          <dd>
-            <p>自进化学习型自动驾驶系统关键技术</p>
-            <p>工业复杂装备高可信一体化<span class="keep-together">智能建模仿真技术</span></p>
-            <p>开放环境下安全可信的人机共驾系统</p>
-          </dd>
+    <section class="section casebook" id="applications" aria-labelledby="applications-title">
+      <div class="frame">
+        <header class="head-chapter-heading">
+          <h2 id="applications-title">应用案例</h2>
+          <h3>从运动控制到结构设计与协同调度</h3>
+        </header>
+        <p class="lead-copy">HEAD-Engine 调度各模块，在相同工况下对比基准方案与候选方案。团队根据仿真轨迹和评测指标定位问题，调整控制策略、结构参数或调度方案，再回到原工况复测。</p>
+        <div class="case-nav" aria-label="选择应用案例" role="group" hidden>
+          <button type="button" aria-controls="case-quadruped"><img src="media/applications/quadruped.webp" width="256" height="144" alt="" loading="lazy"><span>机器狗</span></button>
+          <button type="button" aria-controls="case-suspension"><img src="media/applications/suspension.webp" width="256" height="144" alt="" loading="lazy"><span>智能悬架</span></button>
+          <button type="button" aria-controls="case-rover"><img src="media/applications/rover.webp" width="256" height="144" alt="" loading="lazy"><span>越野车</span></button>
+          <button type="button" aria-controls="case-fleet"><img src="media/applications/fleet.webp" width="256" height="144" alt="" loading="lazy"><span>多 AGV 调度</span></button>
+          <button type="button" aria-controls="case-chassis"><img src="media/applications/chassis.webp" width="256" height="144" alt="" loading="lazy"><span>底盘控制</span></button>
+          <button type="button" aria-controls="case-energy"><img src="media/applications/energy.webp" width="256" height="144" alt="" loading="lazy"><span>能量管理</span></button>
         </div>
-        <div>
-          <dt>国家自然科学基金项目</dt>
-          <dd>
-            <p>安全可信的智能系统自适应演进与评价</p>
-            <p>青年科学基金项目<span class="keep-together">（C 类）2 项</span></p>
-            <p>青年学生基础研究项目<span class="keep-together">（博士研究生）1 项</span></p>
-          </dd>
+        <div class="case-panels">
+          <article class="case-panel" id="case-quadruped" aria-labelledby="quadruped-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/quadruped.webp" src="media/applications/quadruped.mp4" aria-label="机器狗运动控制仿真演示">
+              <a href="media/applications/quadruped.mp4">打开机器狗运动控制演示视频</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="quadruped-title">机器狗运动控制</h4>
+              <p>让机器狗按同一组指令直行、转弯、加速。对照目标速度与实际速度，观察提速和转向时机身能否保持平衡。</p>
+              <h5>复测指标</h5>
+              <dl>
+                <div><dt>跟踪误差</dt><dd>实际速度与指令速度的偏差</dd></div>
+                <div><dt>姿态倾角</dt><dd>运动过程中机身的倾斜程度</dd></div>
+                <div><dt>跌倒次数</dt><dd>完成一组动作时发生的跌倒次数</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-suspension" aria-labelledby="suspension-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/suspension.webp" src="media/applications/suspension.mp4" aria-label="转向与悬架联合设计仿真演示">
+              <a href="media/applications/suspension.mp4">打开转向与悬架联合设计演示视频</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="suspension-title">转向与悬架联合设计</h4>
+              <p>在相同的转向输入和车轮跳动行程下，并排比较基准方案与候选方案。调整悬架几何参数，观察左右车轮的转角和外倾角如何变化。</p>
+              <h5>复测指标</h5>
+              <dl>
+                <div><dt>阿克曼误差</dt><dd>实际转角与理想转向几何的偏差</dd></div>
+                <div><dt>轮跳转向</dt><dd>车轮跳动引起的前束角变化</dd></div>
+                <div><dt>车轮外倾</dt><dd>车轮外倾角随悬架行程的变化</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-rover" aria-labelledby="rover-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/rover.webp" src="media/applications/rover.mp4" aria-label="月球越野车路径跟踪仿真演示">
+              <a href="media/applications/rover.mp4">打开月球越野车路径跟踪演示视频</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="rover-title">月球越野车路径跟踪</h4>
+              <p>在月球重力条件下，让 VIPER 月球车沿指定弯道行驶。对照参考路径和实际轨迹，定位车辆偏离路线的位置，并检查车身姿态。</p>
+              <h5>复测指标</h5>
+              <dl>
+                <div><dt>路径完成度</dt><dd>车辆沿指定路线完成的行程比例</dd></div>
+                <div><dt>横向误差</dt><dd>车辆相对参考路径的横向偏移</dd></div>
+                <div><dt>行驶稳定性</dt><dd>转弯时车身姿态的变化</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-fleet" aria-labelledby="fleet-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/fleet.webp" src="media/applications/fleet.mp4" aria-label="多台自动导引车协同调度仿真演示">
+              <a href="media/applications/fleet.mp4">打开多台自动导引车协同调度演示视频</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="fleet-title">多台自动导引车协同调度</h4>
+              <p>在相同的运输任务和路网下，比较不同的任务分配与路径规划方案。检查多车交会时的等待，找出影响整批任务完工的环节。</p>
+              <h5>复测指标</h5>
+              <dl>
+                <div><dt>完工时间</dt><dd>整批运输任务完成所需的时间</dd></div>
+                <div><dt>运输时间</dt><dd>车辆执行运输任务的耗时</dd></div>
+                <div><dt>冲突等待</dt><dd>因车辆通行冲突产生的等待时间</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-chassis" aria-labelledby="chassis-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/chassis.webp" src="media/applications/chassis.mp4" aria-label="车辆底盘动力学控制仿真演示">
+              <a href="media/applications/chassis.mp4">打开车辆底盘动力学控制演示视频</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="chassis-title">车辆底盘动力学控制</h4>
+              <p>让车辆在相同的交通场景中跟踪目标轨迹。结合变道过程中的车身姿态与轮胎载荷，判断车辆能否平稳地沿目标路径行驶。</p>
+              <h5>复测指标</h5>
+              <dl>
+                <div><dt>跟踪误差</dt><dd>实际行驶轨迹相对目标轨迹的偏差</dd></div>
+                <div><dt>车身姿态</dt><dd>转向和变道时车身的姿态变化</dd></div>
+                <div><dt>轮胎载荷</dt><dd>车辆运动时各车轮的载荷变化</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-energy" aria-labelledby="energy-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/energy.webp" src="media/applications/energy.mp4" aria-label="混合动力汽车能量管理仿真演示">
+              <a href="media/applications/energy.mp4">打开混合动力汽车能量管理演示视频</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="energy-title">混合动力汽车能量管理</h4>
+              <p>在同一行驶工况下，比较发动机与电机的动力分配方案。结合行程结束时的电池电量判断油耗变化，避免把额外耗电误判为节油。</p>
+              <h5>复测指标</h5>
+              <dl>
+                <div><dt>燃油消耗</dt><dd>完成相同行程所消耗的燃油量</dd></div>
+                <div><dt>终点 SOC</dt><dd>行程结束时电池的荷电状态</dd></div>
+                <div><dt>启停次数</dt><dd>行驶过程中发动机的启停次数</dd></div>
+              </dl>
+            </div>
+          </article>
         </div>
-        <div>
-          <dt>教育部前沿科学中心领军团队</dt>
-          <dd><p>复杂环境下智能系统<span class="keep-together">自主进化方法与应用</span></p></dd>
-        </div>
-        <div>
-          <dt>企业合作项目</dt>
-          <dd>
-            <p>地平线 · 通用人工智能的<span class="keep-together">自动驾驶技术研究</span></p>
-            <p>零一汽车 · 规模化高价值<span class="keep-together">场景生成及闭环验证</span></p>
-            <p>东风汽车 · <span class="keep-together">L4 级自动驾驶项目</span></p>
-          </dd>
-        </div>
-      </dl>
-      <div class="head-field" data-reveal>
-        <div class="field-overview">
-          <div class="field-heading">
-            <h4>联合试验与应用探索</h4>
-            <a class="button overview-button" href="team.html#admissions">科研合作</a>
-          </div>
-          <p>团队开展实车虚景在环和实物软目标集群试验，覆盖单车联调、虚实对抗与实车实景验证。</p>
-          <dl class="field-partners">
-            <div><dt>东风汽车</dt><dd>开展 E70、<span class="keep-together">悦享小巴</span>、<span class="keep-together">奕派 007</span> 等车型的实车联调</dd></div>
-            <div><dt>吉利汽车</dt><dd>在<span class="keep-together">星越 L</span>、<span class="keep-together">几何 C</span> 上验证算法，<span class="keep-together">推进 10 辆实车</span>的规模化部署</dd></div>
-            <div><dt>吉林大学</dt><dd>联合调试车载 FPGA <span class="keep-together">硬件加速装置</span></dd></div>
-            <div><dt>智己汽车</dt><dd>研究驾驶风格辨识与<span class="keep-together">个性化偏好学习</span></dd></div>
-          </dl>
-        </div>
-        <figure class="head-figure"><a href="media/head-vehicle-hardware.webp" class="image-view" data-image-view="车载硬件联合调试" aria-label="查看大图：车载硬件联合调试"><img src="media/head-vehicle-hardware.webp" alt="试验车内用于车载硬件联调的设备和连接线路" width="1387" height="1040" loading="lazy" decoding="async"></a><figcaption>车载硬件联合调试</figcaption></figure>
       </div>
     </section>
 
@@ -662,6 +749,61 @@
             </figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section rsi" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="frame">
+        <header class="head-chapter-heading">
+          <h2 id="benchmark-title" lang="en">Benchmark</h2>
+          <h3>自动驾驶自主进化与递归自改进评测基准</h3>
+          <p lang="en">Benchmarking Recursive <span class="keep-together">Self-Improvement</span> in Autonomous Driving</p>
+        </header>
+        <p class="lead-copy">NAVSIM v2、Bench2Drive 和 NVIDIA AlpaSim 等评测基准与仿真平台，为研究自动驾驶系统的安全性、鲁棒性与泛化能力提供了基础。现有评测主要考察给定驾驶策略的任务表现。对于系统如何利用环境反馈发现缺陷、改进策略，以及进化机制本身能否持续改进，仍缺乏统一的评测框架。</p>
+        <p class="lead-copy">团队拟构建开放、可复现的自主进化评测基准，记录从问题发现、实验设计到算法改进与闭环验证的完整轨迹。在相同的资源预算下，既衡量驾驶性能提升了多少，也检验系统能否通过自主实验改进自身的进化方法，实现递归自改进（Recursive <span class="keep-together">Self-Improvement</span>，RSI）。</p>
+
+        <div class="experiment" aria-labelledby="cycle-heading">
+          <h4 id="cycle-heading">一次完整的进化实验</h4>
+          <p>选取架构不同、具有自然缺陷的驾驶算法作为起点，统一资源预算、环境反馈方式和闭环迭代次数。</p>
+          <ol class="experiment-steps">
+            <li><strong>缺陷诊断</strong><span>分析驾驶表现与历史反馈，定位失效场景和行为偏差。</span></li>
+            <li><strong>实验设计</strong><span>生成针对性场景，挖掘相关数据，分配计算资源。</span></li>
+            <li><strong>算法改进</strong><span>选择优化方法，调用外部工具，训练策略或重构算法。</span></li>
+            <li><strong>闭环验证</strong><span>复测改进后的算法，记录性能变化与资源消耗。</span></li>
+          </ol>
+          <div class="experiment-return"><span>根据验证结果调整下一轮实验</span></div>
+        </div>
+        <p class="bench-methods">基准拟支持全流程自动化实验。各进化系统可自由组合传统优化算法、数据驱动方法、强化学习、大语言模型智能体和 Harness Engineering。系统还可根据历次实验的反馈，调整工具调用、策略选择和实验流程，改进自身的进化机制。</p>
+
+        <div class="protocols">
+          <div>
+            <h4>两种评测协议</h4>
+            <div class="protocol-options" role="group" aria-label="切换评测协议" hidden>
+              <button type="button" aria-controls="frozen-test">冻结评测</button>
+              <button type="button" aria-controls="adaptive-test">持续进化评测</button>
+            </div>
+          </div>
+          <div class="protocol-description" aria-live="polite">
+            <article id="frozen-test">
+              <h5>同一组任务下，各阶段的驾驶能力有何差异？</h5>
+              <p>冻结指定轮次的驾驶策略，在统一场景中评测，测试期间不更新策略。对比各轮结果，检查新能力是否形成、已有能力是否退化。</p>
+            </article>
+            <article id="adaptive-test">
+              <h5>获得相同的反馈机会，哪种方法能持续改进？</h5>
+              <p>允许系统在固定预算内根据环境反馈持续更新策略。逐轮记录改进幅度、实验选择与资源消耗，比较进化速度和收益能否保持。</p>
+            </article>
+          </div>
+        </div>
+        <h4 class="metrics-heading">六个评测维度</h4>
+        <dl class="rsi-metrics">
+          <div><dt>最终驾驶性能</dt><dd>比较规定轮次结束后各驾驶策略的任务表现</dd></div>
+          <div><dt>进化收益</dt><dd>计算最终策略相对初始策略的性能增量</dd></div>
+          <div><dt>资源利用效率</dt><dd>比较取得相同增益所需的计算资源</dd></div>
+          <div><dt>能力退化</dt><dd>复测历史任务，检查原有能力是否下降</dd></div>
+          <div><dt>跨场景泛化</dt><dd>在未参与迭代的交通场景中检验改进效果</dd></div>
+          <div><dt>跨算法迁移</dt><dd>更换驾驶算法架构，检验同一进化方法的有效性</dd></div>
+        </dl>
+        <p class="bench-question">为区分驾驶策略的进步与进化机制自身的改进，团队计划让不同阶段的进化系统从同一驾驶策略出发，在相同预算下开展受控对照实验。通过比较缺陷发现、实验设计、策略决策和研发流程管理能力，检验递归自改进的有效性、可持续性与跨任务迁移能力，研究不同方法的互补性及协同效应如何随资源规模变化。</p>
       </div>
     </section>
   </main>
