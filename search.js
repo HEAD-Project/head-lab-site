@@ -124,7 +124,7 @@
     if (!entries && !loading) {
       loading = true;
       const script = document.createElement("script");
-      script.src = "search-index.js?v=dfc7866a1a";
+      script.src = "search-index.js?v=c7117a589d";
       script.onload = script.onerror = () => {
         loading = false;
         if (Array.isArray(window.headSearchIndex)) entries = window.headSearchIndex.map(build);
