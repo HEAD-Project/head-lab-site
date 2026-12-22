@@ -55,6 +55,8 @@
 .platform-stage-media video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--line); background: #0c1824; }
 .platform-stage-media figcaption { padding-top: 9px; color: var(--muted); font-size: .9375rem; line-height: 1.6; text-wrap: balance; }
 
+.platform-stage-media figcaption span { display: inline-block; }
+
 .head-figure { min-width: 0; border: 1px solid var(--line); background: white; }
 .head-figure img { width: 100%; }
 .head-figure figcaption { padding: 8px 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; line-height: 1.5; }
