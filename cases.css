@@ -31,10 +31,6 @@
   display: grid; grid-template-columns: minmax(0,1.8fr) minmax(340px,1fr);
   gap: clamp(24px,3vw,46px); align-items: center;
 }
-.case-panel video {
-  width: 100%; height: auto; aspect-ratio: 16/9; display: block;
-  object-fit: contain; background: #081120; border-radius: 5px;
-}
 .case-nav[hidden] + .case-panels .case-panel + .case-panel { margin-top: 45px; }
 .case-copy h4 { font-size: clamp(1.4rem,2.05vw,1.85rem); }
 .case-copy p { color: #c4d6e7; margin-block: 14px clamp(20px,2.6vw,36px); line-height: 1.8; }

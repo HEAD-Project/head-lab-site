@@ -315,6 +315,14 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
   document.body.append(dialog);
   const fullImage = $("img", dialog);
   const caption = $("#image-dialog-caption", dialog);
+  // A thumbnail and its full-size image can be different files.
+  fullImage.addEventListener("load", () => {
+    const { naturalWidth: w, naturalHeight: h } = fullImage;
+    if (!w || !h) return;
+    const limit = Math.max(340, w * 1.8);
+    const fitHeight = `calc((100dvh - 108px) * ${w / h} + 22px)`;
+    dialog.style.setProperty("--preview-width", `min(${Math.round(limit) + 22}px, max(290px, ${fitHeight}))`);
+  });
   let opener;
   for (const link of viewableImages) {
     link.addEventListener("click", event => {

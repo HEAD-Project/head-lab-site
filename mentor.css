@@ -34,8 +34,8 @@
 .mentor-gallery input { bottom: 16px; }
 .mentor-gallery figure { display: none; }
 .mentor-gallery input:checked + label + figure { display: contents; }
-.mentor-gallery .image-view { grid-area: 1 / 1 / 2 / -1; background: var(--navy); }
-.mentor-gallery .image-view img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+.mentor-gallery .image-view { grid-area: 1 / 1 / 2 / -1; overflow: hidden; border-radius: var(--media-radius); }
+.mentor-gallery .image-view img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .mentor-gallery figcaption { grid-area: 2 / 1; display: grid; gap: 3px; padding: 0; text-wrap: pretty; }
 .mentor-gallery figcaption strong { font-size: 1rem; color: var(--ink); }
 .mentor-gallery label {

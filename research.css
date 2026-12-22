@@ -24,18 +24,16 @@
   .research-hero figcaption { line-height: 1.55; }
 }
 
-.research-support .platform-view {
-  display: grid;
-  align-items: center;
-  min-width: 0;
-  background: #f7fafc;
+.research-support { gap: clamp(16px, 2vw, 28px); }
+.research-support article {
+  display: flex; flex-direction: column; min-width: 0;
+  border-radius: var(--media-radius); overflow: hidden;
 }
-.research-support .platform-view img {
-  height: auto;
-  min-height: 0;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-}
+.research-support article img { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+.research-support .platform-view img { object-fit: contain; }
+.research-support article > div { flex: 1; display: flex; flex-direction: column; align-items: start; }
+.research-support p { margin-bottom: 14px; }
+.research-support .text-link { margin-top: auto; }
 .research-content { padding-block: clamp(48px, 6.6vw, 90px); }
 .research-tint { background: var(--light); }
 .research-content .section-head { align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 18px; }
