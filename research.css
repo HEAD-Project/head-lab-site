@@ -24,6 +24,18 @@
   .research-hero figcaption { line-height: 1.55; }
 }
 
+.research-support .platform-view {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  background: #f7fafc;
+}
+.research-support .platform-view img {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
 .research-content { padding-block: clamp(48px, 6.6vw, 90px); }
 .research-tint { background: var(--light); }
 .research-content .section-head { align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 18px; }

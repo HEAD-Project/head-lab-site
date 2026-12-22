@@ -182,7 +182,8 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    aspect-ratio: 1.9;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
     max-height: calc(100svh - var(--header) - var(--chapter-bar) - 134px);
     border-radius: 4px;
     background: #edf4f6;
@@ -242,7 +243,13 @@
 .workbench-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(12px, 1.5vw, 20px); }
 .workbench-card { min-width: 0; border: 1px solid var(--line); background: white; }
 .workbench-card .head-figure { border: 0; border-bottom: 1px solid var(--line); }
-.workbench-card img { aspect-ratio: 16 / 10; object-fit: contain; background: #edf2f6; }
+.workbench-card img { aspect-ratio: 16 / 9; object-fit: contain; }
+.image-dialog:has(img[src*="/platform/ui-20261220/"]) {
+  width: min(1558px, calc(100% - 30px), calc((100dvh - 104px) * 16 / 9 + 22px));
+}
+.image-dialog:has(img[src$="/architecture.svg"]) {
+  width: min(1782px, calc(100% - 30px), calc((100dvh - 104px) * 2 + 22px));
+}
 .workbench-card summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
