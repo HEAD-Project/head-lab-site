@@ -47,6 +47,20 @@
 .case-copy dt { font-weight: 650; }
 .case-copy dd:lang(zh) { margin: 0; font-size: .95rem; color: #c4d6e7; line-height: 1.65; text-align: start; }
 
+@media (width > 960px) {
+  .case-panel { align-items: end; }
+  .case-copy { align-self: stretch; display: flex; flex-direction: column; }
+  .case-copy h4 { line-height: 1.25; }
+  .case-copy p { margin-block: clamp(10px,1.4vw,20px) clamp(16px,3vw,44px); }
+  .case-copy dl { display: grid; flex: 1; grid-template-rows: 1fr 1fr .65fr; }
+  .case-copy dl div { align-content: center; }
+  .case-copy dl div:last-child { padding-bottom: 0; align-content: end; }
+}
+@media (960px < width <= 1040px) {
+  .case-copy p { margin-block: 9px 15px; }
+  .case-copy dl div { padding-block: 7px; }
+}
+
 .rsi { background: #f4f8fa; }
 .rsi .head-chapter-heading p { font-size: clamp(.95rem,1.4vw,1.15rem); margin-top: 6px; color: #4b6578; text-wrap: balance; }
 .rsi .lead-copy { margin-block: 0 12px; }
