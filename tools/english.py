@@ -13,12 +13,12 @@ ATTRS = ('data-label', 'placeholder', 'title', 'aria-label', 'data-image-view',
          'data-gallery-slide', 'alt', 'aria-roledescription')
 MONTHS = 'January February March April May June July August September October November December'.split()
 COVERS = {
-    'index': ('HEAD Lab · Tongji University', 'Explore intelligent systems, autonomous driving, and the HEAD platform at Tongji University. Meet our team and discover our research and teaching.'),
-    'team': ('People · HEAD Lab', 'Meet the HEAD Lab team at Tongji University and explore opportunities for graduate study, postdoctoral research, and collaboration.'),
-    'head': ('HEAD Platform · HEAD Lab', 'Explore how HEAD coordinates modeling, simulation, evaluation, diagnosis, and optimization throughout the life cycle of intelligent systems.'),
-    'research': ('Research · HEAD Lab', 'Explore HEAD Lab research areas, publications, patents, funded projects, and academic exchanges at Tongji University.'),
-    'training': ('Education · HEAD Lab', 'Learn how HEAD Lab students progress from their first experiments to independent research, mentoring, and innovation.'),
-    'news': ('News · HEAD Lab', 'Research highlights, awards, academic events, and community news from HEAD Lab at Tongji University.'),
+    'index': ('HEAD Lab · Tongji University', 'At Tongji University, HEAD Lab studies how intelligent systems learn, recognize their limits and improve over time. Meet the team and explore our work in autonomous driving and AI.'),
+    'team': ('Team · HEAD Lab', 'Meet our team at Tongji University and explore opportunities for graduate study, postdoctoral research and industry collaboration.'),
+    'head': ('HEAD Platform · HEAD Lab', 'Learn how HEAD helps intelligent systems improve their own performance through modeling, simulation, evaluation, diagnosis and optimization.'),
+    'research': ('Research · HEAD Lab', 'Explore our research at Tongji University, including publications, patents, funded projects, academic talks and collaborations.'),
+    'training': ('Education · HEAD Lab', 'Learn how students at HEAD Lab progress from running their first experiments to leading projects and mentoring other researchers.'),
+    'news': ('News · HEAD Lab', 'Research highlights, awards, academic events and team news from HEAD Lab at Tongji University.'),
 }
 FIGURES = {
     'media/platform/ui-20261220/architecture.svg': 'architecture',
@@ -44,12 +44,16 @@ def phrase(key, words):
         return key
     if key.endswith('章节') and key[:-2] in words:
         return words[key[:-2]] + ' sections'
-    for start, label in [('放大查看', 'Enlarge '), ('了解详情：', 'Explore ')]:
+    for start, label in [('放大查看', 'Enlarge image'), ('了解详情：', 'Learn more')]:
         if key.startswith(start):
-            return label + words.get(key[len(start):].strip(), '')
+            subject = key[len(start):].strip()
+            detail = words.get(subject) or words.get(subject.removesuffix('照片'))
+            return label + (' · ' + detail if detail else '')
     m = re.match(r'^(\d+) 位毕业生现为', key)
     if m:
-        return m[1] + ' alumni are now postdoctoral researchers here. '
+        if m[1] == '1':
+            return 'One of our graduates is now a postdoc in the lab. '
+        return m[1] + ' of our graduates are now postdocs in the lab. '
     key = re.sub(r'^(\d+) (?:位|篇|项|条)$', r'\1', key)
     key = re.sub(r'(\d{4}) 年 (\d{1,2}) 月(?: (\d+) 日)?',
                  lambda m: ((m[3]+' ') if m[3] else '') + MONTHS[int(m[2])-1][:3]+' '+m[1], key)
@@ -96,6 +100,8 @@ def translate(node, words):
         val = node.get(attr, '')
         if HAN.search(val):
             node.set(attr, phrase(' '.join(val.split()), words))
+    if node.get('aria-label') == 'Enlarge image' and node.get('data-image-view'):
+        node.set('aria-label', 'Enlarge image · ' + node.get('data-image-view'))
     if 'data-figure-en' in node.attrib:
         node.set('href' if node.tag == 'a' else 'src', node.get('data-figure-en'))
     if node.tag in ('img', 'a'):
@@ -119,9 +125,9 @@ def translate(node, words):
         nums = re.search(r'的 (\d+) 篇论文，其中 (\d+) 篇正式出版、(\d+) 篇为预印本', text(node))
         if not nums:
             raise ValueError('Check publication counts in the English catalog introduction')
-        node.text = f'This catalog lists {nums[1]} papers from Yanjun Huang’s '
-        node[0].tail = (f' profile since 2020, including {nums[2]} published papers and {nums[3]} preprints. '
-                        'Each paper is listed under its primary research area. Missing publication years are drawn from Crossref.')
+        node.text = f'This collection covers {nums[1]} papers from 2020 onward, based on Professor Yanjun Huang’s '
+        node[0].tail = (f' profile. It includes {nums[2]} published papers and {nums[3]} preprints. '
+                        'We list each paper under its primary research area and use Crossref to fill in missing publication years.')
         return
     if node.tag in ('p','h1','h2','h3','h4','h5','h6','dt','dd','li','blockquote','figcaption','span','strong','td','a') and len(node):
         key = text(node)
@@ -141,7 +147,7 @@ def translate(node, words):
             return s
         key = ' '.join(s.split())
         return s.replace(s.strip(), phrase(key, words))
-    node.text = 'Postdoctoral' if node.get('id') == 'tab-postdoc' else translate_text(node.text)
+    node.text = translate_text(node.text)
     for child in node:
         translate(child, words)
         child.tail = translate_text(child.tail)
@@ -156,6 +162,11 @@ def english_page(name, source, words):
     doc.set('lang','en')
     doc.xpath('//*[@data-language]')[0].set('href',name)
     translate(doc.find('body'), words)
+    for node in doc.xpath('//*[@id="admissions"]/descendant::h2[1]'):
+        node.text = 'Admissions and collaboration'
+    for label in doc.xpath('//*[@class="research-theme-separator"]'):
+        label.tail = ' ' + (label.tail or '').lstrip()
+        label.text = ' ·'
     for name_tag in doc.xpath('//*[@id="wechat"]/h3'):
         name_tag.set('lang', 'zh-CN')
     for milestone in doc.xpath('//p[@class="phase-milestone"][time and strong]'):
@@ -219,7 +230,7 @@ def english_rows(pages, topics, stories, projects, members, words):
         elif category == '项目支撑':
             body = ' · '.join(phrase(part,words) for part in body.split(' '))
         elif category == '论文分类':
-            body = body.replace(' 篇',' papers')
+            body = re.sub(r'\b(\d+) 篇', lambda m: m[1] + (' paper' if m[1]=='1' else ' papers'), body)
         elif category == '论文':
             body = body.removesuffix(' 黄岩军')
         elif category == '历史推送':

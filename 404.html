@@ -45,11 +45,11 @@
       button.setAttribute("aria-label", "简体中文");
       document.querySelector("strong").textContent = "Tongji University · HEAD Lab";
       document.querySelector("h1").textContent = "Page not found";
-      document.querySelector("p").textContent = "This link may have changed. Search from the homepage or try one of the sections below.";
+      document.querySelector("p").textContent = "This page may have moved. Search from the home page or follow one of the links below.";
       document.querySelector("nav").setAttribute("aria-label", "Quick links");
       document.querySelectorAll("nav a").forEach((link, i) => {
         link.pathname = link.pathname.endsWith("/") ? link.pathname + "en-index.html" : link.pathname.replace(/[^/]+$/, "en-$&");
-        link.textContent = ["Home", "HEAD Platform", "Publications", "News", "Join & collaborate"][i];
+        link.textContent = ["Home", "HEAD Platform", "Publications", "News", "Opportunities"][i];
       });
     }
     button.hidden = false;

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" stroke-linecap="round" stroke-linejoin="round" fill="none" role="img" aria-labelledby="title" lang="en">
-  <title id="title">Learning-based driving and continual improvement</title>
+  <title id="title">Learning-based autonomous driving and continual improvement</title>
   <style>text {font-family:"Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric:tabular-nums}</style>
   <rect width="1200" height="600" fill="#f5f9fb"/>
   <rect x="25" y="23" width="9" height="28" rx="4" fill="#087e77" stroke="none" stroke-width="2"/>
@@ -11,15 +11,15 @@
   <circle cx="1066" cy="38" r="7" fill="#fff" stroke="#376b9d" stroke-width="3"/>
   <text x="1084" y="45" text-anchor="start" fill="#526d82" font-weight="550" font-size="20">Input</text>
   <path d="M24 71H1176" stroke="#cddfe8" stroke-width="2" fill="none"/>
-  <text x="133" y="111" text-anchor="middle" fill="#376b9d" font-weight="740" font-size="27">Improve</text>
+  <text x="133" y="111" text-anchor="middle" fill="#376b9d" font-weight="740" font-size="27">Evolve</text>
   <text x="443" y="111" text-anchor="middle" fill="#087e77" font-weight="740" font-size="27">Learn</text>
   <text x="915" y="111" text-anchor="middle" fill="#376b9d" font-weight="740" font-size="27">Diagnose and evaluate</text>
   <rect x="20" y="132" width="226" height="83" rx="12" fill="#fff" stroke="#bcd2e4" stroke-width="2"/>
   <rect x="20" y="265" width="226" height="83" rx="12" fill="#fff" stroke="#bcd2e4" stroke-width="2"/>
-  <text x="133" y="162" text-anchor="middle" fill="#102d45" font-weight="600" font-size="21">Adversarial scenes</text>
+  <text x="133" y="162" text-anchor="middle" fill="#102d45" font-weight="600" font-size="21">Adversarial scenarios</text>
   <text x="133" y="193" text-anchor="middle" fill="#526d82" font-weight="450" font-size="17">High-value interactions</text>
   <text x="133" y="296" text-anchor="middle" fill="#102d45" font-weight="600" font-size="21">Scenario variants</text>
-  <text x="133" y="327" text-anchor="middle" fill="#526d82" font-weight="450" font-size="18">Rebuild and diversify</text>
+  <text x="133" y="327" text-anchor="middle" fill="#526d82" font-weight="450" font-size="18">Vary test conditions</text>
   <path d="M67 215V265" stroke="#376b9d" stroke-width="3" fill="none"/>
   <circle cx="67" cy="215" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
   <circle cx="67" cy="265" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
@@ -40,13 +40,13 @@
   <path d="M1070 144V192L1125 176M1105 228L1070 192L1036 228M1070 192L1016 176" stroke="#b9d1e2" stroke-width="2" fill="none"/>
   <path d="M1070 154L1112 180L1095 217L1051 212L1034 181Z" stroke="#376b9d" stroke-width="3" fill="#dcecf8"/>
   <text x="441" y="276" text-anchor="middle" fill="#102d45" font-weight="600" font-size="19">Learning-based driving</text>
-  <text x="441" y="307" text-anchor="middle" fill="#526d82" font-weight="450" font-size="18">Human experience</text>
+  <text x="441" y="307" text-anchor="middle" fill="#526d82" font-weight="450" font-size="18">Driving experience</text>
   <text x="441" y="332" text-anchor="middle" fill="#526d82" font-weight="450" font-size="18">and physical models</text>
-  <text x="756" y="257" text-anchor="middle" fill="#102d45" font-weight="600" font-size="19">Failure and</text>
-  <text x="756" y="283" text-anchor="middle" fill="#102d45" font-weight="600" font-size="19">boundary detection</text>
+  <text x="756" y="257" text-anchor="middle" fill="#102d45" font-weight="600" font-size="19">Identify failures</text>
+  <text x="756" y="283" text-anchor="middle" fill="#102d45" font-weight="600" font-size="19">and model limits</text>
   <text x="756" y="309" text-anchor="middle" fill="#526d82" font-weight="450" font-size="16">Stress tests and</text>
   <text x="756" y="332" text-anchor="middle" fill="#526d82" font-weight="450" font-size="16">feature importance</text>
-  <text x="1070" y="257" text-anchor="middle" fill="#102d45" font-weight="600" font-size="19">Driving intelligence</text>
+  <text x="1070" y="257" text-anchor="middle" fill="#102d45" font-weight="600" font-size="19">Driving performance</text>
   <text x="1070" y="283" text-anchor="middle" fill="#102d45" font-weight="600" font-size="19">assessment</text>
   <text x="1070" y="309" text-anchor="middle" fill="#526d82" font-weight="450" font-size="16">Quantify performance</text>
   <text x="1070" y="332" text-anchor="middle" fill="#526d82" font-weight="450" font-size="16">and set priorities</text>
@@ -54,7 +54,7 @@
   <circle cx="246" cy="229" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
   <circle cx="329" cy="229" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
   <text x="287.5" y="184" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">Test</text>
-  <text x="287.5" y="208" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">scenes</text>
+  <text x="287.5" y="208" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">cases</text>
   <path d="M553 229H644" stroke="#376b9d" stroke-width="3" fill="none"/>
   <circle cx="553" cy="229" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
   <circle cx="644" cy="229" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
@@ -63,15 +63,15 @@
   <path d="M868 229H958" stroke="#376b9d" stroke-width="3" fill="none"/>
   <circle cx="868" cy="229" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
   <circle cx="958" cy="229" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
-  <text x="913.0" y="184" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">Failure</text>
-  <text x="913.0" y="208" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">limits</text>
+  <text x="913.0" y="184" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">Failures</text>
+  <text x="913.0" y="208" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">&amp; limits</text>
   <rect x="414" y="394" width="382" height="84" rx="12" fill="#e5f5f2" stroke="#93cfc4" stroke-width="2"/>
   <text x="605" y="427" text-anchor="middle" fill="#087e77" font-weight="700" font-size="21">Adversarial and continual learning</text>
   <text x="605" y="459" text-anchor="middle" fill="#526d82" font-weight="450" font-size="17">Reinforcement and incremental learning</text>
   <path d="M756 348V363Q756 375 770 375H913Q929 375 929 391V421Q929 436 913 436H796" stroke="#087e77" stroke-width="3" fill="none"/>
   <circle cx="756" cy="348" r="5.5" fill="#087e77" stroke="#087e77" stroke-width="2"/>
   <circle cx="796" cy="436" r="5.5" fill="#fff" stroke="#087e77" stroke-width="2"/>
-  <text x="864" y="411" text-anchor="middle" fill="#087e77" font-weight="600" font-size="17">Hard cases</text>
+  <text x="864" y="411" text-anchor="middle" fill="#087e77" font-weight="600" font-size="17">Difficult cases</text>
   <path d="M414 436H283Q267 436 267 420V390Q267 375 283 375H428Q441 375 441 362V348" stroke="#087e77" stroke-width="3" fill="none"/>
   <circle cx="414" cy="436" r="5.5" fill="#087e77" stroke="#087e77" stroke-width="2"/>
   <circle cx="441" cy="348" r="5.5" fill="#fff" stroke="#087e77" stroke-width="2"/>

@@ -27,7 +27,7 @@
  <path d="M583 120v-78q0-27 27-27h437q27 0 27 27v78Z" fill="#edf5f9"/>
  <rect x="602" y="34" width="8" height="36" rx="4" fill="#206191"/>
 <text x="624" y="67" fill="#0e3150" font-size="39" font-weight="700" text-anchor="start">AutoDiagnose</text>
-<text x="604" y="103" fill="#335b71" font-size="21" font-weight="500" text-anchor="start" data-xmax="1066">Model diagnosis and failure case selection</text>
+<text x="604" y="103" fill="#335b71" font-size="21" font-weight="500" text-anchor="start" data-xmax="1066">Model diagnosis and targeted test selection</text>
 <circle cx="605" cy="149.25" r="5" fill="#0e7d76"/>
 <text x="619" y="156.25" fill="#0e3150" font-size="20" font-weight="500" text-anchor="start" data-xmax="877">Review closed-loop results</text>
 <circle cx="605" cy="197.75" r="5" fill="#0e7d76"/>
@@ -142,7 +142,7 @@
 <text x="989" y="357" fill="#163d56" font-size="20" font-weight="600" text-anchor="middle">Test cases</text>
 <text x="989" y="385" fill="#163d56" font-size="20" font-weight="600" text-anchor="middle">and conditions</text>
 <text x="1153" y="121" fill="#163d56" font-size="20" font-weight="600" text-anchor="middle">Past cases</text>
-<text x="1153" y="148" fill="#163d56" font-size="20" font-weight="600" text-anchor="middle">and results</text>
+<text x="1153" y="148" fill="#163d56" font-size="20" font-weight="600" text-anchor="middle">and test results</text>
 <text x="1305" y="376" fill="#163d56" font-size="20" font-weight="600" text-anchor="middle">Faults and evidence</text>
 <text x="1305" y="404" fill="#163d56" font-size="20" font-weight="600" text-anchor="middle">for model updates</text>
 <text x="1324" y="447" fill="#163d56" font-size="20" font-weight="600" text-anchor="middle">Run logs, results</text>

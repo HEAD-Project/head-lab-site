@@ -39,13 +39,21 @@
     const base = key.replace(/章节$/, "");
     if (key !== base && words[base]) return words[base] + " sections";
     if (key.startsWith("引用 ")) return "Cite " + key.slice(3);
-    if (key.startsWith("放大查看")) return "Enlarge " + (words[key.slice(4).trim()] || "image");
-    if (key.startsWith("了解详情：")) return words[key.slice(5)] || "Explore";
-    if (/^\d+ 位毕业生现为/.test(key)) return key.match(/\d+/)[0] + " alumni are now postdoctoral researchers in the lab. ";
+    if (key.startsWith("放大查看")) {
+      const subject = key.slice(4).trim();
+      const detail = words[subject] || words[subject.replace(/照片$/, "")];
+      return "Enlarge image" + (detail ? " · " + detail : "");
+    }
+    if (key.startsWith("了解详情：")) return words[key.slice(5)] || "Learn more";
+    const returning = key.match(/^(\d+) 位毕业生现为/);
+    if (returning) return returning[1] === "1"
+      ? "One of our graduates is now a postdoc in the lab. "
+      : returning[1] + " of our graduates are now postdocs in the lab. ";
+    if (key === "同一成员可在两栏中显示，") return "Some members appear in both lists. ";
     return key
       .replace(/^第 (\d+) 张，共 (\d+) 张，/, "Photo $1 of $2 · ")
       .replace(/^(\d+) (?:位|篇|项|条)$/, "$1")
-      .replace(/^(\d{4}) 级$/, "$1 intake")
+      .replace(/^(\d{4}) 级$/, "$1 cohort")
       .replace(/(\d{4}) 年 (\d{1,2}) 月(?: (\d+) 日)?/g, (_,y,m,d) => (d ? d + " " : "") + months[m-1] + " " + y)
       .replace(/(\d{4}) 年$/,"$1")
       .replace(/第 (\S+) 卷/g, "vol. $1").replace(/第 (\S+) 期/g, "no. $1")

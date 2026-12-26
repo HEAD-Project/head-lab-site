@@ -32,6 +32,10 @@ def verify(pages, rows, english, stories, catalog):
     errors, links, ids = [], [], {}
     for page, source in pages.items():
         doc = html.fromstring(source)
+        if page.startswith("en-"):
+            labels = doc.xpath('//header//a[@class="nav-link"][@href="en-team.html"]/text()')
+            if labels != ["Team"]:
+                errors.append(f"{page}: the team navigation label must be Team")
         elements = doc.xpath('//*[@id]/@id')
         ids[page] = set(elements)
         for key, count in Counter(elements).items():

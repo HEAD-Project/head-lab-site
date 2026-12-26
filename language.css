@@ -75,6 +75,14 @@ html[lang=en] .button { white-space:normal; }
 html[lang=en] .footer-brand { flex:none; }
 html[lang=en] .mark-sub { line-height:1.45; }
 html[lang=en] .stage-path dl div { grid-template-columns:4.4em 1fr; }
+html[lang=en] .stage-path :is(#doctorate,#postdoc) dl div { grid-template-columns:7.4em minmax(0,1fr); }
+@media(max-width:520px) {
+  html[lang=en] .stage-path :is(#doctorate,#postdoc) dl div { grid-template-columns:1fr; gap:4px; }
+}
+html[lang=en] .research-section .research-theme { text-wrap:balance; }
+@media(max-width:640px) {
+  html[lang=en] .research-section .research-theme { font-size:clamp(1.02rem,4.4vw,1.32rem); line-height:1.5; }
+}
 html[lang=en] .stage-path .switch-choices a { text-align:center; min-width:0; overflow-wrap:normal; font-size:1rem; }
 html[lang=en] .stage-path .switch-choices small { white-space:normal; }
 .image-dialog .figure-source { color:var(--teal); display:inline-flex; align-items:center; min-height:44px; }
@@ -184,7 +192,7 @@ html[lang=en] .award-featured svg { flex:none; }
 @media(min-width:661px) {
   html[lang=en] .award-list article { grid-template-columns:10.5em minmax(0,1fr) auto; }
 }
-@media(min-width:801px) and (max-width:1130px) {
+@media(min-width:801px) and (max-width:1210px) {
   html[lang=en] .edu-intro { align-items:stretch; }
   html[lang=en] .intro-copy { display:flex; flex-direction:column; justify-content:space-between; }
   html[lang=en] .intro-copy .values { margin-block:10px; }
