@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 论文 | `publications.json` 的 publications 与 directions | 按主方向归类、按归档年份降序排列，生成分组、篇数、预印本数和索引 |
 | 代表作 | `tools/representative.json` 记录论文 ID、中文摘要和补充链接 | 从题录读取标题，保留原文及附加链接 |
-| 英文版 | `i18n.js`、`i18n-head.js`、`i18n-articles.js` | 用 `?lang=en` 打开，切换时保留章节。修改中文后同步维护英文词条，成员资料与文献题录保留原文 |
+| 英文版 | `i18n.js`、`i18n-head.js`、`i18n-articles.js` 和 `members-en.js` | 由 `tools/english.py` 从中文源页生成 `en-*.html`、英文分享信息及 `search-index-en.js`。旧链接 `?lang=en` 自动跳转，保留原章节和论文筛选。成员联系方式和论文引用仍取自原始记录 |
 | 科研图示 | `media/figures` | 主图的英文版由 data-figure-en 指向，放大后可通过 data-figure-source 查看原始详图 |
 | 项目 | `tools/projects.json` | 含 group 的记录展示在平台页，含 research 的记录展示在科研页。同一项目共用标题，课题与子课题保留独立 ID |
 | 新闻 | 在根目录增加新闻详情 HTML，并登记到 `tools/news.json` | 使用 published 对应的报道发布日期排序，生成详情日期、列表、首页五条播报、分享信息和搜索记录 |
@@ -18,7 +18,7 @@
 | 站内搜索 | `tools/topics.json` 维护专题入口，别名见 `search.js` | 自动收录论文、新闻、项目、专利、媒体和成员目录，成员仅索引姓名、在组状态、培养层次和定位 ID |
 | 首页缩略图 | `tools/images.cjs` | 原图变化后运行 `npm run images`，保留专题原图 |
 
-常规正文直接维护在根目录对应的 HTML 中。保留原有网址和已发布的 ID，不要复用撤下的论文编号。论文题录只收录 display_on_website 为 true 的记录。网站展示的数量均从题录计算。不要在生成区、搜索索引或其他页面副本中手动改数。新闻可选 headline 用于首页短标题，card_title 和 excerpt 可单独控制新闻卡片。仅在模板和可信编辑字段中使用经过检查的行内标记。
+常规正文直接维护在根目录对应的中文 HTML 中。修改后同时维护英文词条，重建中英文页面。英文入口为 [en-index.html](https://head-project.github.io/head-lab-site/en-index.html)，勿手工编辑生成的英文页面。保留原有网址和已发布的 ID，不要复用撤下的论文编号。论文题录只收录 display_on_website 为 true 的记录。网站展示的数量均从题录计算。不要在生成区、搜索索引或其他页面副本中手动改数。新闻可选 headline 用于首页短标题，card_title 和 excerpt 可单独控制新闻卡片。仅在模板和可信编辑字段中使用经过检查的行内标记。
 
 ## 生成、复核和发布
 

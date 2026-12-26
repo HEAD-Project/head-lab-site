@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081221">
+  <meta name="description" content="Explore how HEAD coordinates modeling, simulation, evaluation, diagnosis, and optimization throughout the life cycle of intelligent systems.">
+  <title>HEAD Platform · HEAD Lab</title>
+  <!-- site-meta -->
+  <link rel="canonical" href="https://head-project.github.io/head-lab-site/en-head.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://head-project.github.io/head-lab-site/head.html">
+  <link rel="alternate" hreflang="en" href="https://head-project.github.io/head-lab-site/en-head.html">
+  <link rel="icon" type="image/png" sizes="180x180" href="media/previews/icon.png">
+  <link rel="apple-touch-icon" href="media/previews/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="HEAD Lab · Tongji University">
+  <meta property="og:title" content="HEAD Platform · HEAD Lab">
+  <meta property="og:description" content="Explore how HEAD coordinates modeling, simulation, evaluation, diagnosis, and optimization throughout the life cycle of intelligent systems.">
+  <meta property="og:url" content="https://head-project.github.io/head-lab-site/en-head.html">
+  <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/platform/ui-20261220/home.png">
+  <meta property="og:image:alt" content="The Tongji_East_Demo intersection in HEAD-Engine, with road users on the left and a road overview and run settings on the right">
+
+  <!-- /site-meta -->
+  <link rel="stylesheet" href="site.css?v=69d3812437">
+  <link rel="stylesheet" href="platform.css?v=67a4ef133f">
+  <link rel="stylesheet" href="teaching.css?v=9ed87eb47a">
+  <link rel="stylesheet" href="cases.css?v=6e3a9e9f0f">
+  <script defer src="site.js?v=1fa5fe7492"></script>
+  <script defer src="search.js?v=fbc254e06e"></script>
+  <script defer src="lifecycle.js?v=5d181263a2"></script>
+  <script defer src="teaching.js?v=6e15b76093"></script>
+  <script defer src="head-interactions.js?v=8571a46485"></script>
+  <script defer src="cases.js?v=6cae09996d"></script>
+  <!-- locale -->
+  <link rel="stylesheet" href="language.css?v=374394ca00">
+  <script defer src="i18n-head.js?v=cbf86a5836"></script>
+  <script defer src="i18n.js?v=eb5acbd785"></script>
+  <script defer src="language.js?v=376b8f01f3"></script>
+  <!-- /locale -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="header-inner frame">
+      <a class="header-identity" href="en-index.html" aria-label="HEAD Lab at Tongji University, home">
+        <img class="header-mark" src="media/head-logo.png" alt="" width="345" height="202">
+        <span class="header-name"><span>Tongji University</span><strong>HEAD Lab</strong></span>
+      </a>
+      <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="main-navigation" data-menu>Menu<span aria-hidden="true"></span></button>
+      <nav class="navigation" id="main-navigation" aria-label="Main navigation">
+        <div class="nav-item">
+          <a class="nav-link" href="en-index.html">Home</a>
+          <button class="nav-expand" type="button" aria-label="Home sections" aria-expanded="false" aria-controls="nav-index-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-index-sections">
+            <a href="en-index.html#about">About the lab</a>
+            <a href="en-index.html#site-topics">Explore the lab</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="en-head.html" aria-current="page">HEAD Platform</a>
+          <button class="nav-expand" type="button" aria-label="HEAD Platform sections" aria-expanded="false" aria-controls="nav-head-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-head-sections">
+            <a href="en-head.html#lifecycle">Goals</a>
+            <a href="en-head.html#method">Theory</a>
+            <a href="en-head.html#technology">Technology</a>
+            <a href="en-head.html#workbenches">Modules</a>
+            <a href="en-head.html#milestones">Milestones</a>
+            <a href="en-head.html#applications">Applications</a>
+            <a href="en-head.html#teaching">Courses</a>
+            <a href="en-head.html#benchmark">Benchmark</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="en-team.html">People</a>
+          <button class="nav-expand" type="button" aria-label="People sections" aria-expanded="false" aria-controls="nav-team-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-team-sections">
+            <a href="en-team.html#team">Lab overview</a>
+            <a href="en-team.html#members">Members</a>
+            <a href="en-team.html#admissions">Join &amp; collaborate</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="en-training.html">Education</a>
+          <button class="nav-expand" type="button" aria-label="Education sections" aria-expanded="false" aria-controls="nav-training-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-training-sections">
+            <a href="en-training.html#philosophy">Listening</a>
+            <a href="en-training.html#model">Mentoring</a>
+            <a href="en-training.html#ecosystem">Resources</a>
+            <a href="en-training.html#outcomes">Outcomes</a>
+            <a href="en-training.html#companionship">Lab life</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="en-research.html">Research</a>
+          <button class="nav-expand" type="button" aria-label="Research sections" aria-expanded="false" aria-controls="nav-research-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-research-sections">
+            <a href="en-research.html#research">Research areas</a>
+            <a href="en-research.html#publications">Publications</a>
+            <a href="en-research.html#patents">Patents</a>
+            <a href="en-research.html#projects">Projects</a>
+            <a href="en-research.html#honors">Honors &amp; exchange</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="en-news.html">News</a>
+          <button class="nav-expand" type="button" aria-label="News sections" aria-expanded="false" aria-controls="nav-news-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-news-sections">
+            <a href="en-news.html#latest">Latest</a>
+            <a href="en-news.html#articles">Recent stories</a>
+            <a href="en-news.html#history">Archive</a>
+            <a href="en-news.html#other">In the media</a>
+            <a href="en-news.html#wechat">WeChat</a>
+          </div>
+        </div>
+      </nav>
+      <a class="lang-switch" data-language href="head.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
+      <button type="button" class="search-trigger" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Search (Ctrl+K)" data-site-search hidden><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button>
+    </div>
+  </header>
+
+  <main id="main" class="platform-page" data-chaptered>
+    <section class="detail-hero" id="release" data-nav-section>
+      <div class="frame detail-hero-inner">
+        <div>
+          <p class="eyebrow hero-label">HEAD Lab · Research software</p>
+          <div class="detail-brand">
+            <h1>HEAD <small>V1.0</small></h1>
+            <p class="detail-expansion" lang="en">Holistic Evolutionary Agent Design</p>
+          </div>
+          <div class="detail-intro">
+            <p>HEAD helps intelligent systems improve their performance throughout development, certification, and operation. In its “1+5” architecture, one coordinating agent works with five specialist agents for modeling, simulation, evaluation, diagnosis, and optimization.</p>
+            <p>Models from different disciplines often work in isolation, making simulation results hard to verify and design changes hard to test. HEAD connects modeling, simulation, evaluation, diagnosis and iterative optimization through a common modeling framework. Each assessment can be traced to its inputs and checked.</p>
+            <p>HEAD actively searches for potential faults before they arise in service. Engineers can then target specific weaknesses and test each improvement without waiting for field failures.</p>
+          </div>
+        </div>
+        <figure class="detail-hero-media">
+          <a class="hero-preview" href="media/platform/ui-20261220/home.png" data-image-view="HEAD-Engine · Tongji_East_Demo preview" aria-label="Enlarge the HEAD-Engine scene preview">
+            <img src="media/platform/ui-20261220/home.png" alt="The Tongji_East_Demo intersection in HEAD-Engine, with road users on the left and a road overview and run settings on the right" width="1536" height="864" fetchpriority="high">
+          </a>
+          <figcaption>
+            <span>HEAD-Engine workspace</span>
+            <span class="preview-expand" aria-hidden="true"><svg viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"></path>
+              </svg>Enlarge</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="content-rail" aria-label="HEAD platform sections" data-scroll-nav>
+      <div class="frame content-rail-links">
+        <a href="#lifecycle"><svg viewbox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="21" r="16"></circle><circle cx="19" cy="21" r="9"></circle><path d="M19 21 34 6m-6 6V5l5-3v5h5l-3 5Z"></path></svg>Goals</a>
+        <a href="#method"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M13 28c0-6-6-6-6-14a13 13 0 0 1 26 0c0 8-6 8-6 14Zm1 5h12m-9 4h6m-3-9V17m-5-4 5 4 5-4"></path></svg>Theory</a>
+        <a href="#technology"><svg viewbox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="4"></rect><rect x="15" y="15" width="10" height="10" rx="1"></rect><path d="M15 3v5m10-5v5M15 32v5m10-5v5M3 15h5m-5 10h5m24-10h5m-5 10h5"></path></svg>Technology</a>
+        <a href="#workbenches"><svg viewbox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="13" height="13" rx="2"></rect><rect x="4" y="24" width="13" height="12" rx="2"></rect><rect x="23" y="24" width="13" height="12" rx="2"></rect><path d="m28 2 9 9-9 9-9-9Z"></path></svg>Modules</a>
+        <a href="#milestones"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M10 4v4m0 8v8m0 8v4M20 12h15M20 28h15M20 7h8M20 23h8"></path><circle cx="10" cy="12" r="4"></circle><circle cx="10" cy="28" r="4"></circle></svg>Milestones</a>
+        <a href="#applications"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="m20 2 16 9v18l-16 9-16-9V11Zm0 36V20l16-9M4 11l16 9m-8-13 16 9v7"></path></svg>Applications</a>
+        <a href="#teaching"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M20 10C15 6 9 5 3 6v25q10-1 17 4 7-5 17-4V6q-10-1-17 4v25M9 13l5 1M9 19l5 1m12-6 5-1m-5 7 5-1"></path></svg>Courses</a>
+        <a href="#benchmark"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M4 4v31h33M11 29v-7m10 7V17m10 12V13M10 15l10-7 6 2 9-7m-7 0h7v6"></path></svg>Benchmark</a>
+      </div>
+    </nav>
+
+    <section class="section platform-lifecycle" id="lifecycle" aria-labelledby="lifecycle-title">
+      <div class="frame">
+        <header class="head-chapter-heading">
+          <h2 id="lifecycle-title">Goals</h2>
+          <h3>How intelligent systems improve their own performance</h3>
+        </header>
+        <p class="lead-copy">Our goal is to support reliable development, certification and operation. HEAD connects modeling, simulation, evaluation, diagnosis and optimization so that systems can identify weaknesses early, improve their own performance and keep learning in service.</p>
+        <div class="platform-stages" data-reveal>
+          <article>
+            <h4>Development</h4>
+            <figure class="platform-stage-media">
+              <video controls muted loop playsinline preload="none" data-poster="media/lifecycle/certification-trial.webp?v=690b5ceb89" src="media/lifecycle/certification-trial.mp4?v=455bd65153" aria-label="Development demo combining the new interface with AutoScene trajectory setup and AutoOnboard tests linking simulation and physical vehicles" aria-describedby="development-caption"></video>
+              <figcaption id="development-caption"><span>Combine physical and virtual tests </span><span>to guide design changes</span></figcaption>
+            </figure>
+          </article>
+          <article>
+            <h4>Certification</h4>
+            <figure class="platform-stage-media">
+              <video controls muted loop playsinline preload="none" data-poster="media/lifecycle/in-service-replay.webp?v=c7a17e8828" src="media/lifecycle/in-service-replay.mp4?v=c4dac085a7" aria-label="Certification demo combining the new interface with video of a two-wheeler at an intersection and its trajectory replay in HEAD-Engine" aria-describedby="certification-caption"></video>
+              <figcaption id="certification-caption"><span>Test system limits in safety-critical scenarios </span><span>and produce traceable evidence for certification</span></figcaption>
+            </figure>
+          </article>
+          <article>
+            <h4>Operation</h4>
+            <figure class="platform-stage-media">
+              <video controls muted loop playsinline preload="none" data-poster="media/lifecycle/development-simulation.webp?v=e8dca314c3" src="media/lifecycle/development-simulation.mp4?v=8b465c75b1" aria-label="Simulations of vehicles in snow and tunnels and of logistics and quadruped robots moving indoors" aria-describedby="service-caption"></video>
+              <figcaption id="service-caption"><span>Turn risks seen in service into tests </span><span>for the next round of improvement</span></figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-detail" id="method" aria-labelledby="method-title">
+      <div class="frame">
+        <header class="head-chapter-heading">
+          <h2 id="method-title">Theory</h2>
+          <h3>Learn, recognize limits and evolve</h3>
+        </header>
+        <p class="lead-copy">HEAD studies <strong>individual learning, cooperative evolution and collective adaptation</strong>. We ask how intelligent systems gain knowledge, identify their limits and evolve as tasks and environments change.</p>
+        <div class="head-theory">
+          <article class="head-theory-row" data-reveal>
+            <div><header class="head-theory-heading"><h4>Learn</h4><p class="head-topic-description">Apply past experience to new tasks</p></header><p>We study learning along four dimensions: cognition, time, skills and autonomy. Models learn how the world works and acquire new knowledge while retaining past skills. They can combine and transfer experience to new tasks, then explore under safety constraints.</p></div>
+            <figure class="head-figure"><a href="media/figures/learn-en.svg" data-figure-en="media/figures/learn-en.svg" data-figure-source="media/head-theory-learning-dimensions.png" class="image-view" data-image-view="Four dimensions of learning" aria-label="Enlarge the four dimensions of learning"><img src="media/figures/learn-en.svg" data-figure-en="media/figures/learn-en.svg" alt="Cognition, time, skills and autonomy correspond to world models, continual learning, skill-based methods and safe exploration" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>Four dimensions of learning</figcaption></figure>
+          </article>
+          <article class="head-theory-row" data-reveal>
+            <div><header class="head-theory-heading"><h4>Recognize limits</h4><p class="head-topic-description">Identify risks and map capability boundaries</p></header><p>Feature attribution reveals which scenario variables are associated with failures. A response matrix records how previous models performed under different conditions. A few tests help estimate risk in untested scenarios and guide the next tests, refining our estimate of the model’s limits.</p></div>
+            <figure class="head-figure"><a href="media/figures/diagnose-en.svg" data-figure-en="media/figures/diagnose-en.svg" data-figure-source="media/head-theory-feature-attribution.png" class="image-view" data-image-view="Feature attribution and fault diagnosis with positive definite Shapley values" aria-label="Enlarge feature attribution and fault diagnosis with positive definite Shapley values"><img src="media/figures/diagnose-en.svg" data-figure-en="media/figures/diagnose-en.svg" alt="Driving skill extraction and analysis of feature contributions and model faults using positive definite Shapley values" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>Feature attribution and fault diagnosis with positive definite Shapley values</figcaption></figure>
+          </article>
+          <article class="head-theory-row" data-reveal>
+            <div><header class="head-theory-heading"><h4>Evolve</h4><p class="head-topic-description">Extend capabilities through continual learning</p></header><p>We generate training samples for specific weaknesses and study how networks can grow as tasks change, inspired by the formation of new synapses. We test each update on new scenarios and rerun earlier tests to check that the model retains its skills.</p></div>
+            <figure class="head-figure"><a href="media/figures/evolve-en.svg" data-figure-en="media/figures/evolve-en.svg" data-figure-source="media/head-theory-continual-evolution.png" class="image-view" data-image-view="Continual learning and diagnosis in a closed loop" aria-label="Enlarge the continual learning and diagnosis loop"><img src="media/figures/evolve-en.svg" data-figure-en="media/figures/evolve-en.svg" alt="Generating informative test cases, diagnosing faults, analyzing performance and learning continually in dynamic environments" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>Continual learning and diagnosis in a closed loop</figcaption></figure>
+          </article>
+        </div>
+        <p class="head-reference"><a href="en-research.html#representative-papers">Explore related publications</a></p>
+      </div>
+    </section>
+
+    <section id="technology" aria-labelledby="technology-title">
+      <div class="section frame head-technology-overview">
+        <header class="head-chapter-heading">
+          <h2 id="technology-title">Technology</h2>
+          <h3>From diagnosis to <wbr><span class="keep-together">the next experiment</span></h3>
+        </header>
+        <p class="lead-copy">HEAD uses a common scenario model for simulation and vehicle tests. Agents identify failure conditions, select training samples and retest updated policies under the same conditions with the same metrics.</p>
+        <div class="head-tech-feature" data-reveal>
+          <figure class="head-figure"><a href="media/head-six-views.webp" class="image-view" data-image-view="Six driving views generated by a world model" aria-label="Enlarge six driving views generated by a world model"><img src="media/head-six-views.webp" alt="Six generated camera views of the same road" width="1440" height="810" loading="lazy" decoding="async"></a><figcaption>Six driving views generated by a world model</figcaption></figure>
+          <div><h4>Controllable scenarios and closed-loop generation</h4><p>A conditional diffusion model uses traffic interaction priors and human driving patterns to generate trajectories at different risk levels. Multi-view image generation and 3D Gaussian splatting (3DGS) feed changes in roads and traffic back to the driving model for closed-loop evaluation.</p></div>
+        </div>
+        <div class="head-tech-grid" data-reveal>
+          <article><h4>Linking simulation and vehicle tests</h4><p>A shared interface connects simulation, virtual scenes in the loop and vehicle trials. Virtual road users or physical soft targets create controlled conditions. We record feedback from perception and planning through vehicle actuation.</p></article>
+          <article><h4>Feeding diagnostic data back into training</h4><p>Failure cases guide hard-example selection, sample weighting and generation of related scenarios. Each scenario remains linked to its model, sample pool and evaluation records for future training and retesting.</p></article>
+          <article><h4>Model updates under constraints</h4><p>The AutoEvo Harness prototype illustrates how to share evidence, budget resources and seek approval for critical actions. We compare candidates on a fixed validation set and adopt only those that meet the criteria.</p></article>
+        </div>
+      </div>
+
+      <section class="section head-section" aria-labelledby="head-workflow-title">
+        <div class="frame">
+          <div class="section-head"><h3 class="head-subsection-title" id="head-workflow-title">How agents work together in one iteration</h3></div>
+          <p class="story-intro">Can a driving model respond when a two-wheeler suddenly cuts in? In this closed-loop test, HEAD’s “1+5” architecture coordinates five agents to identify the cause of a failure and verify a policy update.</p>
+          <div class="story" id="head-method" data-story>
+            <div class="story-display">
+              <div class="stage-choice" role="group" aria-label="Select a stage in the loop">
+                <button type="button" data-story-choice="learn" aria-controls="story-learn" aria-pressed="true">Learn</button>
+                <button type="button" data-story-choice="diagnose" aria-controls="story-diagnose" aria-pressed="false">Recognize limits</button>
+                <button type="button" data-story-choice="evolve" aria-controls="story-evolve" aria-pressed="false">Evolve</button>
+              </div>
+              <div class="story-progress" aria-hidden="true"><span></span></div>
+              <div class="story-image">
+                <a class="story-visual image-view is-current" data-story-visual="learn" data-image-view="HEAD-Engine · Intersection and simulation setup" href="media/platform/ui-20261220/home.png" aria-label="Enlarge the learning stage"><img src="media/platform/ui-20261220/home.png" alt="HEAD-Engine shows the ego vehicle, nearby traffic and a reference route at an intersection" width="1536" height="864" loading="lazy" decoding="async"></a>
+                <a class="story-visual image-view" data-story-visual="diagnose" data-image-view="AutoScene · Follow-up tests guided by diagnosis" href="media/platform/ui-20261220/autoscene.png" aria-label="Enlarge the diagnosis stage" aria-hidden="true" tabindex="-1"><img src="media/platform/ui-20261220/autoscene.png" alt="An intersection map and vehicle settings in AutoScene for adjusting initial positions and speeds in follow-up tests" width="1536" height="864" loading="lazy" decoding="async"></a>
+                <a class="story-visual image-view" data-story-visual="evolve" data-image-view="AutoEvo · Closed-loop evaluation workflow" href="media/platform/ui-20261220/autoevo.png" aria-label="Enlarge the optimization stage" aria-hidden="true" tabindex="-1"><img src="media/platform/ui-20261220/autoevo.png" alt="AutoEvo links a test scenario and driving algorithm to a closed-loop evaluation node in HEAD-Engine" width="1536" height="864" loading="lazy" decoding="async"></a>
+              </div>
+              <p class="stage-caption" data-story-caption>HEAD-Engine · Intersection and simulation setup</p>
+            </div>
+            <div class="story-copy">
+              <article class="story-step is-current" data-story-step="learn" id="story-learn">
+                <div class="story-card" data-story-card>
+                  <div class="story-heading"><h4>Learn</h4><span>Modeling · Simulation</span></div>
+                  <p><a class="story-tool" href="#workbench-autoscene">AutoScene</a> reconstructs the cut-in from the two-wheeler’s trajectory. <a class="story-tool" href="#workbench-autoonboard">AutoOnboard</a> connects the driving model, and <a class="story-tool" href="#workbench-head-engine">HEAD-Engine</a> runs the closed-loop test. <a class="story-tool" href="#workbench-autodata">AutoData</a> records the ego vehicle’s braking time and trajectory alongside the model version.</p>
+                  <ol class="story-trace" aria-label="Learning workflow">
+                    <li>Reconstruct</li><li>Run test</li><li>Log paths</li>
+                  </ol>
+                  <dl class="story-output"><dt>Test records</dt><dd>Compare cut-in and braking times to flag delayed responses and trace them to the model version.</dd></dl>
+                  <figure class="story-inline-figure">
+                    <a class="image-view" data-image-view="HEAD-Engine · Intersection and simulation setup" href="media/platform/ui-20261220/home.png" aria-label="Enlarge the learning stage"><img src="media/platform/ui-20261220/home.png" alt="HEAD-Engine shows the ego vehicle, nearby traffic and a reference route at an intersection" width="1536" height="864" loading="lazy" decoding="async"></a>
+                    <figcaption>HEAD-Engine · Intersection and simulation setup</figcaption>
+                  </figure>
+                </div>
+              </article>
+              <article class="story-step" data-story-step="diagnose" id="story-diagnose">
+                <div class="story-card" data-story-card>
+                  <div class="story-heading"><h4>Recognize limits</h4><span>Evaluation · Diagnosis</span></div>
+                  <p><a class="story-tool" href="#workbench-autodiagnose">AutoDiagnose</a> examines how cut-in distance and relative speed relate to failed avoidance maneuvers in past cases. <a class="story-tool" href="#workbench-autoscene">AutoScene</a> varies these two factors to generate similar scenarios for follow-up tests.</p>
+                  <ol class="story-trace" aria-label="Diagnosis workflow">
+                    <li>Compare</li><li>Diagnose</li><li>Retest</li>
+                  </ol>
+                  <dl class="story-output"><dt>Follow-up records</dt><dd>Retain scenarios and trajectories from failed avoidance maneuvers for training sample selection.</dd></dl>
+                  <figure class="story-inline-figure">
+                    <a class="image-view" data-image-view="AutoScene · Follow-up tests guided by diagnosis" href="media/platform/ui-20261220/autoscene.png" aria-label="Enlarge the diagnosis stage"><img src="media/platform/ui-20261220/autoscene.png" alt="An intersection map and vehicle settings in AutoScene for adjusting initial positions and speeds in follow-up tests" width="1536" height="864" loading="lazy" decoding="async"></a>
+                    <figcaption>AutoScene · Follow-up tests guided by diagnosis</figcaption>
+                  </figure>
+                </div>
+              </article>
+              <article class="story-step" data-story-step="evolve" id="story-evolve">
+                <div class="story-card" data-story-card>
+                  <div class="story-heading"><h4>Evolve</h4><span>Optimization · Regression testing</span></div>
+                  <p><a class="story-tool" href="#workbench-autodata">AutoData</a> selects difficult cut-ins, and <a class="story-tool" href="#workbench-autoevo">AutoEvo</a> uses them to organize policy training. <a class="story-tool" href="#workbench-head-engine">HEAD-Engine</a> retests both policies under identical conditions and checks that previously successful scenarios still pass.</p>
+                  <ol class="story-trace" aria-label="Optimization workflow">
+                    <li>Add cases</li><li>Update</li><li>Retest</li>
+                  </ol>
+                  <dl class="story-output"><dt>Verification</dt><dd>Compare avoidance outcomes for each scenario and check for regression on earlier tasks.</dd></dl>
+                  <figure class="story-inline-figure">
+                    <a class="image-view" data-image-view="AutoEvo · Closed-loop evaluation workflow" href="media/platform/ui-20261220/autoevo.png" aria-label="Enlarge the optimization stage"><img src="media/platform/ui-20261220/autoevo.png" alt="AutoEvo links a test scenario and driving algorithm to a closed-loop evaluation node in HEAD-Engine" width="1536" height="864" loading="lazy" decoding="async"></a>
+                    <figcaption>AutoEvo · Closed-loop evaluation workflow</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="section head-units" id="workbenches" aria-labelledby="workbenches-title">
+      <div class="frame">
+        <header class="head-chapter-heading">
+          <h2 id="workbenches-title">Modules</h2>
+          <h3><span class="keep-together">“1+5”</span> multi-agent architecture</h3>
+        </header>
+        <p class="lead-copy">The “1” is the central scheduler and closed-loop execution engine,  <span class="keep-together">HEAD-Engine</span>. The “5” are agents for scenario generation, physical and virtual testing, data management, diagnosis and policy optimization. <span class="keep-together">HEAD-Engine</span> assigns tasks to the agents. Shared scenarios, model versions and evaluation records link each policy update to the failure that prompted it.</p>
+        <div class="head-units-heading"><h3>The engine and its five agents</h3><p>Six workspaces offer 150 functions in 58 categories. Open a card for its total and three examples.</p></div>
+        <div id="framework">
+          <div class="engine-map" hidden>
+            <div class="engine-map-heading">
+              <span>Coordination</span>
+              <a class="engine-original" href="media/figures/architecture-en.svg" data-image-view="How HEAD-Engine coordinates five agents"><svg viewbox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"></path></svg>Full diagram</a>
+            </div>
+            <div class="engine-net" role="group" aria-label="Select a workspace to see its interface, functions and data flows">
+              <svg class="engine-routes" viewbox="0 0 720 384" fill="none" aria-hidden="true">
+                <defs>
+                  <marker id="route-end" orient="auto" markerwidth="6" markerheight="6" refx="5" refy="3"><path d="M0 0 6 3 0 6Z" fill="#78decf"></path></marker>
+                </defs>
+                <path data-route="scene engine" d="M110 94V166Q110 180 124 180H248"></path>
+                <path data-route="engine diagnose" d="M334 148V98"></path>
+                <path data-route="diagnose engine" d="M386 94V144"></path>
+                <path data-route="data diagnose" d="M520 54H454"></path>
+                <path data-route="engine data" d="M468 180H594Q610 180 610 164V98"></path>
+                <path data-route="data evo" d="M666 94V286"></path>
+                <path data-route="diagnose evo" d="M428 94V104Q428 110 438 110H567Q580 110 580 123V286"></path>
+                <path data-route="onboard engine" d="M110 290V216Q110 204 122 204H248"></path>
+                <path data-route="engine onboard" d="M314 236V316Q314 330 300 330H204"></path>
+                <path data-route="engine evo" d="M406 236V316Q406 330 420 330H516"></path>
+                <path data-route="evo engine" d="M610 290V216Q610 204 598 204H472"></path>
+                <g class="engine-labels" text-anchor="middle">
+                  <text x="182" y="168">Scenarios</text>
+                  <text x="182" y="229">Commands</text>
+                  <text x="520" y="168">Run logs</text>
+                  <text x="520" y="229">Weights</text>
+                  <text x="305" y="130">Metrics</text>
+                  <text x="415" y="130">Cases</text>
+                  <text x="258" y="318">State</text>
+                  <text x="462" y="318">Feedback</text>
+                </g>
+              </svg>
+              <button type="button" data-unit="engine" aria-controls="workbench-head-engine"><strong>HEAD-Engine</strong><span>Scheduler</span></button>
+              <button type="button" data-unit="scene" aria-controls="workbench-autoscene"><strong>AutoScene</strong><span>Scenarios</span></button>
+              <button type="button" data-unit="diagnose" aria-controls="workbench-autodiagnose"><strong>AutoDiagnose</strong><span>Diagnosis</span></button>
+              <button type="button" data-unit="data" aria-controls="workbench-autodata"><strong>AutoData</strong><span>Data</span></button>
+              <button type="button" data-unit="onboard" aria-controls="workbench-autoonboard"><strong>AutoOnboard</strong><span>Testing</span></button>
+              <button type="button" data-unit="evo" aria-controls="workbench-autoevo"><strong>AutoEvo</strong><span>Optimization</span></button>
+            </div>
+            <div class="engine-transfer"><span>Data flow</span><p></p></div>
+          </div>
+          <figure class="architecture-image head-figure"><a href="media/figures/architecture-en.svg" class="image-view" data-image-view="How HEAD-Engine coordinates five agents" aria-label="Enlarge the diagram of HEAD-Engine and the five agents"><img src="media/figures/architecture-en.svg" alt="HEAD-Engine coordinates five agents. Arrows show the flow of scenario packages, vehicle states, metrics, training samples and model weights." width="1760" height="880" loading="lazy" decoding="async"></a><figcaption>How HEAD-Engine coordinates five agents</figcaption></figure>
+          <div class="workbench-grid">
+            <article class="workbench-card" id="workbench-head-engine">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/home.png" class="image-view" data-image-view="HEAD-Engine · Scene preview and simulation settings" aria-label="Enlarge the HEAD-Engine scene preview and simulation settings"><img src="media/platform/ui-20261220/home.png" alt="A 3D intersection, the ego vehicle’s reference route and simulation settings" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>HEAD-Engine · Scene preview and simulation settings</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>HEAD-Engine</strong><span>35 features</span></span><span class="workbench-role">Engine · Task scheduling and closed-loop evaluation</span></summary>
+                <ul>
+                  <li>Run single or batch tests in parallel as resources permit</li><li>Inspect driving scores, run logs and trajectory replays</li><li>Connect MetaDrive physics, the ROS backend and generated views through standard interfaces</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autoscene">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autoscene.png" class="image-view" data-image-view="AutoScene · Map and scenario editor" aria-label="Enlarge the AutoScene map and scenario editor"><img src="media/platform/ui-20261220/autoscene.png" alt="Tongji University’s East Campus intersection with initial positions and settings for the ego vehicle and four other cars" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoScene · Map and scenario editor</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoScene</strong><span>20 features</span></span><span class="workbench-role">Scenario agent · Test design</span></summary>
+                <ul>
+                  <li>Import maps and trajectories, then edit road users and routes</li><li>Set traffic event triggers and choose rule-based behavior, trajectory replay or data-driven behavior</li><li>Link map and scenario workflows to new generators, physical soft targets and 3D scenes</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autoonboard">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autoonboard.png" class="image-view" data-image-view="AutoOnboard · Driving view and replay controls" aria-label="Enlarge the AutoOnboard driving view and replay controls"><img src="media/platform/ui-20261220/autoonboard.png" alt="Vehicle state, road overview and planning inputs before a replay in AutoOnboard" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoOnboard · Driving view and replay controls</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoOnboard</strong><span>18 features</span></span><span class="workbench-role">Testing agent · Driving model integration</span></summary>
+                <ul>
+                  <li>Register models and check software environments and weights for rule-based experts, PLUTO, VAD and PPO experts</li><li>Connect localization, perception, planning, control and chassis through layered interfaces</li><li>Record feedback from simulated, mixed and real-vehicle tests</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autodata">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autodata.png" class="image-view" data-image-view="AutoData · Scenario library and sample management" aria-label="Enlarge the AutoData scenario library and sample manager"><img src="media/platform/ui-20261220/autodata.png" alt="AutoData showing East Campus scenarios, their sources and the sample pool" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoData · Scenario library and sample management</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoData</strong><span>19 features</span></span><span class="workbench-role">Data agent · Experiment records</span></summary>
+                <ul>
+                  <li>Import scenarios and trajectories from multiple sources, retaining original files, provenance and checksums</li><li>Step through trajectories and compare synchronized versions of a scene</li><li>Manage training, validation and test pools, select hard examples and adjust sample weights using test results</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autodiagnose">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autodiagnose.png" class="image-view" data-image-view="AutoDiagnose · Diagnostic workspace" aria-label="Enlarge the AutoDiagnose workspace"><img src="media/platform/ui-20261220/autodiagnose.png" alt="Task setup, case library and diagnostic records in AutoDiagnose" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoDiagnose · Diagnostic workspace</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoDiagnose</strong><span>24 features</span></span><span class="workbench-role">Diagnosis agent · Capability limits</span></summary>
+                <ul>
+                  <li>Assemble past cases and metrics, then set a test budget</li><li>Select initial tests by D-optimal design and compare scenario selection with SVD and TabPFN</li><li>Review failure cases and original replays to document evidence and recommend follow-up tests</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autoevo">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autoevo.png" class="image-view" data-image-view="AutoEvo · Visual workflow editor" aria-label="Enlarge the AutoEvo visual workflow editor"><img src="media/platform/ui-20261220/autoevo.png" alt="Scenario sets, test cases, driving models and closed-loop evaluation nodes in AutoEvo" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoEvo · Visual workflow editor</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoEvo</strong><span>34 features</span></span><span class="workbench-role">Optimization agent · Training and retesting</span></summary>
+                <ul>
+                  <li>Link scenario selection, evaluation, diagnosis, training and validation in a visual workflow and reuse past results</li><li>Connect PPO expert training to independent validation and model delivery</li><li>Set tools, logs, budgets and human approvals in the AutoEvo Harness prototype</li>
+                </ul>
+              </details>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section frame head-history" id="milestones" aria-labelledby="milestones-title">
+      <header class="head-chapter-heading">
+        <h2 id="milestones-title">Milestones</h2>
+        <h3 id="versions">From vehicle tests to coordinated agents</h3>
+      </header>
+      <p class="lead-copy">The team began linking simulation to real vehicles in May 2021. Engineers first selected failures and fine-tuned models by hand. They then automated diagnosis, scenario selection, continual learning and regression testing. Today, they assign tasks to agents through a visual workflow.</p>
+      <div class="history-track" data-reveal>
+        <article class="history-phase" aria-labelledby="history-01">
+          <div class="phase-period">
+            <span class="phase-index" aria-hidden="true">01</span>
+            <span><time datetime="2021-05">2021.05</time>—<time datetime="2023-05">2023.05</time></span>
+          </div>
+          <div class="phase-heading">
+            <h4 id="history-01">Foundations</h4>
+            <span>Model <strong>0.07B</strong></span>
+          </div>
+          <p class="phase-milestone">Linked simulation to vehicles</p>
+          <fieldset class="phase-gallery">
+            <legend class="visually-hidden">Early platform images</legend>
+            <div class="phase-choices">
+              <label><input class="visually-hidden" type="radio" name="view-01" value="trial" aria-controls="history-01-0" checked>Hardware</label>
+              <label><input class="visually-hidden" type="radio" name="view-01" value="system" aria-controls="history-01-1">Test rig</label>
+            </div>
+            <a id="history-01-0" class="image-view trial-view" href="media/figures/vehicle-hardware-en.svg" data-image-view="Foundations · Hardware integration" aria-label="Enlarge hardware integration">
+              <img src="media/figures/fpga-en.svg" width="566" height="261" loading="lazy" decoding="async" alt="An industrial PC, network switch and onboard FPGA computer in a test vehicle">
+            </a>
+            <a id="history-01-1" class="image-view system-view" href="media/figures/testbed-en.svg" data-image-view="Foundations · Physical and virtual test platform" aria-label="Enlarge the test platform">
+              <img src="media/figures/testbed-en.svg" width="399" height="249" loading="lazy" decoding="async" alt="Data transfer and control between a Dongfeng E70 and its simulation">
+            </a>
+          </fieldset>
+          <ul>
+            <li>Developed and tested learned decision and control policies</li>
+            <li>Linked an E70 to a simulator</li>
+            <li>Integrated an FPGA with a Xingyue L</li>
+            <li>Connected vehicle and simulation data</li>
+          </ul>
+        </article>
+        <article class="history-phase" aria-labelledby="history-02">
+          <div class="phase-period">
+            <span class="phase-index" aria-hidden="true">02</span>
+            <span><time datetime="2023-06">2023.06</time>—<time datetime="2024-05">2024.05</time></span>
+          </div>
+          <div class="phase-heading">
+            <h4 id="history-02">Manual tuning</h4>
+            <span>Model <strong>0.1B</strong></span>
+          </div>
+          <p class="phase-milestone"><time datetime="2024-05">May 2024</time> · <strong>HEAD V0.1</strong> released</p>
+          <fieldset class="phase-gallery">
+            <legend class="visually-hidden">Manual tuning images</legend>
+            <div class="phase-choices">
+              <label><input class="visually-hidden" type="radio" name="view-02" value="trial" aria-controls="history-02-0" checked>Road tests</label>
+              <label><input class="visually-hidden" type="radio" name="view-02" value="system" aria-controls="history-02-1">V0.1 UI</label>
+            </div>
+            <a id="history-02-0" class="image-view trial-view" href="media/history/road-test.jpg" data-image-view="Manual tuning · Vehicle testing" aria-label="Enlarge the vehicle test">
+              <img src="media/history/road-test.jpg" width="531" height="192" loading="lazy" decoding="async" alt="Engineers testing a vehicle at night">
+            </a>
+            <a id="history-02-1" class="image-view system-view" href="media/history/v01.jpg" data-image-view="Manual tuning · V0.1 interface" aria-label="Enlarge the V0.1 interface">
+              <img src="media/history/v01.jpg" width="261" height="227" loading="lazy" decoding="async" alt="Early HEAD V0.1 interface for scenario selection, model import and training">
+            </a>
+          </fieldset>
+          <ul>
+            <li>Selected failures and tuned models by hand</li>
+            <li>Generated similar cases for continual learning</li>
+            <li>Tested policies on a Yuexiang shuttle and a Geometry C</li>
+            <li>Reran road tests to gauge progress</li>
+          </ul>
+        </article>
+        <article class="history-phase" aria-labelledby="history-03">
+          <div class="phase-period">
+            <span class="phase-index" aria-hidden="true">03</span>
+            <span><time datetime="2024-06">2024.06</time>—<time datetime="2025-12">2025.12</time></span>
+          </div>
+          <div class="phase-heading">
+            <h4 id="history-03">Automation</h4>
+            <span>Model <strong>0.3B</strong></span>
+          </div>
+          <p class="phase-milestone"><time datetime="2025-12">Dec 2025</time> · <strong>HEAD V0.2</strong> released</p>
+          <fieldset class="phase-gallery">
+            <legend class="visually-hidden">Automated loop images</legend>
+            <div class="phase-choices">
+              <label><input class="visually-hidden" type="radio" name="view-03" value="trial" aria-controls="history-03-0" checked>Cloud</label>
+              <label><input class="visually-hidden" type="radio" name="view-03" value="system" aria-controls="history-03-1">V0.2 UI</label>
+            </div>
+            <a id="history-03-0" class="image-view trial-view" href="media/history/cloud.jpg" data-image-view="Automation · Vehicle cloud platform" aria-label="Enlarge the vehicle cloud platform">
+              <img src="media/history/cloud.jpg" width="566" height="261" loading="lazy" decoding="async" alt="Scenario data, vehicle states and test records on the cloud platform">
+            </a>
+            <a id="history-03-1" class="image-view system-view" href="media/history/v02.jpg" data-image-view="Automation · V0.2 interface" aria-label="Enlarge the V0.2 interface">
+              <img src="media/history/v02.jpg" width="261" height="227" loading="lazy" decoding="async" alt="Algorithm settings and task execution in HEAD V0.2">
+            </a>
+          </fieldset>
+          <ul>
+            <li>Added dynamic growth learning and fault diagnosis</li>
+            <li>Refined policies using repeat tests</li>
+            <li>Tested policy evolution on Wuli Cloud</li>
+            <li>Integrated the eπ 007 and ten Geely vehicles</li>
+          </ul>
+        </article>
+        <article class="history-phase" aria-labelledby="history-04">
+          <div class="phase-period">
+            <span class="phase-index" aria-hidden="true">04</span>
+            <span><time datetime="2026-01">2026.01</time>—<time datetime="2026-12">2026.12</time></span>
+          </div>
+          <div class="phase-heading">
+            <h4 id="history-04">Integration</h4>
+            <span>Model <strong>1.0B</strong></span>
+          </div>
+          <p class="phase-milestone"><time datetime="2026-11">Nov 2026</time> · <strong>HEAD V1.0</strong> released</p>
+          <fieldset class="phase-gallery">
+            <legend class="visually-hidden">Integrated platform images</legend>
+            <div class="phase-choices">
+              <label><input class="visually-hidden" type="radio" name="view-04" value="trial" aria-controls="history-04-0" checked>World model</label>
+              <label><input class="visually-hidden" type="radio" name="view-04" value="system" aria-controls="history-04-1">V1.0 design</label>
+            </div>
+            <a id="history-04-0" class="image-view trial-view" href="media/history/world-model.jpg" data-image-view="Integration · World model scenarios" aria-label="Enlarge the world model scenario">
+              <img src="media/history/world-model.jpg" width="727" height="263" loading="lazy" decoding="async" alt="Six views of one intersection generated by a world model">
+            </a>
+            <a id="history-04-1" class="image-view system-view" href="media/figures/architecture-en.svg" data-image-view="Integration · V1.0 architecture" aria-label="Enlarge the V1.0 architecture">
+              <img src="media/figures/architecture-en.svg" width="1760" height="880" loading="lazy" decoding="async" alt="HEAD-Engine architecture with five coordinated agents">
+            </a>
+          </fieldset>
+          <ul>
+            <li>Coordinated five agents in HEAD-Engine</li>
+            <li>Generated targeted tests with a world model</li>
+            <li>Tested groups of physical soft targets</li>
+            <li>Presented HEAD at the 2026 National Industrial Software Conference</li>
+          </ul>
+        </article>
+      </div>
+
+      <div id="engineering" class="history-support">
+        <h3 class="head-subsection-title">Research projects and engineering validation</h3>
+        <p class="lead-copy">National projects support our research on self-evolution, safety evaluation and simulation. Our university and industry partners provide vehicles, hardware and real-world settings for joint tests.</p>
+        <dl class="head-project-list">
+          <div>
+            <dt>National Key R&amp;D Program of China</dt>
+            <dd>
+              <p id="support-01">Core technologies for self-evolving autonomous driving systems</p>
+              <p id="support-02">Trustworthy modeling and simulation of complex industrial equipment</p>
+              <p id="support-03">Safe, trustworthy shared driving in open environments</p>
+            </dd>
+          </div>
+          <div>
+            <dt>National Natural Science Foundation of China</dt>
+            <dd class="grant-titles">
+              <p id="support-04"><strong>NSFC Joint Funds · Key Project</strong><span>Adaptive evolution and evaluation of safe, trustworthy intelligent systems</span></p>
+              <p id="support-05"><strong>Young Scientists C</strong><span>Driving skills for end-to-end autonomous driving</span></p>
+              <p id="support-06"><strong>Young Scientists C</strong><span>Multiscale semantic fault diagnosis for end-to-end driving models</span></p>
+              <p id="support-07"><strong>Doctoral</strong><span>Safety-critical scenario generation and closed-loop validation for end-to-end driving</span></p>
+            </dd>
+          </div>
+          <div>
+            <dt>Ministry of Education Frontier Science Center</dt>
+            <dd>
+              <p id="support-08">Methods and applications of self-evolution in intelligent systems operating in complex environments</p>
+            </dd>
+          </div>
+          <div>
+            <dt>Industry projects</dt>
+            <dd>
+              <p id="support-09">Horizon Robotics · Research on artificial general intelligence for autonomous driving</p>
+              <p id="support-10">Zero One Auto · Large-scale generation and closed-loop validation of high-value scenarios</p>
+              <p id="support-11">Dongfeng Motor · Level 4 autonomous driving</p>
+            </dd>
+          </div>
+        </dl>
+        <div class="head-field" data-reveal>
+          <div class="field-overview">
+            <div class="field-heading">
+              <h4>Joint trials and applications</h4>
+              <a class="button overview-button" href="en-team.html#admissions">Collaborate</a>
+            </div>
+            <p>Our vehicle trials combine virtual scenes and groups of physical soft targets. Tests range from single-vehicle integration to adversarial encounters in mixed environments and validation under real-world conditions.</p>
+            <dl class="field-partners">
+              <div><dt>Dongfeng Motor</dt><dd>Integrated the E70, <span class="keep-together">Yuexiang shuttle</span> and <span class="keep-together">eπ 007</span>  in vehicle trials</dd></div>
+              <div><dt>Geely Auto</dt><dd>Tested algorithms on the <span class="keep-together">Xingyue L</span> and <span class="keep-together">Geometry C</span>  and worked toward <span class="keep-together">deployment across </span>ten vehicles</dd></div>
+              <div><dt>Jilin University</dt><dd>Integrated onboard FPGA  <span class="keep-together">hardware accelerators</span></dd></div>
+              <div><dt>IM Motors</dt><dd>Studied driving styles and <span class="keep-together">individual preference learning</span></dd></div>
+            </dl>
+          </div>
+          <figure class="head-figure"><a href="media/figures/vehicle-hardware-en.svg" class="image-view" data-image-view="Onboard hardware integration" aria-label="Enlarge the onboard hardware setup"><img src="media/figures/vehicle-hardware-en.svg" alt="Equipment and wiring for hardware integration in a test vehicle" width="1387" height="1040" loading="lazy" decoding="async"></a><figcaption>Onboard hardware integration</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section casebook" id="applications" aria-labelledby="applications-title">
+      <div class="frame">
+        <div class="case-intro">
+          <header class="head-chapter-heading">
+            <h2 id="applications-title">Applications</h2>
+            <h3>Control, design and fleet scheduling</h3>
+          </header>
+          <p class="lead-copy"><span class="keep-together">HEAD-Engine</span> runs baseline and candidate designs under identical conditions. We use <span class="keep-together">simulated trajectories</span> and <span class="keep-together">Evaluation metrics</span> to identify faults, adjust controls, geometry or scheduling, then repeat the original tests.</p>
+        </div>
+        <div class="case-panels">
+          <article class="case-panel" id="case-quadruped" aria-labelledby="quadruped-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" data-poster="media/applications/quadruped.webp?v=a3b434520b" src="media/applications/quadruped.mp4?v=185260e8e4" aria-label="Composite workspace demo of a quadruped following a path and slowing to a stop">
+              <a href="media/applications/quadruped.mp4?v=185260e8e4">Open the quadruped motion control video</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="quadruped-title">Quadruped motion control</h4>
+              <p>The robot follows <span class="keep-together">the reference path</span> in a straight line, then <span class="keep-together">slows to a stop</span>. <span class="keep-together">Compare </span><span class="keep-together">the actual trajectory</span> and <span class="keep-together">the reference path</span> to see how <span class="keep-together">tracking error</span> and body orientation change.</p>
+              <h5>Retest metrics</h5>
+              <dl>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><circle cx="5" cy="26" r="2.5"></circle><circle cx="27" cy="6" r="2.5"></circle><path d="M7.5 26H19a5 5 0 0 0 0-10h-6a5 5 0 0 1 0-10h11.5"></path><path d="M5 19V11m22 10v-8" opacity=".52" stroke-dasharray="2 4"></path></svg>Tracking error</dt><dd>Deviation from the reference path</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M5 25a13 13 0 1 1 22 0H5ZM6.6 17H9m.3-6.5 1.8 1.8M16 8v2.5M23 10l-5.7 7.1M23 17h2.4"></path><circle cx="16" cy="19" r="2.2"></circle></svg>Speed error</dt><dd>Difference from the target speed</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M3 25h26M3 25 26 7m-3 18a20 20 0 0 0-4.2-12.25"></path><path d="m7 17 13-10m-12 5-1 5 5 .3" opacity=".64"></path></svg>Body tilt</dt><dd>Tilt in motion and at a stop</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-suspension" aria-labelledby="suspension-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" data-poster="media/applications/suspension.webp?v=80d5f8776a" src="media/applications/suspension.mp4?v=883007d078" aria-label="Steering and suspension simulation composited with the new interface">
+              <a href="media/applications/suspension.mp4?v=883007d078">Open the steering and suspension video</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="suspension-title">Steering and suspension</h4>
+              <p>With identical steering input and <span class="keep-together">wheel travel</span>, <span class="keep-together">compare </span>both designs side by side. Adjust <span class="keep-together">suspension geometry</span> to see how <span class="keep-together">left and right </span>steering and camber angles change.</p>
+              <h5>Retest metrics</h5>
+              <dl>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M7 10h18M7 23h18M16 10v13M5 19v8h4v-8zm18 0v8h4v-8zM2.7 8.6 8.5 3l2.8 2.9-5.8 5.6zm19.7.9 2.2-7.2 3.6 1.1-2.2 7.2z"></path></svg>Ackermann error</dt><dd>Deviation from ideal steering geometry</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M6 6v20m-3-3 3 3 3-3M3 9l3-3 3 3m7 0H25l2 3v9l-2 3h-9l-2-3v-9zM21 9v15m-9-5 18-6"></path></svg>Bump steer</dt><dd>Change in toe with wheel travel</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M3 27h26M16 4v20" stroke-dasharray="3 3"></path><path d="M3 27h26M7 7l7-2 6 19-7 2zM19 8a14 14 0 0 1 8 12m-4-2 4 2 2-4"></path></svg>Camber</dt><dd>Change in camber with suspension travel</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-rover" aria-labelledby="rover-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" data-poster="media/applications/rover.webp?v=6154fbc58f" src="media/applications/rover.mp4?v=c7b1d1c34d" aria-label="Composite workspace demo of an off-road UTV following a path" aria-describedby="rover-caption">
+              <a href="media/applications/rover.mp4?v=c7b1d1c34d">Open the off-road path tracking video</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="rover-title">Off-road path tracking</h4>
+              <p>A UTV follows a marked route over uneven terrain. <span class="keep-together">Watch where </span><span class="keep-together">it leaves the path</span> and how its body tilts.<small class="case-note" id="rover-caption"> Illustrative plots from a separate simulation.</small></p>
+              <h5>Evaluation metrics</h5>
+              <dl>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M4 10V3l8 2.5L4 8m0 6h18a3.5 3.5 0 0 1 0 7H10a3.5 3.5 0 0 0 0 7h12"></path><circle cx="25" cy="28" r="2.5"></circle></svg>Completion</dt><dd>Fraction of the route covered</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M5 4v24m22-24v24" stroke-dasharray="3 4"></path><path d="M5 16h22M9 12l-4 4 4 4m14-8 4 4-4 4M16 6v5m0 10v5"></path></svg>Lateral error</dt><dd>Lateral offset from the reference path</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M2 18h5l3-9 4 15 4-19 4 18 3-9 2 4h3"></path><path d="M3 27h26" stroke-dasharray="2 4"></path></svg>Stability</dt><dd>Body motion over uneven terrain</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-fleet" aria-labelledby="fleet-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" data-poster="media/applications/fleet.webp?v=6d80b15a6d" src="media/applications/fleet.mp4?v=476b6284d2" aria-label="Simulation of automated guided vehicle scheduling composited with the new interface">
+              <a href="media/applications/fleet.mp4?v=476b6284d2">Open the automated guided vehicle scheduling video</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="fleet-title">AGV fleet scheduling</h4>
+              <p>For the same jobs and road network, compare <span class="keep-together">different </span><span class="keep-together">task assignments</span> and <span class="keep-together">route plans</span>. Check <span class="keep-together">where vehicles meet</span> and how long <span class="keep-together">they wait</span> to identify <span class="keep-together">bottlenecks </span>that delay the entire batch.</p>
+              <h5>Retest metrics</h5>
+              <dl>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M28.7 14A13 13 0 1 0 16 29M16 8v8l5 2m-2 7 3 3 7-8"></path></svg>Makespan</dt><dd>Time to complete the entire batch</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><circle cx="18" cy="16" r="11.5"></circle><path d="M18 9v7l4 3M3 10h5m-6 6h8M3 22h5"></path></svg>Transit time</dt><dd>Time spent transporting loads</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M3 8h6c6 0 8 16 14 16h6m-4-4 4 4-4 4M3 24h6q2.3 0 4-3M19 11q2-3 4-3h6m-4-4 4 4-4 4"></path></svg>Conflict delay</dt><dd>Waiting time due to traffic conflicts</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-chassis" aria-labelledby="chassis-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" data-poster="media/applications/chassis.webp?v=d26ff86f4f" src="media/applications/chassis.mp4?v=56051ea336" aria-label="Vehicle dynamics simulation composited with the new interface">
+              <a href="media/applications/chassis.mp4?v=56051ea336">Open the vehicle dynamics control video</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="chassis-title">Chassis control</h4>
+              <p>In the same traffic conditions, the vehicle follows <span class="keep-together">a target path</span>. <span class="keep-together">During lane changes, </span>inspect <span class="keep-together">body motion</span> and tire loads <span class="keep-together">to check </span>how smoothly the vehicle follows the path.</p>
+              <h5>Retest metrics</h5>
+              <dl>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><circle cx="5" cy="26" r="2.5"></circle><circle cx="27" cy="6" r="2.5"></circle><path d="M7.5 26H19a5 5 0 0 0 0-10h-6a5 5 0 0 1 0-10h11.5"></path><path d="M5 19V11m22 10v-8" opacity=".52" stroke-dasharray="2 4"></path></svg>Tracking error</dt><dd>Deviation from the target path</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="m5 15 2-7 13-4 5 5 3 2 1.5 6-24 7L3.7 18zM5 15l20-6M9 18l3-1m10-3 3-1M3 28h26"></path></svg>body motion</dt><dd>Body tilt in turns and lane changes</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M16 2v9m-4-4 4 4 4-4M4 28h24"></path><circle cx="16" cy="20" r="8"></circle><circle cx="16" cy="20" r="3.3"></circle></svg>Tire load</dt><dd>Load changes at each wheel</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-energy" aria-labelledby="energy-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" data-poster="media/applications/energy.webp?v=790ac82bf4" src="media/applications/energy.mp4?v=56320fa976" aria-label="Hybrid vehicle energy management simulation composited with the new interface">
+              <a href="media/applications/energy.mp4?v=56320fa976">Open the hybrid energy management video</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="energy-title">Hybrid energy management</h4>
+              <p>Compare power splits over the same drive cycle. Account for the final battery state of charge so extra battery use is not mistaken for fuel savings.</p>
+              <h5>Retest metrics</h5>
+              <dl>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M3 28h16M6 28V5q0-1 1-1h9q1 0 1 1v23M6 13h11m0 3h3q2 0 2 2v4a3 3 0 0 0 6 0V11l-5-5m1 1v5l4 2"></path></svg>Fuel use</dt><dd>Fuel consumed over the same trip</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><rect x="2" y="9" width="25" height="14" rx="2"></rect><path d="M30 14v4M7 13v6m5-6v6m5-6v6"></path></svg>Final SOC</dt><dd>Battery state of charge at the end</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M16 3v12M10 7a11.5 11.5 0 1 0 12 0M3 6h5v5"></path></svg>Start–stops</dt><dd>Engine start–stop cycles per trip</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+        <div class="case-nav" aria-label="Choose an application" role="group" hidden>
+          <button type="button" aria-controls="case-quadruped"><img src="media/platform/ui-20261220/trial-quadruped.webp?v=fd5eb436ba" width="256" height="144" alt="" loading="lazy"><span>Quadruped</span></button>
+          <button type="button" aria-controls="case-suspension"><img src="media/platform/ui-20261220/trial-suspension.webp" width="256" height="144" alt="" loading="lazy"><span>Suspension</span></button>
+          <button type="button" aria-controls="case-rover"><img src="media/platform/ui-20261220/trial-rover.webp?v=85943c67e6" width="256" height="144" alt="" loading="lazy"><span>UTV</span></button>
+          <button type="button" aria-controls="case-fleet"><img src="media/platform/ui-20261220/trial-fleet.webp" width="256" height="144" alt="" loading="lazy"><span>AGV fleet</span></button>
+          <button type="button" aria-controls="case-chassis"><img src="media/platform/ui-20261220/trial-chassis.webp" width="256" height="144" alt="" loading="lazy"><span>Chassis</span></button>
+          <button type="button" aria-controls="case-energy"><img src="media/platform/ui-20261220/trial-energy.webp" width="256" height="144" alt="" loading="lazy"><span>Energy</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section head-teaching" id="teaching" aria-labelledby="teaching-title">
+      <div class="frame">
+        <header class="head-chapter-heading">
+          <h2 id="teaching-title">Courses</h2>
+          <h3>Hands-on learning with HEAD</h3>
+        </header>
+        <p class="lead-copy">HEAD pairs simulation and evaluation software with robotic vehicles, scale-model test tracks, and onboard computers. Secondary school students explore how parameters affect a LiDAR scan. Undergraduates compare simulated and measured paths. Graduate students evaluate policy updates on a common set of scenarios.</p>
+        <div class="teaching-labs" data-reveal>
+          <article aria-labelledby="school-title">
+            <h4 id="school-title"><span>Secondary school</span>LiDAR and environmental perception</h4>
+            <div class="teaching-kit">
+              <a class="image-view" id="school-software" href="media/teaching/parameter-lab.png" data-image-view="HEAD parameter lab · One LiDAR scan at two grid resolutions" aria-label="Enlarge the HEAD parameter lab">
+                <img src="media/teaching/parameter-lab.png" alt="The HEAD parameter lab overlays scan endpoints for two grid sizes" width="1064" height="599" loading="lazy" decoding="async">
+              </a>
+              <a class="image-view" id="school-hardware" href="media/figures/car-en.svg" data-image-view="Robot car · Sensors and controller" aria-label="Enlarge the robot car hardware">
+                <img src="media/figures/car-en.svg" alt="LiDAR, camera, wheel encoders, inertial measurement unit and controller on the robot car" width="1706" height="1184" loading="lazy" decoding="async">
+              </a>
+              <fieldset>
+                <legend class="visually-hidden">Switch school lab images</legend>
+                <label><input type="radio" name="school-view" value="software" aria-controls="school-software"><strong>Software</strong>HEAD parameter lab</label>
+                <label><input type="radio" name="school-view" value="hardware" aria-controls="school-hardware" checked><strong>Hardware</strong>Robot car and LiDAR</label>
+              </fieldset>
+            </div>
+            <p>Scan a corner and a narrow post. Plot the same LiDAR scan on grids with  <span class="keep-together">5 cm</span>  and  <span class="keep-together">2 cm</span>  cells and overlay the results. Does a finer grid always give a more accurate outline?</p>
+          </article>
+          <article aria-labelledby="undergrad-title">
+            <h4 id="undergrad-title"><span>Undergraduate</span>Path tracking and vehicle control</h4>
+            <div class="teaching-kit">
+              <a class="image-view" id="undergrad-software" href="media/teaching/webots.png" data-image-view="Webots simulation · Intersection, lanes and scale vehicle" aria-label="Enlarge the Webots test track">
+                <img src="media/teaching/webots.png" alt="Vehicle, lane markings and traffic signals on the Webots course" width="1268" height="714" loading="lazy" decoding="async">
+              </a>
+              <a class="image-view" id="undergrad-hardware" href="media/teaching/chassis.png" data-image-view="Robot car · Chassis and sensor mounts" aria-label="Enlarge the robot car chassis">
+                <img src="media/teaching/chassis.png" alt="3D model of the chassis showing wheels, LiDAR and mounting brackets" width="1036" height="655" loading="lazy" decoding="async">
+              </a>
+              <fieldset>
+                <legend class="visually-hidden">Switch undergraduate lab images</legend>
+                <label><input type="radio" name="undergrad-view" value="software" aria-controls="undergrad-software" checked><strong>Software</strong>Webots and ROS 2</label>
+                <label><input type="radio" name="undergrad-view" value="hardware" aria-controls="undergrad-hardware"><strong>Hardware</strong>Chassis, wheel encoders and scale track</label>
+              </fieldset>
+            </div>
+            <p>Tune a pure pursuit controller in simulation, calibrate the wheel encoders and run the car on the same scale route. At a fixed speed, vary the minimum lookahead distance and compare lateral errors in simulated and real turns.</p>
+          </article>
+          <article aria-labelledby="graduate-title">
+            <h4 id="graduate-title"><span>Graduate</span>Failure diagnosis and policy validation</h4>
+            <div class="teaching-kit">
+              <a class="image-view" id="graduate-software" href="media/platform/ui-20261220/autodata.png" data-image-view="AutoData · Scenarios and test data" aria-label="Enlarge the AutoData scenario library">
+                <img src="media/platform/ui-20261220/autodata.png" alt="AutoData shows East Campus scenarios and their sources, with links to sample pools and iteration records on the left" width="1536" height="864" loading="lazy" decoding="async">
+              </a>
+              <a class="image-view" id="graduate-hardware" href="media/figures/vehicle-hardware-en.svg" data-image-view="Test vehicle · Industrial PC and onboard FPGA" aria-label="Enlarge the onboard computers">
+                <img src="media/figures/vehicle-hardware-en.svg" alt="An industrial PC, switch and onboard FPGA computer in a test vehicle" width="1387" height="1040" loading="lazy" decoding="async">
+              </a>
+              <fieldset>
+                <legend class="visually-hidden">Switch graduate lab images</legend>
+                <label><input type="radio" name="graduate-view" value="software" aria-controls="graduate-software" checked><strong>Software</strong>AutoDiagnose and AutoData</label>
+                <label><input type="radio" name="graduate-view" value="hardware" aria-controls="graduate-hardware"><strong>Hardware</strong>Test vehicle and onboard computer</label>
+              </fieldset>
+            </div>
+            <p>Vary cut-in distance and relative speed in simulation to find where avoidance fails. Retest both policies on the onboard computer and replay their trajectories in sync to compare braking times and minimum gaps.</p>
+          </article>
+        </div>
+        <div class="teaching-practice" data-teaching-routes>
+          <div class="teaching-brief">
+            <h3>Scale track<span class="course-divider"> · </span><span class="keep-together">From bay 01 to bay 02</span></h3>
+            <p>In Tongji’s Intelligent Electric Vehicle Control course, students map the track and localize the car with LiDAR, then drive three increasingly difficult routes. Teams log travel time, collisions and parking position, then use video to explain deviations.</p>
+            <div class="teaching-choices" role="group" aria-label="Select a practice route" hidden>
+              <button type="button" data-route="short" aria-pressed="true" aria-controls="course-short">Short loop</button>
+              <button type="button" data-route="inner" aria-pressed="false" aria-controls="course-inner">Inner turn</button>
+              <button type="button" data-route="multi" aria-pressed="false" aria-controls="course-multi">Crossings</button>
+            </div>
+            <div class="teaching-tasks" aria-live="polite">
+              <article id="course-short">
+                <h4>Short loop · Tracking and parking</h4>
+                <p>Turn right at the central junction and take the northern loop to the east straight. Add an obstacle. Can the car rejoin the reference path and stop inside the parking bay?</p>
+              </article>
+              <article id="course-inner">
+                <h4>Inner turn · Junctions</h4>
+                <p>Take the southern loop onto the two-way road, then turn left at the central junction. Place obstacles on the south and east straights. Does the car keep right after passing them and stay in lane through the turn?</p>
+              </article>
+              <article id="course-multi">
+                <h4>Crossings · Repeated obstacle avoidance</h4>
+                <p>Cross several junctions and avoid three obstacles. Watch the car switch from pure pursuit to Nav2 local avoidance, then resume tracking. When the route is blocked, check whether it stops and waits.</p>
+              </article>
+            </div>
+          </div>
+          <figure class="teaching-route">
+            <div class="teaching-map">
+              <img src="media/teaching/sandbox.jpeg" width="3713" height="2475" alt="Scale track map from bay 01 at lower right to bay 02 at upper right" loading="lazy" decoding="async">
+              <svg viewbox="0 0 1000 666.58" aria-hidden="true">
+                <defs>
+                  <path id="course-path-short" d="M795 480 V370 Q795 307 733 307 H712 Q655 307 655 250 V122 Q655 62 715 62 H864 Q936 62 936 134 V300 Q936 355 882 355 H844 Q795 355 795 306 V186"></path>
+                  <path id="course-path-inner" d="M795 480 V427 Q795 367 849 367 H879 Q936 367 936 424 V530 Q936 605 860 605 H136 Q62 605 62 530 V426 Q62 368 120 368 H589 Q655 368 655 300 V122 Q655 62 715 62 H864 Q936 62 936 134 V277 Q936 312 897 312 H842 Q795 312 795 265 V186"></path>
+                  <path id="course-path-multi" d="M795 480 V370 Q795 307 733 307 H122 Q62 307 62 247 V135 Q62 62 136 62 H524 Q586 62 586 125 V546 Q586 605 523 605 H382 Q323 605 323 546 V427 Q323 368 384 368 H875 Q936 368 936 426 V536 Q936 605 870 605 H717 Q655 605 655 544 V122 Q655 62 715 62 H864 Q936 62 936 134 V260 Q936 306 890 306 H844 Q795 306 795 259 V186"></path>
+                </defs>
+                <g class="course-drawing">
+                  <use href="#course-path-short" class="course-shadow"></use>
+                  <use href="#course-path-short" class="course-line"></use>
+                </g>
+                <g class="course-arrows" fill="#072e39" stroke="#60fbe5" stroke-width="3" stroke-linejoin="round"></g>
+                <g class="course-markers">
+                  <circle cx="795" cy="480" r="13" fill="#33e0be"></circle><circle cx="795" cy="186" r="13" fill="#ff815c"></circle>
+                </g>
+                <g class="course-labels">
+                  <rect x="721" y="502" width="148" height="47" rx="10" fill="#075447"></rect>
+                  <rect x="721" y="117" width="148" height="47" rx="10" fill="#96391e"></rect>
+                  <text x="795" y="536">Start 01</text>
+                  <text x="795" y="151">End 02</text>
+                </g>
+                <circle class="course-cursor" cx="795" cy="480" r="15" fill="#ffffff" visibility="hidden"></circle>
+              </svg>
+            </div>
+            <figcaption>
+              <button type="button" class="course-play" hidden>Play</button>
+              <input class="course-progress" type="range" min="0" max="1000" value="0" aria-label="Route progress" hidden>
+              <span>Reference path</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rsi" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="frame">
+        <header class="head-chapter-heading">
+          <div class="benchmark-heading"><h2 id="benchmark-title" lang="en">Benchmark</h2><span>Proposed study</span></div>
+          <h3>Can a driving system improve how it learns?</h3>
+          <p lang="en">Benchmarking Recursive <span class="keep-together">Self-Improvement</span> in Autonomous Driving</p>
+        </header>
+        <p class="lead-copy">NAVSIM v2, Bench2Drive and NVIDIA AlpaSim help researchers study safety, robustness and generalization. Most evaluations test how well a given policy drives. Researchers still lack a common way to measure how systems use feedback to detect faults, update policies and improve the process of learning itself.</p>
+        <p class="lead-copy">We propose an open, reproducible benchmark that records each step from problem discovery and experiment design to algorithm changes and closed-loop validation. Under equal resource budgets, we would measure both driving gains and whether a system can improve how it learns through its own experiments. We call this Recursive  <span class="keep-together">Self-Improvement</span> (RSI).</p>
+
+        <div class="experiment" aria-labelledby="cycle-heading">
+          <figure class="evolution-loops">
+            <svg viewbox="0 0 552 322" role="img" aria-labelledby="loop-title loop-desc">
+              <title id="loop-title">Two feedback loops for driving and learning</title>
+              <desc id="loop-desc">Diagnosis, experiment design, updates and validation refine the driving policy. The outer loop uses feedback from earlier trials to test whether the improvement process can itself improve.</desc>
+              <defs>
+                <marker id="rsi-arrow" orient="auto" markerwidth="6" markerheight="6" refx="4" refy="3"><path d="M0 0 6 3 0 6Z" fill="#16877b"></path></marker>
+                <marker id="rsi-outer-arrow" orient="auto" markerwidth="6" markerheight="6" refx="4" refy="3"><path d="M0 0 6 3 0 6Z" fill="#397291"></path></marker>
+              </defs>
+              <g class="loop-track">
+                <path d="M376 32H432A92 92 0 0 1 524 124V198A92 92 0 0 1 432 290H382"></path>
+                <path d="M176 290H120A92 92 0 0 1 28 198V124A92 92 0 0 1 120 32H170"></path>
+              </g>
+              <g class="loop-cycle">
+                <path d="M202 99H342"></path>
+                <path d="M455 99Q483 99 483 126V196Q483 223 455 223"></path>
+                <path d="M350 223H210"></path>
+                <path d="M97 223Q69 223 69 196V126Q69 99 97 99"></path>
+              </g>
+              <g class="loop-captions" text-anchor="middle">
+                <text x="276" y="39">Self-improvement</text>
+                <text x="276" y="297">Trial feedback</text>
+                <text x="276" y="169" class="loop-object">Policy updates</text>
+                <g transform="translate(154 99)"><rect x="-49" y="-21" width="98" height="42" rx="8"></rect><text y="7">Diagnose</text></g>
+                <g transform="translate(398 99)"><rect x="-49" y="-21" width="98" height="42" rx="8"></rect><text y="7">Design</text></g>
+                <g transform="translate(398 223)"><rect x="-49" y="-21" width="98" height="42" rx="8"></rect><text y="7">Improve</text></g>
+                <g transform="translate(154 223)"><rect x="-49" y="-21" width="98" height="42" rx="8"></rect><text y="7">Validate</text></g>
+              </g>
+            </svg>
+            <figcaption><span>Inner · Driving policy</span><span>Outer · Learning process</span></figcaption>
+          </figure>
+          <div class="experiment-description">
+            <h4 id="cycle-heading">One experimental cycle</h4>
+            <p>Start with different driving architectures and their existing weaknesses. Keep resource budgets, feedback rules and iteration counts fixed.</p>
+            <ol class="experiment-steps">
+              <li><strong>Diagnose</strong><span>Review driving behavior and past feedback to locate failures and deviations.</span></li>
+              <li><strong>Design</strong><span>Generate targeted scenarios, mine relevant data and allocate compute.</span></li>
+              <li><strong>Improve</strong><span>Select a method, call tools and train a policy or revise the algorithm.</span></li>
+              <li><strong>Validate</strong><span>Retest the updated algorithm and record performance and resource use.</span></li>
+            </ol>
+            <div class="experiment-return"><span>Use the results to design the next trial</span></div>
+          </div>
+        </div>
+        <p class="bench-methods">The proposed benchmark would support automated experiments combining classical optimization, data-driven methods, reinforcement learning, large language model agents and harness engineering. Each system could use past feedback to revise its tool use, strategy choices and experimental workflow.</p>
+
+        <div class="protocols">
+          <div>
+            <h4>Two evaluation protocols</h4>
+            <div class="protocol-options" role="group" aria-label="Switch evaluation protocol" hidden>
+              <button type="button" aria-controls="frozen-test">Frozen</button>
+              <button type="button" aria-controls="adaptive-test">Continual</button>
+            </div>
+          </div>
+          <div class="protocol-description" aria-live="polite">
+            <article id="frozen-test">
+              <h5>How does driving performance change across stages?</h5>
+              <p>Freeze the policy at selected iterations and evaluate it on the same scenarios without further updates. Compare results to identify new skills and losses on earlier tasks.</p>
+            </article>
+            <article id="adaptive-test">
+              <h5>Which methods sustain gains with equal access to feedback?</h5>
+              <p>Let each system update its policy using feedback under a fixed budget. Track gains, experimental choices and resource use at every iteration to compare learning rates and the persistence of improvements.</p>
+            </article>
+          </div>
+        </div>
+        <h4 class="metrics-heading">Six evaluation dimensions</h4>
+        <dl class="rsi-metrics">
+          <div><dt>Final performance</dt><dd>Compare driving task scores after the same number of iterations</dd></div>
+          <div><dt>Performance gain</dt><dd>Measure improvement over the initial policy</dd></div>
+          <div><dt>Resource efficiency</dt><dd>Compare compute needed to achieve the same gain</dd></div>
+          <div><dt>Skill loss</dt><dd>Rerun earlier tasks to detect performance losses</dd></div>
+          <div><dt>Generalization</dt><dd>Test gains in traffic scenarios held out during iteration</dd></div>
+          <div><dt>Transfer across algorithms</dt><dd>Test whether the same method works across different driving architectures</dd></div>
+        </dl>
+        <p class="bench-question">To separate driving gains from advances in the learning process, we plan to compare systems at different stages using the same initial driving policy and budget. We will test how well each system detects faults, designs experiments, selects strategies and manages development. These comparisons should reveal whether recursive self-improvement lasts, transfers to new tasks and benefits from combining methods as resources scale.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="en-index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">Tongji University<br>HEAD Lab</span></a>
+        <small lang="en">Holistic Evolutionary Agent Design Lab</small>
+      </div>
+      <p>Tongji University · College of Automotive and Energy Engineering / Shanghai Research Institute for Intelligent Autonomous Systems</p>
+    </div>
+  </footer>
+</body>
+</html>

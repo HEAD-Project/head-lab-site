@@ -48,7 +48,7 @@
       document.querySelector("p").textContent = "This link may have changed. Search from the homepage or try one of the sections below.";
       document.querySelector("nav").setAttribute("aria-label", "Quick links");
       document.querySelectorAll("nav a").forEach((link, i) => {
-        link.search = "?lang=en";
+        link.pathname = link.pathname.endsWith("/") ? link.pathname + "en-index.html" : link.pathname.replace(/[^/]+$/, "en-$&");
         link.textContent = ["Home", "HEAD Platform", "Publications", "News", "Join & collaborate"][i];
       });
     }

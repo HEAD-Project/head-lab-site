@@ -119,8 +119,16 @@ def metadata(name, source, story):
         data = json.dumps(article, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         lines.extend([f'  <meta property="article:published_time" content="{story["published"]}">',
                       f'  <script type="application/ld+json">{data}</script>'])
+    # Redirect old language links before any deferred scripts are queued. WebKit may
+    # run those scripts against a partially loaded document after a late redirect.
+    lines.append('  <script data-locale-redirect>if(new URLSearchParams(location.search).get("lang")==="en"){'
+                 f'const target=new URL("en-{name}",location.href);'
+                 'target.search=location.search;target.searchParams.delete("lang");target.hash=location.hash;'
+                 'location.replace(target.href)}</script>')
     lines.append('  <!-- /site-meta -->')
     source = re.sub(r'  <!-- site-meta -->.*?  <!-- /site-meta -->\n', '', source, flags=re.S)
+    lines[2:2] = [f'  <link rel="alternate" hreflang="zh-CN" href="{url}">',
+                  f'  <link rel="alternate" hreflang="en" href="{BASE}en-{name}">']
     # Inline SVG diagrams may also have their own accessible title.
     return source.replace('</title>', '</title>\n' + "\n".join(lines), 1)
 
@@ -135,11 +143,11 @@ def layout(pages, header, footer, stories):
         nav = header.replace(token, token + ' aria-current="page"')
         source = replace_one(source, r'  <header class="site-header".*?</header>', nav)
         source = replace_one(source, r'  <footer class="site-footer".*?</footer>', footer)
-        # Set the language before the page scripts measure tabs, captions or text.
+        # Old bookmarks keep their fragment, including publication filters.
+        source = source.replace('data-language href="?lang=en"', f'data-language href="en-{name}"')
         source = re.sub(r'  <!-- locale -->.*?  <!-- /locale -->\n', '', source, flags=re.S)
         assets = ['  <!-- locale -->',
-                  '  <link rel="stylesheet" href="language.css">',
-                  '  <script>if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"</script>']
+                  '  <link rel="stylesheet" href="language.css">']
         if name == "head.html":
             assets.append('  <script defer src="i18n-head.js"></script>')
         if name in by_path:

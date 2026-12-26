@@ -21,7 +21,7 @@ def member_rows(source):
         yield ["团队成员", name + suffix, "team.html#" + location, status + " · " + degree]
 
 
-def search_rows(pages, topics, stories, projects, members):
+def search_rows(pages, topics, stories, projects, members, *, extract=text):
     docs = {name: html.fromstring(source) for name, source in pages.items()}
     rows = []
     for category, title, href in topics:
@@ -37,7 +37,7 @@ def search_rows(pages, topics, stories, projects, members):
                 fields = item.xpath('(.//h2 | .//h3 | .//p[not(.//a[@href])])[position()<=3]')
             else:
                 fields = [item]
-            content = " ".join(text(node) for node in fields)[:680]
+            content = " ".join(extract(node) for node in fields)[:680]
             if fragment.startswith("case-"):
                 content = text(page.xpath('//*[@aria-controls=$key]', key=fragment)[0]) + " " + content
             if fragment.startswith("album-photo-"):
@@ -45,7 +45,7 @@ def search_rows(pages, topics, stories, projects, members):
             if fragment == "publications":
                 content = text(item.xpath('./p[@class="research-lead"]')[0])
             if name == "team.html":
-                content = " ".join(text(p) for p in item.xpath('.//p[not(.//a)]') if "@" not in text(p))
+                content = " ".join(extract(p) for p in item.xpath('.//p[not(.//a)]') if "@" not in text(p))
             if fragment in ("updates", "site-topics", "articles", "other", "history", "members"):
                 content = title
         rows.append([category, title, href, " ".join(content.split())])

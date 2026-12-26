@@ -1,0 +1,29 @@
+/* Keep role and cohort on separate lines in the English directory. */
+html[lang=en] .member-card-degree {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+html[lang=en] .member-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(242px, 100%), 1fr));
+}
+html[lang=en] .member-card-destination {
+  text-wrap: pretty;
+  line-height: 1.48;
+}
+html[lang=en] .member-profile-fields dd { text-align: start; text-wrap: pretty; }
+html[lang=en] .member-profile-identity p { text-wrap: balance; }
+@media (max-width: 600px) {
+  html[lang=en] .member-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html[lang=en] .member-filters:not(:has([data-member-filter=postdoc]:not([hidden]))) {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  html[lang=en] .member-filters button { padding-inline: 3px; }
+  html[lang=en] .member-card { column-gap: 12px; padding: 9px; }
+  html[lang=en] .member-card-degree, html[lang=en] .member-card-destination { font-size: .875rem; }
+}
+@media (max-width: 420px) {
+  html[lang=en] .member-directory summary { gap: 0 8px; }
+  html[lang=en] .member-directory .member-total { order: 2; flex-basis: 100%; }
+  html[lang=en] .member-profile-identity p { text-wrap: pretty; }
+}

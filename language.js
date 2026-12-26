@@ -1,14 +1,16 @@
 "use strict";
-// A query parameter keeps language, anchors and shared paper filters independent.
+// Keep any active chapter, member or paper filters when changing language.
 // No cookies, analytics or external translation services.
 (() => {
   const en = document.documentElement.lang === "en";
   const change = document.querySelector("[data-language]");
   if (!change) return;
+  const alternate = change.getAttribute("href");
   function updateURL() {
-    const url = new URL(location.href);
-    if (en) url.searchParams.delete("lang");
-    else url.searchParams.set("lang", "en");
+    const url = new URL(alternate, location.href);
+    url.search = location.search;
+    url.searchParams.delete("lang");
+    url.hash = location.hash;
     change.href = url.href;
   }
   change.lang = change.hreflang = en ? "zh-CN" : "en";
@@ -27,18 +29,21 @@
   const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
   function translation(key) {
     if (Object.hasOwn(words,key)) return words[key];
+    if (key.startsWith("切换到视频，")) return "Play video · " + translation(key.slice(6));
+    if (key.startsWith("切换到")) return "Show photo · " + translation(key.slice(3));
+    const count = key.match(/^(?:找到 |显示 |共 )?(\d+) (条结果|位成员|篇论文)$/);
+    if (count) {
+      const noun = { "条结果": "result", "位成员": "member", "篇论文": "paper" }[count[2]];
+      return count[1] + " " + noun + (count[1] === "1" ? "" : "s") + (key.startsWith("显示 ") ? " shown" : "");
+    }
     const base = key.replace(/章节$/, "");
     if (key !== base && words[base]) return words[base] + " sections";
     if (key.startsWith("引用 ")) return "Cite " + key.slice(3);
     if (key.startsWith("放大查看")) return "Enlarge " + (words[key.slice(4).trim()] || "image");
     if (key.startsWith("了解详情：")) return words[key.slice(5)] || "Explore";
-    if (/^\d+ 位毕业生现为/.test(key)) return key.match(/\d+/)[0] + " alumni are now postdocs here. ";
+    if (/^\d+ 位毕业生现为/.test(key)) return key.match(/\d+/)[0] + " alumni are now postdoctoral researchers in the lab. ";
     return key
       .replace(/^第 (\d+) 张，共 (\d+) 张，/, "Photo $1 of $2 · ")
-      .replace(/^找到 (\d+) 条结果$/, "$1 results")
-      .replace(/^显示 (\d+) 位成员$/, "$1 members shown")
-      .replace(/^(\d+) 位成员$/, "$1 members")
-      .replace(/^(?:共 |找到 )?(\d+) 篇论文$/, "$1 papers")
       .replace(/^(\d+) (?:位|篇|项|条)$/, "$1")
       .replace(/^(\d{4}) 级$/, "$1 intake")
       .replace(/(\d{4}) 年 (\d{1,2}) 月(?: (\d+) 日)?/g, (_,y,m,d) => (d ? d + " " : "") + months[m-1] + " " + y)
@@ -62,10 +67,7 @@
   function localLink(link) {
     const href = link.getAttribute("href");
     if (!href || !/^[\w-]+\.html(?:#|$|\?)/.test(href) || link === change) return;
-    const url = new URL(href,location.href);
-    if (url.searchParams.get("lang") === "en") return;
-    url.searchParams.set("lang","en");
-    link.setAttribute("href", href.split(/[?#]/)[0] + url.search + url.hash);
+    if (!href.startsWith("en-")) link.setAttribute("href", "en-" + href);
   }
   function update(node) {
     if (node.nodeType === Node.TEXT_NODE) {
@@ -102,15 +104,7 @@
     for (const child of [...node.childNodes]) update(child);
   }
   document.querySelectorAll("a[href]").forEach(localLink);
-  const topics = document.querySelector(".pi-topics");
-  if (topics) {
-    const marks = [" include ", ", ", " and ", "."];
-    topics.querySelectorAll(".pi-prose").forEach((item,i) => item.textContent = marks[i]);
-  }
   update(document.body);
-  const heading = document.querySelector("h1");
-  if (heading) document.title = document.querySelector("[data-home-overview]") ?
-    "HEAD Lab · Tongji University" : clean(heading.innerText || heading.textContent) + " · HEAD Lab";
   // Translate captions, search results, paper counts and controls created after load.
   const observer = new MutationObserver(changes => {
     for (const change of changes) {

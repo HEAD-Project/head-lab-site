@@ -233,8 +233,14 @@ async function members(page) {
 async function bilingualFigures(page, open) {
   await open("research.html#publications");
   await page.locator("[data-language]").click();
-  await page.waitForURL("**/research.html?lang=en#publications");
+  await page.waitForURL("**/en-research.html#publications");
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.equal(await page.locator('meta[property="og:locale"]').getAttribute("content"), "en_US");
+  const first = page.locator("[data-paper-collection] .research-record").first();
+  await page.locator("#paper-search").fill(await first.locator("h4 a").textContent());
+  await page.locator(".paper-actions [role=status]").getByText("1 paper", { exact:true }).or(
+    page.locator(".paper-actions [role=status]").filter({hasText:/^1 paper$/})).first().waitFor();
+  await page.locator("[data-paper-reset]").click();
   const link = page.locator("a[data-figure-source]").first();
   await link.click();
   const modal = page.locator(".image-dialog[open]");
@@ -243,12 +249,24 @@ async function bilingualFigures(page, open) {
   assert.equal(await modal.locator(".figure-source").getAttribute("href"), await link.getAttribute("data-figure-source"));
   await page.keyboard.press("Escape");
   await page.locator("[data-site-search]").click();
+  await page.locator(".search-box input").fill("ViewOcc");
+  await page.locator(".search-summary [role=status]").filter({hasText:/^1 result$/}).waitFor();
+  assert.doesNotMatch(await page.locator(".search-hit").first().innerText(), /\p{Script=Han}/u);
   await page.locator(".search-box input").fill("quadruped");
-  await page.locator('.search-hit[href*="head.html?lang=en#case-quadruped"]').first().click();
-  await page.waitForURL("**/head.html?lang=en#case-quadruped");
+  await page.locator('.search-hit[href="en-head.html#case-quadruped"]').first().click();
+  await page.waitForURL("**/en-head.html#case-quadruped");
   await page.locator("[data-language]").click();
   await page.waitForURL("**/head.html#case-quadruped");
   assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
+  await open("training.html?lang=en#outcomes");
+  await page.waitForURL("**/en-training.html#outcomes");
+  assert.equal(await page.locator(".award-list strong").filter({hasText:/^National first prize$/}).count(), 2);
+  assert.doesNotMatch(await page.locator(".award-list").innerText(), /CollegeEnergy|InternationalStudent|KeeYoung|StudentInnovation/);
+  await open("en-team.html#members");
+  await page.locator("[data-member-state=alumni]").click();
+  const destinations = page.locator(".member-card-destination");
+  assert(await destinations.count());
+  assert.doesNotMatch((await destinations.allTextContents()).join(" "), /\p{Script=Han}/u);
 }
 
 async function run(browser, base, width, height) {

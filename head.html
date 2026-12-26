@@ -8,6 +8,8 @@
   <title>HEAD V1.0 · HEAD实验室</title>
   <!-- site-meta -->
   <link rel="canonical" href="https://head-project.github.io/head-lab-site/head.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://head-project.github.io/head-lab-site/head.html">
+  <link rel="alternate" hreflang="en" href="https://head-project.github.io/head-lab-site/en-head.html">
   <link rel="icon" type="image/png" sizes="180x180" href="media/previews/icon.png">
   <link rel="apple-touch-icon" href="media/previews/icon.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,23 +21,23 @@
   <meta property="og:url" content="https://head-project.github.io/head-lab-site/head.html">
   <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/platform/ui-20261220/home.png">
   <meta property="og:image:alt" content="HEAD-Engine 工作台中的 Tongji_East_Demo 路口场景预览，左侧显示交通参与者，右侧显示道路概览和运行配置">
+  <script data-locale-redirect>if(new URLSearchParams(location.search).get("lang")==="en"){const target=new URL("en-head.html",location.href);target.search=location.search;target.searchParams.delete("lang");target.hash=location.hash;location.replace(target.href)}</script>
   <!-- /site-meta -->
   <link rel="stylesheet" href="site.css?v=69d3812437">
   <link rel="stylesheet" href="platform.css?v=67a4ef133f">
   <link rel="stylesheet" href="teaching.css?v=9ed87eb47a">
   <link rel="stylesheet" href="cases.css?v=6e3a9e9f0f">
-  <script defer src="site.js?v=c4dd4bfae6"></script>
-  <script defer src="search.js?v=a21e984ce7"></script>
+  <script defer src="site.js?v=1fa5fe7492"></script>
+  <script defer src="search.js?v=fbc254e06e"></script>
   <script defer src="lifecycle.js?v=5d181263a2"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
   <script defer src="head-interactions.js?v=8571a46485"></script>
   <script defer src="cases.js?v=6cae09996d"></script>
   <!-- locale -->
-  <link rel="stylesheet" href="language.css?v=b6992a9598">
-  <script>if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"</script>
-  <script defer src="i18n-head.js?v=0ff334bb1c"></script>
-  <script defer src="i18n.js?v=1cb2e1ee38"></script>
-  <script defer src="language.js?v=7af6dc7aa3"></script>
+  <link rel="stylesheet" href="language.css?v=374394ca00">
+  <script defer src="i18n-head.js?v=cbf86a5836"></script>
+  <script defer src="i18n.js?v=eb5acbd785"></script>
+  <script defer src="language.js?v=376b8f01f3"></script>
   <!-- /locale -->
 </head>
 <body>
@@ -113,7 +115,7 @@
           </div>
         </div>
       </nav>
-      <a class="lang-switch" data-language href="?lang=en" lang="en" hreflang="en" aria-label="English" hidden>EN</a>
+      <a class="lang-switch" data-language href="en-head.html" lang="en" hreflang="en" aria-label="English" hidden>EN</a>
       <button type="button" class="search-trigger" aria-label="站内搜索" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="站内搜索 (Ctrl+K)" data-site-search hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索</span></button>
     </div>
   </header>

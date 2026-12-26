@@ -19,7 +19,7 @@ window.headPaperSearch = (() => {
   function entry([category, title, href, body]) {
     return {
       category, title, href, body, name: fold(title), tag: fold(category), text: fold(body),
-      year: category === "论文" ? body.match(/^\d{4}/)?.[0] : null,
+      year: (category === "论文" || category === "Papers") ? body.match(/^\d{4}/)?.[0] : null,
       aliases: [...(aliases.get(href) || []), window.HEAD_EN?.[title], window.HEAD_EN?.[category],
         ...(href === "team.html#admissions" ? ["admissions", "join us", "collaboration", "contact"] : [])].filter(Boolean).map(fold),
     };
@@ -75,8 +75,9 @@ window.headPaperSearch = (() => {
   const { entry: build, fold: tidy, score, query } = window.headPaperSearch;
   const sections = [...document.querySelectorAll(".nav-submenu a")].map(a =>
     build([a.closest(".nav-item").querySelector(".nav-link").textContent, a.textContent, a.getAttribute("href"), ""]));
-  const shortcuts = ["功能模块", "应用案例", "组内成员", "论文目录", "招生与科研合作", "最新推送"]
-    .map(name => sections.find(item => item.title === name)).filter(Boolean);
+  const english = document.documentElement.lang === "en";
+  const shortcuts = ["workbenches", "applications", "members", "publications", "admissions", "latest"]
+    .map(id => sections.find(item => item.href.endsWith("#" + id))).filter(Boolean);
   let entries, loading = false, selected = -1;
   const arrow = document.createElement("template");
   arrow.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
@@ -110,7 +111,7 @@ window.headPaperSearch = (() => {
   function result(entry, index, terms) {
     const link = document.createElement("a");
     link.className = "search-hit";
-    link.href = entry.href;
+    link.href = english && !entry.href.startsWith("en-") ? "en-" + entry.href : entry.href;
     link.id = "search-hit-" + index;
     link.role = "option";
     link.tabIndex = -1;
@@ -124,11 +125,12 @@ window.headPaperSearch = (() => {
     const where = terms.map(t => entry.body.toLowerCase().indexOf(t)).find(i => i >= 0);
     if (where !== undefined && !terms.every(t => entry.name.includes(tidy(t)))) {
       const snippet = document.createElement("p");
-      const start = Math.max(0, where - 18);
-      const excerpt = entry.body.slice(start, start + 78)
+      const start = Math.max(0, where - (english ? 36 : 18));
+      const end = start + (english ? 150 : 78);
+      const excerpt = entry.body.slice(start, end)
         .replace(start > 0 ? /^[a-zA-Z]{1,16}\s/ : /^$/, "")
-        .replace(start + 78 < entry.body.length ? /\s[a-zA-Z]+$/ : /^$/, "").trim();
-      highlight(snippet, (start ? "…" : "") + excerpt + (start + 78 < entry.body.length ? "…" : ""), terms);
+        .replace(end < entry.body.length ? /\s[a-zA-Z]+$/ : /^$/, "").trim();
+      highlight(snippet, (start ? "…" : "") + excerpt + (end < entry.body.length ? "…" : ""), terms);
       link.append(snippet);
     }
     return link;
@@ -163,7 +165,7 @@ window.headPaperSearch = (() => {
     if (!entries && !loading) {
       loading = true;
       const script = document.createElement("script");
-      script.src = "search-index.js?v=90a3b4c6ac";
+      script.src = english ? "search-index-en.js?v=cb4a770155" : "search-index.js?v=90a3b4c6ac";
       script.onload = script.onerror = () => {
         loading = false;
         if (Array.isArray(window.headSearchIndex)) entries = window.headSearchIndex.map(build);

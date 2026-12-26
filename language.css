@@ -45,7 +45,15 @@ html[lang=en] .hero-affiliation { white-space:normal; font-size:.8rem; }
 html[lang=en] .hero-subtitle { display:none; }
 html[lang=en] .hero-introduction { font-size:clamp(1rem,1.22vw,1.18rem); line-height:1.68; }
 html[lang=en] .hero h1 { gap:.18em; }
-html[lang=en] .head-theory-row figcaption::before { content:"Fig. " counter(theory-figure,decimal-leading-zero); }
+html[lang=en] .head-theory-row figcaption {
+  display:flex; align-items:baseline; gap:.55em;
+}
+html[lang=en] .head-theory-row figcaption::before {
+  content:"Fig. " counter(theory-figure,decimal-leading-zero) ".";
+  flex:none; font-weight:650; color:var(--teal-dark); white-space:nowrap;
+}
+html[lang=en] main :is(h1,h2,h3,h4) { text-wrap:balance; }
+html[lang=en] main :is(p,figcaption,dd) { text-wrap:pretty; }
 html[lang=en] .phase-trend span::before { content:"Model "; }
 html[lang=en] .head-theory-heading { flex-wrap:wrap; }
 html[lang=en] .intro-copy .values { white-space:normal; }
@@ -67,8 +75,7 @@ html[lang=en] .button { white-space:normal; }
 html[lang=en] .footer-brand { flex:none; }
 html[lang=en] .mark-sub { line-height:1.45; }
 html[lang=en] .stage-path dl div { grid-template-columns:4.4em 1fr; }
-html[lang=en] .stage-path .switch-choices a { text-align:center; min-width:0; overflow-wrap:normal; }
-html[lang=en] .stage-path .switch-choices a:first-child { font-size:.91em; }
+html[lang=en] .stage-path .switch-choices a { text-align:center; min-width:0; overflow-wrap:normal; font-size:1rem; }
 html[lang=en] .stage-path .switch-choices small { white-space:normal; }
 .image-dialog .figure-source { color:var(--teal); display:inline-flex; align-items:center; min-height:44px; }
 .image-dialog .figure-source:is(:hover,:focus-visible) { color:white; }
@@ -84,8 +91,19 @@ html[lang=en] .pi-card #pi-name { font-size:clamp(1.5rem,2.8vw,2.35rem); }
   html[lang=en] .pi-topic svg { display:block; flex:none; width:20px; fill:none; stroke:var(--teal-dark); stroke-width:1.6; }
 }
 @media(max-width:640px) {
-  html[lang=en] .content-rail .content-rail-links.wide-rail { --visible:2; }
-  html[lang=en] .content-rail .wide-rail a { font-size:clamp(12px,3.4vw,14px); white-space:normal; text-align:center; }
+  html[lang=en] .content-rail { --contents-width:4.75rem; }
+  html[lang=en] .content-rail .chapter-menu { width:var(--contents-width); }
+  html[lang=en] .content-rail .chapter-step:first-child { left:var(--contents-width); }
+  html[lang=en] .content-rail .content-rail-links.wide-rail {
+    --visible:2;
+    width:calc(100% - var(--contents-width) - 80px);
+    margin-inline-start:calc(40px + var(--contents-width));
+  }
+  html[lang=en] .content-rail .wide-rail a {
+    font-size:clamp(12px,3.4vw,14px); white-space:normal;
+    text-align:center; text-wrap:balance; letter-spacing:normal;
+  }
+  html[lang=en] .chapter-picker a { text-align:center; text-wrap:balance; }
 }
 @media(min-width:442px) and (max-width:640px) {
   html[lang=en] .content-rail .content-rail-links.wide-rail { --visible:3; }
@@ -94,12 +112,17 @@ html[lang=en] .pi-card #pi-name { font-size:clamp(1.5rem,2.8vw,2.35rem); }
   html[lang=en] .content-rail .content-rail-links.wide-rail { --visible:4; }
 }
 @media(min-width:641px) and (max-width:1260px) {
-  html[lang=en] .content-rail .wide-rail a { padding-inline:1px; flex-direction:column; gap:4px; font-size:clamp(12px,1.73vw,16px); }
+  html[lang=en] .content-rail .wide-rail a { padding-inline:5px; flex-direction:column; gap:4px; font-size:clamp(13px,1.73vw,16px); }
 }
-html[lang=en] .field-partners dt { overflow-wrap:break-word; }
+html[lang=en] .field-partners dt { overflow-wrap:normal; }
 html[lang=en] .nav-submenu { max-height:calc(100dvh - var(--header) - 10px); overflow:auto; }
 @media(min-width:381px) {
   html[lang=en] .field-partners > div { grid-template-columns:6.6em 1fr; }
+}
+@media(max-width:380px) {
+  html[lang=en] .field-partners > div { grid-template-columns:1fr; gap:3px; }
+  html[lang=en] .detail-hero .hero-label { font-size:.77rem; letter-spacing:0; }
+  html[lang=en] .detail-hero .chapter-menu { padding-inline:8px; }
 }
 @media(max-width:740px) {
   html[lang=en] .stage-path .switch-choices { grid-template-columns:1fr 1fr; }
@@ -111,3 +134,84 @@ html[lang=en] .nav-submenu { max-height:calc(100dvh - var(--header) - 10px); ove
   html[lang=en] .footer-inner { align-items:flex-start; flex-direction:column; gap:15px; }
   html[lang=en] .footer-inner p { text-align:left; text-wrap:pretty; padding-right:42px; }
 }
+@media(min-width:1051px) and (max-width:1730px) {
+  html[lang=en] .footer-inner > p {
+    margin-inline-end:max(0px, 8.1rem + max(16px, env(safe-area-inset-right)) - max(3.6vw, (100vw - var(--frame)) / 2));
+  }
+}
+
+/* Let English experiment labels use the width of the longest step. */
+@media(min-width:611px) {
+  html[lang=en] .experiment-steps {
+    display:grid; grid-template-columns:24px max-content minmax(0,1fr); column-gap:10px;
+  }
+  html[lang=en] .experiment-steps li {
+    grid-column:1/-1;
+    grid-template-columns:24px 5.5em minmax(0,1fr);
+    grid-template-columns:subgrid;
+  }
+}
+@media(min-width:761px) and (max-width:960px) {
+  html[lang=en] .head-theory-row { align-items:stretch; }
+  html[lang=en] .head-theory-row .head-figure { display:grid; grid-template-rows:1fr auto; }
+  html[lang=en] .head-theory-row .image-view { display:grid; align-items:center; }
+  html[lang=en] .head-theory-row > div { display:flex; flex-direction:column; justify-content:space-between; }
+  html[lang=en] .head-theory-row > div > p { font-size:clamp(1rem,1.8vw,1.07rem); }
+}
+@media(min-width:961px) {
+  html[lang=en] .case-panel { align-items:start; }
+  html[lang=en] .case-copy p { margin-block:9px 12px; line-height:1.63; }
+  html[lang=en] .case-copy dl { margin-top:12px; row-gap:clamp(10px,1.15vw,18px); flex-grow:1; align-content:space-between; }
+  html[lang=en] .case-copy dl div { row-gap:2px; }
+}
+@media (961px <= width <= 1200px), (1200px < width <= 1300px) and (max-height:790px) {
+  html[lang=en] .case-copy p { margin-block:6px 8px; line-height:1.5; }
+  html[lang=en] .case-copy .case-note { margin-top:4px; line-height:1.4; }
+  html[lang=en] .case-copy dl { margin-top:7px; row-gap:8px; }
+  html[lang=en] .case-copy dl div { row-gap:0; }
+  html[lang=en] .case-copy dd { line-height:1.35; }
+}
+
+/* Education tabs and prize names depend on the column, not just the viewport. */
+html[lang=en] .voices-end { overflow:clip; }
+html[lang=en] .voices .switch-choices a { letter-spacing:normal; min-height:44px; }
+@container (max-width:31rem) {
+  html[lang=en] .voices .switch-choices { grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; }
+}
+html[lang=en] .student-awards h4 span { white-space:normal; }
+html[lang=en] .award-featured strong { white-space:normal; line-height:1.35; }
+html[lang=en] .award-featured svg { flex:none; }
+@media(min-width:661px) {
+  html[lang=en] .award-list article { grid-template-columns:10.5em minmax(0,1fr) auto; }
+}
+@media(min-width:801px) and (max-width:1130px) {
+  html[lang=en] .edu-intro { align-items:stretch; }
+  html[lang=en] .intro-copy { display:flex; flex-direction:column; justify-content:space-between; }
+  html[lang=en] .intro-copy .values { margin-block:10px; }
+  html[lang=en] .intro-copy > p:last-child { line-height:1.68; }
+  html[lang=en] .petal-nav { display:grid; align-items:center; }
+}
+@media(min-width:941px) and (max-width:1200px) {
+  html[lang=en] .stage-path .switch-choices { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:520px) {
+  html[lang=en] .student-questions .switch-choices { gap:6px; justify-content:space-between; }
+  html[lang=en] .student-questions .switch-choices a { font-size:1rem; }
+}
+
+/* Keep the course level above its title across the three lab cards. */
+html[lang=en] .teaching-labs h4 {
+  display:block;
+  text-wrap:balance;
+  overflow-wrap:normal;
+  line-height:1.3;
+}
+html[lang=en] .teaching-labs h4 span {
+  display:block;
+  border:0;
+  padding:0;
+  margin:0 0 .45em;
+  font-size:.80em;
+}
+html[lang=en] :is(.news-article-body h2,.news-article-body h3,.edu-section h3,.edu-section h4) { text-wrap:balance; }
+html[lang=en] #wechat h3 { word-break:normal; overflow-wrap:normal; }

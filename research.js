@@ -28,7 +28,8 @@ function readRecord(record, subject) {
   const link = record.querySelector("h4 a");
   // Optional links to arXiv do not make a published paper a preprint.
   const fields = [...record.querySelectorAll("p")].filter(p => !p.querySelector("a")).map(p => p.textContent.trim());
-  const [metadata, authors, note = ""] = fields;
+  const [metadata, authors, note = ""] = [...record.querySelectorAll("p")].filter(p => !p.querySelector("a"))
+    .map(p => p.dataset.citationSource || p.textContent.trim());
   const [archiveYear, type, venue, ...details] = metadata.split(" · ");
   const entry = matcher?.entry(["论文", link.textContent, "#" + record.id,
     [...fields, subject, link.href, "黄岩军"].join(" ")]);

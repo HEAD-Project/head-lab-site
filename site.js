@@ -22,7 +22,7 @@ if ($("[data-home-overview]")) {
   if (hash.startsWith("#direction-")) destination = `research.html${hash}`;
   if (hash.startsWith("#member-")) destination = `team.html${hash}`;
   if (hash.startsWith("#story-")) destination = `head.html${hash}`;
-  if (destination) location.replace(document.documentElement.lang === "en" ? destination.replace("#", "?lang=en#") : destination);
+  if (destination) location.replace(document.documentElement.lang === "en" ? "en-" + destination : destination);
 }
 
 // Keep the current inline clip visible while the page reflows after rotation.
@@ -757,11 +757,18 @@ if (memberDirectory && typeof adloMembers === "undefined") {
   $("[data-member-status]", memberDirectory).textContent = "成员名录加载失败，请重新加载。";
   $("[data-retry-members]", memberDirectory).hidden = false;
 } else if (memberDirectory) {
+  const memberEnglish = document.documentElement.lang === "en" && window.headMembersEn;
   $(".member-state-tabs", memberDirectory).hidden = false;
   $(".member-controls", memberDirectory).hidden = false;
   const list = $("[data-member-list]", memberDirectory);
   const search = $("[data-member-search]", memberDirectory);
   const buttons = $$("[data-member-filter]", memberDirectory);
+  if (memberEnglish) {
+    for (const button of buttons) {
+      const title = memberEnglish.groups[button.dataset.memberFilter];
+      if (title) button.textContent = title;
+    }
+  }
   const rosterButtons = $$("[data-member-state]", memberDirectory);
   const total = $("[data-member-total]", memberDirectory);
   const status = $("[data-member-status]", memberDirectory);
@@ -801,13 +808,14 @@ if (memberDirectory && typeof adloMembers === "undefined") {
   const uniqueMembers = new Set(adloMembers.map(member => member.name));
   total.textContent = uniqueMembers.size + " 位成员";
   const rosterNote = $("[data-roster-note]", memberDirectory);
+  const overlapLabel = rosterNote?.querySelector("[data-roster-overlap]");
   const overlap = adloMembers.length - uniqueMembers.size;
-  if (overlap && rosterNote) {
+  if (overlap && overlapLabel) {
     const graduates = new Set(adloMembers.filter(m => m.status === "alumni").map(m => m.name));
     const returningPostdocs = adloMembers.filter(m =>
       m.status === "current" && m.degree === "博士后" && graduates.has(m.name)
     ).length;
-    $("[data-roster-overlap]", rosterNote).textContent = returningPostdocs === overlap
+    overlapLabel.textContent = returningPostdocs === overlap
       ? overlap + " 位毕业生现为组内博士后，"
       : "同一成员可在两栏中显示，";
     rosterNote.hidden = false;
@@ -822,6 +830,7 @@ if (memberDirectory && typeof adloMembers === "undefined") {
   }
 
   function memberDescriptor(member) {
+    if (memberEnglish) return [memberEnglish.role(member), memberEnglish.cohort(member)].filter(Boolean).join(" · ");
     return member.year ? member.degree + " · " + member.year + " 级" : member.degree;
   }
 
@@ -835,7 +844,7 @@ if (memberDirectory && typeof adloMembers === "undefined") {
     }
     const image = document.createElement("img");
     image.src = member.photo;
-    image.alt = detailed ? member.name + "的照片" : "";
+    image.alt = detailed ? (memberEnglish ? "Portrait of " + member.name : member.name + "的照片") : "";
     image.width = detailed ? 120 : 64;
     image.height = detailed ? 145 : 78;
     if (!detailed) image.loading = "lazy";
@@ -858,9 +867,9 @@ if (memberDirectory && typeof adloMembers === "undefined") {
     const descriptor = document.createElement("span");
     descriptor.className = "member-card-degree";
     const degree = document.createElement("span");
-    degree.textContent = member.degree;
+    degree.textContent = memberEnglish ? memberEnglish.role(member) : member.degree;
     const cohort = document.createElement("span");
-    cohort.textContent = member.year + " 级";
+    cohort.textContent = memberEnglish ? memberEnglish.cohort(member) : member.year + " 级";
     descriptor.append(degree, cohort);
 
     text.append(name, descriptor);
@@ -868,7 +877,7 @@ if (memberDirectory && typeof adloMembers === "undefined") {
     if (member.graduationDestination) {
       const destination = document.createElement("span");
       destination.className = "member-card-destination";
-      destination.textContent = member.graduationDestination;
+      destination.textContent = memberEnglish ? memberEnglish.destination(member.graduationDestination) : member.graduationDestination;
       card.append(destination);
     }
     item.append(card);
@@ -889,7 +898,7 @@ if (memberDirectory && typeof adloMembers === "undefined") {
       section.className = "member-group";
       const heading = document.createElement("h3");
       heading.className = "member-group-title";
-      heading.textContent = group.title;
+      heading.textContent = memberEnglish ? memberEnglish.groups[group.id] : group.title;
       const grid = document.createElement("ul");
       grid.className = "member-grid";
 
@@ -938,19 +947,20 @@ if (memberDirectory && typeof adloMembers === "undefined") {
   }
 
   function setProfile(member) {
+    const details = memberEnglish ? memberEnglish.profile(member) : member;
     const contact = [
-      member.wechat && "微信：" + member.wechat,
-      member.email && "邮箱：" + member.email,
+      member.wechat && (memberEnglish ? "WeChat · " : "微信：") + member.wechat,
+      member.email && (memberEnglish ? "Email · " : "邮箱：") + member.email,
     ].filter(Boolean).join("\n");
     const fields = [
-      ["毕业去向", member.graduationDestination],
-      ["教育经历", member.education],
-      ["研究方向", member.research],
+      ["毕业去向", details.graduationDestination],
+      ["教育经历", details.education],
+      ["研究方向", details.research],
       ["联系方式", contact],
-      ["生日", member.birthday],
-      ["家乡", member.hometown],
-      ["成果与荣誉", member.achievements],
-      ["兴趣爱好", member.interests],
+      ["生日", details.birthday],
+      ["家乡", details.hometown],
+      ["成果与荣誉", details.achievements],
+      ["兴趣爱好", details.interests],
     ].filter(([, content]) => content);
     const fragment = document.createDocumentFragment();
     for (const [title, content] of fields) {

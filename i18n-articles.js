@@ -3,7 +3,7 @@
 // English equivalents for normalized text and attribute values. Spaces join adjacent inline elements.
 window.HEAD_ARTICLES = {
   "喜报｜我院24位教师入选2025年度全球前2％顶尖科学家榜单 · HEAD实验室": "24 faculty members named among the world’s top 2% of scientists · HEAD Lab",
-  "同济大学汽车与能源学院24位教师入选2025年全球前2%顶尖科学家年度科学影响力榜单，其中6位同时入选生涯科学影响力榜单。黄岩军教授同时入选两项榜单。": "All 24 faculty members from Tongji’s College of Automotive and Energy Engineering appeared on the 2025 single-year impact list. Six, including Professor Yanjun Huang, also appeared on the career-long list.",
+  "同济大学汽车与能源学院24位教师入选2025年全球前2%顶尖科学家年度科学影响力榜单，其中6位同时入选生涯科学影响力榜单。黄岩军教授同时入选两项榜单。": "Twenty-four faculty members from Tongji’s College of Automotive and Energy Engineering were named to the 2025 single-year impact list. Six, including Professor Yanjun Huang, also appeared on the career-long list.",
   "同济大学 HEAD 实验室": "HEAD Lab, Tongji University",
   "返回新闻动态": "Back to news",
   "2025 年 10 月 1 日": "October 1, 2025",
@@ -85,7 +85,7 @@ window.HEAD_ARTICLES = {
   "2026 年 11 月 18 日": "November 18, 2026",
   "喜报 | 课题组团队获两项创新创业赛事奖项": "HEAD teams win two student innovation awards",
   "近日，课题组团队在两项大学生创新创业赛事中取得佳绩。“能诊慧断：自动驾驶安全漏洞诊断具身解决方案”项目荣获中国国际大学生创新大赛（2026）上海赛区金奖；“ApeX高阶智驾主动缺陷诊断系统”项目荣获2026年第二十届iCAN大学生创新创业大赛“MPS杯”上海赛区一等奖。": "Two HEAD projects received awards. Nengzhen Huiduan, a physical testing system that diagnoses autonomous driving safety weaknesses, won gold in the Shanghai round of the 2026 China International College Students’ Innovation Competition. ApeX, an active fault diagnosis system for advanced driving, won a first prize in the Shanghai finals of the 20th iCAN MPS Cup.",
-  "团队面向高阶智能驾驶量产前的安全验证，研发了集缺陷诊断、风险场景生成、实车场景复现与自动评估于一体的软硬件整体解决方案。系统从测试数据中识别安全薄弱环节，定向生成高风险场景，并通过高机动高精度运动基座及多交通目标协同控制完成实车复现，形成“缺陷发现—风险生成—实车验证—诊断报告”的完整闭环。": "Before production, the team uses software and hardware to detect weaknesses in test data and generate high-risk scenarios. Precision motion platforms coordinate several targets to recreate those scenarios with real vehicles. Automated evaluation then produces a diagnostic report.",
+  "团队面向高阶智能驾驶量产前的安全验证，研发了集缺陷诊断、风险场景生成、实车场景复现与自动评估于一体的软硬件整体解决方案。系统从测试数据中识别安全薄弱环节，定向生成高风险场景，并通过高机动高精度运动基座及多交通目标协同控制完成实车复现，形成“缺陷发现—风险生成—实车验证—诊断报告”的完整闭环。": "The team developed a hardware and software system for safety validation before automated driving systems enter production. It uses test data to identify safety weaknesses in the driving system and generate targeted high-risk scenarios. Precision motion platforms coordinate multiple traffic participants to recreate those scenarios in vehicle tests. The system then evaluates the results and produces a diagnostic report.",
   "中国国际大学生创新大赛上海赛区金奖": "Shanghai gold at the China International College Students’ Innovation Competition",
   "中国国际大学生创新大赛（2026）由教育部等部门主办，是高校创新人才培养与科技成果转化的重要平台。2026年10月16—18日，上海赛区相关赛道决赛暨冠军争夺赛在上海理工大学、上海体育大学举行，通过路演答辩展示技术创新与应用价值。": "Organized by the Ministry of Education and partners, the competition helps students develop innovations and put research into practice. The University of Shanghai for Science and Technology and Shanghai University of Sport hosted finals and championship rounds on October 16–18, 2026. Students presented their technologies and answered questions about applications.",
   "获奖项目为「能诊慧断：自动驾驶安全漏洞诊断具身解决方案」。": "The winning project was Nengzhen Huiduan, a physical system for diagnosing autonomous driving safety weaknesses.",
@@ -263,7 +263,7 @@ window.HEAD_ARTICLES = {
   "注册优惠 受邀演讲作者可享受会议注册费8折优惠。": "Registration discount. Authors invited to speak receive 20% off the registration fee.",
   "每篇录用论文或长摘要至少须有一名作者注册并参加会议。推荐至期刊发表的论文还须通过期刊独立评审流程。": "At least one author of each accepted paper or extended abstract must register and attend. Papers referred to journals must pass independent journal review.",
   "关于 ISC 2027": "About ISC 2027",
-  "自动驾驶安全是智能汽车技术发展的重要基石。FISITA（世界汽车工程师学会联合会）与中国汽车工程学会联合举办世界智能安全大会（ISC），旨在搭建面向全球的智能驾驶安全国际学术交流平台。大会已连续成功举办八届，汇聚全球汽车及智能驾驶安全领域的权威企业领袖与知名学者，国际演讲嘉宾占比达到50%，已成为全球智能驾驶安全领域具有影响力的学术交流活动。": "FISITA and China SAE established the Intelligent Safety Conference to bring together researchers and industry leaders in driving safety. The organizers report eight previous editions, with international speakers making up half the program.",
+  "自动驾驶安全是智能汽车技术发展的重要基石。FISITA（世界汽车工程师学会联合会）与中国汽车工程学会联合举办世界智能安全大会（ISC），旨在搭建面向全球的智能驾驶安全国际学术交流平台。大会已连续成功举办八届，汇聚全球汽车及智能驾驶安全领域的权威企业领袖与知名学者，国际演讲嘉宾占比达到50%，已成为全球智能驾驶安全领域具有影响力的学术交流活动。": "FISITA and China SAE established the Intelligent Safety Conference to bring together researchers and industry leaders in driving safety. The conference has been held eight times. Half of the speakers were from abroad.",
   "大会联系邮箱为 lidong@sae-china.org。原文部分转自 Automotive Innovation（中国汽车工程学会）。": "Contact the organizers at lidong@sae-china.org. Portions of the original notice came from Automotive Innovation, China SAE.",
   "在公众号原文中观看大会回顾": "Watch the conference recap on WeChat",
   "FISITA 2027 世界智能安全大会海报，背景为蓝色光效中的车辆": "FISITA ISC 2027 poster showing a vehicle against blue lights",
