@@ -54,6 +54,7 @@
 // Each view has a stable URL. With scripting off, the same links jump to the full content.
 (() => {
   const groups = [];
+  const initialHash = location.hash;
   let stageChosen = false;
   // Follow the question's own link until someone explicitly chooses a training stage.
   function followQuestion(group, panel) {
@@ -153,7 +154,20 @@
     }
   }
   window.addEventListener("hashchange", revealLinkedPanel);
-  window.addEventListener("load", revealLinkedPanel, {once: true});
+  window.addEventListener("load", () => {
+    if (initialHash && initialHash === location.hash) revealLinkedPanel();
+  }, {once:true});
+  // A native fragment scroll can obscure the stage tabs until images finish loading
+  // in WebKit. Position the whole group, keeping the panel URL for sharing and Back.
+  for (const jump of document.querySelectorAll(".stage-jump")) {
+    jump.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== jump.hash) history.pushState(history.state, "", jump.hash);
+      revealLinkedPanel();
+      document.querySelector(".stage-path [aria-selected=true]")?.focus({preventScroll:true});
+    });
+  }
 
   const album = document.querySelector("[data-album]");
   const main = album.querySelector(".album-photo");
