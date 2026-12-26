@@ -12,6 +12,18 @@ const citation = document.querySelector("#paper-citation");
 const content = citation.querySelector("textarea");
 const copyStatus = citation.querySelector("[role=status]");
 
+const sources = document.querySelector("#paper-source");
+const showSources = document.querySelector(".paper-source-toggle");
+showSources.hidden = false;
+sources.hidden = true;
+showSources.addEventListener("click", () => {
+  sources.hidden = !sources.hidden;
+  showSources.setAttribute("aria-expanded", String(!sources.hidden));
+});
+
+const library = document.querySelector(".paper-library");
+const topicLinks = [...library.querySelectorAll("a[data-direction]")];
+
 function readRecord(record, subject) {
   const link = record.querySelector("h4 a");
   // Optional links to arXiv do not make a published paper a preprint.
@@ -139,13 +151,20 @@ function filterPapers() {
   const active = terms.keys.length > 0 || year.value || direction.value;
   if (active && !expanded) expanded = new Set(document.querySelectorAll("#publications details[open]"));
   results = [];
+  // Facet totals reflect year and keyword filters, independently of the chosen topic.
+  const counts = new Map([["", 0]]);
   for (const { id, collection, counter, groups } of collections) {
+    counts.set(id, 0);
     let count = 0;
     for (const group of groups) {
       let matches = 0;
       for (const paper of group.papers) {
-        const match = (!direction.value || direction.value === id) &&
-          (!year.value || year.value === paper.archiveYear) && matcher.score(paper.entry, terms) >= 0;
+        const eligible = (!year.value || year.value === paper.archiveYear) && matcher.score(paper.entry, terms) >= 0;
+        if (eligible) {
+          counts.set(id, counts.get(id) + 1);
+          counts.set("", counts.get("") + 1);
+        }
+        const match = eligible && (!direction.value || direction.value === id);
         paper.record.hidden = !match;
         if (match) {
           results.push(paper);
@@ -160,6 +179,12 @@ function filterPapers() {
     counter.textContent = count + " 篇";
     collection.hidden = !count;
     if (expanded) collection.open = active ? count > 0 : expanded.has(collection);
+  }
+  for (const link of topicLinks) {
+    const key = link.dataset.direction;
+    if (direction.value === key) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+    link.querySelector("span").textContent = counts.get(key);
   }
   if (!active) expanded = undefined;
   reset.disabled = !search.value && !active;
@@ -202,6 +227,20 @@ function updateFilters(event) {
 
 if (matcher) {
   tools.hidden = false;
+  library.classList.add("has-filters");
+  for (const link of topicLinks) {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const top = library.getBoundingClientRect().top;
+      const dock = parseFloat(getComputedStyle(library).scrollMarginTop) +
+        parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      direction.value = link.dataset.direction;
+      updateFilters();
+      // Selecting from a scrolled sidebar must also bring the filtered results back.
+      if (top < dock - 1) library.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
   search.addEventListener("input", updateFilters);
   search.addEventListener("change", () => { typing = false; });
   year.addEventListener("change", updateFilters);
@@ -247,7 +286,7 @@ function followFragment() {
   if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
 }
 
-for (const link of document.querySelectorAll(".direction-papers a, #publications .topic-links a")) {
+for (const link of document.querySelectorAll(".direction-papers a")) {
   link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     setFilters();

@@ -3,6 +3,35 @@
 // Each view has a stable URL. With scripting off, the same links jump to the full content.
 (() => {
   const groups = [];
+
+  // Mirror the rail’s scroll position without moving it when a visitor previews a petal.
+  const flower = document.querySelector(".petal-nav");
+  const petals = [...flower.querySelectorAll(".petal")];
+  const railLinks = document.querySelector(".content-rail-links");
+  function showPetal(preview) {
+    const active = railLinks.querySelector("[aria-current]") || railLinks.querySelector("a");
+    for (const petal of petals) {
+      const selected = petal.getAttribute("href") === active.hash;
+      petal.classList.toggle("is-active", preview ? petal === preview : selected);
+      if (selected) petal.setAttribute("aria-current", "location");
+      else petal.removeAttribute("aria-current");
+    }
+  }
+  function restorePetal() {
+    showPetal(flower.querySelector(".petal:focus-visible"));
+  }
+  for (const petal of petals) {
+    petal.addEventListener("focus", () => showPetal(petal));
+    petal.addEventListener("blur", () => showPetal());
+    petal.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "touch") showPetal(petal);
+    });
+    petal.addEventListener("pointerleave", restorePetal);
+  }
+  new MutationObserver(restorePetal).observe(railLinks, {
+    subtree:true, attributes:true, attributeFilter:["aria-current"]
+  });
+  showPetal();
   for (const group of document.querySelectorAll("[data-switch]")) {
     const strip = group.querySelector(".switch-choices");
     const choices = [...strip.querySelectorAll("a")];

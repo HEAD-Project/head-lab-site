@@ -20,15 +20,16 @@
   <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/platform/ui-20261220/home.png">
   <meta property="og:image:alt" content="HEAD-Engine 工作台中的 Tongji_East_Demo 路口场景预览，左侧显示交通参与者，右侧显示道路概览和运行配置">
   <!-- /site-meta -->
-  <link rel="stylesheet" href="site.css?v=f50bfccea7">
-  <link rel="stylesheet" href="platform.css?v=4310f4c4b5">
+  <link rel="stylesheet" href="site.css?v=e0ed9ec39e">
+  <link rel="stylesheet" href="platform.css?v=8ad05864c4">
   <link rel="stylesheet" href="teaching.css?v=e98ddd57bf">
-  <link rel="stylesheet" href="cases.css?v=6738b14c4a">
-  <script defer src="site.js?v=5829196be5"></script>
-  <script defer src="search.js?v=f7b806568c"></script>
+  <link rel="stylesheet" href="cases.css?v=e05ca5c8f8">
+  <script defer src="site.js?v=666413bbeb"></script>
+  <script defer src="search.js?v=231ab9afd3"></script>
   <script defer src="lifecycle.js?v=5d181263a2"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
-  <script defer src="cases.js?v=ca0a4c9c22"></script>
+  <script defer src="head-interactions.js?v=8571a46485"></script>
+  <script defer src="cases.js?v=6cae09996d"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -303,65 +304,108 @@
           <h3><span class="keep-together">“1+5”</span>多智能体协同架构</h3>
         </header>
         <p class="lead-copy">“1”指统一调度与闭环执行核心 HEAD-Engine，“5”指场景生成、虚实试验、数据管理、主动诊断和策略优化五类研发智能体。HEAD-Engine 根据任务需要调度智能体。各智能体共享场景、模型版本和评测记录，使每次策略调整都能追溯到具体的失效工况。</p>
-        <div id="framework">
-          <figure class="architecture-image head-figure"><a href="media/platform/ui-20261220/architecture.svg" class="image-view" data-image-view="HEAD-Engine 与五类研发智能体的协作关系" aria-label="查看大图：HEAD-Engine 与五类研发智能体的协作关系"><img src="media/platform/ui-20261220/architecture.svg" alt="HEAD-Engine 调度五类研发智能体，箭头标注场景包、车辆状态、评测指标、训练样本和模型权重的传递方向" width="1760" height="880" loading="lazy" decoding="async"></a><figcaption>HEAD-Engine 与五类研发智能体的协作关系</figcaption></figure>
-        </div>
         <div class="head-units-heading"><h3>调度核心与智能体分工</h3><p>六个工作台共有 58 类、150 项功能。卡片标注各工作台的功能总数，展开可查看三项代表性功能。</p></div>
-        <div class="workbench-grid">
-          <article class="workbench-card" id="workbench-head-engine">
-            <figure class="head-figure"><a href="media/platform/ui-20261220/home.png" class="image-view" data-image-view="HEAD-Engine 场景预览与仿真配置" aria-label="查看大图：HEAD-Engine 场景预览与仿真配置"><img src="media/platform/ui-20261220/home.png" alt="路口三维场景、主车参考路线及仿真运行配置" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>HEAD-Engine 场景预览与仿真配置</figcaption></figure>
-            <details>
-              <summary><span class="workbench-name"><strong>HEAD-Engine</strong><span>35 项</span></span><span class="workbench-role">调度核心 · 任务编排与闭环评测</span></summary>
-              <ul>
-                <li>运行单场景和批量任务，按资源配置并行评测</li><li>查看驾驶评分、运行记录和轨迹回放</li><li>以标准接口衔接 MetaDrive 物理仿真、ROS 后端和生成视景</li>
-              </ul>
-            </details>
-          </article>
-          <article class="workbench-card" id="workbench-autoscene">
-            <figure class="head-figure"><a href="media/platform/ui-20261220/autoscene.png" class="image-view" data-image-view="AutoScene 地图与场景编辑" aria-label="查看大图：AutoScene 地图与场景编辑"><img src="media/platform/ui-20261220/autoscene.png" alt="同济大学东区路口地图、主车和四辆背景车的初始位置与属性设置" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoScene 地图与场景编辑</figcaption></figure>
-            <details>
-              <summary><span class="workbench-name"><strong>AutoScene</strong><span>20 项</span></span><span class="workbench-role">场景生成智能体 · 构建测试工况</span></summary>
-              <ul>
-                <li>导入地图和轨迹，编辑车辆、行人、非机动车及其路线</li><li>设定交通事件触发条件，配置规则驱动、轨迹回放或数据驱动行为</li><li>联动地图与场景流程，扩展场景生成算法、实物软目标和三维场景接入</li>
-              </ul>
-            </details>
-          </article>
-          <article class="workbench-card" id="workbench-autoonboard">
-            <figure class="head-figure"><a href="media/platform/ui-20261220/autoonboard.png" class="image-view" data-image-view="AutoOnboard 驾驶视图与回放控制" aria-label="查看大图：AutoOnboard 驾驶视图与回放控制"><img src="media/platform/ui-20261220/autoonboard.png" alt="AutoOnboard 回放启动前的车辆状态、道路概览和规划输入面板" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoOnboard 驾驶视图与回放控制</figcaption></figure>
-            <details>
-              <summary><span class="workbench-name"><strong>AutoOnboard</strong><span>18 项</span></span><span class="workbench-role">虚实试验智能体 · 接入驾驶模型</span></summary>
-              <ul>
-                <li>登记驾驶模型、检查运行环境和权重，支持规则专家、PLUTO、VAD 和 PPO 专家等算法</li><li>通过分层接口衔接定位、感知、规划、控制和底盘</li><li>根据试验需求接入仿真、虚实结合与实车环境，记录运行反馈</li>
-              </ul>
-            </details>
-          </article>
-          <article class="workbench-card" id="workbench-autodata">
-            <figure class="head-figure"><a href="media/platform/ui-20261220/autodata.png" class="image-view" data-image-view="AutoData 场景库与样本管理" aria-label="查看大图：AutoData 场景库与样本管理"><img src="media/platform/ui-20261220/autodata.png" alt="AutoData 数据工作区中的同济大学东区场景库、导入来源与样本池入口" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoData 场景库与样本管理</figcaption></figure>
-            <details>
-              <summary><span class="workbench-name"><strong>AutoData</strong><span>19 项</span></span><span class="workbench-role">数据管理智能体 · 追溯试验记录</span></summary>
-              <ul>
-                <li>统一导入多源场景和轨迹，保留原始文件、来源和校验信息</li><li>逐帧回看轨迹，同步对比同一场景的多个版本</li><li>管理训练、验证与测试样本池，根据评测反馈筛选难例并调整样本权重</li>
-              </ul>
-            </details>
-          </article>
-          <article class="workbench-card" id="workbench-autodiagnose">
-            <figure class="head-figure"><a href="media/platform/ui-20261220/autodiagnose.png" class="image-view" data-image-view="AutoDiagnose 诊断工作台" aria-label="查看大图：AutoDiagnose 诊断工作台"><img src="media/platform/ui-20261220/autodiagnose.png" alt="AutoDiagnose 的诊断任务配置入口、病例资源与诊断记录" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoDiagnose 诊断工作台</figcaption></figure>
-            <details>
-              <summary><span class="workbench-name"><strong>AutoDiagnose</strong><span>24 项</span></span><span class="workbench-role">主动诊断智能体 · 辨识能力边界</span></summary>
-              <ul>
-                <li>整理历史案例和多项评测指标，设置测试预算</li><li>通过 D-optimal 设计选出首轮测试工况，对照 SVD、TabPFN 等方法的选场效果</li><li>复核失效案例与原始回放，输出诊断依据及复测建议</li>
-              </ul>
-            </details>
-          </article>
-          <article class="workbench-card" id="workbench-autoevo">
-            <figure class="head-figure"><a href="media/platform/ui-20261220/autoevo.png" class="image-view" data-image-view="AutoEvo 可视化工作流编排" aria-label="查看大图：AutoEvo 可视化工作流编排"><img src="media/platform/ui-20261220/autoevo.png" alt="AutoEvo 中的场景集、测试场景、驾驶算法与闭环评测节点" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoEvo 可视化工作流编排</figcaption></figure>
-            <details>
-              <summary><span class="workbench-name"><strong>AutoEvo</strong><span>34 项</span></span><span class="workbench-role">策略优化智能体 · 训练与复测</span></summary>
-              <ul>
-                <li>通过可视化节点编排选场、评测、诊断、训练和验证，复用历史执行结果</li><li>串联 PPO 专家训练、独立验证及模型交付</li><li>在 AutoEvo Harness 原型中配置可用工具、实验记录、预算和人工审批</li>
-              </ul>
-            </details>
-          </article>
+        <div id="framework">
+          <div class="engine-map" hidden>
+            <div class="engine-map-heading">
+              <span>协作关系</span>
+              <a class="engine-original" href="media/platform/ui-20261220/architecture.svg" data-image-view="HEAD-Engine 与五类研发智能体的协作关系">查看原图
+                <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg>
+              </a>
+            </div>
+            <div class="engine-net" role="group" aria-label="选择工作台以查看界面、功能与数据传递关系">
+              <svg class="engine-routes" viewBox="0 0 720 384" fill="none" aria-hidden="true">
+                <defs>
+                  <marker id="route-end" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0 6 3 0 6Z" fill="#78decf"/></marker>
+                </defs>
+                <path data-route="scene engine" d="M110 94V166Q110 180 124 180H248"/>
+                <path data-route="engine diagnose" d="M334 148V98"/>
+                <path data-route="diagnose engine" d="M386 94V144"/>
+                <path data-route="data diagnose" d="M520 54H454"/>
+                <path data-route="engine data" d="M468 180H594Q610 180 610 164V98"/>
+                <path data-route="data evo" d="M666 94V286"/>
+                <path data-route="diagnose evo" d="M428 94V104Q428 110 438 110H567Q580 110 580 123V286"/>
+                <path data-route="onboard engine" d="M110 290V216Q110 204 122 204H248"/>
+                <path data-route="engine onboard" d="M314 236V316Q314 330 300 330H204"/>
+                <path data-route="engine evo" d="M406 236V316Q406 330 420 330H516"/>
+                <path data-route="evo engine" d="M610 290V216Q610 204 598 204H472"/>
+                <g class="engine-labels" text-anchor="middle">
+                  <text x="182" y="168">场景包</text>
+                  <text x="182" y="229">控制指令</text>
+                  <text x="520" y="168">运行日志</text>
+                  <text x="520" y="229">模型权重</text>
+                  <text x="305" y="130">指标</text>
+                  <text x="415" y="130">用例</text>
+                  <text x="258" y="318">车辆状态</text>
+                  <text x="462" y="318">评测反馈</text>
+                </g>
+              </svg>
+              <button type="button" data-unit="engine" aria-controls="workbench-head-engine"><strong>HEAD-Engine</strong><span>统一调度与闭环执行</span></button>
+              <button type="button" data-unit="scene" aria-controls="workbench-autoscene"><strong>AutoScene</strong><span>场景生成</span></button>
+              <button type="button" data-unit="diagnose" aria-controls="workbench-autodiagnose"><strong>AutoDiagnose</strong><span>主动诊断</span></button>
+              <button type="button" data-unit="data" aria-controls="workbench-autodata"><strong>AutoData</strong><span>数据管理</span></button>
+              <button type="button" data-unit="onboard" aria-controls="workbench-autoonboard"><strong>AutoOnboard</strong><span>虚实试验</span></button>
+              <button type="button" data-unit="evo" aria-controls="workbench-autoevo"><strong>AutoEvo</strong><span>策略优化</span></button>
+            </div>
+            <div class="engine-transfer"><span>数据流向</span><p></p></div>
+          </div>
+          <figure class="architecture-image head-figure"><a href="media/platform/ui-20261220/architecture.svg" class="image-view" data-image-view="HEAD-Engine 与五类研发智能体的协作关系" aria-label="查看大图：HEAD-Engine 与五类研发智能体的协作关系"><img src="media/platform/ui-20261220/architecture.svg" alt="HEAD-Engine 调度五类研发智能体，箭头标注场景包、车辆状态、评测指标、训练样本和模型权重的传递方向" width="1760" height="880" loading="lazy" decoding="async"></a><figcaption>HEAD-Engine 与五类研发智能体的协作关系</figcaption></figure>
+          <div class="workbench-grid">
+            <article class="workbench-card" id="workbench-head-engine">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/home.png" class="image-view" data-image-view="HEAD-Engine 场景预览与仿真配置" aria-label="查看大图：HEAD-Engine 场景预览与仿真配置"><img src="media/platform/ui-20261220/home.png" alt="路口三维场景、主车参考路线及仿真运行配置" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>HEAD-Engine 场景预览与仿真配置</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>HEAD-Engine</strong><span>35 项</span></span><span class="workbench-role">调度核心 · 任务编排与闭环评测</span></summary>
+                <ul>
+                  <li>运行单场景和批量任务，按资源配置并行评测</li><li>查看驾驶评分、运行记录和轨迹回放</li><li>以标准接口衔接 MetaDrive 物理仿真、ROS 后端和生成视景</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autoscene">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autoscene.png" class="image-view" data-image-view="AutoScene 地图与场景编辑" aria-label="查看大图：AutoScene 地图与场景编辑"><img src="media/platform/ui-20261220/autoscene.png" alt="同济大学东区路口地图、主车和四辆背景车的初始位置与属性设置" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoScene 地图与场景编辑</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoScene</strong><span>20 项</span></span><span class="workbench-role">场景生成智能体 · 构建测试工况</span></summary>
+                <ul>
+                  <li>导入地图和轨迹，编辑车辆、行人、非机动车及其路线</li><li>设定交通事件触发条件，配置规则驱动、轨迹回放或数据驱动行为</li><li>联动地图与场景流程，扩展场景生成算法、实物软目标和三维场景接入</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autoonboard">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autoonboard.png" class="image-view" data-image-view="AutoOnboard 驾驶视图与回放控制" aria-label="查看大图：AutoOnboard 驾驶视图与回放控制"><img src="media/platform/ui-20261220/autoonboard.png" alt="AutoOnboard 回放启动前的车辆状态、道路概览和规划输入面板" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoOnboard 驾驶视图与回放控制</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoOnboard</strong><span>18 项</span></span><span class="workbench-role">虚实试验智能体 · 接入驾驶模型</span></summary>
+                <ul>
+                  <li>登记驾驶模型、检查运行环境和权重，支持规则专家、PLUTO、VAD 和 PPO 专家等算法</li><li>通过分层接口衔接定位、感知、规划、控制和底盘</li><li>根据试验需求接入仿真、虚实结合与实车环境，记录运行反馈</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autodata">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autodata.png" class="image-view" data-image-view="AutoData 场景库与样本管理" aria-label="查看大图：AutoData 场景库与样本管理"><img src="media/platform/ui-20261220/autodata.png" alt="AutoData 数据工作区中的同济大学东区场景库、导入来源与样本池入口" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoData 场景库与样本管理</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoData</strong><span>19 项</span></span><span class="workbench-role">数据管理智能体 · 追溯试验记录</span></summary>
+                <ul>
+                  <li>统一导入多源场景和轨迹，保留原始文件、来源和校验信息</li><li>逐帧回看轨迹，同步对比同一场景的多个版本</li><li>管理训练、验证与测试样本池，根据评测反馈筛选难例并调整样本权重</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autodiagnose">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autodiagnose.png" class="image-view" data-image-view="AutoDiagnose 诊断工作台" aria-label="查看大图：AutoDiagnose 诊断工作台"><img src="media/platform/ui-20261220/autodiagnose.png" alt="AutoDiagnose 的诊断任务配置入口、病例资源与诊断记录" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoDiagnose 诊断工作台</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoDiagnose</strong><span>24 项</span></span><span class="workbench-role">主动诊断智能体 · 辨识能力边界</span></summary>
+                <ul>
+                  <li>整理历史案例和多项评测指标，设置测试预算</li><li>通过 D-optimal 设计选出首轮测试工况，对照 SVD、TabPFN 等方法的选场效果</li><li>复核失效案例与原始回放，输出诊断依据及复测建议</li>
+                </ul>
+              </details>
+            </article>
+            <article class="workbench-card" id="workbench-autoevo">
+              <figure class="head-figure"><a href="media/platform/ui-20261220/autoevo.png" class="image-view" data-image-view="AutoEvo 可视化工作流编排" aria-label="查看大图：AutoEvo 可视化工作流编排"><img src="media/platform/ui-20261220/autoevo.png" alt="AutoEvo 中的场景集、测试场景、驾驶算法与闭环评测节点" width="1536" height="864" loading="lazy" decoding="async"></a><figcaption>AutoEvo 可视化工作流编排</figcaption></figure>
+              <details>
+                <summary><span class="workbench-name"><strong>AutoEvo</strong><span>34 项</span></span><span class="workbench-role">策略优化智能体 · 训练与复测</span></summary>
+                <ul>
+                  <li>通过可视化节点编排选场、评测、诊断、训练和验证，复用历史执行结果</li><li>串联 PPO 专家训练、独立验证及模型交付</li><li>在 AutoEvo Harness 原型中配置可用工具、实验记录、预算和人工审批</li>
+                </ul>
+              </details>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -412,7 +456,7 @@
             <h4 id="history-02">人工介入</h4>
             <span>模型 <strong>0.1B</strong></span>
           </div>
-          <p class="phase-milestone"><time datetime="2024-05">2024.05</time> 发布 HEAD V0.1</p>
+          <p class="phase-milestone"><time datetime="2024-05">2024.05</time> 发布 <strong>HEAD V0.1</strong></p>
           <fieldset class="phase-gallery">
             <legend class="visually-hidden">人工介入阶段图像</legend>
             <div class="phase-choices">
@@ -442,7 +486,7 @@
             <h4 id="history-03">自动闭环</h4>
             <span>模型 <strong>0.3B</strong></span>
           </div>
-          <p class="phase-milestone"><time datetime="2025-12">2025.12</time> 发布 HEAD V0.2</p>
+          <p class="phase-milestone"><time datetime="2025-12">2025.12</time> 发布 <strong>HEAD V0.2</strong></p>
           <fieldset class="phase-gallery">
             <legend class="visually-hidden">自动闭环阶段图像</legend>
             <div class="phase-choices">
@@ -472,7 +516,7 @@
             <h4 id="history-04">通用集成</h4>
             <span>模型 <strong>1.0B</strong></span>
           </div>
-          <p class="phase-milestone"><time datetime="2026-11">2026.11</time> 发布 HEAD V1.0</p>
+          <p class="phase-milestone"><time datetime="2026-11">2026.11</time> 发布 <strong>HEAD V1.0</strong></p>
           <fieldset class="phase-gallery">
             <legend class="visually-hidden">通用集成阶段图像</legend>
             <div class="phase-choices">
@@ -552,18 +596,12 @@
 
     <section class="section casebook" id="applications" aria-labelledby="applications-title">
       <div class="frame">
-        <header class="head-chapter-heading">
-          <h2 id="applications-title">应用案例</h2>
-          <h3>从运动控制到结构设计与协同调度</h3>
-        </header>
-        <p class="lead-copy">HEAD-Engine 调度各模块，在相同工况下对比基准方案与候选方案。团队根据仿真轨迹和评测指标定位问题，调整控制策略、结构参数或调度方案，再回到原工况复测。</p>
-        <div class="case-nav" aria-label="选择应用案例" role="group" hidden>
-          <button type="button" aria-controls="case-quadruped"><img src="media/platform/ui-20261220/trial-quadruped.webp?v=fd5eb436ba" width="256" height="144" alt="" loading="lazy"><span>机器狗</span></button>
-          <button type="button" aria-controls="case-suspension"><img src="media/platform/ui-20261220/trial-suspension.webp" width="256" height="144" alt="" loading="lazy"><span>智能悬架</span></button>
-          <button type="button" aria-controls="case-rover"><img src="media/platform/ui-20261220/trial-rover.webp?v=85943c67e6" width="256" height="144" alt="" loading="lazy"><span>越野车</span></button>
-          <button type="button" aria-controls="case-fleet"><img src="media/platform/ui-20261220/trial-fleet.webp" width="256" height="144" alt="" loading="lazy"><span>多 AGV 调度</span></button>
-          <button type="button" aria-controls="case-chassis"><img src="media/platform/ui-20261220/trial-chassis.webp" width="256" height="144" alt="" loading="lazy"><span>底盘控制</span></button>
-          <button type="button" aria-controls="case-energy"><img src="media/platform/ui-20261220/trial-energy.webp" width="256" height="144" alt="" loading="lazy"><span>能量管理</span></button>
+        <div class="case-intro">
+          <header class="head-chapter-heading">
+            <h2 id="applications-title">应用案例</h2>
+            <h3>从运动控制到结构设计与协同调度</h3>
+          </header>
+          <p class="lead-copy">HEAD-Engine 调度各模块，在相同工况下对比基准方案与候选方案。团队根据仿真轨迹和评测指标定位问题，调整控制策略、结构参数或调度方案，再回到原工况复测。</p>
         </div>
         <div class="case-panels">
           <article class="case-panel" id="case-quadruped" aria-labelledby="quadruped-title">
@@ -656,6 +694,14 @@
               </dl>
             </div>
           </article>
+        </div>
+        <div class="case-nav" aria-label="选择应用案例" role="group" hidden>
+          <button type="button" aria-controls="case-quadruped"><img src="media/platform/ui-20261220/trial-quadruped.webp?v=fd5eb436ba" width="256" height="144" alt="" loading="lazy"><span>机器狗</span></button>
+          <button type="button" aria-controls="case-suspension"><img src="media/platform/ui-20261220/trial-suspension.webp" width="256" height="144" alt="" loading="lazy"><span>智能悬架</span></button>
+          <button type="button" aria-controls="case-rover"><img src="media/platform/ui-20261220/trial-rover.webp?v=85943c67e6" width="256" height="144" alt="" loading="lazy"><span>越野车</span></button>
+          <button type="button" aria-controls="case-fleet"><img src="media/platform/ui-20261220/trial-fleet.webp" width="256" height="144" alt="" loading="lazy"><span>多 AGV 调度</span></button>
+          <button type="button" aria-controls="case-chassis"><img src="media/platform/ui-20261220/trial-chassis.webp" width="256" height="144" alt="" loading="lazy"><span>底盘控制</span></button>
+          <button type="button" aria-controls="case-energy"><img src="media/platform/ui-20261220/trial-energy.webp" width="256" height="144" alt="" loading="lazy"><span>能量管理</span></button>
         </div>
       </div>
     </section>
@@ -791,15 +837,47 @@
         <p class="lead-copy">团队拟构建开放、可复现的自主进化评测基准，记录从问题发现、实验设计到算法改进与闭环验证的完整轨迹。在相同的资源预算下，既衡量驾驶性能提升了多少，也检验系统能否通过自主实验改进自身的进化方法，实现递归自改进（Recursive <span class="keep-together">Self-Improvement</span>，RSI）。</p>
 
         <div class="experiment" aria-labelledby="cycle-heading">
-          <h4 id="cycle-heading">一次完整的进化实验</h4>
-          <p>选取架构不同、具有自然缺陷的驾驶算法作为起点，统一资源预算、环境反馈方式和闭环迭代次数。</p>
-          <ol class="experiment-steps">
-            <li><strong>缺陷诊断</strong><span>分析驾驶表现与历史反馈，定位失效场景和行为偏差。</span></li>
-            <li><strong>实验设计</strong><span>生成针对性场景，挖掘相关数据，分配计算资源。</span></li>
-            <li><strong>算法改进</strong><span>选择优化方法，调用外部工具，训练策略或重构算法。</span></li>
-            <li><strong>闭环验证</strong><span>复测改进后的算法，记录性能变化与资源消耗。</span></li>
-          </ol>
-          <div class="experiment-return"><span>根据验证结果调整下一轮实验</span></div>
+          <figure class="evolution-loops">
+            <svg viewBox="0 0 552 322" role="img" aria-labelledby="loop-title loop-desc">
+              <title id="loop-title">驾驶策略与进化机制的双层闭环</title>
+              <desc id="loop-desc">内层通过诊断、设计、改进和验证更新驾驶策略。外层记录历轮反馈，调整进化方法和实验流程，检验进化机制能否自我改进。</desc>
+              <defs>
+                <marker id="rsi-arrow" orient="auto" markerWidth="6" markerHeight="6" refX="4" refY="3"><path d="M0 0 6 3 0 6Z" fill="#16877b"/></marker>
+                <marker id="rsi-outer-arrow" orient="auto" markerWidth="6" markerHeight="6" refX="4" refY="3"><path d="M0 0 6 3 0 6Z" fill="#397291"/></marker>
+              </defs>
+              <g class="loop-track">
+                <path d="M376 32H432A92 92 0 0 1 524 124V198A92 92 0 0 1 432 290H382"/>
+                <path d="M176 290H120A92 92 0 0 1 28 198V124A92 92 0 0 1 120 32H170"/>
+              </g>
+              <g class="loop-cycle">
+                <path d="M202 99H342"/>
+                <path d="M455 99Q483 99 483 126V196Q483 223 455 223"/>
+                <path d="M350 223H210"/>
+                <path d="M97 223Q69 223 69 196V126Q69 99 97 99"/>
+              </g>
+              <g class="loop-captions" text-anchor="middle">
+                <text x="276" y="39">进化机制自主改进</text>
+                <text x="276" y="297">跨轮实验记录与反馈</text>
+                <text x="276" y="169" class="loop-object">驾驶策略迭代</text>
+                <g transform="translate(154 99)"><rect x="-49" y="-21" width="98" height="42" rx="8"/><text y="7">缺陷诊断</text></g>
+                <g transform="translate(398 99)"><rect x="-49" y="-21" width="98" height="42" rx="8"/><text y="7">实验设计</text></g>
+                <g transform="translate(398 223)"><rect x="-49" y="-21" width="98" height="42" rx="8"/><text y="7">算法改进</text></g>
+                <g transform="translate(154 223)"><rect x="-49" y="-21" width="98" height="42" rx="8"/><text y="7">闭环验证</text></g>
+              </g>
+            </svg>
+            <figcaption><span>内层 · 驾驶策略</span><span>外层 · 进化机制</span></figcaption>
+          </figure>
+          <div class="experiment-description">
+            <h4 id="cycle-heading">一次完整的进化实验</h4>
+            <p>选取架构不同、具有自然缺陷的驾驶算法作为起点，统一资源预算、环境反馈方式和闭环迭代次数。</p>
+            <ol class="experiment-steps">
+              <li><strong>缺陷诊断</strong><span>分析驾驶表现与历史反馈，定位失效场景和行为偏差。</span></li>
+              <li><strong>实验设计</strong><span>生成针对性场景，挖掘相关数据，分配计算资源。</span></li>
+              <li><strong>算法改进</strong><span>选择优化方法，调用外部工具，训练策略或重构算法。</span></li>
+              <li><strong>闭环验证</strong><span>复测改进后的算法，记录性能变化与资源消耗。</span></li>
+            </ol>
+            <div class="experiment-return"><span>根据验证结果调整下一轮实验</span></div>
+          </div>
         </div>
         <p class="bench-methods">基准拟支持全流程自动化实验。各进化系统可自由组合传统优化算法、数据驱动方法、强化学习、大语言模型智能体和 Harness Engineering。系统还可根据历次实验的反馈，调整工具调用、策略选择和实验流程，改进自身的进化机制。</p>
 
@@ -837,7 +915,10 @@
   </main>
   <footer class="site-footer">
     <div class="frame footer-inner">
-      <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
+        <small lang="en">Holistic Evolutionary Agent Design Lab</small>
+      </div>
       <p>同济大学 · 汽车与能源学院/自主智能无人系统科学中心</p>
     </div>
   </footer>

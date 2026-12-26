@@ -99,6 +99,9 @@ if (gallery) {
   const caption = $("[data-gallery-caption]", gallery);
   const position = $("[data-gallery-position]", gallery);
   const status = $("[data-gallery-status]", gallery);
+  const meter = $("[data-gallery-meter]", gallery);
+  const marks = slides.map(() => meter.appendChild(document.createElement("i")));
+  meter.hidden = false;
   const pause = $("[data-gallery-pause]", gallery);
   let current = 0;
   let rotating = !reducedMotion.matches;
@@ -109,6 +112,7 @@ if (gallery) {
   function showPhoto(direction, announce = false) {
     current = (current + direction + slides.length) % slides.length;
     slides.forEach((slide, index) => {
+      marks[index].classList.toggle("active", index === current);
       slide.classList.toggle("is-current", index === current);
       slide.setAttribute("aria-hidden", String(index !== current));
     });
@@ -123,7 +127,7 @@ if (gallery) {
     timer = setTimeout(() => {
       if (!opening?.open) showPhoto(1);
       schedulePhoto();
-    }, 5500);
+    }, 7500);
   }
 
   function setRotation(enabled) {
@@ -144,6 +148,20 @@ if (gallery) {
     });
   }
   pause.addEventListener("click", () => setRotation(!rotating));
+  let start;
+  viewport.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive:true });
+  viewport.addEventListener("touchend", event => {
+    if (!start || event.touches.length) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(42, 1.5 * Math.abs(dy))) {
+      showPhoto(dx > 0 ? -1 : 1, true);
+      schedulePhoto();
+    }
+  }, { passive:true });
   viewport.addEventListener("pointerenter", event => {
     if (event.pointerType === "mouse") {
       hovering = true;
@@ -166,6 +184,26 @@ if (gallery) {
     }, { threshold: .25 }).observe(viewport);
   }
   setRotation(rotating);
+}
+
+// Keep the full row and its preview inside a single native link.
+const topics = $(".home-overviews");
+if (topics) {
+  const items = $$(".home-overview", topics);
+  function feature(item) {
+    if (!item || item.classList.contains("is-selected")) return;
+    for (const other of items) other.classList.toggle("is-selected", other === item);
+  }
+  for (const item of items) {
+    item.addEventListener("pointerenter", e => {
+      if (e.pointerType === "mouse") feature(item);
+    });
+    item.addEventListener("focusin", () => feature(item));
+  }
+  const fromHash = () => feature(items.find(item => "#" + item.id === location.hash) || items[0]);
+  fromHash();
+  topics.toggleAttribute("data-preview", true);
+  window.addEventListener("hashchange", fromHash);
 }
 
 const menuButton = $("[data-menu]");
@@ -245,6 +283,38 @@ backToTop.addEventListener("click", () => {
   $(".header-identity")?.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
 });
+
+// Fine trajectories echo the motion paths of the lab's driving experiments.
+const masthead = $("#main > .hero, #main > .detail-hero");
+if (masthead && !smallScreen.matches) {
+  const field = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  field.setAttribute("class", "trajectory-field");
+  field.setAttribute("viewBox", "0 0 1440 660");
+  field.setAttribute("preserveAspectRatio", "none");
+  field.setAttribute("aria-hidden", "true");
+  for (let i = -4; i < 6; i++) {
+    const line = document.createElementNS(field.namespaceURI, "path");
+    const route = "M -80 " + (575 + i * 10)
+      + " C 265 " + (732 + i * 8) + " 596 " + (680 + i * 4)
+      + " 756 " + (484 + i * 6) + " S 1060 " + (-46 + i * 17)
+      + " 1550 " + (72 + i * 15);
+    line.setAttribute("d", route);
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "#73d4d8");
+    line.setAttribute("opacity", i === 0 ? ".34" : ".12");
+    if (i === 2) line.setAttribute("stroke-dasharray", "4 8");
+    field.append(line);
+    if (!i && !reducedMotion.matches) {
+      const pulse = line.cloneNode();
+      pulse.setAttribute("class", "trajectory-pulse");
+      pulse.setAttribute("opacity", ".68");
+      pulse.setAttribute("pathLength", "1510");
+      pulse.setAttribute("stroke-width", "1.5");
+      field.append(pulse);
+    }
+  }
+  masthead.prepend(field);
+}
 
 const pageHeader = $("[data-header]");
 const parallax = $$("[data-parallax]");
@@ -377,6 +447,14 @@ function updateScrollTracks(height, atBottom) {
       const index = track.entries.indexOf(next);
       track.nav.style.setProperty("--track-progress", index / Math.max(track.entries.length - 1, 1));
     } else if (track.nav.classList.contains("content-rail")) {
+      const rail = next.link.parentElement;
+      if (!smallScreen.matches) {
+        rail.style.setProperty("--marker-left", next.link.offsetLeft + "px");
+        rail.style.setProperty("--marker-width", next.link.offsetWidth + "px");
+        rail.toggleAttribute("data-indicator", true);
+      } else {
+        rail.removeAttribute("data-indicator");
+      }
       revealChapter(next.link, resized);
     }
     track.active = next;
@@ -572,7 +650,15 @@ function onScroll() {
   updateQueued = false;
   const height = innerHeight;
   const available = Math.max(document.documentElement.scrollHeight - height, 1);
-  pageHeader?.style.setProperty("--glass", String(Math.max(0, Math.min(1, scrollY / 42))));
+  if (pageHeader) {
+    pageHeader.style.setProperty("--glass", String(Math.max(0, Math.min(1, scrollY / 70))));
+    if (!smallScreen.matches) {
+      const shrink = Math.max(0, Math.min(scrollY / 122, 1));
+      pageHeader.style.setProperty("--expansion", Math.round(16 * (1 - shrink)) + "px");
+      pageHeader.style.setProperty("--logo-scale", String(1 - shrink * .075));
+      pageHeader.style.setProperty("--read-progress", String(Math.max(0, Math.min(scrollY / available, 1))));
+    }
+  }
   const atBottom = scrollY >= available - 2;
   backToTop.hidden = scrollY < height * 1.45 && !(atBottom && scrollY > 0);
   updateScrollTracks(height, atBottom);

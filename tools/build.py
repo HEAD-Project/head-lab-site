@@ -36,7 +36,7 @@ def verify(pages, rows, stories, catalog):
         for key, count in Counter(elements).items():
             if count > 1:
                 errors.append(f"{page}: duplicate #{key}")
-        for xpath in ('//h1', '//title', '//link[@rel="canonical"]', '//header//a[@aria-current="page"]'):
+        for xpath in ('//h1', '//head/title', '//link[@rel="canonical"]', '//header//a[@aria-current="page"]'):
             if len(doc.xpath(xpath)) != 1:
                 errors.append(f"{page}: expected exactly one {xpath}")
         for url in doc.xpath('//@href | //@src | //@poster | //@data-poster | //@data-src | //meta[@property="og:image"]/@content'):

@@ -20,11 +20,11 @@
   <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/group-outdoors.webp">
   <meta property="og:image:alt" content="HEAD 实验室成员合影">
   <!-- /site-meta -->
-  <link rel="stylesheet" href="site.css?v=f50bfccea7">
-  <link rel="stylesheet" href="mentor.css?v=d59bf0d7da">
+  <link rel="stylesheet" href="site.css?v=e0ed9ec39e">
+  <link rel="stylesheet" href="mentor.css?v=ff0acc2fb2">
   <script defer src="members.js?v=8c43e25951"></script>
-  <script defer src="site.js?v=5829196be5"></script>
-  <script defer src="search.js?v=f7b806568c"></script>
+  <script defer src="site.js?v=666413bbeb"></script>
+  <script defer src="search.js?v=231ab9afd3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -119,11 +119,19 @@
       </div>
     </nav>
 
-    <section class="team-section section" id="team" data-nav-section>
+    <section class="team-section section" id="team" data-nav-section aria-labelledby="team-title">
       <div class="frame">
-        <div class="section-head"><h2>导师与团队</h2><p>走进课题组</p></div>
+        <h2 class="visually-hidden" id="team-title">导师与团队</h2>
         <div class="team-layout" data-reveal>
-          <article class="pi-card"><img src="media/huang.webp" alt="黄岩军教授" loading="lazy" width="567" height="850"><div><h3>课题组负责人</h3><h4>黄岩军</h4><p>同济大学教授、博士生导师</p><p class="secondary-copy">研究方向包括人工智能、自动驾驶决策与控制、车辆系统优化。</p></div></article>
+          <article class="pi-card" aria-labelledby="pi-name">
+            <img src="media/huang.webp" alt="黄岩军教授" width="567" height="850" decoding="async">
+            <div>
+              <p class="pi-role">课题组负责人</p>
+              <h3 id="pi-name">黄岩军</h3>
+              <p class="pi-affiliation">同济大学教授、<wbr>博士生导师</p>
+              <p class="secondary-copy">研究方向包括人工智能、<span class="keep-together">自动驾驶决策与控制、</span><span class="keep-together">车辆系统优化。</span></p>
+            </div>
+          </article>
           <div class="mentor-gallery" role="group" aria-label="黄岩军教授教学与学术活动照片">
             <input class="visually-hidden" type="radio" id="mentor-1" name="mentor-photo" aria-label="2024 年青少年高校科学营上海营 · 科学营开营第一课" checked>
             <label for="mentor-1" title="科学营开营第一课"><img src="media/mentor/science-camp-2024.png" alt="" width="1080" height="720" loading="lazy" decoding="async"></label>
@@ -230,7 +238,10 @@
   </dialog>
   <footer class="site-footer">
     <div class="frame footer-inner">
-      <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
+        <small lang="en">Holistic Evolutionary Agent Design Lab</small>
+      </div>
       <p>同济大学 · 汽车与能源学院/自主智能无人系统科学中心</p>
     </div>
   </footer>

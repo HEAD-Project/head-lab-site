@@ -49,17 +49,27 @@ def render_news(pages, stories):
                    f'alt="{escape(item["alt"])}" width="{item["width"]}" height="{item["height"]}" '
                    f'{loading} decoding="async"{position}></span>')
         if i == 0:
+            # Present the topic in the dateline so the headline can break by clause.
+            heading = text(h1)
+            topic = re.match(r"^([^|丨｜]{2,6})\s*[|丨｜]\s*", heading)
+            if topic:
+                heading = heading[topic.end():]
+                meta = f'<time datetime="{when}">{display}</time><span>{escape(topic[1].strip())}</span>'
+            heading = escape(heading)
             spotlight = f'''<article class="news-spotlight">
           <a href="{path}">
-            {picture}
             <div class="news-spotlight-copy">
-              <h2>{title}</h2>
+              <div class="news-meta">{meta}</div>
+              <h2>{heading}</h2>
               <p>{summary}</p>
-              <div class="news-meta">{meta}<span class="news-read">阅读文章{icon}</span></div>
+              <span class="news-read">阅读文章{icon}</span>
             </div>
+            {picture}
           </a>
         </article>'''
         else:
+            # Keep the article heading intact, trim the repeated bulletin prefix on cards.
+            title = re.sub(r"^喜报\s*[|丨｜]\s*", "", title)
             cards.append(f'''          <article class="news-card">
             <a href="{path}">
               {picture}
@@ -77,7 +87,7 @@ def render_news(pages, stories):
 
 def metadata(name, source, story):
     doc = html.fromstring(source)
-    title = text(doc.xpath('//title')[0])
+    title = text(doc.xpath('//head/title')[0])
     summary = doc.xpath('//meta[@name="description"]/@content')[0]
     url = canonical(name)
     if story:
@@ -109,7 +119,8 @@ def metadata(name, source, story):
                       f'  <script type="application/ld+json">{data}</script>'])
     lines.append('  <!-- /site-meta -->')
     source = re.sub(r'  <!-- site-meta -->.*?  <!-- /site-meta -->\n', '', source, flags=re.S)
-    return replace_one(source, r'</title>', '</title>\n' + "\n".join(lines))
+    # Inline SVG diagrams may also have their own accessible title.
+    return source.replace('</title>', '</title>\n' + "\n".join(lines), 1)
 
 
 def layout(pages, header, footer, stories):

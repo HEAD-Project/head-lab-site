@@ -37,7 +37,7 @@
       const index = panels.findIndex(panel => "#" + panel.id === location.hash);
       if (index < 0) return false;
       select(index);
-      const target = group.closest(".protocols") || panels[index];
+      const target = group.closest(".protocols") || panels[index].querySelector("video");
       requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
       return true;
     }
@@ -54,17 +54,20 @@
     return box.height > 0 && box.top >= rail.getBoundingClientRect().bottom - 1 && box.bottom <= innerHeight + 1;
   }
 
+  function alignVideo(video) {
+    if (!inView(video)) video.scrollIntoView({ block: "start", behavior: "instant" });
+  }
   const reveal = trackInlineVideo(
     [...document.querySelectorAll(".case-panel video, .platform-stage-media video")],
-    inView,
-    video => {
-      if (!inView(video)) video.scrollIntoView({ block: "start", behavior: "instant" });
-    }
+    inView, alignVideo
   );
   function revealVideo(video) {
-    reveal(video);
+    // Stop an in-flight chapter jump before measuring the newly selected player.
+    window.scrollTo({ top: window.scrollY, behavior: "instant" });
+    if (touch.matches) reveal(video);
+    else alignVideo(video);
     if (video.paused && !motion.matches && !navigator.connection?.saveData &&
-        (!touch.matches || inView(video))) video.play().catch(() => {});
+        inView(video)) video.play().catch(() => {});
   }
 
   switcher(cases, (panel, previous, manual) => {

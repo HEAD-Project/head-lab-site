@@ -20,11 +20,11 @@
   <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/head-research-learning-framework.png">
   <meta property="og:image:alt" content="学习型自动驾驶算法与场景生成、缺陷诊断、驾驶智能评价及持续学习的闭环关系">
   <!-- /site-meta -->
-  <link rel="stylesheet" href="site.css?v=f50bfccea7">
-  <link rel="stylesheet" href="research.css?v=ae0a92f963">
-  <script defer src="site.js?v=5829196be5"></script>
-  <script defer src="search.js?v=f7b806568c"></script>
-  <script type="module" src="research.js?v=188f9c710d"></script>
+  <link rel="stylesheet" href="site.css?v=e0ed9ec39e">
+  <link rel="stylesheet" href="research.css?v=a63260095d">
+  <script defer src="site.js?v=666413bbeb"></script>
+  <script defer src="search.js?v=231ab9afd3"></script>
+  <script type="module" src="research.js?v=54fa20d6d6"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -112,11 +112,11 @@
           <h1>科学研究</h1>
           <p>从车辆动力学与预测控制，到自动驾驶测试、诊断与持续进化，了解实验室的论文、专利和项目</p>
           <div class="research-summary" aria-label="成果目录">
-            <a href="#research">研究方向</a>
 <!-- publication-totals -->
-            <a href="#publications">论文 133 篇</a>
-            <a href="#patents">公开专利记录 24 项</a>
-            <a href="#projects">代表性项目 7 项</a>
+            <a href="#research" aria-label="研究方向 8 个"><strong>08</strong><span>研究方向</span></a>
+            <a href="#publications" aria-label="学术论文 133 篇"><strong>133</strong><span>学术论文</span></a>
+            <a href="#patents" aria-label="公开专利记录 24 项"><strong>24</strong><span>公开专利记录</span></a>
+            <a href="#projects" aria-label="代表性项目 7 项"><strong>07</strong><span>代表性项目</span></a>
 <!-- /publication-totals -->
           </div>
         </div>
@@ -372,44 +372,51 @@
 
     <section class="section research-content frame" id="publications" data-nav-section>
       <span id="representative-papers" class="research-legacy-anchor" aria-hidden="true"></span>
-      <div class="section-head"><h2>学术论文</h2></div>
-      <p class="research-lead">按黄岩军教授 <a href="https://scholar.google.com/citations?hl=en&amp;user=r_XUM78AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a> 题录整理，收录 2020 年至今的 133 篇论文，其中 128 篇正式出版、5 篇为预印本。跨方向论文按主要研究方向归类，缺失年份据 Crossref 补录。</p>
-      <div class="research-tools" data-research-search-tools hidden>
-        <div class="paper-filters">
-          <label for="paper-search">检索论文<input type="search" id="paper-search" autocomplete="off" maxlength="300" placeholder="题名、作者、刊物、DOI，空格分隔"></label>
-          <label for="paper-year">归档年份<select id="paper-year"><option value="">全部年份</option></select></label>
-          <label for="paper-direction">研究方向<select id="paper-direction"><option value="">全部方向</option></select></label>
-        </div>
-        <div class="paper-actions">
-          <span role="status" aria-live="polite"></span>
-          <button type="button" data-paper-reset>重置</button>
-          <button type="button" data-paper-share>复制筛选链接</button>
-          <button type="button" data-paper-export>导出 BibTeX</button>
-        </div>
-        <span data-paper-message class="paper-message" role="alert" hidden></span>
+      <div class="section-head">
+        <h2>学术论文</h2>
+        <button type="button" class="paper-source-toggle" aria-expanded="false" aria-controls="paper-source" hidden>收录说明</button>
       </div>
-      <dialog id="paper-citation" aria-labelledby="citation-heading">
-        <header><h3 id="citation-heading">引用论文</h3><button type="button" data-citation-close aria-label="关闭引用窗口">关闭</button></header>
-        <label class="visually-hidden" for="citation-content">参考文献</label>
-        <textarea id="citation-content" readonly rows="6" spellcheck="false"></textarea>
-        <div class="paper-actions">
-          <span role="status"></span>
-          <button type="button" data-copy-citation>复制引用</button>
-          <button type="button" data-copy-bib>复制 BibTeX</button>
-          <button type="button" data-save-bib>导出 BibTeX</button>
-        </div>
-      </dialog>
+      <p class="research-lead" id="paper-source">按黄岩军教授 <a href="https://scholar.google.com/citations?hl=en&amp;user=r_XUM78AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a> 题录整理，收录 2020 年至今的 133 篇论文，其中 128 篇正式出版、5 篇为预印本。跨方向论文按主要研究方向归类，缺失年份据 Crossref 补录。</p>
+      <div class="paper-library">
+        <nav class="topic-links" aria-label="论文分类">
+          <strong>研究方向</strong>
+          <a href="#publications" data-direction="">全部论文<span>133</span></a>
+          <a href="#papers-diagnosis" data-direction="diagnosis">自动驾驶算法缺陷诊断<span>10</span></a>
+          <a href="#papers-scenarios" data-direction="scenarios">自动驾驶场景生成方法<span>12</span></a>
+          <a href="#papers-multivehicle" data-direction="multivehicle">自动驾驶多车知识学习<span>14</span></a>
+          <a href="#papers-transfer" data-direction="transfer">智能系统跨域知识迁移<span>3</span></a>
+          <a href="#papers-control" data-direction="control">数据驱动车辆控制算法<span>51</span></a>
+          <a href="#papers-human" data-direction="human">人类智能增强自动驾驶<span>14</span></a>
+          <a href="#papers-continual" data-direction="continual">自动驾驶闭环持续学习<span>15</span></a>
+          <a href="#papers-end-to-end" data-direction="end-to-end">端到端学习型自动驾驶<span>14</span></a>
+        </nav>
+        <div class="paper-results">
+          <div class="research-tools" data-research-search-tools hidden>
+            <div class="paper-filters">
+              <label for="paper-search">检索论文<input type="search" id="paper-search" autocomplete="off" maxlength="300" placeholder="题名、作者、刊物、DOI，空格分隔"></label>
+              <label for="paper-year">归档年份<select id="paper-year"><option value="">全部年份</option></select></label>
+              <label for="paper-direction">研究方向<select id="paper-direction"><option value="">全部方向</option></select></label>
+            </div>
+            <div class="paper-actions">
+              <span role="status" aria-live="polite"></span>
+              <button type="button" data-paper-reset>重置</button>
+              <button type="button" data-paper-share>复制筛选链接</button>
+              <button type="button" data-paper-export>导出 BibTeX</button>
+            </div>
+            <span data-paper-message class="paper-message" role="alert" hidden></span>
+          </div>
+          <dialog id="paper-citation" aria-labelledby="citation-heading">
+            <header><h3 id="citation-heading">引用论文</h3><button type="button" data-citation-close aria-label="关闭引用窗口">关闭</button></header>
+            <label class="visually-hidden" for="citation-content">参考文献</label>
+            <textarea id="citation-content" readonly rows="6" spellcheck="false"></textarea>
+            <div class="paper-actions">
+              <span role="status"></span>
+              <button type="button" data-copy-citation>复制引用</button>
+              <button type="button" data-copy-bib>复制 BibTeX</button>
+              <button type="button" data-save-bib>导出 BibTeX</button>
+            </div>
+          </dialog>
 <!-- publication-list -->
-      <nav class="topic-links" aria-label="论文分类">
-        <a href="#papers-diagnosis">自动驾驶算法缺陷诊断</a>
-        <a href="#papers-scenarios">自动驾驶场景生成方法</a>
-        <a href="#papers-multivehicle">自动驾驶多车知识学习</a>
-        <a href="#papers-transfer">智能系统跨域知识迁移</a>
-        <a href="#papers-control">数据驱动车辆控制算法</a>
-        <a href="#papers-human">人类智能增强自动驾驶</a>
-        <a href="#papers-continual">自动驾驶闭环持续学习</a>
-        <a href="#papers-end-to-end">端到端学习型自动驾驶</a>
-      </nav>
       <details class="research-catalog" id="papers-diagnosis" data-paper-collection open>
         <summary class="paper-collection-heading"><h3>自动驾驶算法缺陷诊断</h3><span>10 篇</span><span class="direction-toggle" aria-hidden="true"></span></summary>
         <details class="research-group" data-research-paper-year open>
@@ -1452,6 +1459,8 @@
         </details>
       </details>
 <!-- /publication-list -->
+        </div>
+      </div>
     </section>
 
     <section class="section research-content research-tint" id="patents" data-nav-section>
@@ -1501,15 +1510,18 @@
 
     <section class="section research-content frame" id="projects" data-nav-section>
       <div class="section-head"><h2>科研项目</h2></div>
-      <div class="research-grid-results">
+      <div class="project-timeline">
 <!-- project-list -->
-        <article class="research-record" id="project-01"><h3>智能新能源汽车节能与安全预测控制</h3><p>国家优秀青年基金（海外）</p><p>2022–2027 年</p></article>
-        <article class="research-record" id="project-02"><h3>安全可信的智能系统自适应演进与评价</h3><p>国家自然科学联合基金重点项目</p><p>2024–2027 年</p></article>
-        <article class="research-record" id="project-03"><h3>复杂环境下智能系统的自主进化方法与应用</h3><p>教育部前沿科学中心领军团队项目计划</p><p>2022–2027 年</p></article>
-        <article class="research-record" id="project-04"><h3>安全自学习规划控制与高效并行计算</h3><p>科技部重点研发计划项目（课题）</p><p>2022–2025 年</p></article>
-        <article class="research-record" id="project-05"><h3>多层次人机交互和人在回路的安全可信可解释的混合增强智能人机共驾系统</h3><p>科技部科技创新2030-“新一代人工智能”重大项目（子课题）</p><p>2020–2024 年</p></article>
-        <article class="research-record" id="project-06"><h3>面向智能汽车传感和执行系统的可重构主动安全集成控制</h3><p>上海市自然科学基金面上项目</p><p>2021–2024 年</p></article>
-        <article class="research-record" id="project-07"><h3>人-车-路闭环系统一体化优化控制</h3><p>上海市海外高层次人才创新项目</p><p>2023–2026 年</p></article>
+        <div class="project-chart" style="--years:8">
+          <div class="project-axis" aria-hidden="true"><span>项目名称与资助计划</span><div class="project-scale"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div></div>
+          <article class="research-record" id="project-02"><h3>安全可信的智能系统自适应演进与评价</h3><p>国家自然科学联合基金重点项目</p><p class="project-term">2024–2027 年</p><div class="project-scale" aria-hidden="true"><span style="grid-column:5 / span 4"></span></div></article>
+          <article class="research-record" id="project-03"><h3>复杂环境下智能系统的自主进化方法与应用</h3><p>教育部前沿科学中心领军团队项目计划</p><p class="project-term">2022–2027 年</p><div class="project-scale" aria-hidden="true"><span style="grid-column:3 / span 6"></span></div></article>
+          <article class="research-record" id="project-01"><h3>智能新能源汽车节能与安全预测控制</h3><p>国家优秀青年基金（海外）</p><p class="project-term">2022–2027 年</p><div class="project-scale" aria-hidden="true"><span style="grid-column:3 / span 6"></span></div></article>
+          <article class="research-record" id="project-07"><h3>人-车-路闭环系统一体化优化控制</h3><p>上海市海外高层次人才创新项目</p><p class="project-term">2023–2026 年</p><div class="project-scale" aria-hidden="true"><span style="grid-column:4 / span 4"></span></div></article>
+          <article class="research-record" id="project-04"><h3>安全自学习规划控制与高效并行计算</h3><p>科技部重点研发计划项目（课题）</p><p class="project-term">2022–2025 年</p><div class="project-scale" aria-hidden="true"><span style="grid-column:3 / span 4"></span></div></article>
+          <article class="research-record" id="project-06"><h3>面向智能汽车传感和执行系统的可重构主动安全集成控制</h3><p>上海市自然科学基金面上项目</p><p class="project-term">2021–2024 年</p><div class="project-scale" aria-hidden="true"><span style="grid-column:2 / span 4"></span></div></article>
+          <article class="research-record" id="project-05"><h3>多层次人机交互和人在回路的安全可信可解释的混合增强智能人机共驾系统</h3><p>科技部科技创新2030-“新一代人工智能”重大项目（子课题）</p><p class="project-term">2020–2024 年</p><div class="project-scale" aria-hidden="true"><span style="grid-column:1 / span 5"></span></div></article>
+        </div>
 <!-- /project-list -->
       </div>
       <p class="research-source">产学研合作涉及商用车预测控制、Robotaxi 研发、线控转向辅助避撞，以及新能源重卡高价值场景生成与闭环验证。</p>
@@ -1573,7 +1585,10 @@
   </main>
   <footer class="site-footer">
     <div class="frame footer-inner">
-      <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
+        <small lang="en">Holistic Evolutionary Agent Design Lab</small>
+      </div>
       <p>同济大学 · 汽车与能源学院/自主智能无人系统科学中心</p>
     </div>
   </footer>

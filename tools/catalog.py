@@ -68,12 +68,16 @@ def render_catalog(source, data, featured):
     published = sum(p["status"] == "正式出版" for p in papers)
     if preprints + published != count:
         raise ValueError("Unrecognized publication status")
-    source = replace_one(source, r'论文 \d+ 篇</a>', f'论文 {count} 篇</a>')
     source = replace_one(source, r'的 \d+ 篇论文，其中 \d+ 篇正式出版、\d+ 篇为预印本',
                          f'的 {count} 篇论文，其中 {published} 篇正式出版、{preprints} 篇为预印本')
-    lines = ['<!-- publication-list -->', '      <nav class="topic-links" aria-label="论文分类">']
-    lines.extend(f'        <a href="#papers-{key}">{label(title)}</a>' for key, title in directions.items())
-    lines.append('      </nav>')
+    links = ['        <nav class="topic-links" aria-label="论文分类">',
+             '          <strong>研究方向</strong>',
+             f'          <a href="#publications" data-direction="">全部论文<span>{count}</span></a>']
+    links.extend(f'          <a href="#papers-{key}" data-direction="{key}">{label(title)}'
+                 f'<span>{len(by_direction[key])}</span></a>' for key, title in directions.items())
+    links.append('        </nav>')
+    source = replace_one(source, r'        <nav class="topic-links" aria-label="论文分类">.*?</nav>', "\n".join(links))
+    lines = ['<!-- publication-list -->']
     for key, title in directions.items():
         papers = sorted(by_direction[key], key=lambda p: (-int(p["year"]), p["status"] == "预印本"))
         links = ['<ul class="direction-papers">']
@@ -127,11 +131,48 @@ def render_projects(pages, projects):
         lines.extend(['            </dd>', '          </div>'])
     lines.append('        </dl>')
     pages["head.html"] = replace_one(pages["head.html"], r'<dl class="head-project-list">.*?</dl>', "\n".join(lines))
-    records = []
-    for item in sorted(academic, key=lambda p: p["research"]["id"]):
+    # Parse each recorded year span once so its text and chart always agree.
+    periods = []
+    for item in academic:
+        term = item["research"]["term"]
+        years = re.fullmatch(r"(\d{4})\s*[–—-]\s*(\d{4})\s*年", term)
+        if not years or years[1] > years[2]:
+            raise ValueError(f"Invalid project period: {term}")
+        periods.append((int(years[1]), int(years[2]), item))
+    first = min(start for start, _, _ in periods)
+    last = max(end for _, end, _ in periods)
+    axis = "".join(f"<span>{y}</span>" for y in range(first, last + 1))
+    chart = [f'        <div class="project-chart" style="--years:{last - first + 1}">',
+             '          <div class="project-axis" aria-hidden="true"><span>项目名称与资助计划</span>'
+             f'<div class="project-scale">{axis}</div></div>']
+    for start, end, item in sorted(periods, key=lambda p: (-p[1], -p[0])):
         data = item["research"]
         title = html.fragment_fromstring(item["title"], create_parent=True).text_content()
-        records.append(f'        <article class="research-record" id="{data["id"]}"><h3>{label(title)}</h3>'
-                       f'<p>{label(data["program"])}</p><p>{label(data["term"])}</p></article>')
+        chart.append(f'          <article class="research-record" id="{data["id"]}">'
+                     f'<h3>{label(title)}</h3><p>{label(data["program"])}</p>'
+                     f'<p class="project-term">{label(data["term"])}</p>'
+                     f'<div class="project-scale" aria-hidden="true">'
+                     f'<span style="grid-column:{start - first + 1} / span {end - start + 1}"></span></div></article>')
+    chart.append("        </div>")
     pages["research.html"] = replace_one(pages["research.html"],
-        r'(?:        <article class="research-record" id="project-\d+">.*?</article>\n)+', "\n".join(records) + "\n")
+        r'<!-- project-list -->.*?<!-- /project-list -->',
+        "\n".join(["<!-- project-list -->", *chart, "<!-- /project-list -->"]))
+    pages["research.html"] = render_totals(pages["research.html"])
+
+
+def render_totals(source):
+    """Use the generated records, including the current project's year spans."""
+    doc = html.fromstring(source)
+    stats = (
+        ("research", "研究方向", ".//details[@class='direction']", "个"),
+        ("publications", "学术论文", ".//article[@id]", "篇"),
+        ("patents", "公开专利记录", ".//article[@id]", "项"),
+        ("projects", "代表性项目", ".//article[@id]", "项"),
+    )
+    links = []
+    for key, title, selector, unit in stats:
+        count = len(doc.get_element_by_id(key).xpath(selector))
+        links.append(f'            <a href="#{key}" aria-label="{title} {count} {unit}">'
+                     f'<strong>{count:02d}</strong><span>{title}</span></a>')
+    return replace_one(source, r'<!-- publication-totals -->.*?<!-- /publication-totals -->',
+                       "\n".join(["<!-- publication-totals -->", *links, "<!-- /publication-totals -->"]))

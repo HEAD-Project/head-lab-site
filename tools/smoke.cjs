@@ -52,6 +52,12 @@ async function home(page) {
   for (const name of pages) {
     const card = cards.filter({ has: page.locator('a[href="' + name + '.html"]') });
     await card.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+    if (await page.evaluate(() => matchMedia("(min-width:941px) and (hover:hover) and (pointer:fine)").matches)) {
+      await card.locator("h2").hover();
+      await card.locator(".overview-thumb").waitFor({ state: "visible" });
+      await page.waitForFunction(() => [...document.querySelectorAll(".overview-thumb")]
+        .filter(el => getComputedStyle(el).visibility === "visible").length === 1);
+    }
     await page.waitForFunction(href => {
       const row = document.querySelector('.home-overview a[href="' + href + '"]').closest("article");
       return [".overview-thumb", "h2", ".overview-button"].every(selector => {
@@ -104,6 +110,23 @@ async function mobileText(page) {
   assert(fits, "大字号奖项等级和日期不能重叠");
   await page.evaluate(() => document.documentElement.style.removeProperty("font-size"));
   await page.setViewportSize(viewport);
+}
+
+async function workbenches(page) {
+  const map = page.locator(".engine-map");
+  const buttons = map.locator("[data-unit]");
+  assert.equal(await buttons.count(), 6, "调度核心与五个智能体");
+  await map.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  for (const button of await buttons.all()) {
+    await button.click();
+    const target = await button.getAttribute("aria-controls");
+    await page.locator("#" + target).waitFor({ state: "visible" });
+    assert.equal(await button.getAttribute("aria-pressed"), "true", target);
+    assert.equal(await map.locator('[aria-pressed="true"]').count(), 1);
+    assert.equal(new URL(page.url()).hash, "#" + target);
+  }
+  await page.locator(".experiment-steps li").nth(1).hover();
+  assert.equal(await page.locator(".loop-captions g.is-current").count(), 1, "实验步骤与闭环图联动");
 }
 
 async function cases(page, mobile) {
@@ -160,7 +183,9 @@ async function publications(page) {
   }));
   await page.locator("#paper-search").fill(query);
   await page.locator("#paper-year").selectOption(year);
-  await page.locator("#paper-direction").selectOption(direction);
+  const field = page.locator("#paper-direction");
+  if (await field.isVisible()) await field.selectOption(direction);
+  else await page.locator('.topic-links [href="#papers-' + direction + '"]').click();
   await record.waitFor({ state: "visible" });
   const hash = new URL(page.url()).hash;
   const params = new URLSearchParams(hash.split("?")[1]);
@@ -214,6 +239,7 @@ async function run(browser, base, width, height) {
     await home(page);
     if (mobile) await mobileMenu(page);
     await cases(page, mobile);
+    if (!mobile) await workbenches(page);
     await open("training.html#student-album");
     await page.locator(".album-controls [data-next]").click();
     await page.waitForURL(/#album-photo-\d+$/);
