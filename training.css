@@ -113,7 +113,13 @@
 @media (max-width: 900px) {
   .award-featured { grid-template-columns: minmax(0, 1fr); }
   .award-featured article { row-gap: 7px; padding: 16px; }
-  .student-awards time { margin-inline-end: 30px; }
+  .student-awards time { margin-inline-end: 0; white-space: nowrap; }
+  /* Wrap the date as a unit if the actual text no longer fits beside the prize. */
+  .award-featured article { display: flex; flex-wrap: wrap; align-items: center; }
+  .award-featured time { margin-inline-start: auto; }
+  .award-featured h4 { flex: 0 0 100%; min-width: 0; }
+  .student-awards h4 span { white-space: normal; }
+  .student-awards h4 { text-wrap: balance; }
 }
 @media (max-width: 660px) {
   .award-list article {
@@ -367,6 +373,22 @@
   height: 100%;
 }
 .album-player video { object-fit: cover; }
+@media (pointer: coarse) {
+  .album-player { scroll-margin-top: var(--chapter-bar); }
+}
+
+/* A short touch viewport needs space for both the picture and playback controls. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  :root { scroll-padding-top: 8px; }
+  .site-header { position: relative; }
+  .content-rail { top: 0; }
+  .album-main .album-player {
+    max-width: calc((100vh - var(--chapter-bar) - 76px) * 16 / 9);
+    max-width: calc((100svh - var(--chapter-bar) - 76px) * 16 / 9);
+    margin-inline: auto;
+  }
+  .album-player video { object-fit: contain; }
+}
 .album-main .album-photo img { object-fit: contain; }
 .album-start {
   display: grid;
@@ -575,6 +597,13 @@
   .voices .switch-choices a { font-size:clamp(.83rem,4.4cqi,1rem); letter-spacing:0; }
   .voices-end h3::after { width:30px; height:20px; }
   .voices-end .credit { font-size:.86rem; }
+}
+@media (max-width: 600px) {
+  /* Two rows keep four-character labels together when visitors enlarge text. */
+  @container (max-width: 15.75rem) {
+    .voices .switch-choices { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; }
+    .voices .switch-choices a { min-height: 44px; }
+  }
 }
 @media (max-width:1130px) {
   .student-awards { padding-inline:0; background:none; }

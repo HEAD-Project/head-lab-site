@@ -65,6 +65,47 @@ async function home(page) {
   await page.waitForURL("**/head.html");
 }
 
+// Touch tests use the public markup. They never export member text or photos.
+async function mobileMenu(page) {
+  const menu = page.locator("[data-menu]");
+  await menu.tap();
+  await page.locator('[aria-controls="nav-head-sections"]').tap();
+  const next = page.locator('[aria-controls="nav-news-sections"]');
+  await next.tap();
+  assert.equal(await next.getAttribute("aria-expanded"), "true", "一次点按应能切换子菜单");
+  await menu.tap();
+}
+
+async function mobileDiagram(page) {
+  const preview = page.locator(".hero-preview").first();
+  const original = await preview.evaluate(el => el.clientWidth);
+  await preview.tap();
+  const dialog = page.locator(".image-dialog[open]");
+  const image = dialog.locator("img");
+  await image.evaluate(el => el.decode());
+  const fit = await image.evaluate(el => el.clientWidth);
+  assert(fit >= original, "大图至少与原预览等宽");
+  await dialog.locator(".image-tools button").tap();
+  assert(await image.evaluate(el => el.clientWidth) > fit, "点按图片放大");
+  await dialog.locator("form button").tap();
+  await dialog.waitFor({ state: "hidden" });
+}
+
+async function mobileText(page) {
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "125%"; });
+  const fits = await page.evaluate(() => Array.from(document.querySelectorAll(".student-awards article")).every(el => {
+    const range = document.createRange();
+    range.selectNodeContents(el.querySelector("strong"));
+    const date = el.querySelector("time").getBoundingClientRect();
+    return Array.from(range.getClientRects()).every(r => r.bottom <= date.top || r.top >= date.bottom || r.right <= date.left);
+  }));
+  assert(fits, "大字号奖项等级和日期不能重叠");
+  await page.evaluate(() => document.documentElement.style.removeProperty("font-size"));
+  await page.setViewportSize(viewport);
+}
+
 async function cases(page, mobile) {
   if (mobile) {
     await page.locator(".chapter-menu:visible").first().click();
@@ -75,6 +116,19 @@ async function cases(page, mobile) {
   assert.equal(await controls.count(), 6, "应用案例数量");
   await page.locator('.case-nav [aria-controls="case-rover"]').click();
   await page.waitForURL("**/head.html#case-rover");
+  if (mobile) {
+    const visible = () => {
+      const r = document.querySelector("#case-rover video").getBoundingClientRect();
+      const rail = document.querySelector(".content-rail").getBoundingClientRect();
+      return r.height > 0 && r.top >= rail.bottom - 1 && r.bottom <= innerHeight + 1;
+    };
+    await page.waitForFunction(visible);
+    const viewport = page.viewportSize();
+    await page.setViewportSize({ width: 708, height: 315 });
+    await page.waitForFunction(visible);
+    await page.setViewportSize(viewport);
+    await page.waitForFunction(visible);
+  }
   await page.reload({ waitUntil: "domcontentloaded" });
   const video = page.locator("#case-rover video");
   await video.waitFor({ state: "visible" });
@@ -127,7 +181,15 @@ async function members(page) {
   // Exercise focus and history without logging profile contents or persisting screenshots.
   const card = page.locator("[data-member-list] .member-card").first();
   await card.press("Enter");
-  await page.locator("#member-profile[open]").waitFor();
+  const profile = page.locator("#member-profile[open]");
+  await profile.waitFor();
+  if (await page.evaluate(() => matchMedia("(pointer: coarse)").matches)) {
+    assert(await profile.evaluate(el => {
+      el.scrollTop = el.scrollHeight;
+      const box = el.querySelector("form button").getBoundingClientRect();
+      return box.top >= el.getBoundingClientRect().top && box.bottom <= innerHeight;
+    }), "成员简介滚到底也能关闭");
+  }
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => location.hash === "#members" &&
     !document.querySelector("#member-profile").open && document.activeElement.matches(".member-card"));
@@ -135,7 +197,7 @@ async function members(page) {
 
 async function run(browser, base, width, height) {
   const mobile = width < 700;
-  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: mobile, isMobile: mobile, reducedMotion: "reduce" });
   const problems = new Set();
   page.on("pageerror", e => problems.add(e.message));
   page.on("response", r => {
@@ -150,12 +212,15 @@ async function run(browser, base, width, height) {
   try {
     await open("index.html");
     await home(page);
+    if (mobile) await mobileMenu(page);
     await cases(page, mobile);
     await open("training.html#student-album");
     await page.locator(".album-controls [data-next]").click();
     await page.waitForURL(/#album-photo-\d+$/);
+    if (mobile) await mobileText(page);
     await open("research.html#publications");
     await publications(page);
+    if (mobile) await mobileDiagram(page);
     await open("team.html#members");
     await members(page);
     await open("news.html");

@@ -25,6 +25,51 @@ if ($("[data-home-overview]")) {
   if (destination) location.replace(destination);
 }
 
+// Keep the current inline clip visible while the page reflows after rotation.
+function trackInlineVideo(videos, inView, align) {
+  if (!matchMedia("(pointer: coarse)").matches) return () => {};
+  let wide = innerWidth > innerHeight;
+  let watched;
+  let settling;
+  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(adjust) : null;
+
+  function remember() {
+    if (settling || wide !== (innerWidth > innerHeight)) return;
+    watched = videos.find(video => !video.paused && inView(video)) || videos.find(inView);
+  }
+  function adjust() {
+    if (watched && !document.fullscreenElement && !watched.webkitDisplayingFullscreen &&
+        watched.getClientRects().length) align(watched);
+  }
+  function release() {
+    observer?.disconnect();
+    clearTimeout(settling);
+    settling = undefined;
+  }
+
+  window.addEventListener("scroll", remember, { passive: true });
+  window.addEventListener("load", remember);
+  document.addEventListener("play", remember, true);
+  for (const event of ["touchstart", "wheel", "keydown"]) {
+    window.addEventListener(event, release, { passive: true });
+  }
+  window.addEventListener("resize", () => {
+    if (wide === (innerWidth > innerHeight)) return;
+    wide = !wide;
+    if (!watched) return;
+    // Images above the player can finish resizing after the first layout pass.
+    release();
+    settling = setTimeout(() => { adjust(); release(); remember(); }, 350);
+    observer?.observe(document.body);
+    adjust();
+  });
+  return (video = videos[0]) => {
+    release();
+    watched = video;
+    adjust();
+  };
+}
+
 // Protect only the end of a block. Grouping each clause leaves gaps within justified prose.
 function protectParagraphEnds() {
   const tails = [];
@@ -158,6 +203,8 @@ for (const item of navItems) {
     if (event.pointerType !== "touch" && hoverPointer.matches && !smallScreen.matches && item.classList.contains("is-open") && !item.contains(document.activeElement)) openSubmenu();
   });
   item.addEventListener("focusout", event => {
+    // Do not move the next touch target between pointerdown and click in the stacked menu.
+    if (smallScreen.matches && navigation.contains(event.relatedTarget)) return;
     if (item.classList.contains("is-open") && !item.contains(event.relatedTarget)) openSubmenu();
   });
 }
@@ -352,10 +399,65 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
   const dialog = document.createElement("dialog");
   dialog.className = "image-dialog";
   dialog.setAttribute("aria-labelledby", "image-dialog-caption");
-  dialog.innerHTML = '<div class="image-dialog-top"><p id="image-dialog-caption"></p><form method="dialog"><button type="submit" autofocus>关闭</button></form></div><img alt="">';
+  dialog.innerHTML = `<div class="image-dialog-top"><p id="image-dialog-caption"></p>
+    <form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
+    <div class="image-stage" tabindex="0" role="region" aria-label="图片预览，按回车缩放，放大后可拖动或用方向键查看">
+      <img alt="" draggable="false">
+    </div>
+    <div class="image-tools">
+      <button type="button" aria-pressed="false">放大</button>
+      <a target="_blank" rel="noopener">查看原图</a>
+    </div>`;
   document.body.append(dialog);
   const fullImage = $("img", dialog);
   const caption = $("#image-dialog-caption", dialog);
+  const stage = $(".image-stage", dialog);
+  const zoom = $(".image-tools button", dialog);
+  const original = $(".image-tools a", dialog);
+  let opener, openerTop, drag;
+  function setZoom(enlarge, point = null) {
+    const box = fullImage.getBoundingClientRect();
+    const x = point && box.width ? (point.clientX - box.left) / box.width : .5;
+    const y = point && box.height ? (point.clientY - box.top) / box.height : .5;
+    stage.classList.toggle("is-zoomed", enlarge);
+    zoom.setAttribute("aria-pressed", String(enlarge));
+    zoom.textContent = enlarge ? "适应屏幕" : "放大";
+    if (enlarge) {
+      fullImage.style.width = Math.max(stage.clientWidth * 2, fullImage.naturalWidth) + "px";
+      requestAnimationFrame(() => {
+        if (!stage.classList.contains("is-zoomed")) return;
+        stage.scrollTo(fullImage.offsetWidth * x - stage.clientWidth / 2,
+                       fullImage.offsetHeight * y - stage.clientHeight / 2);
+      });
+    } else {
+      fullImage.style.removeProperty("width");
+      stage.scrollTo(0, 0);
+    }
+  }
+  const toggleZoom = point => setZoom(!stage.classList.contains("is-zoomed"), point);
+  zoom.addEventListener("click", () => toggleZoom());
+  stage.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleZoom();
+    }
+  });
+  // Touch pans natively inside the viewport. Mouse dragging uses the same scroll coordinates.
+  stage.addEventListener("pointerdown", event => {
+    drag = null;
+    if (event.pointerType !== "mouse" || event.button !== 0 || !stage.classList.contains("is-zoomed")) return;
+    drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointermove", event => {
+    if (!drag || !stage.hasPointerCapture(event.pointerId)) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+    stage.scrollTo(drag.left - dx, drag.top - dy);
+  });
+  stage.addEventListener("click", event => {
+    if (!drag?.moved) toggleZoom(event.target === fullImage ? event : null);
+  });
   // A thumbnail and its full-size image can be different files.
   fullImage.addEventListener("load", () => {
     const { naturalWidth: w, naturalHeight: h } = fullImage;
@@ -364,7 +466,6 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
     const fitHeight = `calc((100dvh - 108px) * ${w / h} + 22px)`;
     dialog.style.setProperty("--preview-width", `min(${Math.round(limit) + 22}px, max(290px, ${fitHeight}))`);
   });
-  let opener;
   for (const link of viewableImages) {
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -373,16 +474,25 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
       if (link.matches("[data-story-visual]") && performance.now() < manualStoryUntil) {
         storySteps[activeStory].card.scrollIntoView({ block: "center", behavior: "instant" });
       }
+      openerTop = link.getBoundingClientRect().top;
+      original.href = link.href;
+      setZoom(false);
       fullImage.alt = $("img", link)?.alt ?? "";
       caption.textContent = link.dataset.imageView;
       fullImage.src = link.href;
       dialog.showModal();
+      stage.scrollTo(0, 0);
     });
   }
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+  dialog.addEventListener("close", () => {
+    if (dialog.open || !opener?.isConnected) return;
+    opener.focus({ preventScroll: true });
+    const offset = opener.getBoundingClientRect().top - openerTop;
+    if (Math.abs(offset) > 1) window.scrollBy({ top: offset, behavior: "instant" });
+  });
 }
 const story = $("[data-story]");
 const storyWide = matchMedia("(min-width: 761px) and (min-height: 580px)");

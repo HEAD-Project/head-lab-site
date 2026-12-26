@@ -75,6 +75,17 @@
   const total = controls.querySelector(".report-total");
   const clock = seconds => Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
 
+  const rail = document.querySelector(".content-rail");
+  const revealPlayer = trackInlineVideo([video], () => {
+    const box = player.getBoundingClientRect();
+    return !player.hidden && box.top < innerHeight && box.bottom > rail.getBoundingClientRect().bottom;
+  }, () => {
+    const box = player.getBoundingClientRect();
+    const bottom = controls.hidden ? box.bottom : controls.getBoundingClientRect().bottom;
+    if (box.top < rail.getBoundingClientRect().bottom || bottom > innerHeight) {
+      player.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
   // Keep the controls off the subtitles in the inline view.
   function setPlayerActive(running) {
     controls.hidden = !running;
@@ -105,6 +116,7 @@
   start.hidden = false;
   start.addEventListener("click", () => {
     setPlayerActive(true);
+    revealPlayer();
     play.focus({ preventScroll:true });
     togglePlay();
   });
@@ -181,6 +193,7 @@
     }
     player.hidden = !photo.isVideo;
     main.hidden = photo.isVideo;
+    if (manual && photo.isVideo) revealPlayer();
     caption.replaceChildren(...photo.label.cloneNode(true).childNodes);
     counter.textContent = [active + 1, photos.length].map(n => String(n).padStart(2, "0")).join(" / ");
     photos.forEach(({button}, n) => button.setAttribute("aria-pressed", String(n === active)));

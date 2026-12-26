@@ -162,3 +162,21 @@
   .grant-titles span { text-wrap: balance; }
   .case-nav button { font-size: clamp(.8rem,3.45vw,.875rem); }
 }
+
+@media (pointer: coarse) {
+  .case-panel video, .platform-stage-media video { scroll-margin-top: var(--chapter-bar); }
+}
+
+/* A short touch viewport needs space for both the picture and playback controls. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  :root { scroll-padding-top: 8px; }
+  .site-header { position: relative; }
+  .content-rail { top: 0; }
+  .case-panel { align-items: start; }
+  .case-panel video:not(:fullscreen), .platform-stage-media video:not(:fullscreen) {
+    max-width: calc((100vh - var(--chapter-bar) - 24px) * 16 / 9);
+    max-width: calc((100svh - var(--chapter-bar) - 24px) * 16 / 9);
+    margin-inline: auto;
+    object-fit: contain;
+  }
+}

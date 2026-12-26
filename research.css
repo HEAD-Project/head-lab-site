@@ -67,9 +67,14 @@
 #paper-citation header { justify-content: space-between; margin-bottom: 14px; }
 #citation-content { display: block; resize: vertical; line-height: 1.55; }
 @media (max-width: 850px) {
-  .paper-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 9px; }
-  .paper-filters label:first-child { grid-column: 1 / -1; }
+  /* Allow a full row for either select when large text needs the extra room. */
+  .paper-filters { display: flex; flex-wrap: wrap; gap: 9px; }
+  .paper-filters label { flex: 2 1 12.5rem; min-width: 0; }
+  .paper-filters label:first-child { flex-basis: 100%; }
+  .paper-filters label[for="paper-year"] { flex: 1 1 6.5rem; }
   .research-tools :is(input, select) { font-size: 1rem; padding-inline: 7px; }
+  .paper-filters select { font-size: min(1rem, 7.3vw); }
+  #paper-search::placeholder { font-size: min(1rem, 4.8vw); }
 }
 @media (max-width: 610px) {
   .paper-actions { gap: 6px; }
@@ -77,9 +82,6 @@
   .paper-actions [role="status"]:empty { display: none; }
   .paper-actions button { flex: 1; padding-inline: 4px; font-size: .84rem; min-height: 42px; }
   #paper-citation .paper-actions button { flex: auto; }
-}
-@media (max-width: 355px) {
-  .paper-filters { grid-template-columns: minmax(0, 1fr); }
 }
 .research-legacy-anchor { display: block; height: 0; }
 .research-legacy-anchor, #publications .research-record { scroll-margin-top: var(--chapter-bar); }

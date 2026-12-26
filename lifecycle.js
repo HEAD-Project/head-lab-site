@@ -18,6 +18,8 @@
   document.querySelectorAll("video[data-poster]").forEach(video => posters.observe(video));
 
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const touch = matchMedia("(pointer: coarse)");
+  const rail = document.querySelector(".content-rail");
   const visible = new Map();
   const paused = new WeakSet();
   let active = null;
@@ -36,8 +38,14 @@
       stop();
       return;
     }
-    const candidate = visible.has(preferred) ? preferred :
-      clips.filter(video => visible.has(video)).sort((a, b) => visible.get(b) - visible.get(a))[0];
+    const available = clips.filter(video => {
+      if (!visible.has(video)) return false;
+      if (!touch.matches) return true;
+      const box = video.getBoundingClientRect();
+      return box.top >= rail.getBoundingClientRect().bottom - 1 && box.bottom <= innerHeight + 1;
+    });
+    const candidate = available.includes(preferred) ? preferred :
+      available.sort((a, b) => visible.get(b) - visible.get(a))[0];
     if (candidate === active) return;
     stop();
     if (!candidate?.muted || paused.has(candidate)) return;
@@ -47,6 +55,15 @@
     });
   }
 
+  // Do not download videos while a visitor is swiping or jumping to another chapter.
+  let timer;
+  function schedule() {
+    if (!touch.matches) return preview();
+    clearTimeout(timer);
+    if (active && !visible.has(active)) stop();
+    if (visible.size) timer = setTimeout(preview, 360);
+  }
+  if (touch.matches) window.addEventListener("scroll", schedule, { passive: true });
   const observer = new IntersectionObserver(entries => {
     for (const { target: video, intersectionRatio: ratio } of entries) {
       if (ratio >= 0.25) visible.set(video, ratio);
@@ -56,13 +73,13 @@
         if (video !== active && !video.paused) video.pause();
       }
     }
-    preview();
+    schedule();
   }, { threshold: [0.25, 0.5, 0.75, 1] });
 
   for (const video of clips) {
     function prefer() {
       preferred = video;
-      preview();
+      schedule();
     }
     video.closest("article").addEventListener("pointerenter", event => {
       if (event.pointerType === "mouse") prefer();

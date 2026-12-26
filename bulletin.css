@@ -114,3 +114,15 @@
   .bulletin-controls button { width: 34px; }
   .bulletin-window a { gap: 9px; font-size: .92rem; }
 }
+@media (max-width: 600px) {
+  .bulletin { container-type: inline-size; }
+  /* When enlarged labels need the entire first row, move the controls below
+     the headline, keeping the date and the link to all stories visible. */
+  @container (max-width: calc(7.6rem + 164px)) {
+    .bulletin-controls { grid-area: 3 / 1 / auto / -1; justify-self: center; }
+    .bulletin-controls button { width: 44px; height: 44px; }
+    .bulletin-more { grid-row: 1; }
+    .bulletin-window a { flex-wrap: wrap; gap: 0 12px; }
+    .bulletin-window a span { flex: 1 1 10em; min-width: 0; overflow-wrap: anywhere; }
+  }
+}

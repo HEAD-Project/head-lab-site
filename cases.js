@@ -10,7 +10,7 @@
       if (manual && location.hash !== hash) history.replaceState(history.state, "", hash);
       if (index === current) {
         const video = panels[index].querySelector("video");
-        if (manual && video?.paused && !motion.matches && !navigator.connection?.saveData) video.play().catch(() => {});
+        if (manual && video) revealVideo(video);
         return;
       }
       choices.forEach((button, i) => {
@@ -47,6 +47,26 @@
 
   const cases = document.querySelector(".case-nav");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const touch = matchMedia("(pointer: coarse)");
+  const rail = document.querySelector(".content-rail");
+  function inView(video) {
+    const box = video.getBoundingClientRect();
+    return box.height > 0 && box.top >= rail.getBoundingClientRect().bottom - 1 && box.bottom <= innerHeight + 1;
+  }
+
+  const reveal = trackInlineVideo(
+    [...document.querySelectorAll(".case-panel video, .platform-stage-media video")],
+    inView,
+    video => {
+      if (!inView(video)) video.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  );
+  function revealVideo(video) {
+    reveal(video);
+    if (video.paused && !motion.matches && !navigator.connection?.saveData &&
+        (!touch.matches || inView(video))) video.play().catch(() => {});
+  }
+
   switcher(cases, (panel, previous, manual) => {
     const video = panel.querySelector("video");
     if (!("IntersectionObserver" in window)) video.poster = video.dataset.poster;
@@ -55,14 +75,14 @@
     last.pause();
     if (!manual) return;
     video.muted = true;
+    revealVideo(video);
     if (!motion.matches) {
       panel.animate([{ opacity: .45, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], {duration: 290, easing: "ease-out"});
-      if (!navigator.connection?.saveData) video.play().catch(() => {});
     }
   });
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
+      for (const entry of entries) if (!entry.isIntersecting && !inView(entry.target)) entry.target.pause();
     });
     document.querySelectorAll(".case-panel video").forEach(video => observer.observe(video));
   }
