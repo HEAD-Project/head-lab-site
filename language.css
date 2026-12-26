@@ -1,0 +1,116 @@
+/* Language and editorial figures share the original site scale and palette. */
+.lang-switch {
+  display:inline-flex; align-items:center; justify-content:center; min-width:38px; height:44px;
+  color:#d5e2ec; font-size:.9rem; font-weight:600; white-space:nowrap; letter-spacing:.02em;
+}
+.lang-switch:is(:hover,:focus-visible) { color:var(--teal); }
+@media(min-width:941px) {
+  .header-inner { gap:clamp(3px,1.2vw,20px); }
+  .site-header .lang-switch { order:2; }
+  .site-header .search-trigger { order:1; }
+}
+@media(min-width:941px) and (max-width:1110px) {
+  .site-header .header-inner { gap:4px; }
+  .navigation { gap:1px; }
+  .site-header .navigation .nav-link { font-size:15px; padding-inline:5px; }
+  .nav-expand { min-width:21px; }
+}
+@media(max-width:940px) {
+  .header-inner { gap:8px; }
+  .header-inner .lang-switch { margin-inline-start:auto; min-width:32px; }
+  .js .header-inner .mobile-menu { order:2; }
+  .header-inner .search-trigger { margin-left:0; }
+  html[lang=en] .header-name > span { font-size:clamp(11px,3.1vw,14px); }
+}
+@media(max-width:420px) {
+  .header-inner { gap:4px; }
+  .header-identity { gap:6px; }
+  .header-mark { width:40px; }
+  .header-inner .search-trigger { padding-inline:6px; min-width:34px; }
+  .header-name > strong { font-size:15px; }
+  .js .header-inner .mobile-menu { padding-inline:7px; font-size:14px; }
+}
+@media(max-width:360px) {
+  .header-inner .header-mark { width:33px; }
+  .header-inner .mobile-menu span { display:none; }
+  .header-inner .header-name strong { font-size:14px; }
+}
+html[lang=en] { line-break:auto; }
+html[lang=en] main { line-break:auto; }
+html[lang=en] main .keep-together { white-space:normal; }
+html[lang=en] :is(.nav-submenu,.header-identity) { letter-spacing:normal; }
+html[lang=en] :is(.section-head,.edu-heading) { flex-wrap:wrap; }
+html[lang=en] :is(.hero-label,.eyebrow) { letter-spacing:.035em; }
+html[lang=en] .hero-affiliation { white-space:normal; font-size:.8rem; }
+html[lang=en] .hero-subtitle { display:none; }
+html[lang=en] .hero-introduction { font-size:clamp(1rem,1.22vw,1.18rem); line-height:1.68; }
+html[lang=en] .hero h1 { gap:.18em; }
+html[lang=en] .head-theory-row figcaption::before { content:"Fig. " counter(theory-figure,decimal-leading-zero); }
+html[lang=en] .phase-trend span::before { content:"Model "; }
+html[lang=en] .head-theory-heading { flex-wrap:wrap; }
+html[lang=en] .intro-copy .values { white-space:normal; }
+html[lang=en] .petal-text { font-size:23px; }
+html[lang=en] .research-summary span { font-size:.84rem; letter-spacing:0; }
+html[lang=en] :is(.case-copy dt,.direction-title,.project-links a,.story-trace li,.switch-choices a,.stage-path dt,.pi-topic,.admission-routes h3,.workbench-role) { white-space:normal; }
+html[lang=en] :is(.project-links a,.stage-path dt,.case-copy dt,.switch-choices a) { line-height:1.35; }
+html[lang=en] .hero-gallery-info { min-width:0; }
+html[lang=en] .footer-inner p { text-wrap:balance; }
+html[lang=en] .button { white-space:normal; }
+@media(max-width:640px) {
+  html[lang=en] .hero-label { line-height:1.5; }
+  html[lang=en] .hero-gallery-info { font-size:.82rem; }
+  html[lang=en] .research-summary span { font-size:.76rem; }
+  html[lang=en] .paper-actions { flex-wrap:wrap; }
+  html[lang=en] .section h2 { font-size:clamp(1.55rem,6.9vw,2rem); }
+}
+
+html[lang=en] .footer-brand { flex:none; }
+html[lang=en] .mark-sub { line-height:1.45; }
+html[lang=en] .stage-path dl div { grid-template-columns:4.4em 1fr; }
+html[lang=en] .stage-path .switch-choices a { text-align:center; min-width:0; overflow-wrap:normal; }
+html[lang=en] .stage-path .switch-choices a:first-child { font-size:.91em; }
+html[lang=en] .stage-path .switch-choices small { white-space:normal; }
+.head-section .demo-launch { color:var(--teal); }
+.image-dialog .figure-source { color:var(--teal); display:inline-flex; align-items:center; min-height:44px; }
+.image-dialog .figure-source:is(:hover,:focus-visible) { color:white; }
+html[lang=en] .content-rail a { letter-spacing:normal; }
+html[lang=en] .member-card-degree { flex-wrap:wrap; }
+html[lang=en] .member-card-degree span { white-space:normal; }
+html[lang=en] .pi-card #pi-name { font-size:clamp(1.5rem,2.8vw,2.35rem); }
+@media(max-width:520px) {
+  html[lang=en] .pi-card .pi-prose { display:none; }
+  html[lang=en] .pi-card .pi-topics { display:grid; gap:4px; line-height:1.4; }
+  html[lang=en] .pi-topics strong { color:var(--teal-dark); font-weight:650; }
+  html[lang=en] .pi-topics .pi-topic { display:flex; align-items:center; gap:10px; }
+  html[lang=en] .pi-topic svg { display:block; flex:none; width:20px; fill:none; stroke:var(--teal-dark); stroke-width:1.6; }
+}
+@media(max-width:640px) {
+  html[lang=en] .content-rail .content-rail-links.wide-rail { --visible:2; }
+  html[lang=en] .content-rail .wide-rail a { font-size:clamp(12px,3.4vw,14px); white-space:normal; text-align:center; }
+}
+@media(min-width:442px) and (max-width:640px) {
+  html[lang=en] .content-rail .content-rail-links.wide-rail { --visible:3; }
+}
+@media(min-width:555px) and (max-width:640px) {
+  html[lang=en] .content-rail .content-rail-links.wide-rail { --visible:4; }
+}
+@media(min-width:641px) and (max-width:1260px) {
+  html[lang=en] .content-rail .wide-rail a { padding-inline:1px; flex-direction:column; gap:4px; font-size:clamp(12px,1.73vw,16px); }
+}
+.head-section .story-intro { margin-bottom:0; }
+.head-section .demo-launch { margin-bottom:26px; }
+html[lang=en] .field-partners dt { overflow-wrap:break-word; }
+html[lang=en] .nav-submenu { max-height:calc(100dvh - var(--header) - 10px); overflow:auto; }
+@media(min-width:381px) {
+  html[lang=en] .field-partners > div { grid-template-columns:6.6em 1fr; }
+}
+@media(max-width:740px) {
+  html[lang=en] .stage-path .switch-choices { grid-template-columns:1fr 1fr; }
+  html[lang=en] .training-table td { grid-template-columns:7.5em minmax(0,1fr); gap:6px; }
+  html[lang=en] .training-table thead { width:1px; }
+  html[lang=en] .hero-gallery-info { line-height:1.3; }
+}
+@media(max-width:1050px) {
+  html[lang=en] .footer-inner { align-items:flex-start; flex-direction:column; gap:15px; }
+  html[lang=en] .footer-inner p { text-align:left; text-wrap:pretty; padding-right:42px; }
+}

@@ -61,7 +61,7 @@
   letter-spacing:.02em;
 }
 .pi-card .pi-affiliation { font-size:clamp(1rem,1.3vw,1.18rem); font-weight:600; }
-.pi-card .secondary-copy:lang(zh) {
+.pi-card .secondary-copy:is(:lang(zh),:lang(en)) {
   margin-top:clamp(16px,1.8vw,26px);
   line-height:1.9;
   text-align:start;
@@ -75,7 +75,7 @@
 @media (min-width: 521px) {
   .pi-card > div { align-self:stretch; display:flex; flex-direction:column; }
   .pi-card .pi-role { margin:0; }
-  .pi-card .pi-topics:lang(zh) {
+  .pi-card .pi-topics:is(:lang(zh),:lang(en)) {
     position:relative; display:grid; gap:clamp(5px,.55vw,9px);
     margin-top:auto; padding-top:24px; line-height:1.5;
   }
@@ -91,7 +91,7 @@
 @media (min-width:941px) {
   .team-layout .pi-card h3 { margin-top:clamp(12px,1.35vw,22px); }
   .pi-card .pi-affiliation { margin-top:12px; }
-  .pi-card .pi-topics:lang(zh) { gap:clamp(9px,1.05vw,16px); font-size:clamp(1rem,1.2vw,1.1rem); }
+  .pi-card .pi-topics:is(:lang(zh),:lang(en)) { gap:clamp(9px,1.05vw,16px); font-size:clamp(1rem,1.2vw,1.1rem); }
   .pi-topics strong { display:flex; align-items:center; gap:14px; color:var(--teal-dark); }
   .pi-topics strong::after { content:""; height:1px; flex:1; background:#c9dce0; }
   .pi-topics .pi-topic { min-height:clamp(28px,2.7vw,40px); }
@@ -117,7 +117,7 @@
   .pi-card .pi-role { align-self:end; font-size:.93rem; }
   .team-layout .pi-card h3 { margin:0; font-size:clamp(1.7rem,7.8vw,2.4rem); }
   .pi-card .pi-affiliation { margin:0; align-self:start; font-size:.96rem; }
-  .pi-card .secondary-copy:lang(zh) { grid-column:1 / -1; margin:0; }
+  .pi-card .secondary-copy:is(:lang(zh),:lang(en)) { grid-column:1 / -1; margin:0; }
   .member-directory summary { flex-wrap:wrap; font-size:1.27rem; }
   .member-directory .member-total { font-size:.9rem; }
 }
@@ -206,7 +206,7 @@
   border-top:1px solid #658c9c80;
 }
 .admission-routes h3 { font-size:clamp(1.2rem,1.6vw,1.45rem); line-height:1.35; }
-.admission-routes p:lang(zh) { color:#c4d6e3; line-height:1.72; text-align:start; }
+.admission-routes p:is(:lang(zh),:lang(en)) { color:#c4d6e3; line-height:1.72; text-align:start; }
 #admissions .admission-routes p { margin-top:0; text-wrap:pretty; }
 .admission-routes a, .lab-contact a {
   display:inline-flex;

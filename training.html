@@ -20,11 +20,17 @@
   <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/training-mentoring.png">
   <meta property="og:image:alt" content="面对面讨论研究计划">
   <!-- /site-meta -->
-  <link rel="stylesheet" href="site.css?v=e0ed9ec39e">
-  <link rel="stylesheet" href="training.css?v=924854ebab">
-  <script defer src="site.js?v=666413bbeb"></script>
-  <script defer src="search.js?v=231ab9afd3"></script>
+  <link rel="stylesheet" href="site.css?v=967b34000e">
+  <link rel="stylesheet" href="training.css?v=364555eb04">
+  <script defer src="site.js?v=29081b9442"></script>
+  <script defer src="search.js?v=6c67b4a847"></script>
   <script defer src="training.js?v=5ce8e8bbe4"></script>
+  <!-- locale -->
+  <link rel="stylesheet" href="language.css?v=fd9432b645">
+  <script>if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"</script>
+  <script defer src="i18n.js?v=a6e36ed71c"></script>
+  <script defer src="language.js?v=15bb37af29"></script>
+  <!-- /locale -->
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -42,6 +48,8 @@
           <div class="nav-submenu" id="nav-index-sections">
             <a href="index.html#about">实验室简介</a>
             <a href="index.html#site-topics">专题总览</a>
+            <a href="index.html#discover">交互演示</a>
+            <a href="index.html#highlights">研究精选</a>
           </div>
         </div>
         <div class="nav-item">
@@ -51,6 +59,7 @@
             <a href="head.html#lifecycle">目标定位</a>
             <a href="head.html#method">理论突破</a>
             <a href="head.html#technology">技术创新</a>
+            <a href="evolution.html">自主进化演示</a>
             <a href="head.html#workbenches">功能模块</a>
             <a href="head.html#milestones">研发历程</a>
             <a href="head.html#applications">应用案例</a>
@@ -83,6 +92,7 @@
           <button class="nav-expand" type="button" aria-label="科学研究章节" aria-expanded="false" aria-controls="nav-research-sections" data-nav-expand></button>
           <div class="nav-submenu" id="nav-research-sections">
             <a href="research.html#research">研究方向</a>
+            <a href="research.html#highlights">精选成果</a>
             <a href="research.html#publications">论文目录</a>
             <a href="research.html#patents">专利</a>
             <a href="research.html#projects">科研项目</a>
@@ -101,6 +111,7 @@
           </div>
         </div>
       </nav>
+      <a class="lang-switch" data-language href="?lang=en" lang="en" hreflang="en" aria-label="English" hidden>EN</a>
       <button type="button" class="search-trigger" aria-label="站内搜索" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="站内搜索 (Ctrl+K)" data-site-search hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索</span></button>
     </div>
   </header>
@@ -225,7 +236,7 @@
         <div>
           <h3>本研贯通的培养阶梯</h3>
           <p>同一项研究，有人第一次动手做实验，有人设计技术路线，也有人负责定义问题。随着研究经验的积累，学生逐步接过组织团队、<span class="keep-together">指导同伴</span>的责任。</p>
-          <figure class="edu-photo "><a class="image-view" href="media/training-organized-model.png?v=f7d3c78300" data-image-view="有组织人才培养模式" aria-label="放大查看有组织人才培养模式"><img src="media/training-organized-model.png?v=f7d3c78300" width="1774" height="887" alt="从本科到博士后分层递进。前沿探索，设计方案微调技术路线。问题定义，引领热点锚定课题内容。" loading="lazy" decoding="async"></a><figcaption>有组织人才培养模式</figcaption></figure>
+          <figure class="edu-photo "><a class="image-view" href="media/figures/education.svg" data-figure-en="media/figures/education-en.svg" data-figure-source="media/training-organized-model.png?v=f7d3c78300" data-image-view="有组织人才培养模式" aria-label="放大查看有组织人才培养模式"><img src="media/figures/education.svg" data-figure-en="media/figures/education-en.svg" width="1200" height="600" alt="从本科到博士后分层递进。前沿探索，设计方案微调技术路线。问题定义，引领热点锚定课题内容。" loading="lazy" decoding="async"></a><figcaption>有组织人才培养模式</figcaption></figure>
         </div>
         <div data-switch class="switcher stage-path">
   <div class="switch-choices" aria-label="查看各学段培养任务">

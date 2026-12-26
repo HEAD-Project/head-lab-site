@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" stroke-linecap="round" stroke-linejoin="round" fill="none" role="img" aria-labelledby="title" lang="zh-CN">
+  <title id="title">有组织人才培养模式</title>
+  <style>text {font-family:"Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric:tabular-nums}</style>
+  <rect width="1200" height="600" fill="#f5f9fb"/>
+  <rect x="35" y="29" width="9" height="43" rx="4" fill="#087e77" stroke="none" stroke-width="2"/>
+  <text x="64" y="64" text-anchor="start" fill="#102d45" font-weight="730" font-size="43">有组织人才培养模式</text>
+  <text x="64" y="108" text-anchor="start" fill="#526d82" font-weight="510" font-size="26">分层各司其职、分段贯通递进（本–硕–博 / 百人团队）</text>
+  <path d="M35 136H1165" stroke="#cddfe8" stroke-width="2" fill="none"/>
+  <text x="187" y="192" text-anchor="end" fill="#102d45" font-weight="670" font-size="28">博士后</text>
+  <path d="M216 160H212Q204 160 204 168V202Q204 210 212 210H216" stroke="#7c9eb5" stroke-width="3" fill="none"/>
+  <text x="187" y="282" text-anchor="end" fill="#102d45" font-weight="670" font-size="28">博士生</text>
+  <path d="M216 221H212Q204 221 204 229V323Q204 331 212 331H216" stroke="#7c9eb5" stroke-width="3" fill="none"/>
+  <text x="187" y="402" text-anchor="end" fill="#102d45" font-weight="670" font-size="28">硕士生</text>
+  <path d="M216 341H212Q204 341 204 349V443Q204 451 212 451H216" stroke="#7c9eb5" stroke-width="3" fill="none"/>
+  <text x="187" y="522" text-anchor="end" fill="#102d45" font-weight="670" font-size="28">本科生</text>
+  <path d="M216 461H212Q204 461 204 469V563Q204 571 212 571H216" stroke="#7c9eb5" stroke-width="3" fill="none"/>
+  <rect x="316" y="158" width="253" height="53" rx="7" fill="#087e77" stroke="none" stroke-width="2"/>
+  <text x="442" y="194" text-anchor="middle" fill="#fff" font-weight="665" font-size="28">博士后</text>
+  <rect x="302" y="218" width="281" height="53" rx="7" fill="#0c747a" stroke="none" stroke-width="2"/>
+  <text x="442" y="254" text-anchor="middle" fill="#fff" font-weight="665" font-size="28">博四</text>
+  <rect x="288" y="278" width="309" height="53" rx="7" fill="#15677c" stroke="none" stroke-width="2"/>
+  <text x="442" y="314" text-anchor="middle" fill="#fff" font-weight="665" font-size="28">博一 · 博三</text>
+  <rect x="274" y="338" width="337" height="53" rx="7" fill="#215c80" stroke="none" stroke-width="2"/>
+  <text x="442" y="374" text-anchor="middle" fill="#fff" font-weight="665" font-size="28">研二 · 研三</text>
+  <rect x="260" y="398" width="365" height="53" rx="7" fill="#24547c" stroke="none" stroke-width="2"/>
+  <text x="442" y="434" text-anchor="middle" fill="#fff" font-weight="665" font-size="28">研一</text>
+  <rect x="246" y="458" width="393" height="53" rx="7" fill="#1a4465" stroke="none" stroke-width="2"/>
+  <text x="442" y="494" text-anchor="middle" fill="#fff" font-weight="665" font-size="28">大三 · 大四</text>
+  <rect x="232" y="518" width="421" height="53" rx="7" fill="#102d45" stroke="none" stroke-width="2"/>
+  <text x="442" y="554" text-anchor="middle" fill="#fff" font-weight="665" font-size="28">大一 · 大二</text>
+  <path d="M599 160H601Q609 160 609 168V261Q609 269 601 269H599M609 214.5H714" stroke="#087e77" stroke-width="3" fill="none"/>
+  <circle cx="714" cy="214.5" r="6" fill="#fff" stroke="#087e77" stroke-width="3"/>
+  <text x="747" y="207.5" text-anchor="start" fill="#102d45" font-weight="700" font-size="31">问题定义</text>
+  <text x="747" y="243.5" text-anchor="start" fill="#526d82" font-weight="460" font-size="23">引领热点锚定课题内容</text>
+  <path d="M621 280H623Q631 280 631 288V381Q631 389 623 389H621M631 334.5H714" stroke="#087e77" stroke-width="3" fill="none"/>
+  <circle cx="714" cy="334.5" r="6" fill="#fff" stroke="#087e77" stroke-width="3"/>
+  <text x="747" y="327.5" text-anchor="start" fill="#102d45" font-weight="700" font-size="31">前沿探索</text>
+  <text x="747" y="363.5" text-anchor="start" fill="#526d82" font-weight="460" font-size="23">设计方案微调技术路线</text>
+  <path d="M643 400H645Q653 400 653 408V501Q653 509 645 509H643M653 454.5H714" stroke="#376b9d" stroke-width="3" fill="none"/>
+  <circle cx="714" cy="454.5" r="6" fill="#fff" stroke="#376b9d" stroke-width="3"/>
+  <text x="747" y="447.5" text-anchor="start" fill="#102d45" font-weight="700" font-size="31">任务攻坚</text>
+  <text x="747" y="483.5" text-anchor="start" fill="#526d82" font-weight="460" font-size="23">强化创新任务攻关能力</text>
+  <path d="M665 520H667Q675 520 675 528V561Q675 569 667 569H665M675 544.5H714" stroke="#376b9d" stroke-width="3" fill="none"/>
+  <circle cx="714" cy="544.5" r="6" fill="#fff" stroke="#376b9d" stroke-width="3"/>
+  <text x="747" y="537.5" text-anchor="start" fill="#102d45" font-weight="700" font-size="31">素养锻炼</text>
+  <text x="747" y="573.5" text-anchor="start" fill="#526d82" font-weight="460" font-size="23">系统训练基础科研能力</text>
+</svg>

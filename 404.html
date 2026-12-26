@@ -23,6 +23,7 @@
 </head>
 <body>
   <main>
+    <button id="language" type="button" hidden style="float:right;background:transparent;color:#75e4d0;border:0;font:inherit;cursor:pointer;padding:0 8px" aria-label="English">EN</button>
     <strong>同济大学 · HEAD 实验室</strong>
     <h1>未找到该页面</h1>
     <p>你访问的链接可能已变更。可返回首页使用站内搜索，或直接查看以下栏目。</p>
@@ -34,5 +35,25 @@
       <a href="/head-lab-site/team.html#admissions">招生与科研合作</a>
     </nav>
   </main>
+  <script>
+    const button = document.getElementById("language");
+    const english = new URLSearchParams(location.search).get("lang") === "en";
+    if (english) {
+      document.documentElement.lang = "en";
+      document.title = "Page not found · HEAD Lab";
+      button.textContent = "中文";
+      button.setAttribute("aria-label", "简体中文");
+      document.querySelector("strong").textContent = "Tongji University · HEAD Lab";
+      document.querySelector("h1").textContent = "Page not found";
+      document.querySelector("p").textContent = "This link may have changed. Search from the homepage or try one of the sections below.";
+      document.querySelector("nav").setAttribute("aria-label", "Quick links");
+      document.querySelectorAll("nav a").forEach((link, i) => {
+        link.search = "?lang=en";
+        link.textContent = ["Home", "HEAD Platform", "Publications", "News", "Join & collaborate"][i];
+      });
+    }
+    button.hidden = false;
+    button.onclick = () => { location.search = english ? "" : "?lang=en"; };
+  </script>
 </body>
 </html>

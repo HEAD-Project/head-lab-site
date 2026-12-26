@@ -17,14 +17,21 @@
   <meta property="og:title" content="科学研究 · HEAD实验室">
   <meta property="og:description" content="同济大学 HEAD实验室的学术论文、专利、科研项目、竞赛荣誉和学术交流。">
   <meta property="og:url" content="https://head-project.github.io/head-lab-site/research.html">
-  <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/head-research-learning-framework.png">
-  <meta property="og:image:alt" content="学习型自动驾驶算法与场景生成、缺陷诊断、驾驶智能评价及持续学习的闭环关系">
+  <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/hero.webp">
+  <meta property="og:image:alt" content="HEAD 实验室实车试验">
   <!-- /site-meta -->
-  <link rel="stylesheet" href="site.css?v=e0ed9ec39e">
+  <link rel="stylesheet" href="site.css?v=967b34000e">
+  <link rel="stylesheet" href="highlights.css?v=946bdad91d">
   <link rel="stylesheet" href="research.css?v=0ae532b9d3">
-  <script defer src="site.js?v=666413bbeb"></script>
-  <script defer src="search.js?v=231ab9afd3"></script>
+  <script defer src="site.js?v=29081b9442"></script>
+  <script defer src="search.js?v=6c67b4a847"></script>
   <script type="module" src="research.js?v=54fa20d6d6"></script>
+  <!-- locale -->
+  <link rel="stylesheet" href="language.css?v=fd9432b645">
+  <script>if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"</script>
+  <script defer src="i18n.js?v=a6e36ed71c"></script>
+  <script defer src="language.js?v=15bb37af29"></script>
+  <!-- /locale -->
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -42,6 +49,8 @@
           <div class="nav-submenu" id="nav-index-sections">
             <a href="index.html#about">实验室简介</a>
             <a href="index.html#site-topics">专题总览</a>
+            <a href="index.html#discover">交互演示</a>
+            <a href="index.html#highlights">研究精选</a>
           </div>
         </div>
         <div class="nav-item">
@@ -51,6 +60,7 @@
             <a href="head.html#lifecycle">目标定位</a>
             <a href="head.html#method">理论突破</a>
             <a href="head.html#technology">技术创新</a>
+            <a href="evolution.html">自主进化演示</a>
             <a href="head.html#workbenches">功能模块</a>
             <a href="head.html#milestones">研发历程</a>
             <a href="head.html#applications">应用案例</a>
@@ -83,6 +93,7 @@
           <button class="nav-expand" type="button" aria-label="科学研究章节" aria-expanded="false" aria-controls="nav-research-sections" data-nav-expand></button>
           <div class="nav-submenu" id="nav-research-sections">
             <a href="research.html#research">研究方向</a>
+            <a href="research.html#highlights">精选成果</a>
             <a href="research.html#publications">论文目录</a>
             <a href="research.html#patents">专利</a>
             <a href="research.html#projects">科研项目</a>
@@ -101,6 +112,7 @@
           </div>
         </div>
       </nav>
+      <a class="lang-switch" data-language href="?lang=en" lang="en" hreflang="en" aria-label="English" hidden>EN</a>
       <button type="button" class="search-trigger" aria-label="站内搜索" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="站内搜索 (Ctrl+K)" data-site-search hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索</span></button>
     </div>
   </header>
@@ -121,7 +133,7 @@
           </div>
         </div>
         <figure>
-          <a class="hero-preview" href="media/head-research-learning-framework.png" data-image-view="学习型自动驾驶算法与持续进化保障框架" aria-label="放大查看学习型自动驾驶算法与持续进化保障框架"><img src="media/head-research-learning-framework.png" alt="学习型自动驾驶算法与场景生成、缺陷诊断、驾驶智能评价及持续学习的闭环关系" width="1767" height="810"></a>
+          <a class="hero-preview" href="media/figures/research.svg" data-figure-en="media/figures/research-en.svg" data-figure-source="media/head-research-learning-framework.png" data-image-view="学习型自动驾驶算法与持续进化保障框架" aria-label="放大查看学习型自动驾驶算法与持续进化保障框架"><img src="media/figures/research.svg" data-figure-en="media/figures/research-en.svg" alt="学习型自动驾驶算法与场景生成、缺陷诊断、驾驶智能评价及持续学习的闭环关系" width="1200" height="600"></a>
           <figcaption>
             <span>学习型自动驾驶算法与持续进化保障框架</span>
             <span class="preview-expand" aria-hidden="true">
@@ -138,6 +150,7 @@
     <nav class="content-rail" aria-label="科学研究章节" data-scroll-nav>
       <div class="frame content-rail-links">
         <a href="#research"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="m28 11-5 12-12 6 6-13Zm-11 5 6 7"/></svg>研究方向</a>
+        <a href="#highlights"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 8h13v11H4zM4 25h13v8H4zm19-5h13v13H23zM29 3l2.5 6L38 11l-6.5 2-2.5 5-2-5-6-2 6-2z"/></svg>精选成果</a>
         <a href="#publications"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 29V4h17l8 8v17Zm17-25v9h8M5 11v24h23M16 17h12m-12 6h9"/></svg>论文目录</a>
         <a href="#patents"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M31 18V4H5v30h13M11 11h13m-13 6h7m5 12-2 8 6-3 6 3-2-8"/><circle cx="27" cy="24" r="7"/><path d="m24 24 2 2 4-4"/></svg>专利</a>
         <a href="#projects"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 29V8q0-3 3-3h9l5 6h13q2 0 2 3v3M4 31l4-13h30l-4 14q0 2-3 2H7q-3 0-3-3Z"/></svg>科研项目</a>
@@ -369,6 +382,48 @@
         </div>
       </div>
     </section>
+
+    <!-- highlights -->
+    <section id="highlights" class="section hl-section" data-nav-section data-bilingual aria-labelledby="hl-heading">
+      <div class="frame">
+        <div class="section-head"><h2 id="hl-heading"><span class="hl-zh" lang="zh-CN">代表性成果</span><span class="hl-en" lang="en">Research highlights</span></h2>
+          <a class="hl-link" href="#publications"><span class="hl-zh" lang="zh-CN">论文目录</span><span class="hl-en" lang="en">All papers</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
+        </div>
+        <div class="hl-list">
+          <a class="hl-item" href="work-safe-learning.html">
+            <div class="hl-picture" aria-hidden="true"><img width="720" height="396" loading="lazy" decoding="async" src="media/highlights/safe-learning.svg" alt="行人横穿时，车辆在安全约束下调整行驶轨迹" data-alt-en="A vehicle adjusts its path as pedestrians cross."></div>
+            <div class="hl-caption"><span class="hl-venue">IEEE/ASME T-Mech · 2026</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></div>
+            <h3><span class="hl-zh" lang="zh-CN"><span>面向安全的</span><wbr><span>自动驾驶自学习</span></span><span class="hl-en" lang="en">Safety-oriented self-learning</span></h3>
+          </a>
+          <a class="hl-item" href="work-curve.html">
+            <div class="hl-picture" aria-hidden="true"><img width="720" height="396" loading="lazy" decoding="async" src="media/highlights/curve.svg" alt="虚线表示随环境变化的关联，实线表示跨域保留的关系" data-alt-en="Dashed edges vary by environment. Solid edges persist across domains."></div>
+            <div class="hl-caption"><span class="hl-venue">ICML · 2026</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></div>
+            <h3><span class="hl-zh" lang="zh-CN"><span>CURVE</span> <wbr><span>跨域场景理解</span></span><span class="hl-en" lang="en">Scene transfer with CURVE</span></h3>
+          </a>
+          <a class="hl-item" href="work-co-mtp.html">
+            <div class="hl-picture" aria-hidden="true"><img width="720" height="396" loading="lazy" decoding="async" src="media/highlights/co-mtp.svg" alt="车端与路侧共享观测，虚线表示候选轨迹" data-alt-en="Vehicle and roadside observations with candidate paths shown as dashed lines."></div>
+            <div class="hl-caption"><span class="hl-venue">IEEE ICRA · 2025</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></div>
+            <h3><span class="hl-zh" lang="zh-CN"><span>Co-MTP</span> <wbr><span>车路协同轨迹预测</span></span><span class="hl-en" lang="en">Cooperative prediction with Co-MTP</span></h3>
+          </a>
+          <a class="hl-item" href="work-corner-cases.html">
+            <div class="hl-picture" aria-hidden="true"><img width="720" height="396" loading="lazy" decoding="async" src="media/highlights/corner-cases.svg" alt="对抗车辆切入自车路径，交汇处标出潜在冲突" data-alt-en="A cut-in creates a potential conflict along the ego path."></div>
+            <div class="hl-caption"><span class="hl-venue"><span class="hl-zh" lang="zh-CN">arXiv 预印本</span><span class="hl-en" lang="en">arXiv preprint</span> · 2025</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></div>
+            <h3><span class="hl-zh" lang="zh-CN"><span>端到端驾驶的</span><wbr><span>对抗闭环评测</span></span><span class="hl-en" lang="en">Adversarial closed-loop testing</span></h3>
+          </a>
+          <a class="hl-item" href="work-geminus.html">
+            <div class="hl-picture" aria-hidden="true"><img width="720" height="396" loading="lazy" decoding="async" src="media/highlights/geminus.svg" alt="路由器根据场景和不确定性选择全局专家或场景专家" data-alt-en="A router selects a global or scene-specific expert using the scene and its uncertainty."></div>
+            <div class="hl-caption"><span class="hl-venue"><span class="hl-zh" lang="zh-CN">arXiv 预印本</span><span class="hl-en" lang="en">arXiv preprint</span> · 2025</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></div>
+            <h3><span class="hl-zh" lang="zh-CN"><span>GEMINUS</span> <wbr><span>场景自适应驾驶</span></span><span class="hl-en" lang="en">Adaptive driving with GEMINUS</span></h3>
+          </a>
+          <a class="hl-item" href="work-eidg.html">
+            <div class="hl-picture" aria-hidden="true"><img width="720" height="396" loading="lazy" decoding="async" src="media/highlights/eidg.svg" alt="以换道为例，考察自车与邻车的速度和相对距离" data-alt-en="Speed and spacing features for a lane-change prediction."></div>
+            <div class="hl-caption"><span class="hl-venue">IEEE TVT · 2024</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></div>
+            <h3><span class="hl-zh" lang="zh-CN"><span>EIDG</span> <wbr><span>驾驶模型归因诊断</span></span><span class="hl-en" lang="en">Diagnosing driving models with EIDG</span></h3>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- /highlights -->
 
     <section class="section research-content frame" id="publications" data-nav-section>
       <span id="representative-papers" class="research-legacy-anchor" aria-hidden="true"></span>

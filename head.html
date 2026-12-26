@@ -20,16 +20,23 @@
   <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/platform/ui-20261220/home.png">
   <meta property="og:image:alt" content="HEAD-Engine 工作台中的 Tongji_East_Demo 路口场景预览，左侧显示交通参与者，右侧显示道路概览和运行配置">
   <!-- /site-meta -->
-  <link rel="stylesheet" href="site.css?v=e0ed9ec39e">
-  <link rel="stylesheet" href="platform.css?v=ec10a8d91f">
+  <link rel="stylesheet" href="site.css?v=967b34000e">
+  <link rel="stylesheet" href="platform.css?v=67a4ef133f">
   <link rel="stylesheet" href="teaching.css?v=9ed87eb47a">
-  <link rel="stylesheet" href="cases.css?v=f2f3d70bc5">
-  <script defer src="site.js?v=666413bbeb"></script>
-  <script defer src="search.js?v=231ab9afd3"></script>
+  <link rel="stylesheet" href="cases.css?v=6e3a9e9f0f">
+  <script defer src="site.js?v=29081b9442"></script>
+  <script defer src="search.js?v=6c67b4a847"></script>
   <script defer src="lifecycle.js?v=5d181263a2"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
   <script defer src="head-interactions.js?v=8571a46485"></script>
   <script defer src="cases.js?v=6cae09996d"></script>
+  <!-- locale -->
+  <link rel="stylesheet" href="language.css?v=fd9432b645">
+  <script>if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"</script>
+  <script defer src="i18n-head.js?v=0ff334bb1c"></script>
+  <script defer src="i18n.js?v=a6e36ed71c"></script>
+  <script defer src="language.js?v=15bb37af29"></script>
+  <!-- /locale -->
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -47,6 +54,8 @@
           <div class="nav-submenu" id="nav-index-sections">
             <a href="index.html#about">实验室简介</a>
             <a href="index.html#site-topics">专题总览</a>
+            <a href="index.html#discover">交互演示</a>
+            <a href="index.html#highlights">研究精选</a>
           </div>
         </div>
         <div class="nav-item">
@@ -56,6 +65,7 @@
             <a href="head.html#lifecycle">目标定位</a>
             <a href="head.html#method">理论突破</a>
             <a href="head.html#technology">技术创新</a>
+            <a href="evolution.html">自主进化演示</a>
             <a href="head.html#workbenches">功能模块</a>
             <a href="head.html#milestones">研发历程</a>
             <a href="head.html#applications">应用案例</a>
@@ -88,6 +98,7 @@
           <button class="nav-expand" type="button" aria-label="科学研究章节" aria-expanded="false" aria-controls="nav-research-sections" data-nav-expand></button>
           <div class="nav-submenu" id="nav-research-sections">
             <a href="research.html#research">研究方向</a>
+            <a href="research.html#highlights">精选成果</a>
             <a href="research.html#publications">论文目录</a>
             <a href="research.html#patents">专利</a>
             <a href="research.html#projects">科研项目</a>
@@ -106,6 +117,7 @@
           </div>
         </div>
       </nav>
+      <a class="lang-switch" data-language href="?lang=en" lang="en" hreflang="en" aria-label="English" hidden>EN</a>
       <button type="button" class="search-trigger" aria-label="站内搜索" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="站内搜索 (Ctrl+K)" data-site-search hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索</span></button>
     </div>
   </header>
@@ -198,15 +210,15 @@
         <div class="head-theory">
           <article class="head-theory-row" data-reveal>
             <div><header class="head-theory-heading"><h4>会学习</h4><p class="head-topic-description">融会贯通，举一反三</p></header><p>团队从认知、时间、能力和自主四个维度，探索人工智能如何从经验中学习。通过对世界运行规律的理解，逐步积累知识，在学习新知识的同时减少对已有知识的遗忘。面对新的任务和环境，算法能够灵活迁移和组合已有经验，并在安全可控的条件下自主探索，不断拓展解决问题的能力。</p></div>
-            <figure class="head-figure"><a href="media/head-theory-learning-dimensions.png" class="image-view" data-image-view="「会学习」的四个维度" aria-label="放大查看「会学习」的四个维度"><img src="media/head-theory-learning-dimensions.png" alt="认知、时间、能力和自主四个维度分别对应世界模型、持续学习、技能驱动和安全探索" width="1221" height="602" loading="lazy" decoding="async"></a><figcaption>「会学习」的四个维度</figcaption></figure>
+            <figure class="head-figure"><a href="media/figures/learn.svg" data-figure-en="media/figures/learn-en.svg" data-figure-source="media/head-theory-learning-dimensions.png" class="image-view" data-image-view="「会学习」的四个维度" aria-label="放大查看「会学习」的四个维度"><img src="media/figures/learn.svg" data-figure-en="media/figures/learn-en.svg" alt="认知、时间、能力和自主四个维度分别对应世界模型、持续学习、技能驱动和安全探索" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>「会学习」的四个维度</figcaption></figure>
           </article>
           <article class="head-theory-row" data-reveal>
             <div><header class="head-theory-heading"><h4>知不足</h4><p class="head-topic-description">洞察风险，认清边界</p></header><p>用特征归因分析哪些场景变量与失效有关。把历史模型在各工况下的表现组织成病例响应矩阵，以少量实测推断未测工况的失效风险，再选择高价值场景补测，逐轮更新对能力边界的判断。</p></div>
-            <figure class="head-figure"><a href="media/head-theory-feature-attribution.png" class="image-view" data-image-view="基于正定 Shapley 值的特征归因与缺陷诊断" aria-label="查看大图：基于正定 Shapley 值的特征归因与缺陷诊断"><img src="media/head-theory-feature-attribution.png" alt="提取驾驶技能，并用正定 Shapley 值分析特征贡献与模型缺陷" width="1783" height="698" loading="lazy" decoding="async"></a><figcaption>基于正定 Shapley 值的特征归因与缺陷诊断</figcaption></figure>
+            <figure class="head-figure"><a href="media/figures/diagnose.svg" data-figure-en="media/figures/diagnose-en.svg" data-figure-source="media/head-theory-feature-attribution.png" class="image-view" data-image-view="基于正定 Shapley 值的特征归因与缺陷诊断" aria-label="查看大图：基于正定 Shapley 值的特征归因与缺陷诊断"><img src="media/figures/diagnose.svg" data-figure-en="media/figures/diagnose-en.svg" alt="提取驾驶技能，并用正定 Shapley 值分析特征贡献与模型缺陷" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>基于正定 Shapley 值的特征归因与缺陷诊断</figcaption></figure>
           </article>
           <article class="head-theory-row" data-reveal>
             <div><header class="head-theory-heading"><h4>能进化</h4><p class="head-topic-description">持续学习，拓展性能</p></header><p>根据已识别的缺陷生成针对性训练样本，研究类突触动态生长方法，让网络随任务变化增添学习能力。以新工况表现和历史工况回归结果共同检验每次更新，兼顾能力提升与既有知识保持。</p></div>
-            <figure class="head-figure"><a href="media/head-theory-continual-evolution.png" class="image-view" data-image-view="持续学习与缺陷诊断闭环" aria-label="查看大图：持续学习与缺陷诊断闭环"><img src="media/head-theory-continual-evolution.png" alt="在动态环境中衔接高价值用例生成、缺陷诊断、性能分析与持续学习" width="1114" height="632" loading="lazy" decoding="async"></a><figcaption>持续学习与缺陷诊断闭环</figcaption></figure>
+            <figure class="head-figure"><a href="media/figures/evolve.svg" data-figure-en="media/figures/evolve-en.svg" data-figure-source="media/head-theory-continual-evolution.png" class="image-view" data-image-view="持续学习与缺陷诊断闭环" aria-label="查看大图：持续学习与缺陷诊断闭环"><img src="media/figures/evolve.svg" data-figure-en="media/figures/evolve-en.svg" alt="在动态环境中衔接高价值用例生成、缺陷诊断、性能分析与持续学习" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>持续学习与缺陷诊断闭环</figcaption></figure>
           </article>
         </div>
         <p class="head-reference"><a href="research.html#representative-papers">查看研究方向相关论文</a></p>
@@ -235,6 +247,7 @@
         <div class="frame">
           <div class="section-head"><h3 class="head-subsection-title" id="head-workflow-title">多智能体如何协同完成一轮迭代</h3></div>
           <p class="story-intro">两轮车突然切入车道，驾驶模型能否及时避让？在这项闭环试验中，HEAD 采用“1+5”架构，由调度核心协调五个智能体，分析失效原因并验证策略改进效果。</p>
+          <a class="demo-launch" href="evolution.html">对比进化前后的制动时机<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
           <div class="story" id="head-method" data-story>
             <div class="story-display">
               <div class="stage-choice" role="group" aria-label="选择闭环阶段">

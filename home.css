@@ -179,6 +179,23 @@
   border-radius: var(--media-radius);
 }
 .overview-thumb picture { display: contents; }
+.discover { background:linear-gradient(114deg,#09192c 15%,#0d293a 88%); color:white; }
+.discover .frame { display:grid; grid-template-columns: .86fr 1.14fr; gap:clamp(30px,6vw,90px); align-items:center; padding-block:clamp(40px,5.6vw,84px); }
+.discover h2 { font-size:clamp(1.9rem,3vw,2.85rem); letter-spacing:-.03em; line-height:1.28; text-wrap:balance; }
+.discover .eyebrow { color:var(--teal); margin-bottom:18px; }
+.discover p:not(.eyebrow) { color:#c2d5e3; font-size:1.06rem; line-height:1.8; margin:20px 0; text-align:start; }
+.discover .demo-launch { color:var(--teal); }
+.demo-preview { position:relative; display:block; border-radius:var(--media-radius); overflow:hidden; }
+.demo-preview img { width:100%; }
+.demo-preview :is(span,small) { position:absolute; background:#071625e0; color:#fff; padding:3px 9px; border-radius:4px; font-size:clamp(.76rem,1.1vw,.9rem); }
+.demo-preview span { left:3%; top:6%; }
+.demo-preview span+span { top:56%; color:var(--teal); }
+.demo-preview small { bottom:4%; right:3%; font-size:.75rem; color:#c9d8e6; }
+@media(max-width:800px) {
+  .discover .frame { grid-template-columns:1fr; gap:18px; }
+  .discover p:not(.eyebrow) { margin:12px 0; font-size:1rem; }
+  .demo-preview :is(span,small) { padding:1px 6px; }
+}
 .overview-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .overview-diagram { background: #fff; }
 .overview-diagram img { object-fit: contain; padding: 2%; }

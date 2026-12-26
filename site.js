@@ -22,7 +22,7 @@ if ($("[data-home-overview]")) {
   if (hash.startsWith("#direction-")) destination = `research.html${hash}`;
   if (hash.startsWith("#member-")) destination = `team.html${hash}`;
   if (hash.startsWith("#story-")) destination = `head.html${hash}`;
-  if (destination) location.replace(destination);
+  if (destination) location.replace(document.documentElement.lang === "en" ? destination.replace("#", "?lang=en#") : destination);
 }
 
 // Keep the current inline clip visible while the page reflows after rotation.
@@ -368,7 +368,8 @@ function installChapterPicker(track) {
 for (const track of scrollTracks) {
   if (!track.nav.classList.contains("content-rail")) continue;
   const rail = $(".content-rail-links", track.nav);
-  if (track.entries.length > 6) {
+  if (track.entries.length >= 6 || (document.documentElement.lang === "en" && track.entries.length >= 5)) {
+    rail.classList.add("wide-rail");
     installChapterPicker(track);
     const step = direction => {
       const button = document.createElement("button");
@@ -478,6 +479,7 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
   dialog.className = "image-dialog";
   dialog.setAttribute("aria-labelledby", "image-dialog-caption");
   dialog.innerHTML = `<div class="image-dialog-top"><p id="image-dialog-caption"></p>
+    <a class="figure-source" target="_blank" rel="noopener" hidden>原始详图 ↗</a>
     <form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
     <div class="image-stage" tabindex="0" role="region" aria-label="图片预览，按回车缩放，放大后可拖动或用方向键查看">
       <img alt="" draggable="false">
@@ -554,6 +556,10 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
       }
       openerTop = link.getBoundingClientRect().top;
       original.href = link.href;
+      const source = $(".figure-source", dialog);
+      source.hidden = !link.dataset.figureSource;
+      if (source.hidden) source.removeAttribute("href");
+      else source.href = link.dataset.figureSource;
       setZoom(false);
       fullImage.alt = $("img", link)?.alt ?? "";
       caption.textContent = link.dataset.imageView;

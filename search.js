@@ -7,10 +7,12 @@ window.headPaperSearch = (() => {
     ["team.html#admissions", ["加入我们", "申请者", "申请人", "合作方", "招新", "招生简章", "招收学生", "报考", "申请博士", "申请硕士",
       "博士招生", "硕士招生", "研究生招生", "博士后", "博士后招聘", "联系", "联系方式", "联系实验室",
       "合作", "企业合作", "产学研合作", "合作咨询", "实验室邮箱"]],
-    ["head.html#case-quadruped", ["四足机器人", "四足机器狗", "机械狗"]],
+    ["evolution.html", ["同步回放","进化前后","交互演示","对比视频","两轮车切入","self evolution demo","braking","comparison","replay","training","simulation"]],
+    ["research.html#highlights", ["代表性成果","代表作","featured work","research highlights"]],
+    ["head.html#case-quadruped", ["四足机器人", "四足机器狗", "机械狗","quadruped","robot dog"]],
     ["head.html#benchmark", ["评测基准", "基准测试", "递归自改进", "RSI"]],
     ["news.html#wechat", ["ADLO", "微信公众号", "公众号"]],
-    ["research.html#publications", ["学术论文", "发表论文", "论文检索", "论文"]],
+    ["research.html#publications", ["学术论文", "发表论文", "论文检索", "论文","papers","publications"]],
   ]);
   const fold = value => value.normalize("NFKC").toLowerCase()
     .replace(/黄岩军/g, "yanjun huang")
@@ -20,7 +22,8 @@ window.headPaperSearch = (() => {
     return {
       category, title, href, body, name: fold(title), tag: fold(category), text: fold(body),
       year: category === "论文" ? body.match(/^\d{4}/)?.[0] : null,
-      aliases: (aliases.get(href) || []).map(fold),
+      aliases: [...(aliases.get(href) || []), window.HEAD_EN?.[title], window.HEAD_EN?.[category],
+        ...(href === "team.html#admissions" ? ["admissions", "join us", "collaboration", "contact"] : [])].filter(Boolean).map(fold),
     };
   }
   function query(value) {
@@ -115,7 +118,8 @@ window.headPaperSearch = (() => {
     link.tabIndex = -1;
     link.setAttribute("aria-selected", "false");
     const title = document.createElement("strong");
-    highlight(title, entry.title, terms);
+    const label = document.documentElement.lang === "en" ? window.HEAD_EN?.[entry.title] : null;
+    highlight(title, label || entry.title, terms);
     const tag = document.createElement("small");
     tag.textContent = entry.category;
     link.append(title, tag, arrow.content.cloneNode(true));
@@ -161,7 +165,7 @@ window.headPaperSearch = (() => {
     if (!entries && !loading) {
       loading = true;
       const script = document.createElement("script");
-      script.src = "search-index.js?v=90a3b4c6ac";
+      script.src = "search-index.js?v=53ee0ba553";
       script.onload = script.onerror = () => {
         loading = false;
         if (Array.isArray(window.headSearchIndex)) entries = window.headSearchIndex.map(build);

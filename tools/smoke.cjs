@@ -35,8 +35,18 @@ function serve(req, res) {
       return;
     }
     const size = fs.statSync(file).size;
-    res.writeHead(200, { "Content-Type": type, "Content-Length": size });
-    const stream = fs.createReadStream(file);
+    // Media scrubbing needs the byte-range support provided by GitHub Pages.
+    const part = req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+    const start = part ? Number(part[1]) : 0;
+    const end = part?.[2] ? Math.min(Number(part[2]), size - 1) : size - 1;
+    if (part && (start > end || start >= size)) {
+      res.writeHead(416, { "Content-Range": "bytes */" + size }).end();
+      return;
+    }
+    const headers = { "Content-Type": type, "Content-Length": end - start + 1, "Accept-Ranges": "bytes" };
+    if (part) headers["Content-Range"] = "bytes " + start + "-" + end + "/" + size;
+    res.writeHead(part ? 206 : 200, headers);
+    const stream = fs.createReadStream(file, {start, end});
     stream.on("error", () => res.destroy());
     res.on("close", () => stream.destroy());
     stream.pipe(res);
@@ -220,6 +230,44 @@ async function members(page) {
     !document.querySelector("#member-profile").open && document.activeElement.matches(".member-card"));
 }
 
+async function newSections(page, open) {
+  await open("research.html#highlights");
+  const cards = page.locator("#highlights .hl-item");
+  assert.equal(await cards.count(), 6, "精选成果卡片");
+  await page.locator("[data-language]").click();
+  await page.waitForURL("**/research.html?lang=en#highlights");
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  await cards.first().click();
+  await page.waitForURL(/work-[\w-]+\.html\?lang=en$/);
+  assert(await page.locator(".work-page h1 .hl-en").isVisible(), "英文项目标题");
+  await page.locator('.work-paper a[href*="#paper-"]').click();
+  await page.waitForURL(/research\.html\?lang=en#paper-/);
+  const record = page.locator(new URL(page.url()).hash);
+  await record.locator(".paper-cite").click();
+  await page.locator("#paper-citation[open]").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator("[data-site-search]").click();
+  await page.locator(".search-box input").fill("braking");
+  await page.locator('.search-hit[href*="evolution.html?lang=en"]').first().click();
+  await page.waitForURL(/evolution\.html\?lang=en$/);
+  for (const tab of await page.locator(".evo-stages [role=tab]").all()) {
+    await tab.click();
+    assert.equal(await tab.getAttribute("aria-selected"), "true");
+  }
+  await page.locator(".evo-toggle").click();
+  await page.locator(".evo-wipe input").press("Home");
+  await page.locator(".evo-wipe input").press("ArrowRight");
+  assert.equal(await page.locator(".evo-wipe input").inputValue(), "1");
+  await page.locator(".evo-play").click();
+  await page.waitForFunction(() => document.querySelector(".evo-film").currentTime > .1);
+  await page.locator('[data-frame="36"]').click();
+  await page.locator(".evo-next").click();
+  await page.waitForFunction(() => document.querySelector(".evo-time").value === "37");
+  await page.locator("[data-language]").click();
+  await page.waitForURL("**/evolution.html");
+  assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
+}
+
 async function run(browser, base, width, height) {
   const mobile = width < 700;
   const page = await browser.newPage({ viewport: { width, height }, hasTouch: mobile, isMobile: mobile, reducedMotion: "reduce" });
@@ -258,8 +306,9 @@ async function run(browser, base, width, height) {
       const { top, bottom } = item.getBoundingClientRect();
       return item.closest("details").open && top >= 0 && bottom <= innerHeight;
     }, id);
+    await newSections(page, open);
     assert.deepEqual([...problems], [], "页面异常或站内资源错误");
-    console.log(width + "×" + height + " 通过 · 首页、案例、视频控件、相册、论文、成员弹窗、新闻定位");
+    console.log(width + "×" + height + " 通过 · 首页、案例、视频控件、相册、论文、成员弹窗、新闻定位、英中切换、项目页、搜索、闭环演示和逐帧对比");
   } finally {
     await page.close();
   }

@@ -1,0 +1,115 @@
+[
+  {
+    "slug": "safe-learning",
+    "paper": "paper-head-03",
+    "short": "IEEE/ASME T-Mech",
+    "direction": "Continual learning",
+    "title": ["面向安全的自动驾驶自学习", "Safety-oriented self-learning"],
+    "question": ["只有少量示范轨迹，车辆怎样在行人和车辆混行的路口学习新的驾驶策略？", "How can a car learn to navigate among vehicles and pedestrians from just a few demonstrations?"],
+    "caption": ["行人横穿时，车辆在安全约束下调整行驶轨迹", "A vehicle adjusts its path as pedestrians cross."],
+    "steps": [
+      ["从示范中学习", "Learn from demonstrations"],
+      ["用 Transformer 编码器从少量示范轨迹中提取策略特征，为后续探索提供初始动作。", "A Transformer encoder extracts policy features from demonstration trajectories to initialize exploration."],
+      ["融合两类策略", "Combine two policies"],
+      ["将基础模型提供的动作与自学习策略相结合，让车辆在交互过程中逐步调整驾驶行为。", "The self-learning policy builds on the base model’s actions and adapts as the vehicle interacts with its surroundings."],
+      ["约束动作选择", "Constrain actions"],
+      ["在滚动优化中考虑环境约束，每次根据最新观测重新计算车辆动作。", "Receding-horizon optimization incorporates environmental constraints and updates the action as new observations arrive."]
+    ],
+    "evidence": ["研究在行人与车辆混行的环境中开展仿真与实车试验，并与强化学习和行为克隆方法比较。论文报告，在所测工况下，示范引导的探索提高了学习效率和驾驶表现。", "The authors compared their approach with reinforcement learning and behavior cloning in simulations and vehicle trials with mixed pedestrian and vehicle traffic. They report more efficient learning and better driving performance under the tested conditions."],
+    "extra": ["https://arxiv.org/abs/2408.12190", "早期预印本", "Earlier preprint"]
+  },
+  {
+    "slug": "curve",
+    "paper": "paper-head-13",
+    "short": "ICML",
+    "direction": "Cross-domain transfer",
+    "title": ["CURVE 跨域场景理解", "Scene transfer with CURVE"],
+    "question": ["从仿真转向真实道路，哪些交通参与者之间的交互关系仍然可靠？", "Which interactions between road users remain reliable when a model moves from simulation to real roads?"],
+    "caption": ["虚线表示随环境变化的关联，实线表示跨域保留的关系", "Dashed edges vary by environment. Solid edges persist across domains."],
+    "steps": [
+      ["构建场景图", "Represent the scene"],
+      ["把交通参与者表示为节点，把参与者之间的交互表示为边，区分个体属性与交互关系。", "A scene graph represents road users as nodes and their interactions as edges, distinguishing individual attributes from relations."],
+      ["估计关系的不确定性", "Estimate uncertainty"],
+      ["用变分方法估计关系的不确定性，在图结构中降低高方差、依赖特定环境的关联对预测的影响。", "Variational uncertainty estimates guide structural regularization, reducing the influence of high-variance links specific to one environment."],
+      ["提取稳定关系", "Retain stable links"],
+      ["以原型为条件进行去偏，分离跨环境稳定的交互规律与随环境变化的因素。", "Prototype-conditioned debiasing separates stable interaction patterns from variations tied to the environment."]
+    ],
+    "evidence": ["论文考察了零样本迁移和少量实测数据下的虚实迁移。实验表明，CURVE 能在环境变化后保留稀疏且稳定的交互结构，并利用不确定性估计支持风险预测。", "The study evaluates zero-shot transfer and adaptation from simulation with limited real data. CURVE retains a sparse interaction graph across domains and provides uncertainty estimates for risk prediction under distribution shifts."]
+  },
+  {
+    "slug": "co-mtp",
+    "paper": "paper-head-27",
+    "short": "IEEE ICRA",
+    "direction": "Multi-vehicle learning",
+    "title": ["Co-MTP 车路协同轨迹预测", "Cooperative prediction with Co-MTP"],
+    "question": ["路口有车辆遮挡时，能否借助路侧观测补全历史轨迹，并预测周围车辆的下一步动作？", "Can roadside observations recover tracks lost to occlusion and help predict how nearby vehicles will move?"],
+    "caption": ["车端与路侧共享观测，虚线表示候选轨迹", "Vehicle and roadside observations with candidate paths shown as dashed lines."],
+    "steps": [
+      ["补全历史轨迹", "Recover missing tracks"],
+      ["融合车端和路侧感知结果，补充单车视角下因遮挡而缺失的轨迹片段。", "Onboard and roadside observations fill gaps in trajectories when another vehicle blocks the view."],
+      ["学习车辆交互", "Model interactions"],
+      ["用异构图 Transformer 融合多个参与者的历史信息，学习它们之间的时序关系。", "A heterogeneous graph transformer fuses past observations from multiple road users to model how they interact over time."],
+      ["推演未来轨迹", "Predict future motion"],
+      ["将自车规划与周围车辆的未来运动意图一起建模，预测给定规划动作下的交通场景。", "The model considers the ego plan alongside other vehicles’ intentions to predict how a scene could unfold under that plan."]
+    ],
+    "evidence": ["在真实车路协同数据集 V2X-Seq 上，每个样本保留 6 条候选轨迹。论文预印本表 I 显示，Co-MTP 的最小平均位移误差（minADE）为 0.76，作为对照的 V2X-Graph 为 1.17。该指标越低，预测轨迹与真实轨迹越接近。", "Table I of the preprint compares methods on V2X-Seq with six trajectory candidates per sample. Co-MTP records a minimum average displacement error (minADE) of 0.76 against 1.17 for V2X-Graph. A lower value indicates a closer match to the recorded path."],
+    "extra": ["https://arxiv.org/abs/2502.16589", "论文预印本", "Preprint"]
+  },
+  {
+    "slug": "corner-cases",
+    "paper": "paper-scholar-017",
+    "short": "arXiv",
+    "direction": "Scenario generation",
+    "title": ["端到端驾驶的对抗闭环评测", "Adversarial closed-loop testing"],
+    "question": ["如果邻车突然切入或急刹，原本能够顺利通行的驾驶模型会怎样响应？", "What happens to an otherwise successful driving policy when a nearby vehicle cuts in or brakes sharply?"],
+    "caption": ["对抗车辆切入自车路径，交汇处标出潜在冲突", "A cut-in creates a potential conflict along the ego path."],
+    "steps": [
+      ["重建交通场景", "Rebuild the scene"],
+      ["从真实驾驶片段中提取交通状态，用基于流匹配的生成模型合成与当前场景相符的驾驶图像。", "Traffic states from recorded driving segments condition a flow-matching model that synthesizes camera views."],
+      ["引入对抗交互", "Introduce conflicts"],
+      ["让周围车辆按对抗策略行动，生成突然切入、前车急刹和交叉口冲突等低频场景。", "An adversarial traffic policy creates rare events such as abrupt merges, hard braking and intersection conflicts."],
+      ["开展闭环评测", "Evaluate in closed loop"],
+      ["把驾驶模型的规划结果反馈到交通环境，在下一轮交互中更新观测，并与常规交通条件对照。", "The driving model’s plan changes the next traffic state and camera view. A comparison with ordinary traffic isolates the effect of adversarial interactions."]
+    ],
+    "evidence": ["预印本表 III 报告了 500 段 WOMD 驾驶片段的闭环评测。引入对抗车辆后，UniAD 的驾驶得分（DS）由 0.683 降至 0.356，VAD 由 0.615 降至 0.340。两组对照均使用生成图像进行仿真评测。", "Table III of the preprint reports closed-loop evaluations on 500 WOMD driving segments. With adversarial traffic, the driving score (DS) falls from 0.683 to 0.356 for UniAD and from 0.615 to 0.340 for VAD. Both conditions use generated images in simulation."],
+    "extra": ["https://arxiv.org/abs/2512.16055v2", "实验版本 v2", "Evaluation version v2"]
+  },
+  {
+    "slug": "geminus",
+    "paper": "paper-scholar-029",
+    "short": "arXiv",
+    "direction": "End-to-end driving",
+    "title": ["GEMINUS 场景自适应驾驶", "Adaptive driving with GEMINUS"],
+    "question": ["在并线、超车和让行等场景中，驾驶模型如何判断何时调用专门技能，何时采用通用策略？", "When merging, overtaking or giving way, how can a driving model choose between a specialist and a general policy?"],
+    "caption": ["路由器根据场景和不确定性选择全局专家或场景专家", "A router selects a global or scene-specific expert using the scene and its uncertainty."],
+    "steps": [
+      ["学习通用策略", "Learn a general policy"],
+      ["让全局专家在完整数据集上训练，学习适用于多类交通环境的驾驶行为。", "A global expert trains on the full dataset to learn behaviors that apply across traffic conditions."],
+      ["训练场景专家", "Train specialists"],
+      ["按场景划分训练样本，让各个专家分别学习对应场景中的驾驶技能。", "Specialists train on subsets of the data to learn maneuvers associated with particular traffic situations."],
+      ["按置信程度路由", "Route by confidence"],
+      ["路由器同时评估场景特征与路由不确定性。难以确定场景类别时，系统调用全局专家。", "The router considers both scene features and uncertainty. It calls the global expert when it cannot confidently select a specialist."]
+    ],
+    "evidence": ["在 Bench2Drive 闭环仿真中，采用专家特征蒸馏的 GEMINUS 使用自车状态与前视单目图像作为输入。预印本表 I 报告的驾驶得分为 65.39，成功率为 37.73%。", "In the Bench2Drive closed-loop benchmark, GEMINUS with expert feature distillation uses ego state and a single front camera. Table I of the preprint reports a driving score of 65.39 and a success rate of 37.73%."],
+    "extra": ["https://arxiv.org/abs/2507.14456v4", "实验版本 v4", "Evaluation version v4"]
+  },
+  {
+    "slug": "eidg",
+    "paper": "paper-head-35",
+    "short": "IEEE TVT",
+    "direction": "Model diagnosis",
+    "title": ["EIDG 驾驶模型归因诊断", "Diagnosing driving models with EIDG"],
+    "question": ["模型判断车辆即将换道时，车速、间距等输入特征分别对这次判断贡献了多少？", "When a model predicts a lane change, how much does each input, such as speed or spacing, contribute to the prediction?"],
+    "caption": ["以换道为例，考察自车与邻车的速度和相对距离", "Speed and spacing features for a lane-change prediction."],
+    "steps": [
+      ["选取多个参照点", "Choose multiple baselines"],
+      ["单一参照点可能左右归因结论。EIDG 从基线分布中选取多个参照点，比较不同参照下的输出。", "A single reference can bias the explanation. EIDG draws multiple baselines from a distribution to compare model responses."],
+      ["计算特征贡献", "Estimate contributions"],
+      ["通过数值差分估计模型输出随输入变化的幅度，使归因方法也适用于无法直接获取梯度的模型。", "Numerical differentiation estimates how a change in an input affects the prediction, including for models without directly accessible gradients."],
+      ["诊断模型偏差", "Investigate bias"],
+      ["汇总多个参照点下的归因结果，检查哪些特征推动或抑制了当前预测。", "Combining the attributions across baselines reveals which features push a prediction up or down."]
+    ],
+    "evidence": ["论文用 highD 数据集训练 XGBoost 换道预测模型，逐项分析车速和相对距离对单次判断的贡献。研究还在跟驰任务中比较模型的归因结果，检查特征依赖中可能存在的偏差。", "The authors trained an XGBoost lane-change model on highD and examined how speed and distance contributed to individual predictions. They also compared attributions in car-following models to investigate potential bias."],
+    "extra": ["https://limeng-1234.github.io/files/2024-EIDG.pdf", "作者稿 PDF", "Author manuscript (PDF)"]
+  }
+]

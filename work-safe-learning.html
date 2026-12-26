@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081221">
+  <meta name="description" content="只有少量示范轨迹，车辆怎样在行人和车辆混行的路口学习新的驾驶策略？">
+  <title>面向安全的自动驾驶自学习 · HEAD实验室</title>
+  <!-- site-meta -->
+  <link rel="canonical" href="https://head-project.github.io/head-lab-site/work-safe-learning.html">
+  <link rel="icon" type="image/png" sizes="180x180" href="media/previews/icon.png">
+  <link rel="apple-touch-icon" href="media/previews/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="同济大学 HEAD 实验室">
+  <meta property="og:title" content="面向安全的自动驾驶自学习 · HEAD实验室">
+  <meta property="og:description" content="只有少量示范轨迹，车辆怎样在行人和车辆混行的路口学习新的驾驶策略？">
+  <meta property="og:url" content="https://head-project.github.io/head-lab-site/work-safe-learning.html">
+  <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/hero.webp">
+  <meta property="og:image:alt" content="HEAD 实验室实车试验">
+  <!-- /site-meta -->
+  <link rel="stylesheet" href="site.css?v=967b34000e">
+  <link rel="stylesheet" href="highlights.css?v=946bdad91d">
+  <script defer src="site.js?v=29081b9442"></script>
+  <script defer src="search.js?v=6c67b4a847"></script>
+  <!-- locale -->
+  <link rel="stylesheet" href="language.css?v=fd9432b645">
+  <script>if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"</script>
+  <script defer src="i18n.js?v=a6e36ed71c"></script>
+  <script defer src="language.js?v=15bb37af29"></script>
+  <!-- /locale -->
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" data-header>
+    <div class="header-inner frame">
+      <a class="header-identity" href="index.html" aria-label="同济大学 HEAD 实验室首页">
+        <img class="header-mark" src="media/head-logo.png" alt="" width="345" height="202">
+        <span class="header-name"><span>同济大学</span><strong>HEAD实验室</strong></span>
+      </a>
+      <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="main-navigation" data-menu>菜单<span aria-hidden="true"></span></button>
+      <nav class="navigation" id="main-navigation" aria-label="主导航">
+        <div class="nav-item">
+          <a class="nav-link" href="index.html">首页</a>
+          <button class="nav-expand" type="button" aria-label="首页章节" aria-expanded="false" aria-controls="nav-index-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-index-sections">
+            <a href="index.html#about">实验室简介</a>
+            <a href="index.html#site-topics">专题总览</a>
+            <a href="index.html#discover">交互演示</a>
+            <a href="index.html#highlights">研究精选</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="head.html">HEAD 平台</a>
+          <button class="nav-expand" type="button" aria-label="HEAD 平台章节" aria-expanded="false" aria-controls="nav-head-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-head-sections">
+            <a href="head.html#lifecycle">目标定位</a>
+            <a href="head.html#method">理论突破</a>
+            <a href="head.html#technology">技术创新</a>
+            <a href="evolution.html">自主进化演示</a>
+            <a href="head.html#workbenches">功能模块</a>
+            <a href="head.html#milestones">研发历程</a>
+            <a href="head.html#applications">应用案例</a>
+            <a href="head.html#teaching">教学课程</a>
+            <a href="head.html#benchmark">Benchmark</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="team.html">团队概况</a>
+          <button class="nav-expand" type="button" aria-label="团队概况章节" aria-expanded="false" aria-controls="nav-team-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-team-sections">
+            <a href="team.html#team">导师与团队</a>
+            <a href="team.html#members">组内成员</a>
+            <a href="team.html#admissions">招生与科研合作</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="training.html">人才培养</a>
+          <button class="nav-expand" type="button" aria-label="人才培养章节" aria-expanded="false" aria-controls="nav-training-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-training-sections">
+            <a href="training.html#philosophy">看见学生</a>
+            <a href="training.html#model">引领学生</a>
+            <a href="training.html#ecosystem">托举学生</a>
+            <a href="training.html#outcomes">成就学生</a>
+            <a href="training.html#companionship">陪伴学生</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="research.html" aria-current="page">科学研究</a>
+          <button class="nav-expand" type="button" aria-label="科学研究章节" aria-expanded="false" aria-controls="nav-research-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-research-sections">
+            <a href="research.html#research">研究方向</a>
+            <a href="research.html#highlights">精选成果</a>
+            <a href="research.html#publications">论文目录</a>
+            <a href="research.html#patents">专利</a>
+            <a href="research.html#projects">科研项目</a>
+            <a href="research.html#honors">荣誉与交流</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="news.html">新闻动态</a>
+          <button class="nav-expand" type="button" aria-label="新闻动态章节" aria-expanded="false" aria-controls="nav-news-sections" data-nav-expand></button>
+          <div class="nav-submenu" id="nav-news-sections">
+            <a href="news.html#latest">最新推送</a>
+            <a href="news.html#articles">近期动态</a>
+            <a href="news.html#history">历史目录</a>
+            <a href="news.html#other">媒体报道</a>
+            <a href="news.html#wechat">HEAD 公众号</a>
+          </div>
+        </div>
+      </nav>
+      <a class="lang-switch" data-language href="?lang=en" lang="en" hreflang="en" aria-label="English" hidden>EN</a>
+      <button type="button" class="search-trigger" aria-label="站内搜索" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="站内搜索 (Ctrl+K)" data-site-search hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><span>搜索</span></button>
+    </div>
+  </header>
+  <main id="main" class="work-page" data-bilingual>
+    <section class="work-hero">
+      <div class="frame work-split">
+        <div class="work-intro">
+          <a class="work-back" href="research.html#highlights"><span aria-hidden="true">←</span> <span class="hl-zh" lang="zh-CN">代表性成果</span><span class="hl-en" lang="en">Research highlights</span></a>
+          <div>
+            <span class="hl-venue">IEEE/ASME T-Mech · 2026</span>
+            <h1><span class="hl-zh" lang="zh-CN"><span>面向安全的</span><wbr><span>自动驾驶自学习</span></span><span class="hl-en" lang="en">Safety-oriented self-learning</span></h1>
+            <p><span class="hl-zh" lang="zh-CN">只有少量示范轨迹，车辆怎样在行人和车辆混行的路口学习新的驾驶策略？</span><span class="hl-en" lang="en">How can a car learn to navigate among vehicles and pedestrians from just a few demonstrations?</span></p>
+          </div>
+          <div class="work-actions">
+            <a class="work-cta" href="https://doi.org/10.1109/tmech.2026.3682791"><span class="hl-zh" lang="zh-CN">阅读论文</span><span class="hl-en" lang="en">Read paper</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
+            <a class="hl-link" href="research.html#direction-continual"><span class="hl-zh" lang="zh-CN">自动驾驶闭环持续学习</span><span class="hl-en" lang="en">Continual learning</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
+          </div>
+        </div>
+        <figure>
+          <img width="720" height="396" fetchpriority="high" src="media/highlights/safe-learning.svg" alt="行人横穿时，车辆在安全约束下调整行驶轨迹" data-alt-en="A vehicle adjusts its path as pedestrians cross.">
+          <figcaption><span class="hl-zh" lang="zh-CN">原理示意 · 行人横穿时，车辆在安全约束下调整行驶轨迹</span><span class="hl-en" lang="en">Schematic · A vehicle adjusts its path as pedestrians cross.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="frame work-method">
+      <h2><span class="hl-zh" lang="zh-CN">研究方法</span><span class="hl-en" lang="en">Approach</span></h2>
+      <ol>
+          <li><h3><span class="hl-zh" lang="zh-CN">从示范中学习</span><span class="hl-en" lang="en">Learn from demonstrations</span></h3><p><span class="hl-zh" lang="zh-CN">用 Transformer 编码器从少量示范轨迹中提取策略特征，为后续探索提供初始动作。</span><span class="hl-en" lang="en">A Transformer encoder extracts policy features from demonstration trajectories to initialize exploration.</span></p></li>
+          <li><h3><span class="hl-zh" lang="zh-CN">融合两类策略</span><span class="hl-en" lang="en">Combine two policies</span></h3><p><span class="hl-zh" lang="zh-CN">将基础模型提供的动作与自学习策略相结合，让车辆在交互过程中逐步调整驾驶行为。</span><span class="hl-en" lang="en">The self-learning policy builds on the base model’s actions and adapts as the vehicle interacts with its surroundings.</span></p></li>
+          <li><h3><span class="hl-zh" lang="zh-CN">约束动作选择</span><span class="hl-en" lang="en">Constrain actions</span></h3><p><span class="hl-zh" lang="zh-CN">在滚动优化中考虑环境约束，每次根据最新观测重新计算车辆动作。</span><span class="hl-en" lang="en">Receding-horizon optimization incorporates environmental constraints and updates the action as new observations arrive.</span></p></li>
+      </ol>
+    </section>
+    <section class="work-result">
+      <div class="frame">
+        <h2><span class="hl-zh" lang="zh-CN">实验与结果</span><span class="hl-en" lang="en">Evaluation</span></h2>
+        <p><span class="hl-zh" lang="zh-CN">研究在行人与车辆混行的环境中开展仿真与实车试验，并与强化学习和行为克隆方法比较。论文报告，在所测工况下，示范引导的探索提高了学习效率和驾驶表现。</span><span class="hl-en" lang="en">The authors compared their approach with reinforcement learning and behavior cloning in simulations and vehicle trials with mixed pedestrian and vehicle traffic. They report more efficient learning and better driving performance under the tested conditions.</span></p>
+      </div>
+    </section>
+    <section class="frame work-paper">
+      <p class="eyebrow"><span class="hl-zh" lang="zh-CN">论文信息</span><span class="hl-en" lang="en">Publication</span></p>
+      <h2 lang="en">A Safety-Oriented Self-Learning Algorithm for Autonomous Driving: Evolution Starting From a Basic Model</h2>
+      <p lang="en">Shuo Yang, Caojun Wang, Peng Yi, Yanjun Huang, Hong Chen</p>
+      <p>IEEE/ASME Transactions on Mechatronics · 2026</p>
+      <div class="work-actions">
+        <a class="hl-link" href="research.html#paper-head-03"><span class="hl-zh" lang="zh-CN">论文目录与引用</span><span class="hl-en" lang="en">Citation in our archive</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
+        <a class="hl-link" href="https://arxiv.org/abs/2408.12190"><span class="hl-zh" lang="zh-CN">早期预印本</span><span class="hl-en" lang="en">Earlier preprint</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
+      </div>
+      <div class="work-next">
+        <a href="research.html#highlights">← <span class="hl-zh" lang="zh-CN">全部精选</span><span class="hl-en" lang="en">All highlights</span></a>
+        <a href="work-curve.html"><span class="hl-zh" lang="zh-CN">CURVE 跨域场景理解</span><span class="hl-en" lang="en">Scene transfer with CURVE</span> →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html"><img class="footer-logo" src="media/head-logo.png" width="345" height="202" alt="HEAD" loading="lazy"><span class="mark-sub">同济大学<br>HEAD实验室</span></a>
+        <small lang="en">Holistic Evolutionary Agent Design Lab</small>
+      </div>
+      <p>同济大学 · 汽车与能源学院/自主智能无人系统科学中心</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Relative distances and speeds in a lane change</title>
+<defs>
+ <linearGradient id="bg" x2=".92" y2="1"><stop stop-color="#173b51"/><stop offset="1" stop-color="#091e34"/></linearGradient>
+ <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".27" stop-color="#fff" stop-opacity="0"/><stop offset=".84" stop-color="#093249" stop-opacity=".25"/><stop offset="1" stop-color="#061a27" stop-opacity=".56"/></linearGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#a2defe" stroke-opacity=".13"/></pattern>
+ <g id="car">
+   <rect x="-39" y="-15" width="80" height="38" rx="13" fill="#020919" opacity=".6"/>
+   <rect x="-40" y="-19" width="80" height="38" rx="11" fill="currentColor"/>
+   <rect x="-40" y="-19" width="80" height="38" rx="11" fill="url(#paint)" stroke="currentColor"/>
+   <path d="M-28 -13L-16 -16H12L26 -13Q29 0 26 13L12 16H-16L-28 13Z" fill="#0a2435"/>
+   <path d="M-19 -12H8Q14 0 8 12H-19Q-23 0 -19 -12Z" fill="currentColor"/>
+   <path d="M13 -12L21 -11L25 7L16 11Z" fill="#427289"/>
+   <path d="M36 -13L38 -7M36 13L38 7" stroke="white" stroke-width="3"/>
+   <path d="M-38 -12L-38 -6M-38 12L-38 6" stroke="#fb786c" stroke-width="3"/>
+   <path d="M9 -17L12 -22M9 17L12 22" stroke="currentColor" stroke-width="4"/>
+ </g>
+</defs>
+<rect width="720" height="396" fill="url(#bg)"/>
+<rect width="720" height="396" fill="url(#grid)"/>
+<rect y="101.0" width="720" height="200" fill="#203e52"/><path d="M0 101.0H720M0 301.0H720" stroke="#799db6" stroke-width="3" opacity="1"/><path d="M0 201H720" stroke="#bcddf4" stroke-width="3" opacity="0.65" stroke-dasharray="22 18"/><use href="#car" transform="translate(135 247) rotate(0) scale(1.1)" color="#75f6d6"/><use href="#car" transform="translate(576 247) rotate(0) scale(1)" color="#e6f4ff"/><use href="#car" transform="translate(89 149) rotate(0) scale(1)" color="#84c2ff"/><use href="#car" transform="translate(497 149) rotate(0) scale(1)" color="#84c2ff"/><path d="M184 247C310 247 277 149 437 149" stroke="#75f6d6" stroke-width="4" opacity="1" stroke-dasharray="8 8"/><path d="M420 136L437 149 420 162" stroke="#75f6d6" stroke-width="4" opacity="1"/><path d="M90 125V59M497 121V59M90 70H497M101 60L90 70 101 80M485 60L497 70 485 80" stroke="#84c2ff" stroke-width="2.5" opacity="1"/><path d="M136 280V355M575 280V355M136 345H575M147 335L136 345 147 355M563 335L575 345 563 355" stroke="#75f6d6" stroke-width="2.5" opacity="1"/><text x="285" y="52" font-family="Arial,sans-serif" text-anchor="middle" font-weight="600" font-size="22" letter-spacing="1" fill="#84c2ff">Δx₂</text><text x="355" y="329" font-family="Arial,sans-serif" text-anchor="middle" font-weight="600" font-size="22" letter-spacing="1" fill="#75f6d6">Δx₁</text><path d="M544 149H628M615 138L628 149 615 160M621 247H698M685 236L698 247 685 258" stroke="#ffc17f" stroke-width="3.3" opacity="1"/><text x="583" y="133" font-family="Arial,sans-serif" text-anchor="middle" font-weight="600" font-size="22" letter-spacing="1" fill="#ffc17f">v₂</text><text x="660" y="231" font-family="Arial,sans-serif" text-anchor="middle" font-weight="600" font-size="22" letter-spacing="1" fill="#ffc17f">v₁</text>
+</svg>

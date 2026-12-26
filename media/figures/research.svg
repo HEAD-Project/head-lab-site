@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" stroke-linecap="round" stroke-linejoin="round" fill="none" role="img" aria-labelledby="title" lang="zh-CN">
+  <title id="title">学习型自动驾驶算法与持续进化保障框架</title>
+  <style>text {font-family:"Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric:tabular-nums}</style>
+  <rect width="1200" height="600" fill="#f5f9fb"/>
+  <rect x="25" y="23" width="9" height="28" rx="4" fill="#087e77" stroke="none" stroke-width="2"/>
+  <text x="48" y="48" text-anchor="start" fill="#087e77" font-weight="730" font-size="29">学习型自动驾驶算法</text>
+  <rect x="397" y="23" width="9" height="28" rx="4" fill="#376b9d" stroke="none" stroke-width="2"/>
+  <text x="420" y="48" text-anchor="start" fill="#376b9d" font-weight="730" font-size="29">持续进化保障算法</text>
+  <circle cx="932" cy="38" r="7" fill="#376b9d" stroke="none" stroke-width="2"/>
+  <text x="950" y="45" text-anchor="start" fill="#526d82" font-weight="550" font-size="21">输出端</text>
+  <circle cx="1066" cy="38" r="7" fill="#fff" stroke="#376b9d" stroke-width="3"/>
+  <text x="1084" y="45" text-anchor="start" fill="#526d82" font-weight="550" font-size="21">输入端</text>
+  <path d="M24 71H1176" stroke="#cddfe8" stroke-width="2" fill="none"/>
+  <text x="133" y="111" text-anchor="middle" fill="#376b9d" font-weight="740" font-size="28">能进化</text>
+  <text x="443" y="111" text-anchor="middle" fill="#087e77" font-weight="740" font-size="28">会学习</text>
+  <text x="915" y="111" text-anchor="middle" fill="#376b9d" font-weight="740" font-size="28">知不足 · 诊断与评价</text>
+  <rect x="20" y="132" width="226" height="83" rx="12" fill="#fff" stroke="#bcd2e4" stroke-width="2"/>
+  <rect x="20" y="265" width="226" height="83" rx="12" fill="#fff" stroke="#bcd2e4" stroke-width="2"/>
+  <text x="133" y="162" text-anchor="middle" fill="#102d45" font-weight="600" font-size="23">对抗场景生成</text>
+  <text x="133" y="193" text-anchor="middle" fill="#526d82" font-weight="450" font-size="19">构造高价值交互工况</text>
+  <text x="133" y="296" text-anchor="middle" fill="#102d45" font-weight="600" font-size="23">场景泛化重构</text>
+  <text x="133" y="327" text-anchor="middle" fill="#526d82" font-weight="450" font-size="19">重构场景并扩展变体</text>
+  <path d="M67 215V265" stroke="#376b9d" stroke-width="3" fill="none"/>
+  <circle cx="67" cy="215" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
+  <circle cx="67" cy="265" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
+  <text x="151" y="247" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="19">对抗工况</text>
+  <rect x="329" y="132" width="224" height="216" rx="12" fill="#e5f5f2" stroke="#93cfc4" stroke-width="2"/>
+  <rect x="644" y="132" width="224" height="216" rx="12" fill="#fff" stroke="#bcd2e4" stroke-width="2"/>
+  <rect x="958" y="132" width="224" height="216" rx="12" fill="#fff" stroke="#bcd2e4" stroke-width="2"/>
+  <path d="M352 225C403 225 407 164 469 164H529" stroke="#8abeb6" stroke-width="3" fill="none"/>
+  <path d="M352 241C406 241 418 190 475 190H529" stroke="#8abeb6" stroke-width="3" fill="none"/>
+  <path d="M352 233C403 233 413 177 470 177H529" stroke="#087e77" stroke-width="4" fill="none"/>
+  <rect x="463" y="164" width="46" height="26" rx="7" fill="#fff" stroke="#087e77" stroke-width="3"/>
+  <rect x="492" y="168" width="10" height="18" rx="3" fill="#77bcb4" stroke="none" stroke-width="2"/>
+  <path d="M668 156V230H841" stroke="#9fbacc" stroke-width="2" fill="none"/>
+  <path d="M674 218C741 216 722 165 833 165" stroke="#376b9d" stroke-width="4" fill="none"/>
+  <path d="M674 225C744 228 779 183 833 183" stroke="#81a6c2" stroke-width="3" fill="none"/>
+  <circle cx="773" cy="199" r="7" fill="#fff" stroke="#087e77" stroke-width="3"/>
+  <path d="M1070 144L1125 176L1105 228H1036L1016 176Z" stroke="#b9d1e2" stroke-width="2" fill="none"/>
+  <path d="M1070 144V192L1125 176M1105 228L1070 192L1036 228M1070 192L1016 176" stroke="#b9d1e2" stroke-width="2" fill="none"/>
+  <path d="M1070 154L1112 180L1095 217L1051 212L1034 181Z" stroke="#376b9d" stroke-width="3" fill="#dcecf8"/>
+  <text x="441" y="283" text-anchor="middle" fill="#102d45" font-weight="600" font-size="21">学习型自动驾驶算法</text>
+  <text x="441" y="317" text-anchor="middle" fill="#526d82" font-weight="450" font-size="17">人类驾驶经验与机理知识</text>
+  <text x="756" y="283" text-anchor="middle" fill="#102d45" font-weight="600" font-size="21">性能缺陷与边界识别</text>
+  <text x="756" y="317" text-anchor="middle" fill="#526d82" font-weight="450" font-size="16">压力测试与特征重要性分析</text>
+  <text x="1070" y="283" text-anchor="middle" fill="#102d45" font-weight="600" font-size="22">驾驶智能评价</text>
+  <text x="1070" y="317" text-anchor="middle" fill="#526d82" font-weight="450" font-size="16">量化表现与进化方向</text>
+  <path d="M246 229H329" stroke="#376b9d" stroke-width="3" fill="none"/>
+  <circle cx="246" cy="229" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
+  <circle cx="329" cy="229" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
+  <text x="287.5" y="184" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">测试</text>
+  <text x="287.5" y="208" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">场景集</text>
+  <path d="M553 229H644" stroke="#376b9d" stroke-width="3" fill="none"/>
+  <circle cx="553" cy="229" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
+  <circle cx="644" cy="229" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
+  <text x="598.5" y="184" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">驾驶</text>
+  <text x="598.5" y="208" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">行为数据</text>
+  <path d="M868 229H958" stroke="#376b9d" stroke-width="3" fill="none"/>
+  <circle cx="868" cy="229" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
+  <circle cx="958" cy="229" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
+  <text x="913.0" y="184" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">缺陷</text>
+  <text x="913.0" y="208" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="17">与边界</text>
+  <rect x="414" y="394" width="382" height="84" rx="12" fill="#e5f5f2" stroke="#93cfc4" stroke-width="2"/>
+  <text x="605" y="427" text-anchor="middle" fill="#087e77" font-weight="700" font-size="23">对抗训练与持续学习</text>
+  <text x="605" y="459" text-anchor="middle" fill="#526d82" font-weight="450" font-size="20">强化训练与增量学习</text>
+  <path d="M756 348V363Q756 375 770 375H913Q929 375 929 391V421Q929 436 913 436H796" stroke="#087e77" stroke-width="3" fill="none"/>
+  <circle cx="756" cy="348" r="5.5" fill="#087e77" stroke="#087e77" stroke-width="2"/>
+  <circle cx="796" cy="436" r="5.5" fill="#fff" stroke="#087e77" stroke-width="2"/>
+  <text x="864" y="411" text-anchor="middle" fill="#087e77" font-weight="600" font-size="18">薄弱工况</text>
+  <path d="M414 436H283Q267 436 267 420V390Q267 375 283 375H428Q441 375 441 362V348" stroke="#087e77" stroke-width="3" fill="none"/>
+  <circle cx="414" cy="436" r="5.5" fill="#087e77" stroke="#087e77" stroke-width="2"/>
+  <circle cx="441" cy="348" r="5.5" fill="#fff" stroke="#087e77" stroke-width="2"/>
+  <text x="340" y="411" text-anchor="middle" fill="#087e77" font-weight="600" font-size="18">策略更新</text>
+  <rect x="622" y="497" width="344" height="84" rx="12" fill="#fff" stroke="#bcd2e4" stroke-width="2"/>
+  <text x="794" y="531" text-anchor="middle" fill="#376b9d" font-weight="700" font-size="23">边缘场景辨识</text>
+  <text x="794" y="561" text-anchor="middle" fill="#526d82" font-weight="450" font-size="19">定位需要补测的工况</text>
+  <path d="M1070 348V521Q1070 539 1052 539H966" stroke="#376b9d" stroke-width="3" fill="none"/>
+  <circle cx="1070" cy="348" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
+  <circle cx="966" cy="539" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
+  <rect x="988" y="445" width="167" height="38" rx="3" fill="#f5f9fb" stroke="none" stroke-width="2"/>
+  <text x="1070" y="471" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="18">评价未达预期</text>
+  <path d="M622 539H152Q133 539 133 520V348" stroke="#376b9d" stroke-width="3" fill="none"/>
+  <circle cx="622" cy="539" r="5.5" fill="#376b9d" stroke="#376b9d" stroke-width="2"/>
+  <circle cx="133" cy="348" r="5.5" fill="#fff" stroke="#376b9d" stroke-width="2"/>
+  <text x="388" y="523" text-anchor="middle" fill="#376b9d" font-weight="600" font-size="20">边缘工况与重构条件</text>
+</svg>

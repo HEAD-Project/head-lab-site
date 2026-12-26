@@ -94,9 +94,11 @@ def metadata(name, source, story):
         image = story["cover"]
         alt = story["alt"]
     else:
-        cover = doc.xpath('//main//img')[0]
-        image = cover.get("src").split("?")[0]
-        alt = cover.get("alt", "")
+        cover = next(iter(doc.xpath('//main//img')), None)
+        image = cover.get("src").split("?")[0] if cover is not None else ""
+        alt = cover.get("alt", "") if cover is not None else ""
+        if not image or image.endswith(".svg"):
+            image, alt = "media/hero.webp", "HEAD 实验室实车试验"
         if name == "team.html":
             image, alt = "media/group-outdoors.webp", "HEAD 实验室成员合影"
     graph = {
@@ -127,12 +129,27 @@ def layout(pages, header, footer, stories):
     by_path = {item["page"]: item for item in stories}
     for name, source in pages.items():
         active = "news.html" if name in by_path else name
+        if name.startswith("work-"):
+            active = "research.html"
+        if name == "evolution.html":
+            active = "head.html"
         token = f'class="nav-link" href="{active}"'
         if header.count(token) != 1:
             raise ValueError(f"Missing active navigation item for {name}")
         nav = header.replace(token, token + ' aria-current="page"')
         source = replace_one(source, r'  <header class="site-header".*?</header>', nav)
         source = replace_one(source, r'  <footer class="site-footer".*?</footer>', footer)
+        # Set the language before the page scripts measure tabs, captions or text.
+        source = re.sub(r'  <!-- locale -->.*?  <!-- /locale -->\n', '', source, flags=re.S)
+        assets = ['  <!-- locale -->',
+                  '  <link rel="stylesheet" href="language.css">',
+                  '  <script>if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"</script>']
+        if name == "head.html":
+            assets.append('  <script defer src="i18n-head.js"></script>')
+        if name in by_path:
+            assets.append('  <script defer src="i18n-articles.js"></script>')
+        assets.extend(['  <script defer src="i18n.js"></script>', '  <script defer src="language.js"></script>', '  <!-- /locale -->'])
+        source = source.replace('</head>', "\n".join(assets) + "\n</head>")
         pages[name] = metadata(name, source, by_path.get(name))
 
 
