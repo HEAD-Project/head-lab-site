@@ -70,7 +70,6 @@ html[lang=en] .stage-path dl div { grid-template-columns:4.4em 1fr; }
 html[lang=en] .stage-path .switch-choices a { text-align:center; min-width:0; overflow-wrap:normal; }
 html[lang=en] .stage-path .switch-choices a:first-child { font-size:.91em; }
 html[lang=en] .stage-path .switch-choices small { white-space:normal; }
-.head-section .demo-launch { color:var(--teal); }
 .image-dialog .figure-source { color:var(--teal); display:inline-flex; align-items:center; min-height:44px; }
 .image-dialog .figure-source:is(:hover,:focus-visible) { color:white; }
 html[lang=en] .content-rail a { letter-spacing:normal; }
@@ -97,8 +96,6 @@ html[lang=en] .pi-card #pi-name { font-size:clamp(1.5rem,2.8vw,2.35rem); }
 @media(min-width:641px) and (max-width:1260px) {
   html[lang=en] .content-rail .wide-rail a { padding-inline:1px; flex-direction:column; gap:4px; font-size:clamp(12px,1.73vw,16px); }
 }
-.head-section .story-intro { margin-bottom:0; }
-.head-section .demo-launch { margin-bottom:26px; }
 html[lang=en] .field-partners dt { overflow-wrap:break-word; }
 html[lang=en] .nav-submenu { max-height:calc(100dvh - var(--header) - 10px); overflow:auto; }
 @media(min-width:381px) {

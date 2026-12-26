@@ -230,41 +230,24 @@ async function members(page) {
     !document.querySelector("#member-profile").open && document.activeElement.matches(".member-card"));
 }
 
-async function newSections(page, open) {
-  await open("research.html#highlights");
-  const cards = page.locator("#highlights .hl-item");
-  assert.equal(await cards.count(), 6, "精选成果卡片");
+async function bilingualFigures(page, open) {
+  await open("research.html#publications");
   await page.locator("[data-language]").click();
-  await page.waitForURL("**/research.html?lang=en#highlights");
+  await page.waitForURL("**/research.html?lang=en#publications");
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
-  await cards.first().click();
-  await page.waitForURL(/work-[\w-]+\.html\?lang=en$/);
-  assert(await page.locator(".work-page h1 .hl-en").isVisible(), "英文项目标题");
-  await page.locator('.work-paper a[href*="#paper-"]').click();
-  await page.waitForURL(/research\.html\?lang=en#paper-/);
-  const record = page.locator(new URL(page.url()).hash);
-  await record.locator(".paper-cite").click();
-  await page.locator("#paper-citation[open]").waitFor();
+  const link = page.locator("a[data-figure-source]").first();
+  await link.click();
+  const modal = page.locator(".image-dialog[open]");
+  await modal.locator("img").evaluate(el => el.decode());
+  assert.match(await modal.locator("img").getAttribute("src"), /research-en\.svg$/);
+  assert.equal(await modal.locator(".figure-source").getAttribute("href"), await link.getAttribute("data-figure-source"));
   await page.keyboard.press("Escape");
   await page.locator("[data-site-search]").click();
-  await page.locator(".search-box input").fill("braking");
-  await page.locator('.search-hit[href*="evolution.html?lang=en"]').first().click();
-  await page.waitForURL(/evolution\.html\?lang=en$/);
-  for (const tab of await page.locator(".evo-stages [role=tab]").all()) {
-    await tab.click();
-    assert.equal(await tab.getAttribute("aria-selected"), "true");
-  }
-  await page.locator(".evo-toggle").click();
-  await page.locator(".evo-wipe input").press("Home");
-  await page.locator(".evo-wipe input").press("ArrowRight");
-  assert.equal(await page.locator(".evo-wipe input").inputValue(), "1");
-  await page.locator(".evo-play").click();
-  await page.waitForFunction(() => document.querySelector(".evo-film").currentTime > .1);
-  await page.locator('[data-frame="36"]').click();
-  await page.locator(".evo-next").click();
-  await page.waitForFunction(() => document.querySelector(".evo-time").value === "37");
+  await page.locator(".search-box input").fill("quadruped");
+  await page.locator('.search-hit[href*="head.html?lang=en#case-quadruped"]').first().click();
+  await page.waitForURL("**/head.html?lang=en#case-quadruped");
   await page.locator("[data-language]").click();
-  await page.waitForURL("**/evolution.html");
+  await page.waitForURL("**/head.html#case-quadruped");
   assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
 }
 
@@ -306,9 +289,9 @@ async function run(browser, base, width, height) {
       const { top, bottom } = item.getBoundingClientRect();
       return item.closest("details").open && top >= 0 && bottom <= innerHeight;
     }, id);
-    await newSections(page, open);
+    await bilingualFigures(page, open);
     assert.deepEqual([...problems], [], "页面异常或站内资源错误");
-    console.log(width + "×" + height + " 通过 · 首页、案例、视频控件、相册、论文、成员弹窗、新闻定位、英中切换、项目页、搜索、闭环演示和逐帧对比");
+    console.log(width + "×" + height + " 通过 · 首页、案例、视频控件、相册、论文、成员弹窗、新闻定位、中英文切换、科研图示和站内搜索");
   } finally {
     await page.close();
   }

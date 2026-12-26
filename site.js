@@ -368,7 +368,7 @@ function installChapterPicker(track) {
 for (const track of scrollTracks) {
   if (!track.nav.classList.contains("content-rail")) continue;
   const rail = $(".content-rail-links", track.nav);
-  if (track.entries.length >= 6 || (document.documentElement.lang === "en" && track.entries.length >= 5)) {
+  if (track.entries.length > 6 || (document.documentElement.lang === "en" && track.entries.length >= 5)) {
     rail.classList.add("wide-rail");
     installChapterPicker(track);
     const step = direction => {

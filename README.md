@@ -10,10 +10,8 @@
 | --- | --- | --- |
 | 论文 | `publications.json` 的 publications 与 directions | 按主方向归类、按归档年份降序排列，生成分组、篇数、预印本数和索引 |
 | 代表作 | `tools/representative.json` 记录论文 ID、中文摘要和补充链接 | 从题录读取标题，保留原文及附加链接 |
-| 精选成果 | `tools/highlights.json` 的双语问题、研究步骤、证据及论文 ID | `tools/highlights.py` 生成首页前三项、科研页完整列表、各项 `work-*.html` 及搜索入口 |
-| 自主进化演示 | `evolution.html`、`evolution.js`、`media/evolution` | 两条示意轨迹共用一个 24 fps 视频。替换时核对关键帧、时长、视口和示意标签 |
 | 英文版 | `i18n.js`、`i18n-head.js`、`i18n-articles.js` | 用 `?lang=en` 打开，切换时保留章节。修改中文后同步维护英文词条，成员资料与文献题录保留原文 |
-| 科研图示 | `media/figures` 及 `media/highlights` | 主图的英文版由 data-figure-en 指向，放大后可通过 data-figure-source 查看原始详图 |
+| 科研图示 | `media/figures` | 主图的英文版由 data-figure-en 指向，放大后可通过 data-figure-source 查看原始详图 |
 | 项目 | `tools/projects.json` | 含 group 的记录展示在平台页，含 research 的记录展示在科研页。同一项目共用标题，课题与子课题保留独立 ID |
 | 新闻 | 在根目录增加新闻详情 HTML，并登记到 `tools/news.json` | 使用 published 对应的报道发布日期排序，生成详情日期、列表、首页五条播报、分享信息和搜索记录 |
 | 导航、页脚 | `tools/header.html`、`tools/footer.html` | 当前栏目高亮和所有常规页面的共享结构 |

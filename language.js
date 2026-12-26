@@ -76,7 +76,7 @@
       return;
     }
     if (node.nodeType !== Node.ELEMENT_NODE || node === change ||
-        node.matches("script,style,template,noscript,textarea,[data-bilingual],.member-profile-fields dd")) return;
+        node.matches("script,style,template,noscript,textarea,.member-profile-fields dd")) return;
     if (node.matches("a")) localLink(node);
     if (node.matches(".research-record[id^=paper-] h4, .research-record[id^=paper-] p:nth-of-type(2), .member-card-destination")) return;
     if (node.dataset?.figureEn) {
@@ -91,7 +91,7 @@
     }
     // Translate grouped Chinese clauses as a single phrase, preserving interactive children.
     if (node.childElementCount && node.matches(containers) &&
-        !node.querySelector("a,button,input,select,textarea,img,[id],[data-bilingual],[aria-hidden]:not(svg)")) {
+        !node.querySelector("a,button,input,select,textarea,img,[id],[aria-hidden]:not(svg)")) {
       const key = clean(node.textContent);
       if (hasHan(key) && Object.hasOwn(words, key) && words[key] !== key) {
         const icon = node.querySelector(":scope > svg");
@@ -102,20 +102,18 @@
     for (const child of [...node.childNodes]) update(child);
   }
   document.querySelectorAll("a[href]").forEach(localLink);
-  document.querySelectorAll("img[data-alt-en]").forEach(img => img.alt = img.dataset.altEn);
   const topics = document.querySelector(".pi-topics");
   if (topics) {
     const marks = [" include ", ", ", " and ", "."];
     topics.querySelectorAll(".pi-prose").forEach((item,i) => item.textContent = marks[i]);
   }
   update(document.body);
-  const heading = document.querySelector("h1 [lang=en].hl-en") || document.querySelector("h1");
+  const heading = document.querySelector("h1");
   if (heading) document.title = document.querySelector("[data-home-overview]") ?
     "HEAD Lab · Tongji University" : clean(heading.innerText || heading.textContent) + " · HEAD Lab";
   // Translate captions, search results, paper counts and controls created after load.
   const observer = new MutationObserver(changes => {
     for (const change of changes) {
-      if (change.target.parentElement?.closest("[data-bilingual]")) continue;
       if (change.type === "childList") change.addedNodes.forEach(update);
       else if (change.type === "characterData") update(change.target);
       else {

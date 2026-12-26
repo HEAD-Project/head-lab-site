@@ -24,13 +24,6 @@
   scroll-padding-top: calc(var(--header) + 24px);
 }
 * { box-sizing: border-box; }
-.demo-launch {
-  display:inline-flex; gap:12px; align-items:center; min-height:44px;
-  font-weight:640; font-size:1rem; color:var(--teal-dark); line-height:1.4;
-}
-.demo-launch svg { flex:none; width:22px; fill:none; stroke:currentColor; stroke-width:1.7; transition:transform .25s; }
-.demo-launch:is(:hover,:focus-visible) svg { transform:translateX(5px); }
-.head-section .demo-launch { margin:10px 0 20px; }
 .figure-source { color:var(--teal-dark); margin-left:auto; font-weight:600; white-space:nowrap; font-size:.85rem; }
 .figure-source:is(:focus-visible,:hover) { color:var(--figure-ink); }
 .head-theory-row .head-figure .image-view { background:var(--figure-paper); }

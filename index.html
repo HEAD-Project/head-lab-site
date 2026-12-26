@@ -21,20 +21,19 @@
   <meta property="og:image:alt" content="HEAD 实验室师生在草地上合影">
   <!-- /site-meta -->
   <link rel="preload" href="media/group-outdoors.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=967b34000e">
-  <link rel="stylesheet" href="highlights.css?v=946bdad91d">
-  <link rel="stylesheet" href="home.css?v=2f508f358a">
+  <link rel="stylesheet" href="site.css?v=69d3812437">
+  <link rel="stylesheet" href="home.css?v=d39db4284f">
   <link rel="stylesheet" href="opening.css?v=ea4cbf63a0">
   <link rel="stylesheet" href="bulletin.css?v=4b79abcb2b">
   <script type="module" src="opening.js?v=8b4fc6ea01"></script>
-  <script defer src="site.js?v=29081b9442"></script>
-  <script defer src="search.js?v=6c67b4a847"></script>
+  <script defer src="site.js?v=c4dd4bfae6"></script>
+  <script defer src="search.js?v=a21e984ce7"></script>
   <script defer src="bulletin.js?v=ba05f8149b"></script>
   <!-- locale -->
-  <link rel="stylesheet" href="language.css?v=fd9432b645">
+  <link rel="stylesheet" href="language.css?v=b6992a9598">
   <script>if(new URLSearchParams(location.search).get("lang")==="en")document.documentElement.lang="en"</script>
-  <script defer src="i18n.js?v=a6e36ed71c"></script>
-  <script defer src="language.js?v=15bb37af29"></script>
+  <script defer src="i18n.js?v=1cb2e1ee38"></script>
+  <script defer src="language.js?v=7af6dc7aa3"></script>
   <!-- /locale -->
 </head>
 <body>
@@ -62,8 +61,6 @@
           <div class="nav-submenu" id="nav-index-sections">
             <a href="index.html#about">实验室简介</a>
             <a href="index.html#site-topics">专题总览</a>
-            <a href="index.html#discover">交互演示</a>
-            <a href="index.html#highlights">研究精选</a>
           </div>
         </div>
         <div class="nav-item">
@@ -73,7 +70,6 @@
             <a href="head.html#lifecycle">目标定位</a>
             <a href="head.html#method">理论突破</a>
             <a href="head.html#technology">技术创新</a>
-            <a href="evolution.html">自主进化演示</a>
             <a href="head.html#workbenches">功能模块</a>
             <a href="head.html#milestones">研发历程</a>
             <a href="head.html#applications">应用案例</a>
@@ -106,7 +102,6 @@
           <button class="nav-expand" type="button" aria-label="科学研究章节" aria-expanded="false" aria-controls="nav-research-sections" data-nav-expand></button>
           <div class="nav-submenu" id="nav-research-sections">
             <a href="research.html#research">研究方向</a>
-            <a href="research.html#highlights">精选成果</a>
             <a href="research.html#publications">论文目录</a>
             <a href="research.html#patents">专利</a>
             <a href="research.html#projects">科研项目</a>
@@ -239,46 +234,6 @@
         </a>
       </article>
     </section>
-    <section class="discover" id="discover" aria-labelledby="discover-title">
-      <div class="frame">
-        <div class="discover-copy">
-          <p class="eyebrow">自主进化 · 交互演示</p>
-          <h2 id="discover-title">两轮车突然切入，<wbr>主车何时制动？</h2>
-          <p>拖动时间轴，对照两种驾驶策略的制动时机和停车位置。再沿着这次避让，看看 HEAD 如何定位失效原因、更新策略并回到原场景复测。</p>
-          <a class="demo-launch" href="evolution.html">进入演示<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-        </div>
-        <a class="demo-preview" href="evolution.html" aria-label="打开自主进化演示">
-          <img src="media/evolution/cutin.webp" width="1440" height="810" loading="lazy" alt="同一切入场景下，基线策略与优化策略的制动位置示意">
-          <span>基线策略</span><span>优化策略</span><small>原理示意</small>
-        </a>
-      </div>
-    </section>
-    <!-- highlights -->
-    <section id="highlights" class="section hl-section hl-home" data-bilingual aria-labelledby="hl-heading">
-      <div class="frame">
-        <div class="section-head"><h2 id="hl-heading"><span class="hl-zh" lang="zh-CN">代表性成果</span><span class="hl-en" lang="en">Research highlights</span></h2>
-          <a class="hl-link" href="research.html#highlights"><span class="hl-zh" lang="zh-CN">全部精选</span><span class="hl-en" lang="en">All highlights</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a>
-        </div>
-        <div class="hl-list">
-          <a class="hl-item" href="work-safe-learning.html">
-            <div class="hl-picture" aria-hidden="true"><img width="720" height="396" loading="lazy" decoding="async" src="media/highlights/safe-learning.svg" alt="行人横穿时，车辆在安全约束下调整行驶轨迹" data-alt-en="A vehicle adjusts its path as pedestrians cross."></div>
-            <div class="hl-caption"><span class="hl-venue">IEEE/ASME T-Mech · 2026</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></div>
-            <h3><span class="hl-zh" lang="zh-CN"><span>面向安全的</span><wbr><span>自动驾驶自学习</span></span><span class="hl-en" lang="en">Safety-oriented self-learning</span></h3>
-          </a>
-          <a class="hl-item" href="work-curve.html">
-            <div class="hl-picture" aria-hidden="true"><img width="720" height="396" loading="lazy" decoding="async" src="media/highlights/curve.svg" alt="虚线表示随环境变化的关联，实线表示跨域保留的关系" data-alt-en="Dashed edges vary by environment. Solid edges persist across domains."></div>
-            <div class="hl-caption"><span class="hl-venue">ICML · 2026</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></div>
-            <h3><span class="hl-zh" lang="zh-CN"><span>CURVE</span> <wbr><span>跨域场景理解</span></span><span class="hl-en" lang="en">Scene transfer with CURVE</span></h3>
-          </a>
-          <a class="hl-item" href="work-co-mtp.html">
-            <div class="hl-picture" aria-hidden="true"><img width="720" height="396" loading="lazy" decoding="async" src="media/highlights/co-mtp.svg" alt="车端与路侧共享观测，虚线表示候选轨迹" data-alt-en="Vehicle and roadside observations with candidate paths shown as dashed lines."></div>
-            <div class="hl-caption"><span class="hl-venue">IEEE ICRA · 2025</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></div>
-            <h3><span class="hl-zh" lang="zh-CN"><span>Co-MTP</span> <wbr><span>车路协同轨迹预测</span></span><span class="hl-en" lang="en">Cooperative prediction with Co-MTP</span></h3>
-          </a>
-        </div>
-      </div>
-    </section>
-    <!-- /highlights -->
   </main>
   <footer class="site-footer">
     <div class="frame footer-inner">

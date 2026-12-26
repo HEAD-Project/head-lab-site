@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://head-project.github.io/head-lab-site/evolution.html</loc></url>
   <url><loc>https://head-project.github.io/head-lab-site/head.html</loc></url>
   <url><loc>https://head-project.github.io/head-lab-site/</loc></url>
   <url><loc>https://head-project.github.io/head-lab-site/news-2025-top-two-percent-scientists.html</loc></url>
@@ -18,10 +17,4 @@
   <url><loc>https://head-project.github.io/head-lab-site/research.html</loc></url>
   <url><loc>https://head-project.github.io/head-lab-site/team.html</loc></url>
   <url><loc>https://head-project.github.io/head-lab-site/training.html</loc></url>
-  <url><loc>https://head-project.github.io/head-lab-site/work-co-mtp.html</loc></url>
-  <url><loc>https://head-project.github.io/head-lab-site/work-corner-cases.html</loc></url>
-  <url><loc>https://head-project.github.io/head-lab-site/work-curve.html</loc></url>
-  <url><loc>https://head-project.github.io/head-lab-site/work-eidg.html</loc></url>
-  <url><loc>https://head-project.github.io/head-lab-site/work-geminus.html</loc></url>
-  <url><loc>https://head-project.github.io/head-lab-site/work-safe-learning.html</loc></url>
 </urlset>

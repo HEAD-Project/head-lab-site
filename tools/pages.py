@@ -129,10 +129,6 @@ def layout(pages, header, footer, stories):
     by_path = {item["page"]: item for item in stories}
     for name, source in pages.items():
         active = "news.html" if name in by_path else name
-        if name.startswith("work-"):
-            active = "research.html"
-        if name == "evolution.html":
-            active = "head.html"
         token = f'class="nav-link" href="{active}"'
         if header.count(token) != 1:
             raise ValueError(f"Missing active navigation item for {name}")

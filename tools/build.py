@@ -10,7 +10,6 @@ from lxml import html
 
 from catalog import render_catalog, render_projects
 from indexer import search_rows, encode
-from highlights import render_highlights, highlight_rows
 from pages import BASE, render_news, layout, sitemap
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,7 +73,7 @@ def verify(pages, rows, stories, catalog):
             continue
         name = unquote(link.path) or page
         fragment = unquote(link.fragment)
-        if name not in pages and not (ROOT / name).is_file():
+        if not (ROOT / name).is_file():
             errors.append(f"{page}: missing {name}")
         elif fragment and name in ids and fragment not in ids[name]:
             errors.append(f"{page}: unknown {name}#{fragment}")
@@ -100,10 +99,8 @@ def build():
     pages["research.html"] = render_catalog(pages["research.html"], catalog, data("representative"))
     render_projects(pages, projects)
     render_news(pages, stories)
-    render_highlights(pages, catalog)
     layout(pages, read("tools/header.html").rstrip(), read("tools/footer.html").rstrip(), stories)
     rows = search_rows(pages, data("topics"), stories, projects, read("members.js"))
-    rows.extend(highlight_rows())
     index = encode(rows)
     search = re.sub(r'search-index\.js(?:\?v=[a-f0-9]+)?', "search-index.js?v=" + fingerprint(index), read("search.js"))
 

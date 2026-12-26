@@ -7,8 +7,6 @@ window.headPaperSearch = (() => {
     ["team.html#admissions", ["加入我们", "申请者", "申请人", "合作方", "招新", "招生简章", "招收学生", "报考", "申请博士", "申请硕士",
       "博士招生", "硕士招生", "研究生招生", "博士后", "博士后招聘", "联系", "联系方式", "联系实验室",
       "合作", "企业合作", "产学研合作", "合作咨询", "实验室邮箱"]],
-    ["evolution.html", ["同步回放","进化前后","交互演示","对比视频","两轮车切入","self evolution demo","braking","comparison","replay","training","simulation"]],
-    ["research.html#highlights", ["代表性成果","代表作","featured work","research highlights"]],
     ["head.html#case-quadruped", ["四足机器人", "四足机器狗", "机械狗","quadruped","robot dog"]],
     ["head.html#benchmark", ["评测基准", "基准测试", "递归自改进", "RSI"]],
     ["news.html#wechat", ["ADLO", "微信公众号", "公众号"]],
@@ -165,7 +163,7 @@ window.headPaperSearch = (() => {
     if (!entries && !loading) {
       loading = true;
       const script = document.createElement("script");
-      script.src = "search-index.js?v=53ee0ba553";
+      script.src = "search-index.js?v=90a3b4c6ac";
       script.onload = script.onerror = () => {
         loading = false;
         if (Array.isArray(window.headSearchIndex)) entries = window.headSearchIndex.map(build);
