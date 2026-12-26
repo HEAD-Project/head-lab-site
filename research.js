@@ -229,6 +229,11 @@ function updateFilters(event) {
 if (matcher) {
   tools.hidden = false;
   library.classList.add("has-filters");
+  // Keep plain catalogue anchors usable without JavaScript. With filters enabled
+  // the same links open just the selected topic, including all its year groups.
+  for (const link of document.querySelectorAll(".direction-all")) {
+    link.hash = "publications?direction=" + link.hash.slice("#papers-".length);
+  }
   for (const link of topicLinks) {
     link.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

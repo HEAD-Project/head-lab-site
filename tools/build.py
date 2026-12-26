@@ -44,7 +44,7 @@ def verify(pages, rows, english, stories, catalog):
         for xpath in ('//h1', '//head/title', '//link[@rel="canonical"]', '//header//a[@aria-current="page"]'):
             if len(doc.xpath(xpath)) != 1:
                 errors.append(f"{page}: expected exactly one {xpath}")
-        for url in doc.xpath('//@href | //@src | //@poster | //@data-poster | //@data-figure-source | //@data-figure-en | //@data-src | //meta[@property="og:image"]/@content'):
+        for url in doc.xpath('//@href | //@src | //@poster | //@data-poster | //@data-figure-source | //@data-figure-en | //@data-src | //@data-gallery-href | //meta[@property="og:image"]/@content'):
             links.append((page, url))
         for candidates in doc.xpath('//@srcset'):
             links.extend((page, entry.strip().split()[0]) for entry in candidates.split(","))
@@ -55,7 +55,7 @@ def verify(pages, rows, english, stories, catalog):
                 errors.append(f"{page}: incorrect language metadata")
             if doc.xpath('//link[@rel="canonical"]/@href') != [BASE + page]:
                 errors.append(f"{page}: incorrect English canonical URL")
-            for href in doc.xpath('//body//a[not(@data-language)]/@href'):
+            for href in doc.xpath('//body//a[not(@data-language)]/@href | //@data-gallery-href'):
                 if re.match(r"^[\w-]+\.html", href) and not href.startswith("en-"):
                     errors.append(f"{page}: language lost at {href}")
         if page.removeprefix("en-").startswith("news-"):

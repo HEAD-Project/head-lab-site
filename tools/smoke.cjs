@@ -56,6 +56,15 @@ function serve(req, res) {
 }
 
 async function home(page) {
+  const gallery = page.locator("[data-hero-gallery]");
+  const slides = gallery.locator("[data-gallery-slide]");
+  for (const slide of await slides.all()) {
+    const href = await slide.getAttribute("data-gallery-href");
+    assert(href);
+    assert.equal(await gallery.locator(".gallery-jump").getAttribute("href"), href);
+    assert.equal(await gallery.locator("[data-gallery-caption]").textContent(), await slide.getAttribute("data-gallery-slide"));
+    await gallery.locator("[data-gallery-next]").click();
+  }
   const cards = page.locator(".home-overview");
   const pages = ["head", "team", "training", "research", "news"];
   assert.equal(await cards.count(), pages.length, "首页专题数量");
@@ -183,6 +192,24 @@ async function cases(page, mobile) {
   await page.locator("#adaptive-test").waitFor({ state: "visible" });
 }
 
+async function newsTopics(page) {
+  const buttons = page.locator(".news-topics button");
+  if (await buttons.count() < 3) return;
+  for (const button of await buttons.all()) {
+    const key = await button.getAttribute("data-topic");
+    await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    const visible = page.locator(".news-card:not([hidden])");
+    assert.equal(await visible.count(), Number(await button.locator("small").textContent()));
+    if (key !== "all") {
+      await page.waitForFunction(topic => new URL(location.href).searchParams.get("topic") === topic, key);
+      assert(await visible.evaluateAll((cards, topic) => cards.every(card => card.dataset.topic === topic), key));
+    }
+  }
+  await buttons.first().click();
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has("topic"));
+}
+
 async function publications(page) {
   // Use the current catalogue so the test survives an annual publication update.
   const record = page.locator("[data-paper-collection] .research-record").first();
@@ -191,6 +218,13 @@ async function publications(page) {
     year: el.querySelector("p").textContent.trim().slice(0, 4),
     direction: el.closest("[data-paper-collection]").id.slice("papers-".length),
   }));
+  const more = page.locator("#direction-" + direction + " .direction-all");
+  await more.evaluate(a => a.click());
+  await page.waitForFunction(id => document.getElementById("paper-direction").value === id, direction);
+  assert.equal(await page.locator("[data-paper-collection]:not([hidden])").count(), 1);
+  assert.equal(await page.locator("[data-paper-collection] .research-record:not([hidden])").count(),
+    Number((await more.textContent()).match(/\d+/)[0]));
+  await page.locator("[data-paper-reset]").click();
   await page.locator("#paper-search").fill(query);
   await page.locator("#paper-year").selectOption(year);
   const field = page.locator("#paper-direction");
@@ -271,6 +305,7 @@ async function bilingualFigures(page, open) {
   for (const name of ["杭州智元研究院", "绍兴招商服务局"]) assert(employers.includes(name));
   assert.doesNotMatch(employers.replace(/杭州智元研究院|绍兴招商服务局/gu, ""), /\p{Script=Han}/u);
   await open("en-news.html");
+  await newsTopics(page);
   const news = await page.locator("main").textContent();
   for (const title of ["青年科技人才培育工程博士生专项计划", "博士生学术论坛", "博士学位论文激励计划"]) {
     assert(news.includes(title), title);
@@ -307,6 +342,7 @@ async function run(browser, base, width, height) {
     await open("team.html#members");
     await members(page);
     await open("news.html");
+    await newsTopics(page);
     const entry = page.locator(".news-history-list li[id]").last();
     const id = await entry.getAttribute("id");
     await open("news.html#" + id);

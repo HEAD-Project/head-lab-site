@@ -46,7 +46,11 @@ def article(p, extras):
         f'            <article class="research-record" id="{pid}">',
         f'              <h4><a lang="{lang}" href="{escape(p["url"])}">{label(p["title"])}</a></h4>',
     ]
-    result.extend(f'              <p>{label(line)}</p>' for line in paragraphs)
+    for i, line in enumerate(paragraphs):
+        content = label(line)
+        if not i and p["status"] == "预印本":
+            content = content.replace(" · 预印本 · ", ' · <span class="paper-status">预印本</span> · ', 1)
+        result.append(f'              <p>{content}</p>')
     for link in extras.get(pid, []):
         result.append(f'              <p><a href="{escape(link["url"])}">{label(link["title"])}</a></p>')
     return [*result, "            </article>"]
@@ -80,16 +84,24 @@ def render_catalog(source, data, featured):
     lines = ['<!-- publication-list -->']
     for key, title in directions.items():
         papers = sorted(by_direction[key], key=lambda p: (-int(p["year"]), p["status"] == "预印本"))
-        links = ['<ul class="direction-papers">']
+        links = [
+            '<div class="direction-paper-heading"><h5>相关论文</h5>'
+            f'<a class="direction-all" href="#papers-{key}">全部 {len(papers)} 篇</a></div>',
+            '                  <ul class="direction-papers">'
+        ]
         for ref in featured["selected"][key]:
             pid = ref["id"]
-            links.append(f'                    <li><a lang="en" href="#{pid}">{label(records[pid]["title"])}</a>'
+            paper = records[pid]
+            links.append(f'                    <li><a lang="en" href="#{pid}">{label(paper["title"])}</a>'
+                         f'<time datetime="{paper["year"]}">{paper["year"]}</time>'
                          f'<p>{label(ref["summary"])}</p></li>')
         links.append('                  </ul>')
         token = f'id="direction-{key}"'
         start = source.index(token)
         end = source.index('</details>', start)
-        block = replace_one(source[start:end], r'<ul class="direction-papers">.*?</ul>', '\n'.join(links))
+        block = replace_one(source[start:end],
+            r'(?:<h5>相关论文</h5>|<div class="direction-paper-heading">.*?</div>)\s*<ul class="direction-papers">.*?</ul>',
+            '\n'.join(links))
         source = source[:start] + block + source[end:]
         lines.extend([
             f'      <details class="research-catalog" id="papers-{key}" data-paper-collection open>',

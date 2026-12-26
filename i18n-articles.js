@@ -39,7 +39,6 @@ window.HEAD_ARTICLES = {
   "怎样从少量示范中识别个人偏好？这些偏好能否迁移到陌生场景？论文讨论了多种人类智能的协同作用，以及构建统一学习框架、数据集和评价基准的研究方向。团队计划结合端到端自动驾驶和视觉语言动作模型，进一步研究个体偏好的演化与迁移。": "How can a system infer a driver’s preferences from just a few demonstrations? Can it apply those preferences in unfamiliar situations? The review explores how different forms of human input can complement one another and calls for a common learning framework, shared datasets and evaluation benchmarks. The team plans to use end-to-end autonomous driving and vision-language-action models to study how individual preferences evolve and transfer across scenarios.",
   "人智增强型人工智能的研究展望（论文图 13）": "Future research on AI enhanced by human intelligence (Figure 13)",
   "论文信息": "Publication details",
-  "在实验室论文目录中查看作者与卷期": "View the authors, volume and issue in the lab’s publication list",
   "图文整理自微信公众号「通用自进化智能体设计实验室HEAD」。原文由李尚文供稿，杨硕审核。": "Adapted from an article by Shangwen Li on HEAD Lab’s WeChat account. Shuo Yang reviewed the original article.",
   "人类示范、反馈、认知和知识与驾驶系统的关系图": "How driving systems use human demonstrations, feedback, cognition and knowledge",
   "驾驶示范数据采集、策略预训练与新场景强化学习的流程": "Collecting driving demonstrations, pretraining a policy and applying reinforcement learning in new scenarios",
@@ -120,7 +119,6 @@ window.HEAD_ARTICLES = {
   "报告进一步讨论了“单体自主发育、多体协同进化、群体共融共生”的研究路线。单个智能体从自身的驾驶经验中学习，多个智能体通过信息交互共享经验，进而研究群体在复杂环境中如何协同适应。": "Professor Huang also outlined the team’s research on how individual agents learn, how multiple agents improve together and how groups adapt to complex environments. A single agent learns from its own driving experience. Agents can then share what they have learned through information exchange, allowing researchers to study how the group adapts as a whole.",
   "团队围绕自进化学习型自动驾驶系统、安全可信的智能系统自适应演进与评价等方向，与地平线、零一汽车等企业开展合作。相关方法也在向复杂工业装备研发拓展，连接系统建模、仿真分析、缺陷诊断与性能优化。": "The team works with Horizon Robotics, Zeron Automobile and other companies on self-evolving autonomous driving systems and the adaptive evolution and evaluation of safe, trustworthy intelligent systems. It is extending these methods to the development of complex industrial equipment, linking system modeling, simulation, fault diagnosis and performance optimization.",
   "智能系统自主进化研究与产学研合作": "University–industry collaboration on self-evolving intelligent systems",
-  "了解 HEAD 的自主进化研究": "Explore HEAD Lab’s research on self-evolving systems",
   "图文整理自微信公众号「通用自进化智能体设计实验室HEAD」。原文由伍秋碧供稿，杨硕审核。": "Adapted from an article by Qiubi Wu on HEAD Lab’s WeChat account. Shuo Yang reviewed the original article.",
   "黄岩军教授与《自动驾驶系统自进化技术》报告题页": "Professor Huang beside the title slide of his keynote on self-evolving autonomous driving systems",
   "黄岩军教授在报告中讲解世界模型": "Professor Huang explains world models",
@@ -312,5 +310,15 @@ window.HEAD_ARTICLES = {
   "查看大图：《汽车工程》专题征稿海报，列出客座编辑、专题方向和投稿截止日": "Enlarge · Special issue poster showing guest editors, topics and the deadline",
   "查看大图：FISITA 2027 世界智能安全大会海报，背景为蓝色光效中的车辆": "Enlarge · FISITA ISC 2027 poster showing a vehicle against blue lights",
   "查看大图：张昊博在同济大学同创未来俱乐部启动仪式上发言": "Enlarge · Haobo Zhang speaks at the launch of Tongji’s 同创未来俱乐部 (FIC)",
-  "查看大图：同济大学同创未来俱乐部启动仪式合影": "Enlarge · Group photo at the launch of Tongji’s 同创未来俱乐部 (FIC)"
+  "查看大图：同济大学同创未来俱乐部启动仪式合影": "Enlarge · Group photo at the launch of Tongji’s 同创未来俱乐部 (FIC)",
+  "HEAD 自主进化研究": "How HEAD learns and improves",
+  "论文题录与引用": "Paper details and citation",
+  "更多竞赛奖项": "More competition awards",
+  "了解 ApeX 项目": "Explore the ApeX project",
+  "了解「能诊慧断」项目": "Explore the 能诊慧断 project",
+  "学生工作与实践": "Student leadership and service",
+  "场景生成研究": "Scenario generation research",
+  "持续学习研究": "Continual learning research",
+  "自动驾驶缺陷诊断研究": "Diagnosing driving system failures",
+  "认识导师与团队": "Meet the team"
 };

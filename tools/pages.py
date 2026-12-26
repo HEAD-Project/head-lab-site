@@ -9,6 +9,12 @@ from indexer import text
 
 BASE = "https://head-project.github.io/head-lab-site/"
 SITE = "同济大学 HEAD 实验室"
+NEWS_TOPICS = {
+    "论文与科研": ("research", "科研"),
+    "荣誉与奖项": ("awards", "获奖"),
+    "会议与交流": ("events", "交流"),
+    "团队动态": ("team", "团队"),
+}
 
 
 def canonical(name):
@@ -23,6 +29,7 @@ def inner(element):
 
 def render_news(pages, stories):
     cards, headlines = [], []
+    counts = dict.fromkeys(NEWS_TOPICS, 0)
     icon = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
             '<path d="M5 19 19 5M6 5h13v13"/></svg>')
@@ -70,7 +77,10 @@ def render_news(pages, stories):
         else:
             # Keep the article heading intact, trim the repeated bulletin prefix on cards.
             title = re.sub(r"^喜报\s*[|丨｜]\s*", "", title)
-            cards.append(f'''          <article class="news-card">
+            topic, _ = NEWS_TOPICS[item["category"]]
+            counts[item["category"]] += 1
+            solo = ' data-solo' if i == len(stories) - 1 and i % 3 == 1 else ''
+            cards.append(f'''          <article class="news-card" data-topic="{topic}"{solo}>
             <a href="{path}">
               {picture}
               <div class="news-card-content"><div class="news-meta">{meta}</div><h3>{title}</h3><p>{summary}</p><span class="news-read">阅读文章</span></div>
@@ -80,6 +90,13 @@ def render_news(pages, stories):
     pages["index.html"] = replace_one(pages["index.html"], key + r'.*?</div>',
                                       key + "\n" + "\n".join(headlines) + "\n      </div>")
     news = replace_one(pages["news.html"], r'<article class="news-spotlight">.*?</article>', spotlight)
+    options = [("all", "全部", len(cards))]
+    options.extend((*NEWS_TOPICS[group], n) for group, n in counts.items() if n)
+    buttons = [f'<button type="button" data-topic="{key}" aria-pressed="{str(key == "all").lower()}">'
+               f'<span>{title}</span><small>{n}</small></button>' for key, title, n in options]
+    news = replace_one(news, r'(<div class="news-topics"[^>]*>).*?</div>',
+                       '<div class="news-topics" role="group" aria-label="按主题筛选近期动态" hidden>\n            '
+                       + '\n            '.join(buttons) + '\n          </div>')
     key = '<div class="news-card-grid" data-reveal>'
     pages["news.html"] = replace_one(news, key + r'.*?\n      </div>\s*</section>',
                                      key + "\n" + "\n".join(cards) + "\n      </div>\n    </section>")

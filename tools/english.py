@@ -60,6 +60,9 @@ def phrase(key, words):
             subject = key[len(start):].strip()
             detail = words.get(subject) or words.get(subject.removesuffix('照片'))
             return label + (' · ' + detail if detail else '')
+    total = re.fullmatch(r'全部 (\d+) 篇', key)
+    if total:
+        return f'All {total[1]} papers' if total[1] != '1' else 'View paper'
     m = re.match(r'^(\d+) 位毕业生现为', key)
     if m:
         if m[1] == '1':
@@ -103,7 +106,7 @@ def translate(node, words):
             original = text(p)
             if HAN.search(original):
                 p.set('data-citation-source', original)
-                p.text = phrase(original, words)
+                translate(p, words)
         for link in node.xpath('./p/a'):
             translate(link, words)
         return
@@ -125,6 +128,8 @@ def translate(node, words):
         node.attrib.pop('sizes',None)
     if node.tag == 'a' and re.match(r'^[\w-]+\.html(?:#|$|\?)',node.get('href','')):
         node.set('href','en-'+node.get('href'))
+    if 'data-gallery-href' in node.attrib:
+        node.set('data-gallery-href', 'en-' + node.get('data-gallery-href'))
     if node.tag == 'time' and re.fullmatch(r'\d{4}-\d\d-\d\d', node.get('datetime','')):
         when = date.fromisoformat(node.get('datetime'))
         month = MONTHS[when.month-1]

@@ -20,7 +20,7 @@
     "width": 1080,
     "height": 461,
     "style": "is-contained",
-    "card_title": "喜报 | 课题组成果获评《Automotive Innovation》年度高影响力综述论文",
+    "card_title": "<span class=\"keep-together\" lang=\"en\">《Automotive Innovation》</span><span class=\"keep-together\">将团队论文评为年度高影响力综述</span>",
     "excerpt": "驾驶员为何选择一条路线，又如何权衡安全与效率？李尚文博士等从驾驶示范、交互反馈、认知机制和人类知识四个角度，梳理了人类经验在自动驾驶中的应用。",
     "headline": "李尚文等的论文获评<wbr>年度高影响力综述论文"
   },
@@ -33,7 +33,7 @@
     "width": 1080,
     "height": 723,
     "style": "news-event-photo",
-    "card_title": "喜报丨“净行者”获“挑战杯”机器人领域主擂台赛特等奖",
+    "card_title": "<span class=\"keep-together\">“净行者”获“挑战杯”</span><span class=\"keep-together\">机器人领域主擂台赛特等奖</span>",
     "excerpt": "“净行者”智慧环卫机器人可根据自然语言指令调度清扫车和机械臂，连续扫吸落叶、分类拾取瓶罐。团队已在同济大学校园开展实车验证。",
     "headline": "“净行者”获“挑战杯”<wbr>机器人领域主擂台赛特等奖",
     "position": "object-position:50% 41%"
@@ -47,8 +47,9 @@
     "width": 918,
     "height": 612,
     "style": "news-event-photo",
-    "card_title": "喜报 | 课题组团队获 <span class=\"keep-together\">iCAN 大学生</span>创新创业大赛<span class=\"keep-together\">全国一等奖</span>",
-    "headline": "课题组获 iCAN 大学生<wbr>创新创业大赛<wbr>全国一等奖"
+    "card_title": "<span class=\"keep-together\">ApeX 主动缺陷诊断系统</span><span class=\"keep-together\">获 iCAN 全国一等奖</span>",
+    "headline": "课题组获 iCAN 大学生<wbr>创新创业大赛<wbr>全国一等奖",
+    "excerpt": "如何在实车测试中重现复杂险情？团队用自研运动基座控制模拟车辆、行人和非机动车的运动轨迹，检验自动驾驶系统能否及时避让。"
   },
   {
     "page": "news-aaai-2027-paper-acceptance.html",
@@ -59,7 +60,9 @@
     "width": 794,
     "height": 405,
     "style": "is-contained",
-    "headline": "课题组两篇论文获 AAAI 2027 录用"
+    "headline": "课题组两篇论文获 AAAI 2027 录用",
+    "card_title": "ViewOcc 和 TurboDrive 两篇论文获 AAAI 2027 录用",
+    "excerpt": "ViewOcc 研究不同机器人如何从各自的视角感知三维空间。TurboDrive 则根据道路布局与车辆轨迹，联合生成三维占用和多视角驾驶视频。"
   },
   {
     "page": "news-fisita-isc-2027.html",
@@ -79,7 +82,9 @@
     "alt": "",
     "width": 1000,
     "height": 425,
-    "style": "is-contained"
+    "style": "is-contained",
+    "card_title": "九位同学分享获奖背后的科研与实践经历",
+    "excerpt": "从自动驾驶决策规划到校园学生工作，九位获奖同学讲述各自的研究课题、竞赛经历和服务同学的故事。"
   },
   {
     "page": "news-2026-innovation-competition-awards.html",
@@ -89,7 +94,9 @@
     "alt": "能诊慧断项目成员在中国国际大学生创新大赛上海赛区决赛现场合影",
     "width": 761,
     "height": 507,
-    "style": "news-event-photo"
+    "style": "news-event-photo",
+    "card_title": "「能诊慧断」和 ApeX 分获两项赛事上海赛区奖项",
+    "excerpt": "「能诊慧断」获中国国际大学生创新大赛（2026）上海赛区金奖，ApeX 获第二十届 iCAN 大学生创新创业大赛上海赛区一等奖。"
   },
   {
     "page": "news-automotive-engineering-call-for-papers.html",
@@ -99,7 +106,9 @@
     "alt": "",
     "width": 1000,
     "height": 426,
-    "style": "is-contained"
+    "style": "is-contained",
+    "card_title": "《汽车工程》征集智能汽车自主进化专题论文",
+    "excerpt": "专题关注智能汽车如何持续学习、更新认知和验证新能力，征稿范围涵盖自主进化理论、关键技术与闭环验证。投稿截止日期为 2026 年 12 月 30 日。"
   },
   {
     "page": "news-tongji-fic-student-appointments.html",

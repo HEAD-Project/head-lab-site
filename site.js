@@ -90,6 +90,61 @@ function protectParagraphEnds() {
 protectParagraphEnds();
 
 const opening = $("[data-opening]");
+const newsTopics = $(".news-topics");
+if (newsTopics) {
+  const choices = $$("button[data-topic]", newsTopics);
+  const grid = $(".news-card-grid");
+  const stories = $$(".news-card", grid);
+  function selectTopic(topic) {
+    if (!choices.some(button => button.dataset.topic === topic)) topic = "all";
+    for (const button of choices) {
+      button.setAttribute("aria-pressed", String(button.dataset.topic === topic));
+    }
+    for (const card of stories) {
+      card.hidden = topic !== "all" && card.dataset.topic !== topic;
+      card.removeAttribute("data-solo");
+    }
+    const visible = stories.filter(card => !card.hidden);
+    if (visible.length % 3 === 1) visible.at(-1).setAttribute("data-solo", "");
+  }
+  // Let rapid taps redraw immediately while keeping URL writes below WebKit's limit.
+  let pending, lastWrite = -Infinity;
+  function saveTopic() {
+    clearTimeout(pending);
+    pending = null;
+    const topic = newsTopics.querySelector('[aria-pressed="true"]').dataset.topic;
+    const url = new URL(location.href);
+    if (topic === "all") url.searchParams.delete("topic");
+    else url.searchParams.set("topic", topic);
+    url.hash = "articles";
+    if (url.href !== location.href) {
+      history.replaceState(history.state, "", url);
+      lastWrite = performance.now();
+    }
+  }
+  function restore() {
+    clearTimeout(pending);
+    pending = null;
+    selectTopic(new URL(location.href).searchParams.get("topic"));
+  }
+  for (const button of choices) {
+    button.addEventListener("click", () => {
+      selectTopic(button.dataset.topic);
+      clearTimeout(pending);
+      const delay = lastWrite + 150 - performance.now();
+      if (delay > 0) pending = setTimeout(saveTopic, delay);
+      else saveTopic();
+    });
+  }
+  document.addEventListener("click", event => {
+    if (pending && event.target.closest("a")) saveTopic();
+  }, true);
+  restore();
+  newsTopics.hidden = choices.length < 3;
+  window.addEventListener("popstate", restore);
+  window.addEventListener("pageshow", restore);
+}
+
 const gallery = $("[data-hero-gallery]");
 
 if (gallery) {
@@ -97,6 +152,7 @@ if (gallery) {
   const viewport = $(".hero-gallery-viewport", gallery);
   const controls = $("[data-gallery-controls]", gallery);
   const caption = $("[data-gallery-caption]", gallery);
+  const destination = $(".gallery-jump", gallery);
   const position = $("[data-gallery-position]", gallery);
   const status = $("[data-gallery-status]", gallery);
   const meter = $("[data-gallery-meter]", gallery);
@@ -117,13 +173,14 @@ if (gallery) {
       slide.setAttribute("aria-hidden", String(index !== current));
     });
     caption.textContent = slides[current].dataset.gallerySlide;
+    destination.setAttribute("href", slides[current].dataset.galleryHref);
     position.textContent = `${current + 1} / ${slides.length}`;
     if (announce) status.textContent = `第 ${current + 1} 张，共 ${slides.length} 张，${caption.textContent}`;
   }
 
   function schedulePhoto() {
     clearTimeout(timer);
-    if (!rotating || !inView || hovering || document.hidden || opening?.open) return;
+    if (!rotating || !inView || hovering || document.activeElement === destination || document.hidden || opening?.open) return;
     timer = setTimeout(() => {
       if (!opening?.open) showPhoto(1);
       schedulePhoto();
@@ -162,13 +219,15 @@ if (gallery) {
       schedulePhoto();
     }
   }, { passive:true });
-  viewport.addEventListener("pointerenter", event => {
+  destination.addEventListener("focus", schedulePhoto);
+  destination.addEventListener("blur", schedulePhoto);
+  gallery.addEventListener("pointerenter", event => {
     if (event.pointerType === "mouse") {
       hovering = true;
       schedulePhoto();
     }
   });
-  viewport.addEventListener("pointerleave", () => {
+  gallery.addEventListener("pointerleave", () => {
     hovering = false;
     schedulePhoto();
   });

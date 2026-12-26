@@ -23,13 +23,13 @@
   <meta property="og:image:alt" content="Professor Yanjun Huang delivers a keynote at the technology forum hosted by SAIC Motor">
 
   <!-- /site-meta -->
-  <link rel="stylesheet" href="site.css?v=69d3812437">
-  <link rel="stylesheet" href="news.css?v=36bea72310">
-  <script defer src="site.js?v=1fa5fe7492"></script>
+  <link rel="stylesheet" href="site.css?v=15a99cbfd7">
+  <link rel="stylesheet" href="news.css?v=dfd8a2cab6">
+  <script defer src="site.js?v=223dabda5f"></script>
   <script defer src="search.js?v=54a4dca465"></script>
   <!-- locale -->
-  <link rel="stylesheet" href="language.css?v=8edb689b1b">
-  <script defer src="i18n.js?v=8ffc417d70"></script>
+  <link rel="stylesheet" href="language.css?v=6ebf3cf826">
+  <script defer src="i18n.js?v=2b8a492b2c"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
@@ -143,63 +143,73 @@
       </div>
     </nav>
     <section class="section news-feed frame" id="articles">
-      <div class="section-head"><h2>Recent stories</h2><a class="news-archive" href="#history"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7 7 7-7M12 4v15"></path></svg>Browse the archive</a></div>
+      <div class="section-head">
+        <h2>Recent stories</h2>
+        <div class="news-topics" role="group" aria-label="Filter recent news by topic" hidden>
+            <button type="button" data-topic="all" aria-pressed="true"><span>All</span><small>10</small></button>
+            <button type="button" data-topic="research" aria-pressed="false"><span>Research</span><small>3</small></button>
+            <button type="button" data-topic="awards" aria-pressed="false"><span>Awards</span><small>5</small></button>
+            <button type="button" data-topic="events" aria-pressed="false"><span>Events</span><small>1</small></button>
+            <button type="button" data-topic="team" aria-pressed="false"><span>Team</span><small>1</small></button>
+          </div>
+        <a class="news-archive" href="#history"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7 7 7-7M12 4v15"></path></svg>Archive</a>
+      </div>
       <div class="news-card-grid" data-reveal>
-          <article class="news-card">
+          <article class="news-card" data-topic="research">
             <a href="en-news-2026-automotive-innovation-review.html">
               <span class="news-image is-contained"><img src="media/news/2026-automotive-innovation-review-829720f931e1.png" alt="Four ways human intelligence can improve autonomous driving" width="1080" height="461" loading="lazy" decoding="async"></span>
-              <div class="news-card-content"><div class="news-meta"><time datetime="2026-12-18">18 Dec 2026</time><span>Research</span></div><h3>Automotive Innovation recognizes a high-impact review by HEAD Lab researchers</h3><p>Why do drivers choose one route over another? How do they weigh safety against efficiency? Shangwen Li and colleagues review how autonomous driving systems can draw on human demonstrations, interactive feedback, cognitive processes and domain knowledge.</p><span class="news-read">Read article</span></div>
+              <div class="news-card-content"><div class="news-meta"><time datetime="2026-12-18">18 Dec 2026</time><span>Research</span></div><h3>Automotive Innovation honors HEAD Lab’s high-impact review</h3><p>Why do drivers choose one route over another? How do they weigh safety against efficiency? Shangwen Li and colleagues review how autonomous driving systems can draw on human demonstrations, interactive feedback, cognitive processes and domain knowledge.</p><span class="news-read">Read article</span></div>
             </a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-topic="awards">
             <a href="en-news-2026-challenge-cup-cleaning-robot.html">
               <span class="news-image news-event-photo"><img src="media/news/2026-challenge-cup-cleaning-robot-a9fde34d40c6.jpg" alt="Grand prize ceremony at the robotics finals" width="1080" height="723" loading="lazy" decoding="async" style="object-position:50% 41%"></span>
               <div class="news-card-content"><div class="news-meta"><time datetime="2026-12-17">17 Dec 2026</time><span>Awards</span></div><h3>净行者 wins the Challenge Cup robotics grand prize</h3><p>净行者 interprets natural language instructions to coordinate a street sweeper and a robotic arm. In tests on the Tongji campus, it swept up leaves and collected and sorted bottles and cans.</p><span class="news-read">Read article</span></div>
             </a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-topic="awards">
             <a href="en-news-2026-ican-national-first-prize.html">
               <span class="news-image news-event-photo"><img src="media/news/2026-ican-national-first-prize-dd9fea83966c.webp" alt="Team members hold the Tongji University flag at the iCAN national finals" width="918" height="612" loading="lazy" decoding="async"></span>
-              <div class="news-card-content"><div class="news-meta"><time datetime="2026-12-06">6 Dec 2026</time><span>Awards</span></div><h3>HEAD Lab wins first prize at the national iCAN finals</h3><p>ApeX, a tool developed at HEAD Lab to identify faults in highly automated driving systems, won a national first prize at the 20th iCAN competition. Yanjun Huang and Shuo Yang were recognized as outstanding advisers.</p><span class="news-read">Read article</span></div>
+              <div class="news-card-content"><div class="news-meta"><time datetime="2026-12-06">6 Dec 2026</time><span>Awards</span></div><h3>ApeX wins first prize at the iCAN national finals</h3><p>To recreate hazardous encounters, the team mounted mock vehicles and pedestrian dummies on mobile platforms and tested whether an automated vehicle could avoid them in time.</p><span class="news-read">Read article</span></div>
             </a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-topic="research">
             <a href="en-news-aaai-2027-paper-acceptance.html">
               <span class="news-image is-contained"><img src="media/news/aaai-2027-paper-acceptance-9fb8b5b0b9fc.webp" alt="TurboDrive architecture for joint 3D occupancy and multi-view video generation" width="794" height="405" loading="lazy" decoding="async"></span>
-              <div class="news-card-content"><div class="news-meta"><time datetime="2026-12-03">3 Dec 2026</time><span>Research</span></div><h3>Two HEAD Lab papers accepted at AAAI-27</h3><p>AAAI-27 accepted two papers from HEAD Lab. ViewOcc studies 3D occupancy perception across different robotic platforms. TurboDrive jointly generates 3D occupancy and multi-view video of driving scenes.</p><span class="news-read">Read article</span></div>
+              <div class="news-card-content"><div class="news-meta"><time datetime="2026-12-03">3 Dec 2026</time><span>Research</span></div><h3>AAAI-27 accepts papers on ViewOcc and TurboDrive</h3><p>ViewOcc aligns 3D occupancy predictions across robotic platforms. TurboDrive jointly generates 3D occupancy and multi-view driving videos from a road layout and a vehicle trajectory.</p><span class="news-read">Read article</span></div>
             </a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-topic="events">
             <a href="en-news-fisita-isc-2027.html">
               <span class="news-image is-contained"><img src="media/news/fisita-isc-2027-cover.webp" alt="" width="960" height="409" loading="lazy" decoding="async"></span>
               <div class="news-card-content"><div class="news-meta"><time datetime="2026-11-26">26 Nov 2026</time><span>Conferences</span></div><h3>FISITA ISC 2027 forum on safe and trustworthy embodied AI</h3><p>The FISITA Intelligent Safety Conference China 2027 will take place in Changchun, China, on May 7–9, 2027. Professor Yanjun Huang will chair a forum on safe and trustworthy embodied AI for autonomous driving. The forum welcomes submissions from researchers worldwide.</p><span class="news-read">Read article</span></div>
             </a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-topic="awards">
             <a href="en-news-2026-scholarship-students.html">
               <span class="news-image is-contained"><img src="media/news/2026-scholarship-students-cover.webp" alt="" width="1000" height="425" loading="lazy" decoding="async"></span>
-              <div class="news-card-content"><div class="news-meta"><time datetime="2026-11-19">19 Nov 2026</time><span>Awards</span></div><h3>Meet HEAD Lab’s 2026 scholarship recipients</h3><p>Nine students at HEAD Lab received national scholarships, corporate scholarships or awards for student activities. They share their experiences in research, innovation and student leadership.</p><span class="news-read">Read article</span></div>
+              <div class="news-card-content"><div class="news-meta"><time datetime="2026-11-19">19 Nov 2026</time><span>Awards</span></div><h3>Nine scholarship recipients share their stories</h3><p>Students describe their work on autonomous driving, the engineering competitions they entered and how they supported their peers on campus.</p><span class="news-read">Read article</span></div>
             </a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-topic="awards">
             <a href="en-news-2026-innovation-competition-awards.html">
               <span class="news-image news-event-photo"><img src="media/news/2026-innovation-competition-awards-a2b0a5e9aabc36fb716da770.webp" alt="The 能诊慧断 team at the Shanghai finals of the China International College Students’ Innovation Competition" width="761" height="507" loading="lazy" decoding="async"></span>
-              <div class="news-card-content"><div class="news-meta"><time datetime="2026-11-18">18 Nov 2026</time><span>Awards</span></div><h3>HEAD Lab teams win two innovation awards in Shanghai</h3><p>能诊慧断 won gold in the Shanghai round of the 2026 China International College Students’ Innovation Competition. ApeX won first prize in the Shanghai round of the 20th iCAN competition.</p><span class="news-read">Read article</span></div>
+              <div class="news-card-content"><div class="news-meta"><time datetime="2026-11-18">18 Nov 2026</time><span>Awards</span></div><h3>能诊慧断 and ApeX win awards in Shanghai</h3><p>能诊慧断 won gold in the Shanghai round of the 2026 China International College Students’ Innovation Competition. ApeX took first prize in the Shanghai round of the 20th iCAN competition.</p><span class="news-read">Read article</span></div>
             </a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-topic="research">
             <a href="en-news-automotive-engineering-call-for-papers.html">
               <span class="news-image is-contained"><img src="media/news/automotive-engineering-call-for-papers-cover.webp" alt="" width="1000" height="426" loading="lazy" decoding="async"></span>
-              <div class="news-card-content"><div class="news-meta"><time datetime="2026-11-13">13 Nov 2026</time><span>Research</span></div><h3>Call for papers on the theory and technology of self-evolving intelligent vehicles</h3><p>Automotive Engineering invites submissions for a special issue on the theory and key technologies of self-evolving intelligent vehicles. Topics include continual learning, updating models of the environment, developing driving capabilities and closed-loop validation. Submissions close on December 30, 2026.</p><span class="news-read">Read article</span></div>
+              <div class="news-card-content"><div class="news-meta"><time datetime="2026-11-13">13 Nov 2026</time><span>Research</span></div><h3>Automotive Engineering calls for papers on self-evolving vehicles</h3><p>The special issue covers continual learning, updates to environment models and closed-loop validation of new driving capabilities. Submissions close on December 30, 2026.</p><span class="news-read">Read article</span></div>
             </a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-topic="team">
             <a href="en-news-tongji-fic-student-appointments.html">
               <span class="news-image "><img src="media/news/tongji-fic-student-appointments-cover.webp" alt="" width="1000" height="425" loading="lazy" decoding="async"></span>
               <div class="news-card-content"><div class="news-meta"><time datetime="2025-12-16">16 Dec 2025</time><span>Lab news</span></div><h3>Two graduate students from HEAD Lab elected to lead Tongji’s 同创未来俱乐部 (FIC)</h3><p>At the launch of Tongji’s 同创未来俱乐部 (FIC), PhD student Haobo Zhang was elected chair of its executive committee. Master’s student Changjie Liu was elected head of competitions and regional manager.</p><span class="news-read">Read article</span></div>
             </a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-topic="awards" data-solo>
             <a href="en-news-2025-top-two-percent-scientists.html">
               <span class="news-image is-contained"><img src="media/news/2025-top-two-percent-scientists-cover.webp" alt="" width="1000" height="425" loading="lazy" decoding="async"></span>
               <div class="news-card-content"><div class="news-meta"><time datetime="2025-10-01">1 Oct 2025</time><span>Awards</span></div><h3>24 Tongji faculty members named among the world’s top 2% of scientists in 2025</h3><p>Twenty-four faculty members from Tongji’s College of Automotive and Energy Engineering appear on the 2025 list of the world’s top 2% of scientists by single-year impact. Six, including Professor Yanjun Huang, also appear on the career-long impact list.</p><span class="news-read">Read article</span></div>

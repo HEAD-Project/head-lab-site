@@ -119,7 +119,36 @@
 }
 .research-legacy-anchor { display: block; height: 0; }
 .research-legacy-anchor, #publications .research-record { scroll-margin-top: var(--chapter-bar); }
-.direction-papers a { display: block; }
+.direction-paper-heading {
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:4px 12px; flex-wrap:wrap; margin-bottom:9px;
+}
+.direction-paper-heading h5 { margin:0; }
+.direction-all {
+  display:inline-flex; align-items:center; gap:7px; padding-block:9px; margin-block:-9px;
+  font-weight:600; font-size:.9rem; color:var(--teal-dark); white-space:nowrap;
+}
+.direction-all::after {
+  content:""; width:16px; height:16px; background:currentColor;
+  clip-path:polygon(0 45%,80% 45%,49% 14%,56% 7%,99% 50%,56% 93%,49% 86%,80% 55%,0 55%);
+}
+.direction-all:is(:hover,:focus-visible) { color:#073b3a; }
+@media (prefers-reduced-motion:no-preference) {
+  .direction-all::after { transition:transform .2s; }
+  .direction-all:is(:hover,:focus-visible)::after { transform:translateX(3px); }
+}
+.direction-papers li {
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  column-gap:clamp(10px,1.2vw,20px); align-items:baseline;
+}
+.direction-papers time { color:var(--muted); font-size:.89rem; font-variant-numeric:tabular-nums; }
+.direction-papers a { display:block; text-decoration:none; }
+.direction-papers a:is(:hover,:focus-visible) { color:#003e36; }
+.direction-papers p { grid-column:1/-1; }
+.paper-status {
+  padding:2px 7px; border-radius:4px; white-space:nowrap;
+  color:#126356; background:#e1f3ef; font-size:.91em; font-weight:620;
+}
 .research-lead a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: .18em; }
 #publications { padding-block: clamp(34px, 3.7vw, 56px) clamp(38px, 5vw, 84px); }
 #publications .section-head { align-items: center; margin-bottom: 26px; }

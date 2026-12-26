@@ -999,7 +999,7 @@ figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; padding-
 .copy-status { display: inline-block; margin-left: 8px; color: #a2f2e2; font-size: .88rem; }
 .site-footer { color: #adc2d5; background: linear-gradient(115deg,#081525,#0c2437 65%,#0d3341); padding-block: clamp(29px,3.2vw,48px); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.footer-brand { display:grid; gap:3px; }
+.footer-brand { display:grid; flex:none; gap:3px; }
 .footer-brand small { font: 400 .81rem/1.6 Inter, "Segoe UI", sans-serif; color:#9ab9cb; letter-spacing:.045em; }
 @media(max-width:940px) { .footer-brand small { display:none; } }
 /* Keep the institution name clear of the fixed return control, including on narrow pages. */

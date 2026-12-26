@@ -69,6 +69,7 @@
 .outcome-statistics dd { margin: 2px 0 0; color: var(--teal-dark); font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 740; font-variant-numeric: tabular-nums; }
 
 .student-awards { grid-column: 1 / -1; min-width: 0; }
+#student-awards-title, #student-activities { scroll-margin-top:var(--chapter-bar); }
 .student-awards h3 { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
 .student-awards h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .award-symbols { position: absolute; }
