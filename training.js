@@ -199,7 +199,11 @@
     button.type = "button";
     const isVideo = figure.hasAttribute("data-video");
     const label = figure.querySelector("figcaption");
-    button.setAttribute("aria-label", "切换到" + (isVideo ? "视频，" : "") + label.textContent);
+    // The caption may contain an untranslated event title. Use the English media
+    // description for the control so screen readers can announce the action.
+    button.setAttribute("aria-label", document.documentElement.lang === "en"
+      ? (isVideo ? "Play video · " : "Show photo · ") + (thumb.alt || label.textContent)
+      : "切换到" + (isVideo ? "视频，" : "") + label.textContent);
     button.append(thumb);
     source.replaceWith(button);
     button.addEventListener("click", () => show(n));

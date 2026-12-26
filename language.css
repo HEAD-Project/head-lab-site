@@ -223,3 +223,18 @@ html[lang=en] .teaching-labs h4 span {
 }
 html[lang=en] :is(.news-article-body h2,.news-article-body h3,.edu-section h3,.edu-section h4) { text-wrap:balance; }
 html[lang=en] #wechat h3 { word-break:normal; overflow-wrap:normal; }
+
+/* Long program names need more space than the short labels in Chinese. */
+html[lang=en] .head-project-list .grant-titles p { grid-template-columns:1fr; }
+html[lang=en] .head-project-list .grant-titles strong { font-size:.9rem; text-wrap:pretty; }
+html[lang=en] .head-project-list .grant-titles p + p { margin-top:12px; }
+html[lang=en] :is(.head-project-list, .project-chart, #honors) [lang=zh-CN] {
+  text-wrap:balance;
+  line-break:strict;
+}
+html[lang=en] .original-title { display:inline-block; max-width:100%; vertical-align:baseline; }
+@media(min-width:1120px) {
+  html[lang=en] .head-project-list .grant-titles p {
+    grid-template-columns:minmax(13em, 34%) minmax(0, 1fr);
+  }
+}

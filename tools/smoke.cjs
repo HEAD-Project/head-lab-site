@@ -266,7 +266,15 @@ async function bilingualFigures(page, open) {
   await page.locator("[data-member-state=alumni]").click();
   const destinations = page.locator(".member-card-destination");
   assert(await destinations.count());
-  assert.doesNotMatch((await destinations.allTextContents()).join(" "), /\p{Script=Han}/u);
+  const employers = (await destinations.allTextContents()).join(" ");
+  assert.match(employers, /ROBOTERA/);
+  for (const name of ["杭州智元研究院", "绍兴招商服务局"]) assert(employers.includes(name));
+  assert.doesNotMatch(employers.replace(/杭州智元研究院|绍兴招商服务局/gu, ""), /\p{Script=Han}/u);
+  await open("en-news.html");
+  const news = await page.locator("main").textContent();
+  for (const title of ["青年科技人才培育工程博士生专项计划", "博士生学术论坛", "博士学位论文激励计划"]) {
+    assert(news.includes(title), title);
+  }
 }
 
 async function run(browser, base, width, height) {

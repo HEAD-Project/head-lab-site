@@ -1,5 +1,6 @@
 """Generate shareable English HTML and an independent index from the same source pages."""
 from datetime import date
+from pathlib import Path
 import json
 import re
 
@@ -9,6 +10,16 @@ from indexer import text, search_rows
 from pages import BASE
 
 HAN = re.compile(r'[\u3400-\u9fff]')
+# Keep original titles when the issuer has not supplied a verifiable English name.
+ORIGINAL_NAMES = re.compile('|'.join(map(re.escape, sorted(
+    json.loads(Path(__file__).with_name('original-names.json').read_text(encoding='utf-8')),
+    key=len, reverse=True))))
+
+
+def untranslated(value):
+    return HAN.search(ORIGINAL_NAMES.sub('', value))
+
+
 ATTRS = ('data-label', 'placeholder', 'title', 'aria-label', 'data-image-view',
          'data-gallery-slide', 'alt', 'aria-roledescription')
 MONTHS = 'January February March April May June July August September October November December'.split()
@@ -162,6 +173,16 @@ def english_page(name, source, words):
     doc.set('lang','en')
     doc.xpath('//*[@data-language]')[0].set('href',name)
     translate(doc.find('body'), words)
+    for node in doc.xpath('//main//*[not(*) and normalize-space()]'):
+        value = (node.text or '').strip()
+        prefix, separator, original = value.partition(' · ')
+        if ORIGINAL_NAMES.fullmatch(value):
+            node.set('lang', 'zh-CN')
+        elif separator and node.tag in ('dt', 'h3', 'p') and ORIGINAL_NAMES.fullmatch(original):
+            node.text = prefix + separator
+            label = html.Element('span', lang='zh-CN', **{'class':'original-title'})
+            label.text = original
+            node.append(label)
     for node in doc.xpath('//*[@id="admissions"]/descendant::h2[1]'):
         node.text = 'Admissions and collaboration'
     for label in doc.xpath('//*[@class="research-theme-separator"]'):
@@ -189,7 +210,7 @@ def english_page(name, source, words):
         title = text(doc.xpath('//main//h1')[0]) + ' · HEAD Lab'
         summary = phrase(doc.xpath('//meta[@name="description"]/@content')[0], words)
     alt = phrase(data['og:image:alt'].get('content'), words) or title.split(' · HEAD Lab')[0]
-    if any(HAN.search(v) for v in (title,summary,alt)):
+    if any(untranslated(v) for v in (title,summary,alt)):
         raise ValueError('Missing English sharing text: '+name)
     url = BASE+'en-'+name
     doc.find('head/title').text = title

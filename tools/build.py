@@ -8,7 +8,7 @@ import re
 from urllib.parse import urlsplit, unquote
 from lxml import html
 
-from english import HAN, dictionary, english_page, english_rows
+from english import dictionary, english_page, english_rows, untranslated
 from catalog import render_catalog, render_projects
 from indexer import search_rows, encode
 from pages import BASE, render_news, layout, sitemap
@@ -80,7 +80,7 @@ def verify(pages, rows, english, stories, catalog):
         if category == "团队成员" and not re.fullmatch(
                 r"(Current student|Current researcher|Alumni) · (Master’s|PhD|Postdoctoral researcher)", en_body):
             errors.append("Unexpected English member search fields")
-        if category not in ("团队成员", "论文") and HAN.search(en_category + en_title + en_body):
+        if category not in ("团队成员", "论文") and any(untranslated(v) for v in (en_category, en_title, en_body)):
             errors.append(f"Untranslated English search entry at {href}")
         if re.search(r"\b[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}\b|(?<!\d)1[3-9]\d{9}(?!\d)", en_title + " " + en_body):
             errors.append("Unexpected contact fields in English index")

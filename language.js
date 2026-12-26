@@ -68,7 +68,9 @@
       .replace(/国家级一等奖/g,"National first prize").replace(/国家级二等奖/g,"National second prize")
       .replace(/银奖/g,"Silver").replace(/一等奖/g,"First prize")
       .replace(/黄岩军/g,"Yanjun Huang").replace(/的照片$/,"")
-      .replace(/硕转博|博士后|硕士|博士/g, degree => words[degree] || degree);
+      // Translate standalone degree labels, never part of an original award or program name.
+      .replace(/(^|[^\u3400-\u9fff])(硕转博|博士后|硕士|博士)(?=$|[^\u3400-\u9fff])/g,
+               (_, prefix, degree) => prefix + (words[degree] || degree));
   }
   const attrs = ["data-label","placeholder","title","aria-label","data-image-view","data-gallery-slide","alt","aria-roledescription"];
   const containers = "p,h1,h2,h3,h4,h5,h6,dt,dd,li,blockquote,figcaption,span,strong,td,a";
@@ -86,7 +88,7 @@
       return;
     }
     if (node.nodeType !== Node.ELEMENT_NODE || node === change ||
-        node.matches("script,style,template,noscript,textarea,.member-profile-fields dd")) return;
+        node.matches('script,style,template,noscript,textarea,.member-profile-fields dd,[lang="zh-CN"]')) return;
     if (node.matches("a")) localLink(node);
     if (node.matches(".research-record[id^=paper-] h4, .research-record[id^=paper-] p:nth-of-type(2), .member-card-destination")) return;
     if (node.dataset?.figureEn) {
