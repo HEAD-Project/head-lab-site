@@ -23,32 +23,24 @@
   <meta property="og:image:alt" content="HEAD Lab group photograph on campus">
 
   <!-- /site-meta -->
-  <link rel="preload" href="media/group-outdoors.webp" as="image">
+  <link rel="preload" href="media/drive-atlas.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" href="media/drive-atlas-small.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
-  <link rel="stylesheet" href="home.css?v=4e726c3e18">
-  <link rel="stylesheet" href="opening.css?v=ea4cbf63a0">
-  <link rel="stylesheet" href="bulletin.css?v=4b79abcb2b">
-  <script type="module" src="opening.js?v=8b4fc6ea01"></script>
-  <script defer src="site.js?v=1345c90b18"></script>
-  <script defer src="search.js?v=68ffd09602"></script>
+  <link rel="stylesheet" href="home.css?v=11b53b626f">
+  <link rel="stylesheet" href="opening.css?v=ccfb58b38c">
+  <link rel="stylesheet" href="bulletin.css?v=fb9a1786c6">
+  <script defer src="opening.js?v=f7d0a2eb54"></script>
+  <script defer src="site.js?v=785dbd5c84"></script>
+  <script defer src="search.js?v=e21d182d13"></script>
   <script defer src="bulletin.js?v=ba05f8149b"></script>
   <!-- locale -->
-  <link rel="stylesheet" href="language.css?v=6ebf3cf826">
-  <script defer src="i18n.js?v=ed67b23a4b"></script>
+  <link rel="stylesheet" href="language.css?v=dac152fe0c">
+  <script defer src="i18n.js?v=d10289c7eb"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <dialog class="opening" data-opening aria-label="HEAD introduction">
-    <div class="opening-grid" aria-hidden="true"></div>
-    <canvas class="opening-field" aria-hidden="true"></canvas>
-    <div class="opening-lockup" aria-hidden="true">
-      <div class="opening-wordmark"><span>H</span><span>E</span><span>A</span><span>D</span></div>
-      <p class="opening-name" lang="en">Holistic Evolutionary Agent Design</p>
-    </div>
-    <button type="button" class="opening-skip" data-skip-intro>Skip intro</button>
-  </dialog>
   <header class="site-header" data-header>
     <div class="header-inner frame">
       <a class="header-identity" href="en-index.html" aria-label="HEAD Lab home, Tongji University">
@@ -128,50 +120,35 @@
   </header>
 
   <main id="main" data-home-overview>
-    <section class="hero" id="home">
-      <div class="hero-grid frame">
-        <div class="hero-content">
-          <p class="eyebrow hero-label"><span aria-hidden="true"></span><span class="hero-affiliation">Tongji University · <span class="keep-together">College of Automotive and Energy Engineering / </span><wbr><span class="keep-together">Shanghai Research Institute for Intelligent Autonomous Systems</span></span></p>
-          <h1>HEAD Lab</h1>
-          <p class="hero-expansion" lang="en">Holistic Evolutionary Agent <span class="keep-together">Design (HEAD) Lab</span></p>
-          <p class="hero-subtitle">A lab for the design of self-evolving intelligent agents</p>
-          <p class="hero-introduction" id="about">Founded in <span class="keep-together">2020</span>, HEAD Lab trains researchers in autonomous driving and AI. We emphasize integrity and responsibility as students progress from guided experiments to mentoring their peers. We study how agents learn individually, improve through cooperation and adapt as a group. We build intelligent systems that <strong><span data-concept="learn">learn from experience, </span><span data-concept="diagnose">recognize their limits </span><span data-concept="evolve">and improve over time</span></strong>. Our research led to HEAD, a platform for designing self-evolving agents.</p>
+    <section class="lab-cover" id="home" aria-labelledby="cover-title">
+      <div class="cover-scene" aria-hidden="true">
+        <div class="cover-drive">
+          <div class="cover-landscape"></div>
+          <svg class="cover-route" viewbox="0 0 2000 1000" fill="none" stroke="currentColor" stroke-linecap="round">
+            <path pathlength="1" d="M-19.9,957.8 148.6,929 369.2,893.9 656.2,851.1 1176.8,776 1437.4,734.8 1579.5,707.8 1681,683.2 1756.1,660.3 1792.7,646.3 1816.3,635.2 1838.4,621.6 1848.4,613.2 1856.5,603 1860.3,590.6 1857.2,578 1849.2,567.7 1828.2,552.4 1804.7,540.9 1768,527.2 1730.4,516 1679.5,503.3 1589.7,485.1 1473.2,465.8 1214,428.3 1162.4,419.2 1137.1,412.7 1132.4,400.6 1157,391.9 1182.6,386.6 1286.8,372 1496.3,349.1 1535.2,342.6 1547.1,337.4 1535.7,330.9 1483.7,323.3 1219.5,301.9"></path>
+          </svg>
         </div>
-        <figure class="hero-gallery" aria-label="Our team, vehicle tests and the HEAD platform" data-hero-gallery>
-          <div class="hero-gallery-viewport">
-            <div class="hero-gallery-slide is-current" data-gallery-slide="Our team" data-gallery-href="en-team.html#members">
-              <img src="media/group-outdoors.webp" alt="HEAD Lab group photograph on campus" width="1920" height="1280" fetchpriority="high">
-            </div>
-            <div class="hero-gallery-slide" data-gallery-slide="Autonomous vehicle testing" data-gallery-href="en-head.html#field-trials" aria-hidden="true">
-              <img src="media/hero.webp" alt="Overhead view of a vehicle on the test track" decoding="async" fetchpriority="low">
-            </div>
-            <div class="hero-gallery-slide gallery-platform" data-gallery-slide="HEAD-Engine workspace" data-gallery-href="en-head.html#workbenches" aria-hidden="true">
-              <img src="media/platform/ui-20261220/home.png" alt="HEAD-Engine simulation of an intersection and vehicle trajectories" decoding="async" fetchpriority="low">
-            </div>
-            <div class="hero-concept" id="preview-learn" data-label="How agents learn" data-gallery-href="en-head.html#theory-learn" aria-hidden="true">
-              <img src="media/figures/learn-en.svg" data-figure-en="media/figures/learn-en.svg" alt="The four dimensions of learning link cognition to world models, time to continual learning, capabilities to skill acquisition, and autonomy to safe exploration." width="1200" height="600" decoding="async" fetchpriority="low">
-            </div>
-            <div class="hero-concept" id="preview-diagnose" data-label="Failure diagnosis" data-gallery-href="en-head.html#theory-diagnose" aria-hidden="true">
-              <img src="media/figures/diagnose-en.svg" data-figure-en="media/figures/diagnose-en.svg" alt="Extracting driving skills and using positive-definite Shapley values to assess feature contributions and identify model weaknesses" width="1200" height="600" decoding="async" fetchpriority="low">
-            </div>
-            <div class="hero-concept" id="preview-evolve" data-label="Iterative learning" data-gallery-href="en-head.html#theory-evolve" aria-hidden="true">
-              <img src="media/figures/evolve-en.svg" data-figure-en="media/figures/evolve-en.svg" alt="Generate training examples from identified failures, then retrain and evaluate the model on both familiar and new scenarios." width="1200" height="600" decoding="async" fetchpriority="low">
-            </div>
+      </div>
+      <div class="cover-frame frame">
+        <div class="cover-copy">
+          <h1 id="cover-title"><span class="cover-brand" data-wordmark lang="en">HEAD</span> <span class="cover-lab">Lab</span></h1>
+          <p class="cover-name" lang="en">Holistic Evolutionary Agent Design</p>
+          <div class="cover-mission">
+            <a href="en-head.html#theory-learn">Learn</a>
+            <a href="en-head.html#theory-diagnose">Recognize limits</a>
+            <a href="en-head.html#theory-evolve">Evolve</a>
           </div>
-          <figcaption class="hero-gallery-footer">
-            <div class="hero-gallery-info">
-              <a class="gallery-jump" href="en-team.html#members"><span data-gallery-caption>Our team</span><svg viewbox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"></path></svg></a>
-              <span class="hero-gallery-position" data-gallery-position hidden aria-hidden="true"></span>
-            </div>
-            <span class="gallery-meter" data-gallery-meter hidden aria-hidden="true"></span>
-            <div class="hero-gallery-controls" data-gallery-controls role="group" aria-label="Photo slideshow controls" hidden>
-              <button type="button" data-gallery-prev aria-label="Previous image" title="Previous image"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"></path></svg></button>
-              <button type="button" data-gallery-pause aria-label="Pause slideshow"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.25"></circle><path class="pause-icon" d="M10 8.8v6.4m4-6.4v6.4"></path><path class="play-icon" d="M10 8v8l6-4Z" fill="currentColor" stroke="none"></path></svg></button>
-              <button type="button" data-gallery-next aria-label="Next image" title="Next image"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"></path></svg></button>
-            </div>
-            <span class="visually-hidden" role="status" data-gallery-status></span>
-          </figcaption>
-        </figure>
+        </div>
+        <div class="cover-controls">
+          <a href="#about" class="cover-more"><svg width="20" height="24" fill="none" viewbox="0 0 20 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v19m-7-7 7 7 7-7"></path></svg>About the lab</a>
+          <button class="cover-replay" type="button" aria-label="Replay intro" title="Replay intro" hidden>
+            <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="replay-mark" d="M4 11a8 8 0 1 1 2 6M4 4v7h6"></path>
+              <path class="skip-mark" d="M6 5l10 7-10 7ZM18 5v14"></path>
+            </svg>
+            <span hidden>Skip intro</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -206,6 +183,52 @@
       </div>
       <a class="bulletin-more" href="en-news.html"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg>All news</a>
       <span class="visually-hidden" role="status"></span>
+    </section>
+
+    <section class="hero" id="about" aria-labelledby="about-title">
+      <div class="hero-grid frame">
+        <div class="hero-content">
+          <p class="eyebrow hero-label"><span aria-hidden="true"></span><span class="hero-affiliation">Tongji University · <span class="keep-together">College of Automotive and Energy Engineering / </span><wbr><span class="keep-together">Shanghai Research Institute for Intelligent Autonomous Systems</span></span></p>
+          <h2 id="about-title">About the lab</h2>
+          <p class="hero-subtitle">A lab for the design of self-evolving intelligent agents</p>
+          <p class="hero-introduction">Founded in <span class="keep-together">2020</span>, HEAD Lab trains researchers in autonomous driving and AI. We emphasize integrity and responsibility as students progress from guided experiments to mentoring their peers. We study how agents learn individually, improve through cooperation and adapt as a group. We build intelligent systems that <strong><span data-concept="learn">learn from experience, </span><span data-concept="diagnose">recognize their limits </span><span data-concept="evolve">and improve over time</span></strong>. Our research led to HEAD, a platform for designing self-evolving agents.</p>
+        </div>
+        <figure class="hero-gallery" aria-label="Our team, vehicle tests and the HEAD platform" data-hero-gallery>
+          <div class="hero-gallery-viewport">
+            <div class="hero-gallery-slide is-current" data-gallery-slide="Our team" data-gallery-href="en-team.html#members">
+              <img src="media/group-outdoors.webp" alt="HEAD Lab group photograph on campus" width="1920" height="1280" decoding="async">
+            </div>
+            <div class="hero-gallery-slide" data-gallery-slide="Autonomous vehicle testing" data-gallery-href="en-head.html#field-trials" aria-hidden="true">
+              <img src="media/hero.webp" alt="Overhead view of a vehicle on the test track" decoding="async" fetchpriority="low">
+            </div>
+            <div class="hero-gallery-slide gallery-platform" data-gallery-slide="HEAD-Engine workspace" data-gallery-href="en-head.html#workbenches" aria-hidden="true">
+              <img src="media/platform/ui-20261220/home.png" alt="HEAD-Engine simulation of an intersection and vehicle trajectories" decoding="async" fetchpriority="low">
+            </div>
+            <div class="hero-concept" id="preview-learn" data-label="How agents learn" data-gallery-href="en-head.html#theory-learn" aria-hidden="true">
+              <img src="media/figures/learn-en.svg" data-figure-en="media/figures/learn-en.svg" alt="The four dimensions of learning link cognition to world models, time to continual learning, capabilities to skill acquisition, and autonomy to safe exploration." width="1200" height="600" decoding="async" fetchpriority="low">
+            </div>
+            <div class="hero-concept" id="preview-diagnose" data-label="Failure diagnosis" data-gallery-href="en-head.html#theory-diagnose" aria-hidden="true">
+              <img src="media/figures/diagnose-en.svg" data-figure-en="media/figures/diagnose-en.svg" alt="Extracting driving skills and using positive-definite Shapley values to assess feature contributions and identify model weaknesses" width="1200" height="600" decoding="async" fetchpriority="low">
+            </div>
+            <div class="hero-concept" id="preview-evolve" data-label="Iterative learning" data-gallery-href="en-head.html#theory-evolve" aria-hidden="true">
+              <img src="media/figures/evolve-en.svg" data-figure-en="media/figures/evolve-en.svg" alt="Generate training examples from identified failures, then retrain and evaluate the model on both familiar and new scenarios." width="1200" height="600" decoding="async" fetchpriority="low">
+            </div>
+          </div>
+          <figcaption class="hero-gallery-footer">
+            <div class="hero-gallery-info">
+              <a class="gallery-jump" href="en-team.html#members"><span data-gallery-caption>Our team</span><svg viewbox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"></path></svg></a>
+              <span class="hero-gallery-position" data-gallery-position hidden aria-hidden="true"></span>
+            </div>
+            <span class="gallery-meter" data-gallery-meter hidden aria-hidden="true"></span>
+            <div class="hero-gallery-controls" data-gallery-controls role="group" aria-label="Photo slideshow controls" hidden>
+              <button type="button" data-gallery-prev aria-label="Previous image" title="Previous image"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"></path></svg></button>
+              <button type="button" data-gallery-pause aria-label="Pause slideshow"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.25"></circle><path class="pause-icon" d="M10 8.8v6.4m4-6.4v6.4"></path><path class="play-icon" d="M10 8v8l6-4Z" fill="currentColor" stroke="none"></path></svg></button>
+              <button type="button" data-gallery-next aria-label="Next image" title="Next image"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"></path></svg></button>
+            </div>
+            <span class="visually-hidden" role="status" data-gallery-status></span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="home-overviews frame" data-reveal id="site-topics" aria-label="Explore our work">

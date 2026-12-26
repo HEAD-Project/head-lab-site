@@ -7,7 +7,6 @@
   min-height: 72px;
   padding-block: 10px;
 }
-.bulletin + .home-overviews { padding-top: 0; }
 .bulletin h2, .bulletin-more, .bulletin-controls, .bulletin-window a {
   display: flex;
   align-items: center;

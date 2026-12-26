@@ -160,6 +160,7 @@ window.HEAD_EN = {
   "按培养类别筛选": "Filter by role",
   "跳到正文": "Skip to content",
   "跳过动画": "Skip intro",
+  "重播开场动画": "Replay intro",
   "菜单": "Menu",
   "首页": "Home",
   "实验室简介": "About the lab",

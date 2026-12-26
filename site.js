@@ -89,7 +89,6 @@ function protectParagraphEnds() {
 }
 protectParagraphEnds();
 
-const opening = $("[data-opening]");
 const newsTopics = $(".news-topics");
 if (newsTopics) {
   const choices = $$("button[data-topic]", newsTopics);
@@ -185,9 +184,9 @@ if (gallery) {
 
   function schedulePhoto() {
     clearTimeout(timer);
-    if (!rotating || preview || !inView || hovering || document.activeElement === destination || document.hidden || opening?.open) return;
+    if (!rotating || preview || !inView || hovering || document.activeElement === destination || document.hidden) return;
     timer = setTimeout(() => {
-      if (!opening?.open) showPhoto(1);
+      showPhoto(1);
       schedulePhoto();
     }, 7500);
   }
@@ -293,7 +292,6 @@ if (gallery) {
     schedulePhoto();
   });
   document.addEventListener("visibilitychange", schedulePhoto);
-  opening?.addEventListener("close", schedulePhoto);
   reducedMotion.addEventListener("change", event => {
     if (event.matches) setRotation(false);
   });
@@ -381,7 +379,7 @@ document.addEventListener("focusin", event => {
   }
 });
 document.addEventListener("keydown", event => {
-  if (event.key !== "Escape" || opening?.open || event.target.closest?.("dialog[open]")) return;
+  if (event.key !== "Escape" || event.target.closest?.("dialog[open]")) return;
   const openItem = $(".nav-item.is-open");
   if (openItem) {
     openSubmenu();
@@ -405,7 +403,7 @@ backToTop.addEventListener("click", () => {
 });
 
 // Fine trajectories echo the motion paths of the lab's driving experiments.
-const masthead = $("#main > .hero, #main > .detail-hero");
+const masthead = $("#main > .detail-hero");
 if (masthead && !smallScreen.matches) {
   const field = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   field.setAttribute("class", "trajectory-field");

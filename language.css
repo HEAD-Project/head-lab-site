@@ -43,8 +43,7 @@ html[lang=en] :is(.section-head,.edu-heading) { flex-wrap:wrap; }
 html[lang=en] :is(.hero-label,.eyebrow) { letter-spacing:.035em; }
 html[lang=en] .hero-affiliation { white-space:normal; font-size:.8rem; }
 html[lang=en] .hero-subtitle { display:none; }
-html[lang=en] .hero-introduction { font-size:clamp(1rem,1.22vw,1.18rem); line-height:1.68; }
-html[lang=en] .hero h1 { gap:.18em; }
+html[lang=en] .hero-introduction { font-size:clamp(1rem,1.33vw,1.2rem); line-height:1.73; }
 html[lang=en] .head-theory-row figcaption {
   display:flex; align-items:baseline; gap:.55em;
 }

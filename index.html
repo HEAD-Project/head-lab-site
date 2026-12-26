@@ -23,32 +23,24 @@
   <meta property="og:image:alt" content="HEAD 实验室师生在草地上合影">
   <script data-locale-redirect>if(new URLSearchParams(location.search).get("lang")==="en"){const target=new URL("en-index.html",location.href);target.search=location.search;target.searchParams.delete("lang");target.hash=location.hash;location.replace(target.href)}</script>
   <!-- /site-meta -->
-  <link rel="preload" href="media/group-outdoors.webp" as="image">
+  <link rel="preload" href="media/drive-atlas.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" href="media/drive-atlas-small.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
-  <link rel="stylesheet" href="home.css?v=4e726c3e18">
-  <link rel="stylesheet" href="opening.css?v=ea4cbf63a0">
-  <link rel="stylesheet" href="bulletin.css?v=4b79abcb2b">
-  <script type="module" src="opening.js?v=8b4fc6ea01"></script>
-  <script defer src="site.js?v=1345c90b18"></script>
-  <script defer src="search.js?v=68ffd09602"></script>
+  <link rel="stylesheet" href="home.css?v=11b53b626f">
+  <link rel="stylesheet" href="opening.css?v=ccfb58b38c">
+  <link rel="stylesheet" href="bulletin.css?v=fb9a1786c6">
+  <script defer src="opening.js?v=f7d0a2eb54"></script>
+  <script defer src="site.js?v=785dbd5c84"></script>
+  <script defer src="search.js?v=e21d182d13"></script>
   <script defer src="bulletin.js?v=ba05f8149b"></script>
   <!-- locale -->
-  <link rel="stylesheet" href="language.css?v=6ebf3cf826">
-  <script defer src="i18n.js?v=ed67b23a4b"></script>
+  <link rel="stylesheet" href="language.css?v=dac152fe0c">
+  <script defer src="i18n.js?v=d10289c7eb"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
-  <dialog class="opening" data-opening aria-label="HEAD 开场动画">
-    <div class="opening-grid" aria-hidden="true"></div>
-    <canvas class="opening-field" aria-hidden="true"></canvas>
-    <div class="opening-lockup" aria-hidden="true">
-      <div class="opening-wordmark"><span>H</span><span>E</span><span>A</span><span>D</span></div>
-      <p class="opening-name" lang="en">Holistic Evolutionary Agent Design</p>
-    </div>
-    <button type="button" class="opening-skip" data-skip-intro>跳过动画</button>
-  </dialog>
   <header class="site-header" data-header>
     <div class="header-inner frame">
       <a class="header-identity" href="index.html" aria-label="同济大学 HEAD 实验室首页">
@@ -128,50 +120,38 @@
   </header>
 
   <main id="main" data-home-overview>
-    <section class="hero" id="home">
-      <div class="hero-grid frame">
-        <div class="hero-content">
-          <p class="eyebrow hero-label"><span aria-hidden="true"></span><span class="hero-affiliation">同济大学 · <span class="keep-together">汽车与能源学院 / </span><wbr><span class="keep-together">自主智能无人系统科学中心</span></span></p>
-          <h1><span class="hero-name" lang="en">HEAD</span><span>实验室</span></h1>
-          <p class="hero-expansion" lang="en">Holistic Evolutionary Agent <span class="keep-together">Design (HEAD) Lab</span></p>
-          <p class="hero-subtitle">通用自进化智能体设计实验室</p>
-          <p class="hero-introduction" id="about">HEAD 实验室自 <span class="keep-together">2020 年</span>成立，以立德树人为根本任务，始终秉持“以德润心、以情塑人、以智启道、以责护航”的育人理念，建立了“分层各司其职、分段贯通递进”的育人路径；面向“新一代人工智能”等国家重大战略，立足智能系统中的重大科学问题，确立了“单体自主发育、多体协同进化、群体共融共生”中长期研究思路，提出了<strong><span data-concept="learn">“会学习、</span><span data-concept="diagnose">知不足、</span><span data-concept="evolve">能进化”</span></strong>的智能系统演进关键技术，建立了通用自进化智能体设计平台（HEAD），为自动驾驶和人工智能等领域培养了一批拔尖创新人才。</p>
+    <section class="lab-cover" id="home" aria-labelledby="cover-title">
+      <div class="cover-scene" aria-hidden="true">
+        <div class="cover-drive">
+          <div class="cover-landscape"></div>
+          <svg class="cover-route" viewBox="0 0 2000 1000" fill="none" stroke="currentColor" stroke-linecap="round">
+            <path pathLength="1" d="M-19.9,957.8 148.6,929 369.2,893.9 656.2,851.1 1176.8,776 1437.4,734.8 1579.5,707.8 1681,683.2 1756.1,660.3 1792.7,646.3 1816.3,635.2 1838.4,621.6 1848.4,613.2 1856.5,603 1860.3,590.6 1857.2,578 1849.2,567.7 1828.2,552.4 1804.7,540.9 1768,527.2 1730.4,516 1679.5,503.3 1589.7,485.1 1473.2,465.8 1214,428.3 1162.4,419.2 1137.1,412.7 1132.4,400.6 1157,391.9 1182.6,386.6 1286.8,372 1496.3,349.1 1535.2,342.6 1547.1,337.4 1535.7,330.9 1483.7,323.3 1219.5,301.9"/>
+          </svg>
         </div>
-        <figure class="hero-gallery" aria-label="团队、实车试验与软件平台" data-hero-gallery>
-          <div class="hero-gallery-viewport">
-            <div class="hero-gallery-slide is-current" data-gallery-slide="实验室团队合影" data-gallery-href="team.html#members">
-              <img src="media/group-outdoors.webp" alt="HEAD 实验室师生在草地上合影" width="1920" height="1280" fetchpriority="high">
-            </div>
-            <div class="hero-gallery-slide" data-gallery-slide="自动驾驶实车试验" data-gallery-href="head.html#field-trials" aria-hidden="true">
-              <img src="media/hero.webp" alt="从上方俯瞰试验车辆沿测试道路行驶" decoding="async" fetchpriority="low">
-            </div>
-            <div class="hero-gallery-slide gallery-platform" data-gallery-slide="HEAD-Engine 工作台" data-gallery-href="head.html#workbenches" aria-hidden="true">
-              <img src="media/platform/ui-20261220/home.png" alt="HEAD-Engine 工作台中路口场景与车辆轨迹的仿真界面" decoding="async" fetchpriority="low">
-            </div>
-            <div class="hero-concept" id="preview-learn" data-label="四维学习" data-gallery-href="head.html#theory-learn" aria-hidden="true">
-              <img src="media/figures/learn.svg" data-figure-en="media/figures/learn-en.svg" alt="认知、时间、能力和自主四个维度分别对应世界模型、持续学习、技能驱动和安全探索" width="1200" height="600" decoding="async" fetchpriority="low">
-            </div>
-            <div class="hero-concept" id="preview-diagnose" data-label="模型缺陷诊断" data-gallery-href="head.html#theory-diagnose" aria-hidden="true">
-              <img src="media/figures/diagnose.svg" data-figure-en="media/figures/diagnose-en.svg" alt="提取驾驶技能，并用正定 Shapley 值分析特征贡献与模型缺陷" width="1200" height="600" decoding="async" fetchpriority="low">
-            </div>
-            <div class="hero-concept" id="preview-evolve" data-label="迭代优化" data-gallery-href="head.html#theory-evolve" aria-hidden="true">
-              <img src="media/figures/evolve.svg" data-figure-en="media/figures/evolve-en.svg" alt="根据模型缺陷生成训练样本，持续学习并验证新旧场景中的性能" width="1200" height="600" decoding="async" fetchpriority="low">
-            </div>
+      </div>
+      <div class="cover-frame frame">
+        <div class="cover-copy">
+          <h1 id="cover-title"><span class="cover-brand" data-wordmark lang="en">HEAD</span> <span class="cover-lab">实验室</span></h1>
+          <p class="cover-name" lang="en">Holistic Evolutionary Agent Design</p>
+          <div class="cover-mission">
+            <a href="head.html#theory-learn">会学习</a>
+            <a href="head.html#theory-diagnose">知不足</a>
+            <a href="head.html#theory-evolve">能进化</a>
           </div>
-          <figcaption class="hero-gallery-footer">
-            <div class="hero-gallery-info">
-              <a class="gallery-jump" href="team.html#members"><span data-gallery-caption>实验室团队合影</span><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-              <span class="hero-gallery-position" data-gallery-position hidden aria-hidden="true"></span>
-            </div>
-            <span class="gallery-meter" data-gallery-meter hidden aria-hidden="true"></span>
-            <div class="hero-gallery-controls" data-gallery-controls role="group" aria-label="图片轮播控制" hidden>
-              <button type="button" data-gallery-prev aria-label="上一张" title="上一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-              <button type="button" data-gallery-pause aria-label="暂停轮播"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.25"/><path class="pause-icon" d="M10 8.8v6.4m4-6.4v6.4"/><path class="play-icon" d="M10 8v8l6-4Z" fill="currentColor" stroke="none"/></svg></button>
-              <button type="button" data-gallery-next aria-label="下一张" title="下一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-            </div>
-            <span class="visually-hidden" role="status" data-gallery-status></span>
-          </figcaption>
-        </figure>
+        </div>
+        <div class="cover-controls">
+          <a href="#about" class="cover-more">
+            <svg width="20" height="24" fill="none" viewBox="0 0 20 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v19m-7-7 7 7 7-7"/></svg>
+            <span>实验室简介</span>
+          </a>
+          <button class="cover-replay" type="button" aria-label="重播开场动画" title="重播开场动画" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="replay-mark" d="M4 11a8 8 0 1 1 2 6M4 4v7h6"/>
+              <path class="skip-mark" d="M6 5l10 7-10 7ZM18 5v14"/>
+            </svg>
+            <span hidden>跳过动画</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -209,6 +189,52 @@
       </div>
       <a class="bulletin-more" href="news.html">全部动态<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       <span class="visually-hidden" role="status"></span>
+    </section>
+
+    <section class="hero" id="about" aria-labelledby="about-title">
+      <div class="hero-grid frame">
+        <div class="hero-content">
+          <p class="eyebrow hero-label"><span aria-hidden="true"></span><span class="hero-affiliation">同济大学 · <span class="keep-together">汽车与能源学院 / </span><wbr><span class="keep-together">自主智能无人系统科学中心</span></span></p>
+          <h2 id="about-title">实验室简介</h2>
+          <p class="hero-subtitle">通用自进化智能体设计实验室</p>
+          <p class="hero-introduction">HEAD 实验室自 <span class="keep-together">2020 年</span>成立，以立德树人为根本任务，始终秉持“以德润心、以情塑人、以智启道、以责护航”的育人理念，建立了“分层各司其职、分段贯通递进”的育人路径；面向“新一代人工智能”等国家重大战略，立足智能系统中的重大科学问题，确立了“单体自主发育、多体协同进化、群体共融共生”中长期研究思路，提出了<strong><span data-concept="learn">“会学习、</span><span data-concept="diagnose">知不足、</span><span data-concept="evolve">能进化”</span></strong>的智能系统演进关键技术，建立了通用自进化智能体设计平台（HEAD），为自动驾驶和人工智能等领域培养了一批拔尖创新人才。</p>
+        </div>
+        <figure class="hero-gallery" aria-label="团队、实车试验与软件平台" data-hero-gallery>
+          <div class="hero-gallery-viewport">
+            <div class="hero-gallery-slide is-current" data-gallery-slide="实验室团队合影" data-gallery-href="team.html#members">
+              <img src="media/group-outdoors.webp" alt="HEAD 实验室师生在草地上合影" width="1920" height="1280" decoding="async">
+            </div>
+            <div class="hero-gallery-slide" data-gallery-slide="自动驾驶实车试验" data-gallery-href="head.html#field-trials" aria-hidden="true">
+              <img src="media/hero.webp" alt="从上方俯瞰试验车辆沿测试道路行驶" decoding="async" fetchpriority="low">
+            </div>
+            <div class="hero-gallery-slide gallery-platform" data-gallery-slide="HEAD-Engine 工作台" data-gallery-href="head.html#workbenches" aria-hidden="true">
+              <img src="media/platform/ui-20261220/home.png" alt="HEAD-Engine 工作台中路口场景与车辆轨迹的仿真界面" decoding="async" fetchpriority="low">
+            </div>
+            <div class="hero-concept" id="preview-learn" data-label="四维学习" data-gallery-href="head.html#theory-learn" aria-hidden="true">
+              <img src="media/figures/learn.svg" data-figure-en="media/figures/learn-en.svg" alt="认知、时间、能力和自主四个维度分别对应世界模型、持续学习、技能驱动和安全探索" width="1200" height="600" decoding="async" fetchpriority="low">
+            </div>
+            <div class="hero-concept" id="preview-diagnose" data-label="模型缺陷诊断" data-gallery-href="head.html#theory-diagnose" aria-hidden="true">
+              <img src="media/figures/diagnose.svg" data-figure-en="media/figures/diagnose-en.svg" alt="提取驾驶技能，并用正定 Shapley 值分析特征贡献与模型缺陷" width="1200" height="600" decoding="async" fetchpriority="low">
+            </div>
+            <div class="hero-concept" id="preview-evolve" data-label="迭代优化" data-gallery-href="head.html#theory-evolve" aria-hidden="true">
+              <img src="media/figures/evolve.svg" data-figure-en="media/figures/evolve-en.svg" alt="根据模型缺陷生成训练样本，持续学习并验证新旧场景中的性能" width="1200" height="600" decoding="async" fetchpriority="low">
+            </div>
+          </div>
+          <figcaption class="hero-gallery-footer">
+            <div class="hero-gallery-info">
+              <a class="gallery-jump" href="team.html#members"><span data-gallery-caption>实验室团队合影</span><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+              <span class="hero-gallery-position" data-gallery-position hidden aria-hidden="true"></span>
+            </div>
+            <span class="gallery-meter" data-gallery-meter hidden aria-hidden="true"></span>
+            <div class="hero-gallery-controls" data-gallery-controls role="group" aria-label="图片轮播控制" hidden>
+              <button type="button" data-gallery-prev aria-label="上一张" title="上一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+              <button type="button" data-gallery-pause aria-label="暂停轮播"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.25"/><path class="pause-icon" d="M10 8.8v6.4m4-6.4v6.4"/><path class="play-icon" d="M10 8v8l6-4Z" fill="currentColor" stroke="none"/></svg></button>
+              <button type="button" data-gallery-next aria-label="下一张" title="下一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+            <span class="visually-hidden" role="status" data-gallery-status></span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="home-overviews frame" data-reveal id="site-topics" aria-label="专题总览">
