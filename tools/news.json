@@ -1,0 +1,124 @@
+[
+  {
+    "page": "news-2026-saic-driving-evolution.html",
+    "category": "会议与交流",
+    "published": "2026-12-21",
+    "cover": "media/news/2026-saic-driving-evolution-3220fa3affe5.png",
+    "alt": "黄岩军教授在上汽集团技术创新高峰论坛作主旨报告",
+    "width": 721,
+    "height": 462,
+    "style": "news-event-photo",
+    "headline": "黄岩军教授在上汽技术论坛<wbr>作自动驾驶自进化报告",
+    "position": "object-position:50% 15%"
+  },
+  {
+    "page": "news-2026-automotive-innovation-review.html",
+    "category": "论文与科研",
+    "published": "2026-12-18",
+    "cover": "media/news/2026-automotive-innovation-review-829720f931e1.png",
+    "alt": "人类智能增强自动驾驶系统的四种途径",
+    "width": 1080,
+    "height": 461,
+    "style": "is-contained",
+    "card_title": "喜报 | 课题组成果获评《Automotive Innovation》年度高影响力综述论文",
+    "excerpt": "驾驶员为何选择一条路线，又如何权衡安全与效率？李尚文博士等从驾驶示范、交互反馈、认知机制和人类知识四个角度，梳理了人类经验在自动驾驶中的应用。",
+    "headline": "李尚文等的论文获评<wbr>年度高影响力综述论文"
+  },
+  {
+    "page": "news-2026-challenge-cup-cleaning-robot.html",
+    "category": "荣誉与奖项",
+    "published": "2026-12-17",
+    "cover": "media/news/2026-challenge-cup-cleaning-robot-a9fde34d40c6.jpg",
+    "alt": "机器人领域主擂台赛特等奖颁奖现场",
+    "width": 1080,
+    "height": 723,
+    "style": "news-event-photo",
+    "card_title": "喜报丨“净行者”获“挑战杯”机器人领域主擂台赛特等奖",
+    "excerpt": "“净行者”智慧环卫机器人可根据自然语言指令调度清扫车和机械臂，连续扫吸落叶、分类拾取瓶罐。团队已在同济大学校园开展实车验证。",
+    "headline": "“净行者”获“挑战杯”<wbr>机器人领域主擂台赛特等奖",
+    "position": "object-position:50% 41%"
+  },
+  {
+    "page": "news-2026-ican-national-first-prize.html",
+    "category": "荣誉与奖项",
+    "published": "2026-12-06",
+    "cover": "media/news/2026-ican-national-first-prize-dd9fea83966c.webp",
+    "alt": "参赛成员在 iCAN 全国总决赛现场展示同济大学旗帜",
+    "width": 918,
+    "height": 612,
+    "style": "news-event-photo",
+    "card_title": "喜报 | 课题组团队获 <span class=\"keep-together\">iCAN 大学生</span>创新创业大赛<span class=\"keep-together\">全国一等奖</span>",
+    "headline": "课题组获 iCAN 大学生<wbr>创新创业大赛<wbr>全国一等奖"
+  },
+  {
+    "page": "news-aaai-2027-paper-acceptance.html",
+    "category": "论文与科研",
+    "published": "2026-12-03",
+    "cover": "media/news/aaai-2027-paper-acceptance-9fb8b5b0b9fc.webp",
+    "alt": "TurboDrive 的三维占用与多视角视频联合生成方法框架",
+    "width": 794,
+    "height": 405,
+    "style": "is-contained",
+    "headline": "课题组两篇论文获 AAAI 2027 录用"
+  },
+  {
+    "page": "news-fisita-isc-2027.html",
+    "category": "会议与交流",
+    "published": "2026-11-26",
+    "cover": "media/news/fisita-isc-2027-cover.webp",
+    "alt": "",
+    "width": 960,
+    "height": 409,
+    "style": "is-contained"
+  },
+  {
+    "page": "news-2026-scholarship-students.html",
+    "category": "荣誉与奖项",
+    "published": "2026-11-19",
+    "cover": "media/news/2026-scholarship-students-cover.webp",
+    "alt": "",
+    "width": 1000,
+    "height": 425,
+    "style": "is-contained"
+  },
+  {
+    "page": "news-2026-innovation-competition-awards.html",
+    "category": "荣誉与奖项",
+    "published": "2026-11-18",
+    "cover": "media/news/2026-innovation-competition-awards-a2b0a5e9aabc36fb716da770.webp",
+    "alt": "能诊慧断项目成员在中国国际大学生创新大赛上海赛区决赛现场合影",
+    "width": 761,
+    "height": 507,
+    "style": "news-event-photo"
+  },
+  {
+    "page": "news-automotive-engineering-call-for-papers.html",
+    "category": "论文与科研",
+    "published": "2026-11-13",
+    "cover": "media/news/automotive-engineering-call-for-papers-cover.webp",
+    "alt": "",
+    "width": 1000,
+    "height": 426,
+    "style": "is-contained"
+  },
+  {
+    "page": "news-tongji-fic-student-appointments.html",
+    "category": "团队动态",
+    "published": "2025-12-16",
+    "cover": "media/news/tongji-fic-student-appointments-cover.webp",
+    "alt": "",
+    "width": 1000,
+    "height": 425,
+    "style": ""
+  },
+  {
+    "page": "news-2025-top-two-percent-scientists.html",
+    "category": "荣誉与奖项",
+    "published": "2025-10-01",
+    "cover": "media/news/2025-top-two-percent-scientists-cover.webp",
+    "alt": "",
+    "width": 1000,
+    "height": 425,
+    "style": "is-contained"
+  }
+]

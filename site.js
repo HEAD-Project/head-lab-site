@@ -170,6 +170,11 @@ navigation?.addEventListener("click", event => {
 document.addEventListener("pointerdown", event => {
   if (!event.target.closest("[data-header]")) setNavigation(false);
 });
+document.addEventListener("focusin", event => {
+  if (menuButton?.getAttribute("aria-expanded") === "true" && !event.target.closest("[data-header]")) {
+    setNavigation(false);
+  }
+});
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape" || opening?.open || event.target.closest?.("dialog[open]")) return;
   const openItem = $(".nav-item.is-open");
@@ -188,7 +193,7 @@ backToTop.className = "back-to-top";
 backToTop.type = "button";
 backToTop.innerHTML = '<span>返回顶部</span><span aria-hidden="true">↑</span>';
 backToTop.hidden = true;
-document.body.append(backToTop);
+($(".site-footer") ?? document.body).append(backToTop);
 backToTop.addEventListener("click", () => {
   $(".header-identity")?.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
@@ -215,10 +220,39 @@ function revealChapter(link, instant = false) {
   }
 }
 
+// The complete mobile directory shares its labels, icons and destinations with the sticky rail.
+function installChapterPicker(track) {
+  const picker = document.createElement("dialog");
+  picker.className = "chapter-picker";
+  picker.setAttribute("aria-label", track.nav.getAttribute("aria-label") || "章节目录");
+  picker.innerHTML = '<header><strong>章节目录</strong><form method="dialog"><button>关闭</button></form></header><nav></nav>';
+  const links = $("nav", picker);
+  picker.addEventListener("click", event => {
+    if (event.target === picker || event.target.closest("a")) picker.close();
+  });
+  document.body.append(picker);
+  const createTrigger = () => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chapter-menu";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-label", "打开章节目录");
+    button.textContent = "目录";
+    button.addEventListener("click", () => {
+      links.replaceChildren(...track.entries.map(({ link }) => link.cloneNode(true)));
+      picker.showModal();
+    });
+    return button;
+  };
+  track.nav.prepend(createTrigger());
+  $(".detail-hero .hero-label")?.append(createTrigger());
+}
+
 for (const track of scrollTracks) {
   if (!track.nav.classList.contains("content-rail")) continue;
   const rail = $(".content-rail-links", track.nav);
   if (track.entries.length > 6) {
+    installChapterPicker(track);
     const step = direction => {
       const button = document.createElement("button");
       button.type = "button";
@@ -275,6 +309,13 @@ function updateScrollTracks(height, atBottom) {
     if (!track.requested) {
       for (const entry of track.entries) {
         if (atBottom || entry.target.getBoundingClientRect().top <= pivot) next = entry;
+      }
+      // A deep link near the end can hit the scroll limit before its section reaches the rail.
+      if (atBottom && !isRoute && location.hash) {
+        const anchor = document.getElementById(location.hash.slice(1));
+        if (anchor && anchor.getBoundingClientRect().top >= track.nav.getBoundingClientRect().bottom) {
+          next = track.entries.find(entry => entry.target.contains(anchor)) ?? next;
+        }
       }
     }
     const resized = track.width !== track.nav.clientWidth;
@@ -422,8 +463,9 @@ function onScroll() {
   const height = innerHeight;
   const available = Math.max(document.documentElement.scrollHeight - height, 1);
   pageHeader?.style.setProperty("--glass", String(Math.max(0, Math.min(1, scrollY / 42))));
-  backToTop.hidden = scrollY < height * 1.45;
-  updateScrollTracks(height, scrollY >= available - 2);
+  const atBottom = scrollY >= available - 2;
+  backToTop.hidden = scrollY < height * 1.45 && !(atBottom && scrollY > 0);
+  updateScrollTracks(height, atBottom);
 
   for (const item of parallax) {
     const bounds = item.parentElement.getBoundingClientRect();
@@ -450,15 +492,16 @@ reducedMotion.addEventListener("change", queueScrollUpdate);
 storyWide.addEventListener("change", queueScrollUpdate);
 queueScrollUpdate();
 
-const copyButton = $("[data-copy]");
+const copyButton = $("[data-copy], [data-copy-email]");
 if (copyButton) {
   const status = $("[data-copy-status]");
+  const email = $("#lab-email");
   copyButton.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(copyButton.dataset.copy);
-      status.textContent = "已复制";
+      await navigator.clipboard.writeText(email?.textContent.trim() ?? copyButton.dataset.copy);
+      status.textContent = email ? "邮箱已复制" : "已复制";
     } catch {
-      const name = $("#wechat h3");
+      const name = email ?? $("#wechat h3");
       const selection = window.getSelection();
       if (name && selection) {
         const range = document.createRange();
@@ -466,7 +509,7 @@ if (copyButton) {
         selection.removeAllRanges();
         selection.addRange(range);
       }
-      status.textContent = "已选中名称，可手动复制";
+      status.textContent = email ? "已选中邮箱，可手动复制" : "已选中名称，可手动复制";
     }
   });
 }
@@ -483,20 +526,37 @@ if ($(".direction-list")) {
   window.addEventListener("hashchange", openLinkedDirection);
 }
 
+let highlightedResult;
+let highlightTimer;
 function revealSearchTarget() {
+  clearTimeout(highlightTimer);
+  highlightedResult?.classList.remove("search-landing");
   const target = document.getElementById(location.hash.slice(1));
   if (!target) return;
   if (target.matches(".workbench-card")) target.querySelector("details").open = true;
   else if (target.matches("#patents .research-record, .news-history-list li")) target.closest("details").open = true;
   else if (target.matches("#members")) target.open = true;
-  else return;
-  requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
+  else if (/^(support|report)-\d+$/.test(target.id)) {
+    highlightedResult = target;
+    target.classList.add("search-landing");
+    highlightTimer = setTimeout(() => target.classList.remove("search-landing"), 3600);
+  } else return;
+  requestAnimationFrame(() => {
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+    queueScrollUpdate();
+  });
 }
 revealSearchTarget();
 window.addEventListener("hashchange", revealSearchTarget);
 
 const memberDirectory = $("#members");
-if (memberDirectory && typeof adloMembers !== "undefined") {
+if (memberDirectory && typeof adloMembers === "undefined") {
+  $("[data-retry-members]", memberDirectory).addEventListener("click", () => location.reload());
+  $("[data-member-status]", memberDirectory).textContent = "成员名录加载失败，请重新加载。";
+  $("[data-retry-members]", memberDirectory).hidden = false;
+} else if (memberDirectory) {
+  $(".member-state-tabs", memberDirectory).hidden = false;
+  $(".member-controls", memberDirectory).hidden = false;
   const list = $("[data-member-list]", memberDirectory);
   const search = $("[data-member-search]", memberDirectory);
   const buttons = $$("[data-member-filter]", memberDirectory);
@@ -528,6 +588,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
   let memberState = "current";
   let activeMember;
   let profileOpener;
+  let renderedTerm;
 
   const rosterCounts = { current: 0, alumni: 0 };
   for (const member of adloMembers) rosterCounts[member.status] += 1;
@@ -614,6 +675,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
 
   function renderMembers() {
     const term = search.value.trim();
+    renderedTerm = term;
     const fragment = document.createDocumentFragment();
     let count = 0;
     for (const group of memberGroups) {
@@ -645,7 +707,7 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     renderMembers();
   }
 
-  function updateMemberState(state) {
+  function updateMemberState(state, selectedFilter = "all") {
     memberState = state;
     rosterButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.memberState === state)));
     buttons.forEach(button => {
@@ -654,7 +716,23 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
         group.id === filter && group.members.some(member => member.status === state)
       );
     });
-    updateFilter("all");
+    updateFilter(selectedFilter);
+  }
+
+  // Remember the directory per history entry without adding a name to the URL.
+  function rememberRoster() {
+    const roster = { state: memberState, filter: memberFilter, query: search.value };
+    history.replaceState({ ...history.state, roster }, "");
+  }
+
+  function restoreRoster() {
+    const roster = history.state?.roster;
+    if (roster) search.value = roster.query;
+    if (renderedTerm !== search.value.trim() ||
+        (roster && (memberState !== roster.state || memberFilter !== roster.filter))) {
+      updateMemberState(roster?.state ?? memberState, roster?.filter ?? memberFilter);
+    }
+    syncProfile();
   }
 
   function setProfile(member) {
@@ -719,36 +797,55 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     if (!card || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     profileOpener = card;
-    history.pushState({ memberProfile: true }, "", card.hash);
+    history.pushState({ ...history.state, memberProfile: true }, "", card.hash);
     syncProfile();
   });
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    const card = profileOpener?.isConnected
-      ? profileOpener
-      : activeMember && document.getElementById(memberId(activeMember))?.querySelector(".member-card");
+    // A queued close event can arrive after a different profile has opened.
+    if (dialog.open) return;
+    const id = activeMember && memberId(activeMember);
     profileOpener = undefined;
-    if (memberAnchors.has(location.hash)) {
-      if (history.state?.memberProfile) history.back();
-      else history.replaceState(history.state, "", "#members");
+    const restoreFocus = () => requestAnimationFrame(() => {
+      if (dialog.open) return;
+      const card = document.getElementById(id)?.querySelector(".member-card");
+      const target = card ?? search;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
+    // Wait for popstate and native fragment navigation before restoring keyboard focus.
+    if (memberAnchors.has(location.hash) && history.state?.memberProfile) {
+      window.addEventListener("popstate", restoreFocus, { once: true });
+      history.back();
+    } else {
+      if (memberAnchors.has(location.hash)) history.replaceState(history.state, "", "#members");
+      restoreFocus();
     }
-    card?.focus({ preventScroll: true });
   });
 
   $$('a[href="#members"]').forEach(link => {
     link.addEventListener("click", () => { memberDirectory.open = true; });
   });
   window.addEventListener("hashchange", syncProfile);
-  window.addEventListener("popstate", syncProfile);
-  search.addEventListener("input", renderMembers);
+  window.addEventListener("pageshow", () => requestAnimationFrame(restoreRoster));
+  window.addEventListener("popstate", () => requestAnimationFrame(restoreRoster));
+  search.addEventListener("input", () => {
+    renderMembers();
+    rememberRoster();
+  });
   rosterButtons.forEach(button => {
-    button.addEventListener("click", () => updateMemberState(button.dataset.memberState));
+    button.addEventListener("click", () => {
+      updateMemberState(button.dataset.memberState);
+      rememberRoster();
+    });
   });
   buttons.forEach(button => {
-    button.addEventListener("click", () => updateFilter(button.dataset.memberFilter));
+    button.addEventListener("click", () => {
+      updateFilter(button.dataset.memberFilter);
+      rememberRoster();
+    });
   });
-  updateMemberState(memberState);
-  syncProfile();
+  restoreRoster();
 }

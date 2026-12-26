@@ -1,0 +1,111 @@
+[
+  {
+    "id": "support-01",
+    "group": "科技部重点研发计划",
+    "title": "自进化学习型自动驾驶系统关键技术"
+  },
+  {
+    "id": "support-02",
+    "group": "科技部重点研发计划",
+    "title": "工业复杂装备高可信一体化<span class=\"keep-together\">智能建模仿真技术</span>"
+  },
+  {
+    "id": "support-03",
+    "group": "科技部重点研发计划",
+    "title": "开放环境下安全可信的人机共驾系统"
+  },
+  {
+    "id": "support-04",
+    "group": "国家自然科学基金项目",
+    "title": "安全可信的智能系统自适应演进与评价",
+    "label": "联合重点",
+    "research": {
+      "id": "project-02",
+      "program": "国家自然科学联合基金重点项目",
+      "term": "2024–2027 年"
+    }
+  },
+  {
+    "id": "support-05",
+    "group": "国家自然科学基金项目",
+    "title": "驾驶技能驱动的端到端自动驾驶方法",
+    "label": "青C"
+  },
+  {
+    "id": "support-06",
+    "group": "国家自然科学基金项目",
+    "title": "端到端自动驾驶模型的多尺度语义级缺陷诊断",
+    "label": "青C"
+  },
+  {
+    "id": "support-07",
+    "group": "国家自然科学基金项目",
+    "title": "端到端自动驾驶安全关键场景生成与闭环验证",
+    "label": "博士生项目"
+  },
+  {
+    "id": "support-08",
+    "group": "教育部前沿科学中心领军团队",
+    "title": "复杂环境下智能系统的<span class=\"keep-together\">自主进化方法与应用</span>",
+    "research": {
+      "id": "project-03",
+      "program": "教育部前沿科学中心领军团队项目计划",
+      "term": "2022–2027 年"
+    }
+  },
+  {
+    "id": "support-09",
+    "group": "企业合作项目",
+    "title": "地平线 · 通用人工智能的<span class=\"keep-together\">自动驾驶技术研究</span>"
+  },
+  {
+    "id": "support-10",
+    "group": "企业合作项目",
+    "title": "零一汽车 · 规模化高价值<span class=\"keep-together\">场景生成及闭环验证</span>"
+  },
+  {
+    "id": "support-11",
+    "group": "企业合作项目",
+    "title": "东风汽车 · <span class=\"keep-together\">L4 级自动驾驶项目</span>"
+  },
+  {
+    "title": "智能新能源汽车节能与安全预测控制",
+    "research": {
+      "id": "project-01",
+      "program": "国家优秀青年基金（海外）",
+      "term": "2022–2027 年"
+    }
+  },
+  {
+    "title": "安全自学习规划控制与高效并行计算",
+    "research": {
+      "id": "project-04",
+      "program": "科技部重点研发计划项目（课题）",
+      "term": "2022–2025 年"
+    }
+  },
+  {
+    "title": "多层次人机交互和人在回路的安全可信可解释的混合增强智能人机共驾系统",
+    "research": {
+      "id": "project-05",
+      "program": "科技部科技创新2030-“新一代人工智能”重大项目（子课题）",
+      "term": "2020–2024 年"
+    }
+  },
+  {
+    "title": "面向智能汽车传感和执行系统的可重构主动安全集成控制",
+    "research": {
+      "id": "project-06",
+      "program": "上海市自然科学基金面上项目",
+      "term": "2021–2024 年"
+    }
+  },
+  {
+    "title": "人-车-路闭环系统一体化优化控制",
+    "research": {
+      "id": "project-07",
+      "program": "上海市海外高层次人才创新项目",
+      "term": "2023–2026 年"
+    }
+  }
+]

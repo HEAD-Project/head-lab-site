@@ -6,11 +6,25 @@
   <meta name="theme-color" content="#081221">
   <meta name="description" content="了解同济大学 HEAD 实验室的课题组负责人、组内成员、招生和科研合作。">
   <title>团队概况 · HEAD实验室</title>
-  <link rel="stylesheet" href="site.css?v=6718c80906">
-  <link rel="stylesheet" href="mentor.css?v=2ad28473b3">
+  <!-- site-meta -->
+  <link rel="canonical" href="https://head-project.github.io/head-lab-site/team.html">
+  <link rel="icon" type="image/png" sizes="180x180" href="media/previews/icon.png">
+  <link rel="apple-touch-icon" href="media/previews/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="同济大学 HEAD 实验室">
+  <meta property="og:title" content="团队概况 · HEAD实验室">
+  <meta property="og:description" content="了解同济大学 HEAD 实验室的课题组负责人、组内成员、招生和科研合作。">
+  <meta property="og:url" content="https://head-project.github.io/head-lab-site/team.html">
+  <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/group-outdoors.webp">
+  <meta property="og:image:alt" content="HEAD 实验室成员合影">
+  <!-- /site-meta -->
+  <link rel="stylesheet" href="site.css?v=0eeef2debb">
+  <link rel="stylesheet" href="mentor.css?v=d59bf0d7da">
   <script defer src="members.js?v=8c43e25951"></script>
-  <script defer src="site.js?v=a4d40b38b7"></script>
-  <script defer src="search.js?v=fb2a094a6a"></script>
+  <script defer src="site.js?v=85509a2703"></script>
+  <script defer src="search.js?v=f7b806568c"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -82,6 +96,7 @@
             <a href="news.html#latest">最新推送</a>
             <a href="news.html#articles">近期动态</a>
             <a href="news.html#history">历史目录</a>
+            <a href="news.html#other">媒体报道</a>
             <a href="news.html#wechat">HEAD 公众号</a>
           </div>
         </div>
@@ -146,12 +161,12 @@
         </div>
         <details class="member-directory" id="members" open>
           <summary><span>组内成员名录</span><span class="member-total" data-member-total></span></summary>
-          <div class="member-state-tabs" role="group" aria-label="按成员状态切换">
+          <div class="member-state-tabs" hidden role="group" aria-label="按成员状态切换">
             <button type="button" data-member-state="current" aria-pressed="true">在组<span data-member-state-count></span></button>
             <button type="button" data-member-state="alumni" aria-pressed="false">已毕业<span data-member-state-count></span></button>
           </div>
           <p class="member-directory-note" data-roster-note hidden><span class="keep-together" data-roster-overlap></span><span class="keep-together">成员总数已去重。</span></p>
-          <div class="member-controls">
+          <div class="member-controls" hidden>
             <label>按姓名搜索<input type="search" data-member-search placeholder="输入姓名"></label>
             <div class="member-filters" aria-label="按培养类别筛选">
               <button type="button" data-member-filter="all" aria-pressed="true">全部</button>
@@ -161,6 +176,7 @@
             </div>
           </div>
           <p class="member-status" data-member-status role="status"></p>
+          <button class="button" type="button" data-retry-members hidden>重新加载</button>
           <div data-member-list></div>
           <noscript><p>启用 JavaScript 可查看和筛选成员资料</p></noscript>
         </details>
@@ -170,8 +186,31 @@
     <section class="join-section" id="admissions">
       <div class="frame">
         <h2>招生与科研合作</h2>
-        <p>了解研究生培养、博士后交流与联合研究。招生信息以同济大学相关通知为准。</p>
-        <div class="join-actions"><a class="button primary" href="https://faculty.tongji.edu.cn/huangyanjun/zh_CN/index.htm">黄岩军主页</a><a class="button quiet" href="mailto:yanjun_huang@tongji.edu.cn">联系实验室</a></div>
+        <div class="admission-routes">
+          <div>
+            <h3>研究生招生</h3>
+            <p>了解课题组的培养模式与研究方向。硕士、博士招生安排以同济大学当年发布的招生简章及学院通知为准。</p>
+            <a href="training.html#model">查看培养模式</a>
+          </div>
+          <div>
+            <h3>博士后交流</h3>
+            <p>可结合课题组的研究方向，在来信中简述已有研究成果、拟开展的课题与希望合作的方向。</p>
+            <a href="research.html#research">查看研究方向</a>
+          </div>
+          <div>
+            <h3>企业联合研究</h3>
+            <p>可从实际应用场景出发，说明希望解决的技术问题、预期目标和可用于验证的数据或试验条件。</p>
+            <a href="head.html#applications">查看应用案例</a>
+          </div>
+        </div>
+        <div class="join-actions">
+          <a class="button primary" href="https://faculty.tongji.edu.cn/huangyanjun/zh_CN/index.htm">黄岩军主页</a>
+          <div class="lab-contact">
+            <a id="lab-email" href="mailto:yanjun_huang@tongji.edu.cn">yanjun_huang@tongji.edu.cn</a>
+            <button type="button" class="button quiet" data-copy-email>复制邮箱</button>
+            <span class="copy-status" data-copy-status role="status"></span>
+          </div>
+        </div>
       </div>
     </section>
   </main>

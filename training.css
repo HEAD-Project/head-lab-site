@@ -331,7 +331,9 @@
 .student-work #evaluation img { aspect-ratio:auto; object-fit:contain; }
 .project-copy h4 { font-size:clamp(1.35rem,2.2vw,1.95rem); }
 .project-copy p { font-size:1.05rem; }
-.project-copy p+p { color:#116d62; font-weight:600; }
+.project-links { display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:14px; }
+.project-links .text-link { margin-top:0; text-wrap:balance; }
+.project-copy p+p { text-align:start; color:#116d62; font-weight:600; }
 .beyond-contest { display:grid; grid-template-columns:709fr 488fr 696fr; gap:var(--gutter); margin-top:34px; align-items:start; }
 .beyond-contest img { height:auto; }
 .award-intro { margin-top:var(--space); border-top:1px solid #c9dadf; padding-top:var(--space); }

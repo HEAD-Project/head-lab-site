@@ -1,5 +1,52 @@
 "use strict";
 
+// Global results and the publication catalogue use the same tokens and ranking.
+// Only a standalone year filters by archive year. Digits in a DOI stay intact.
+window.headPaperSearch = (() => {
+  const aliases = new Map([
+    ["team.html#admissions", ["加入我们", "申请者", "申请人", "合作方", "招新", "招生简章", "招收学生", "报考", "申请博士", "申请硕士",
+      "博士招生", "硕士招生", "研究生招生", "博士后", "博士后招聘", "联系", "联系方式", "联系实验室",
+      "合作", "企业合作", "产学研合作", "合作咨询", "实验室邮箱"]],
+    ["head.html#case-quadruped", ["四足机器人", "四足机器狗", "机械狗"]],
+    ["head.html#benchmark", ["评测基准", "基准测试", "递归自改进", "RSI"]],
+    ["news.html#wechat", ["ADLO", "微信公众号", "公众号"]],
+    ["research.html#publications", ["学术论文", "发表论文", "论文检索", "论文"]],
+  ]);
+  const fold = value => value.normalize("NFKC").toLowerCase()
+    .replace(/黄岩军/g, "yanjun huang")
+    .replace(/(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/gi, "")
+    .replace(/[\s·,‐‑–—-]+/g, "");
+  function entry([category, title, href, body]) {
+    return {
+      category, title, href, body, name: fold(title), tag: fold(category), text: fold(body),
+      year: category === "论文" ? body.match(/^\d{4}/)?.[0] : null,
+      aliases: (aliases.get(href) || []).map(fold),
+    };
+  }
+  function query(value) {
+    const raw = value.normalize("NFKC").toLowerCase().trim();
+    const words = raw.split(/[\s,]+/).filter(word => fold(word));
+    return { words, keys: words.map(fold), exact: fold(raw) };
+  }
+  function score(item, terms) {
+    let value = item.name === terms.exact ? 220 : item.aliases.includes(terms.exact) ? 180 :
+      item.name.startsWith(terms.exact) ? 45 : 0;
+    for (const key of terms.keys) {
+      if (item.year && /^(?:19|20)\d{2}年?$/.test(key)) {
+        if (item.year !== key.slice(0, 4)) return -1;
+        value += 8;
+        continue;
+      }
+      const weight = item.name.includes(key) ? 30 : item.aliases.some(alias => alias.includes(key)) ? 16 :
+        item.tag.includes(key) ? 8 : item.text.includes(key) ? 2 : 0;
+      if (!weight) return -1;
+      value += weight;
+    }
+    return value;
+  }
+  return { entry, query, score, fold };
+})();
+
 // Load the local index only when someone opens search. No query leaves this page.
 (() => {
   const trigger = document.querySelector("[data-site-search]");
@@ -12,7 +59,7 @@
       ${trigger.querySelector("svg").outerHTML}
       <input type="search" role="combobox" aria-expanded="true" aria-autocomplete="list"
         aria-label="搜索全站内容" aria-controls="search-hits" placeholder="搜索栏目、成员、论文、新闻…"
-        spellcheck="false" autocomplete="off" maxlength="120" enterkeyhint="search" autofocus>
+        spellcheck="false" autocomplete="off" maxlength="300" enterkeyhint="search" autofocus>
       <button type="button" aria-label="关闭搜索" title="关闭搜索 (Esc)">
         关闭
       </button>
@@ -24,10 +71,7 @@
   const field = dialog.querySelector("input");
   const list = dialog.querySelector(".search-results");
   const status = dialog.querySelector("[role=status]");
-  const tidy = value => value.normalize("NFKC").toLowerCase().replace(/([a-z0-9])\s+(?=[a-z0-9])/g, "$1_").replace(/[\s·‐‑–—-]+/g, "");
-  const build = ([category, title, href, body]) => ({
-    category, title, href, body, name: tidy(title), tag: tidy(category), text: tidy(body)
-  });
+  const { entry: build, fold: tidy, score, query } = window.headPaperSearch;
   const sections = [...document.querySelectorAll(".nav-submenu a")].map(a =>
     build([a.closest(".nav-item").querySelector(".nav-link").textContent, a.textContent, a.getAttribute("href"), ""]));
   const shortcuts = ["功能模块", "应用案例", "组内成员", "论文目录", "招生与科研合作", "最新推送"]
@@ -89,23 +133,16 @@
   }
 
   function render() {
-    const words = field.value.trim().toLowerCase().split(/\s+/).filter(w => tidy(w));
-    const keys = words.map(tidy);
-    const query = tidy(field.value.trim());
+    const terms = query(field.value);
+    const { words, keys } = terms;
     let hits = shortcuts;
     if (!keys.length) status.textContent = "快速访问";
     else {
-      const scores = [];
-      for (const entry of entries || sections) {
-        let score = entry.name === query ? 200 : entry.name.startsWith(query) ? 45 : 0;
-        if (!keys.every(key => {
-          const weight = entry.name.includes(key) ? 30 : entry.tag.includes(key) ? 8 : entry.text.includes(key) ? 2 : 0;
-          score += weight;
-          return weight > 0;
-        })) continue;
-        scores.push({entry, score});
-      }
-      hits = scores.sort((a,b) => b.score - a.score).map(row => row.entry);
+      hits = (entries || sections)
+        .map(entry => ({ entry, rank: score(entry, terms) }))
+        .filter(row => row.rank >= 0)
+        .sort((a, b) => b.rank - a.rank)
+        .map(row => row.entry);
       status.textContent = loading ? "正在加载站内内容…" : !entries ? "索引加载失败，当前仅搜索栏目" :
         hits.length ? "找到 " + hits.length + " 条结果" : "未找到匹配内容，请尝试其他关键词";
     }
@@ -117,14 +154,14 @@
 
   function openSearch() {
     if (dialog.open || document.querySelector("dialog[open]")) return;
-    setNavigation(false);
+    window.setNavigation?.(false);
     field.value = "";
     dialog.showModal();
     field.focus();
     if (!entries && !loading) {
       loading = true;
       const script = document.createElement("script");
-      script.src = "search-index.js?v=5a5cd9d65c";
+      script.src = "search-index.js?v=98a4fcf1e1";
       script.onload = script.onerror = () => {
         loading = false;
         if (Array.isArray(window.headSearchIndex)) entries = window.headSearchIndex.map(build);

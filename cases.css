@@ -61,6 +61,13 @@
   .case-copy dl div { padding-block: 7px; }
 }
 
+.head-chapter-heading .benchmark-heading h2 { margin: 0; }
+.benchmark-heading { margin-bottom: clamp(8px, 1.15vw, 15px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.benchmark-heading span {
+  padding: 3px 11px; font-weight: 650; color: var(--teal-dark);
+  font-size: .94rem; background: #d8efeb; border-radius: 4px;
+}
+.protocols { scroll-margin-top: var(--chapter-bar); }
 .rsi { background: #f4f8fa; }
 .rsi .head-chapter-heading p { font-size: clamp(.95rem,1.4vw,1.15rem); margin-top: 6px; color: #4b6578; text-wrap: balance; }
 .rsi .lead-copy { margin-block: 0 12px; }

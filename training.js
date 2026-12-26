@@ -15,7 +15,7 @@
         choice.tabIndex = n === index ? 0 : -1;
         panels[n].hidden = n !== index;
       });
-      if (changeURL) history.replaceState(null, "", choices[index].hash);
+      if (changeURL) history.replaceState(history.state, "", choices[index].hash);
     }
 
     choices.forEach((choice, n) => {
@@ -29,6 +29,7 @@
         select(n, true);
       });
       choice.addEventListener("keydown", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         const next = {
           ArrowRight: (n + 1) % choices.length,
           ArrowLeft: (n + choices.length - 1) % choices.length,
@@ -164,9 +165,11 @@
     return { src: thumb.src, alt: thumb.alt, caption: label.textContent, label, button, isVideo, id: figure.id };
   });
   let active = 0;
-  function show(index) {
+  function show(index, manual = true) {
     active = (index + photos.length) % photos.length;
     const photo = photos[active];
+    const hash = "#" + (photo.id || album.id);
+    if (manual && location.hash !== hash) history.replaceState(history.state, "", hash);
     if (!photo.isVideo) {
       video.pause();
       setPlayerActive(false);
@@ -185,10 +188,11 @@
   album.querySelector("[data-previous]").addEventListener("click", () => show(active - 1));
   album.querySelector("[data-next]").addEventListener("click", () => show(active + 1));
   album.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (e.target === video || controls.contains(e.target) || !["ArrowRight","ArrowLeft"].includes(e.key)) return;
     e.preventDefault();
     show(active + (e.key === "ArrowLeft" ? -1 : 1));
-    photos[active].button.focus({preventScroll:true});
+    if (e.target.closest(".album-thumb")) photos[active].button.focus({preventScroll:true});
   });
   let origin;
   main.addEventListener("touchstart", e => {
@@ -207,12 +211,12 @@
   function openAlbumItem() {
     const target = location.hash.slice(1);
     const index = target ? photos.findIndex(photo => photo.id === target) : -1;
-    if (index >= 0) show(index);
-    else if (location.hash === "#student-album") show(0);
+    if (index >= 0) show(index, false);
+    else if (location.hash === "#student-album") show(0, false);
     else return;
     requestAnimationFrame(() => album.scrollIntoView({ block: "start", behavior: "instant" }));
   }
-  show(0);
+  show(0, false);
   openAlbumItem();
   window.addEventListener("hashchange", openAlbumItem);
 })();

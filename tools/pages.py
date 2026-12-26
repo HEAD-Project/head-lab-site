@@ -1,0 +1,131 @@
+"""Emit static navigation and article cards; articles keep their own full text."""
+from datetime import date
+from html import escape
+import json
+import re
+from lxml import html
+from catalog import replace_one
+from indexer import text
+
+BASE = "https://head-project.github.io/head-lab-site/"
+SITE = "同济大学 HEAD 实验室"
+
+
+def canonical(name):
+    return BASE if name == "index.html" else BASE + name
+
+
+def inner(element):
+    return escape(element.text or "", quote=False) + "".join(
+        html.tostring(child, encoding="unicode") for child in element
+    )
+
+
+def render_news(pages, stories):
+    cards, headlines = [], []
+    icon = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M5 19 19 5M6 5h13v13"/></svg>')
+    for i, item in enumerate(stories):
+        path, when = item["page"], item["published"]
+        category = escape(item["category"])
+        dt = date.fromisoformat(when)
+        display = f"{dt.year} 年 {dt.month} 月 {dt.day} 日"
+        meta = f'<time datetime="{when}">{display}</time><span>{category}</span>'
+        pages[path] = replace_one(pages[path], r'<div class="news-meta"><time.*?</time><span>.*?</span></div>',
+                                  f'<div class="news-meta">{meta}</div>')
+        detail = html.fromstring(pages[path])
+        h1 = detail.xpath('//main//h1')[0]
+        title = item.get("card_title", inner(h1))
+        summary = item["excerpt"] if "excerpt" in item else inner(detail.xpath('//p[@class="news-intro"]')[0])
+        if i < 5:
+            attrs = ' aria-hidden="true" inert' if i else ''
+            short = item.get("headline", escape(text(h1)))
+            headlines.append(f'        <a href="{path}"{attrs}><time datetime="{when}">{when.replace("-", ".")}'
+                             f'</time><span>{short}</span></a>')
+        loading = 'loading="lazy"' if i else 'fetchpriority="high"'
+        position = f' style="{escape(item["position"])}"' if item.get("position") else ""
+        picture = (f'<span class="news-image {item["style"]}"><img src="{escape(item["cover"])}" '
+                   f'alt="{escape(item["alt"])}" width="{item["width"]}" height="{item["height"]}" '
+                   f'{loading} decoding="async"{position}></span>')
+        if i == 0:
+            spotlight = f'''<article class="news-spotlight">
+          <a href="{path}">
+            {picture}
+            <div class="news-spotlight-copy">
+              <h2>{title}</h2>
+              <p>{summary}</p>
+              <div class="news-meta">{meta}<span class="news-read">阅读文章{icon}</span></div>
+            </div>
+          </a>
+        </article>'''
+        else:
+            cards.append(f'''          <article class="news-card">
+            <a href="{path}">
+              {picture}
+              <div class="news-card-content"><div class="news-meta">{meta}</div><h3>{title}</h3><p>{summary}</p><span class="news-read">阅读文章</span></div>
+            </a>
+          </article>''')
+    key = '<div class="bulletin-window" id="bulletin-feed">'
+    pages["index.html"] = replace_one(pages["index.html"], key + r'.*?</div>',
+                                      key + "\n" + "\n".join(headlines) + "\n      </div>")
+    news = replace_one(pages["news.html"], r'<article class="news-spotlight">.*?</article>', spotlight)
+    key = '<div class="news-card-grid" data-reveal>'
+    pages["news.html"] = replace_one(news, key + r'.*?\n      </div>\s*</section>',
+                                     key + "\n" + "\n".join(cards) + "\n      </div>\n    </section>")
+
+
+def metadata(name, source, story):
+    doc = html.fromstring(source)
+    title = text(doc.xpath('//title')[0])
+    summary = doc.xpath('//meta[@name="description"]/@content')[0]
+    url = canonical(name)
+    if story:
+        image = story["cover"]
+        alt = story["alt"]
+    else:
+        cover = doc.xpath('//main//img')[0]
+        image = cover.get("src").split("?")[0]
+        alt = cover.get("alt", "")
+        if name == "team.html":
+            image, alt = "media/group-outdoors.webp", "HEAD 实验室成员合影"
+    graph = {
+        "type": "article" if story else "website", "locale": "zh_CN", "site_name": SITE,
+        "title": title, "description": summary, "url": url, "image": BASE + image, "image:alt": alt
+    }
+    lines = ['  <!-- site-meta -->', f'  <link rel="canonical" href="{url}">',
+             '  <link rel="icon" type="image/png" sizes="180x180" href="media/previews/icon.png">',
+             '  <link rel="apple-touch-icon" href="media/previews/icon.png">',
+             '  <meta name="twitter:card" content="summary_large_image">']
+    lines.extend(f'  <meta property="og:{key}" content="{escape(value)}">' for key, value in graph.items())
+    if story:
+        organization = {"@type": "Organization", "name": SITE, "url": BASE}
+        article = {"@context": "https://schema.org", "@type": "NewsArticle",
+                   "headline": text(doc.xpath('//main//h1')[0]), "description": summary,
+                   "mainEntityOfPage": url, "image": [BASE + image], "datePublished": story["published"],
+                   "publisher": organization, "author": organization}
+        data = json.dumps(article, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        lines.extend([f'  <meta property="article:published_time" content="{story["published"]}">',
+                      f'  <script type="application/ld+json">{data}</script>'])
+    lines.append('  <!-- /site-meta -->')
+    source = re.sub(r'  <!-- site-meta -->.*?  <!-- /site-meta -->\n', '', source, flags=re.S)
+    return replace_one(source, r'</title>', '</title>\n' + "\n".join(lines))
+
+
+def layout(pages, header, footer, stories):
+    by_path = {item["page"]: item for item in stories}
+    for name, source in pages.items():
+        active = "news.html" if name in by_path else name
+        token = f'class="nav-link" href="{active}"'
+        if header.count(token) != 1:
+            raise ValueError(f"Missing active navigation item for {name}")
+        nav = header.replace(token, token + ' aria-current="page"')
+        source = replace_one(source, r'  <header class="site-header".*?</header>', nav)
+        source = replace_one(source, r'  <footer class="site-footer".*?</footer>', footer)
+        pages[name] = metadata(name, source, by_path.get(name))
+
+
+def sitemap(pages):
+    entries = [f'  <url><loc>{canonical(name)}</loc></url>' for name in sorted(pages)]
+    return "\n".join(['<?xml version="1.0" encoding="UTF-8"?>',
+                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', *entries, '</urlset>', ''])

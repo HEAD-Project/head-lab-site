@@ -6,11 +6,25 @@
   <meta name="theme-color" content="#081221">
   <meta name="description" content="同济大学 HEAD实验室的学术论文、专利、科研项目、竞赛荣誉和学术交流。">
   <title>科学研究 · HEAD实验室</title>
-  <link rel="stylesheet" href="site.css?v=6718c80906">
-  <link rel="stylesheet" href="research.css?v=a6fd8686dc">
-  <script defer src="site.js?v=a4d40b38b7"></script>
-  <script defer src="search.js?v=fb2a094a6a"></script>
-  <script type="module" src="research.js?v=0d18cbf00c"></script>
+  <!-- site-meta -->
+  <link rel="canonical" href="https://head-project.github.io/head-lab-site/research.html">
+  <link rel="icon" type="image/png" sizes="180x180" href="media/previews/icon.png">
+  <link rel="apple-touch-icon" href="media/previews/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="同济大学 HEAD 实验室">
+  <meta property="og:title" content="科学研究 · HEAD实验室">
+  <meta property="og:description" content="同济大学 HEAD实验室的学术论文、专利、科研项目、竞赛荣誉和学术交流。">
+  <meta property="og:url" content="https://head-project.github.io/head-lab-site/research.html">
+  <meta property="og:image" content="https://head-project.github.io/head-lab-site/media/head-research-learning-framework.png">
+  <meta property="og:image:alt" content="学习型自动驾驶算法与场景生成、缺陷诊断、驾驶智能评价及持续学习的闭环关系">
+  <!-- /site-meta -->
+  <link rel="stylesheet" href="site.css?v=0eeef2debb">
+  <link rel="stylesheet" href="research.css?v=6faefcf6e1">
+  <script defer src="site.js?v=85509a2703"></script>
+  <script defer src="search.js?v=f7b806568c"></script>
+  <script type="module" src="research.js?v=188f9c710d"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -82,6 +96,7 @@
             <a href="news.html#latest">最新推送</a>
             <a href="news.html#articles">近期动态</a>
             <a href="news.html#history">历史目录</a>
+            <a href="news.html#other">媒体报道</a>
             <a href="news.html#wechat">HEAD 公众号</a>
           </div>
         </div>
@@ -359,7 +374,31 @@
       <span id="representative-papers" class="research-legacy-anchor" aria-hidden="true"></span>
       <div class="section-head"><h2>学术论文</h2></div>
       <p class="research-lead">按黄岩军教授 <a href="https://scholar.google.com/citations?hl=en&amp;user=r_XUM78AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a> 题录整理，收录 2020 年至今的 133 篇论文，其中 128 篇正式出版、5 篇为预印本。跨方向论文按主要研究方向归类，缺失年份据 Crossref 补录。</p>
-      <div class="research-tools" data-research-search-tools hidden><label for="paper-search">检索论文</label><input type="search" id="paper-search" placeholder="输入题名、作者、刊物或 DOI"><span role="status" aria-live="polite"></span></div>
+      <div class="research-tools" data-research-search-tools hidden>
+        <div class="paper-filters">
+          <label for="paper-search">检索论文<input type="search" id="paper-search" autocomplete="off" maxlength="300" placeholder="题名、作者、刊物、DOI，空格分隔"></label>
+          <label for="paper-year">归档年份<select id="paper-year"><option value="">全部年份</option></select></label>
+          <label for="paper-direction">研究方向<select id="paper-direction"><option value="">全部方向</option></select></label>
+        </div>
+        <div class="paper-actions">
+          <span role="status" aria-live="polite"></span>
+          <button type="button" data-paper-reset>重置</button>
+          <button type="button" data-paper-share>复制筛选链接</button>
+          <button type="button" data-paper-export>导出 BibTeX</button>
+        </div>
+        <span data-paper-message class="paper-message" role="alert" hidden></span>
+      </div>
+      <dialog id="paper-citation" aria-labelledby="citation-heading">
+        <header><h3 id="citation-heading">引用论文</h3><button type="button" data-citation-close aria-label="关闭引用窗口">关闭</button></header>
+        <label class="visually-hidden" for="citation-content">参考文献</label>
+        <textarea id="citation-content" readonly rows="6" spellcheck="false"></textarea>
+        <div class="paper-actions">
+          <span role="status"></span>
+          <button type="button" data-copy-citation>复制引用</button>
+          <button type="button" data-copy-bib>复制 BibTeX</button>
+          <button type="button" data-save-bib>导出 BibTeX</button>
+        </div>
+      </dialog>
 <!-- publication-list -->
       <nav class="topic-links" aria-label="论文分类">
         <a href="#papers-diagnosis">自动驾驶算法缺陷诊断</a>

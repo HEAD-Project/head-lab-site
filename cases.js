@@ -5,21 +5,23 @@
     const choices = Array.from(group.querySelectorAll("button[aria-controls]"));
     const panels = choices.map(button => document.getElementById(button.getAttribute("aria-controls")));
     let current = -1;
-    function select(index) {
+    function select(index, manual = false) {
+      const hash = "#" + panels[index].id;
+      if (manual && location.hash !== hash) history.replaceState(history.state, "", hash);
       if (index === current) {
         const video = panels[index].querySelector("video");
-        if (video?.paused) video.play().catch(() => {});
+        if (manual && video?.paused && !motion.matches && !navigator.connection?.saveData) video.play().catch(() => {});
         return;
       }
       choices.forEach((button, i) => {
         button.setAttribute("aria-pressed", String(i === index));
         panels[i].hidden = i !== index;
       });
-      change?.(panels[index], panels[current]);
+      change?.(panels[index], panels[current], manual);
       current = index;
     }
     choices.forEach((button, i) => {
-      button.addEventListener("click", () => select(i));
+      button.addEventListener("click", () => select(i, true));
       button.addEventListener("keydown", event => {
         if (event.altKey || event.metaKey || event.ctrlKey) return;
         const target = { ArrowLeft: (i + choices.length - 1) % choices.length, ArrowRight: (i + 1) % choices.length,
@@ -27,7 +29,7 @@
         if (target === undefined) return;
         event.preventDefault();
         choices[target].focus({ preventScroll: true });
-        select(target);
+        select(target, true);
       });
     });
     group.hidden = false;
@@ -35,7 +37,8 @@
       const index = panels.findIndex(panel => "#" + panel.id === location.hash);
       if (index < 0) return false;
       select(index);
-      requestAnimationFrame(() => panels[index].scrollIntoView({ block: "start", behavior: "instant" }));
+      const target = group.closest(".protocols") || panels[index];
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
       return true;
     }
     if (!showLinkedCase()) select(0);
@@ -44,11 +47,13 @@
 
   const cases = document.querySelector(".case-nav");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  switcher(cases, (panel, previous) => {
+  switcher(cases, (panel, previous, manual) => {
+    const video = panel.querySelector("video");
+    if (!("IntersectionObserver" in window)) video.poster = video.dataset.poster;
     if (!previous) return;
     const last = previous.querySelector("video");
     last.pause();
-    const video = panel.querySelector("video");
+    if (!manual) return;
     video.muted = true;
     if (!motion.matches) {
       panel.animate([{ opacity: .45, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], {duration: 290, easing: "ease-out"});

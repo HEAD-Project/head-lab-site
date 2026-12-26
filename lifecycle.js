@@ -1,20 +1,89 @@
 "use strict";
 
-// Leave the poster and native controls available when automatic playback is disabled.
-if ("IntersectionObserver" in window && !navigator.connection?.saveData) {
+(() => {
+  const clips = [...document.querySelectorAll(".platform-stage-media video")];
+  if (!("IntersectionObserver" in window)) {
+    clips.forEach(video => { video.poster = video.dataset.poster; });
+    return;
+  }
+
+  // Hidden case panels never intersect. Load only when a visible clip approaches.
+  const posters = new IntersectionObserver(entries => {
+    for (const { target: video, isIntersecting } of entries) {
+      if (!isIntersecting || video.closest("[hidden]")) continue;
+      video.poster = video.dataset.poster;
+      posters.unobserve(video);
+    }
+  }, { rootMargin: "120px 0px" });
+  document.querySelectorAll("video[data-poster]").forEach(video => posters.observe(video));
+
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const clips = document.querySelectorAll(".platform-stage-media video");
-  const resume = new WeakSet();
+  const visible = new Map();
+  const paused = new WeakSet();
+  let active = null;
+  let preferred = null;
+
+  function stop() {
+    const previous = active;
+    active = null;
+    previous?.pause();
+  }
+
+  function preview() {
+    // Leave native playback and explicit pauses under the visitor's control.
+    if (document.hidden || motion.matches || navigator.connection?.saveData ||
+        clips.some(video => !video.paused && video !== active)) {
+      stop();
+      return;
+    }
+    const candidate = visible.has(preferred) ? preferred :
+      clips.filter(video => visible.has(video)).sort((a, b) => visible.get(b) - visible.get(a))[0];
+    if (candidate === active) return;
+    stop();
+    if (!candidate?.muted || paused.has(candidate)) return;
+    active = candidate;
+    candidate.play().catch(() => {
+      if (active === candidate && candidate.paused) active = null;
+    });
+  }
+
   const observer = new IntersectionObserver(entries => {
-    for (const { target: video, intersectionRatio } of entries) {
-      if (intersectionRatio < 0.25) {
-        if (!video.paused) resume.add(video);
-        video.pause();
-      } else if (video.muted && !motion.matches && (video.currentTime === 0 || resume.has(video))) {
-        resume.delete(video);
-        video.play().catch(() => {}); // Browser settings may require manual playback.
+    for (const { target: video, intersectionRatio: ratio } of entries) {
+      if (ratio >= 0.25) visible.set(video, ratio);
+      else {
+        visible.delete(video);
+        if (preferred === video) preferred = null;
+        if (video !== active && !video.paused) video.pause();
       }
     }
-  }, { threshold: 0.25 });
-  clips.forEach(clip => observer.observe(clip));
-}
+    preview();
+  }, { threshold: [0.25, 0.5, 0.75, 1] });
+
+  for (const video of clips) {
+    function prefer() {
+      preferred = video;
+      preview();
+    }
+    video.closest("article").addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") prefer();
+    });
+    video.addEventListener("focus", prefer);
+    video.addEventListener("play", () => {
+      if (video.paused || video === active) return;
+      stop();
+      paused.delete(video);
+      preferred = video;
+      clips.forEach(other => { if (other !== video) other.pause(); });
+    });
+    video.addEventListener("pause", () => {
+      if (video.paused && active === video) {
+        paused.add(video);
+        active = null;
+      }
+    });
+    observer.observe(video);
+  }
+  document.addEventListener("visibilitychange", preview);
+  motion.addEventListener("change", preview);
+  navigator.connection?.addEventListener?.("change", preview);
+})();

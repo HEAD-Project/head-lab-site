@@ -1,0 +1,204 @@
+"use strict";
+
+// node tools/smoke.cjs [https://head-project.github.io/head-lab-site/]
+// Requires Playwright and Chromium, or a Chrome executable selected with CHROME_PATH.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+const { chromium } = require("playwright");
+
+const root = path.resolve(__dirname, "..");
+const types = {
+  html: "text/html; charset=utf-8", css: "text/css; charset=utf-8",
+  js: "text/javascript; charset=utf-8", json: "application/json",
+  png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif",
+  webp: "image/webp", svg: "image/svg+xml", ico: "image/x-icon",
+  avif: "image/avif", woff2: "font/woff2", mp4: "video/mp4", pdf: "application/pdf",
+};
+
+// Only the local smoke run serves files. A sparse checkout can omit tracked portraits.
+function serve(req, res) {
+  try {
+    const name = decodeURIComponent(new URL(req.url, "http://localhost").pathname.slice(1)) || "index.html";
+    const type = types[path.extname(name).slice(1).toLowerCase()];
+    if (!type || /[\\:\0]|(^|\/)\./.test(name) || (name.includes("/") && !name.startsWith("media/"))) {
+      throw new Error("Unknown resource");
+    }
+    const file = path.join(root, name);
+    if (!fs.existsSync(file) && /^media\/members\/[\w.-]+$/.test(name)) {
+      const data = execFileSync("git", ["show", "HEAD:" + name], {
+        cwd: root, maxBuffer: 10 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"],
+      });
+      res.writeHead(200, { "Content-Type": type }).end(data);
+      return;
+    }
+    const size = fs.statSync(file).size;
+    res.writeHead(200, { "Content-Type": type, "Content-Length": size });
+    const stream = fs.createReadStream(file);
+    stream.on("error", () => res.destroy());
+    res.on("close", () => stream.destroy());
+    stream.pipe(res);
+  } catch {
+    res.writeHead(404).end();
+  }
+}
+
+async function home(page) {
+  const cards = page.locator(".home-overview");
+  const pages = ["head", "team", "training", "research", "news"];
+  assert.equal(await cards.count(), pages.length, "首页专题数量");
+  for (const name of pages) {
+    const card = cards.filter({ has: page.locator('a[href="' + name + '.html"]') });
+    await card.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+    await page.waitForFunction(href => {
+      const row = document.querySelector('.home-overview a[href="' + href + '"]').closest("article");
+      return [".overview-thumb", "h2", ".overview-button"].every(selector => {
+        const rect = row.querySelector(selector).getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+        return hit?.closest("a")?.getAttribute("href") === href;
+      });
+    }, name + ".html");
+  }
+  await page.locator('.home-overview a[href="head.html"]').click();
+  await page.waitForURL("**/head.html");
+}
+
+async function cases(page, mobile) {
+  if (mobile) {
+    await page.locator(".chapter-menu:visible").first().click();
+    await page.locator('.chapter-picker[open] a[href="#applications"]').click();
+    await page.waitForURL("**/head.html#applications");
+  }
+  const controls = page.locator(".case-nav button");
+  assert.equal(await controls.count(), 6, "应用案例数量");
+  await page.locator('.case-nav [aria-controls="case-rover"]').click();
+  await page.waitForURL("**/head.html#case-rover");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const video = page.locator("#case-rover video");
+  await video.waitFor({ state: "visible" });
+  await page.waitForFunction(() => document.querySelector("#case-rover video").poster);
+  assert.equal(await page.locator(".case-panel video[poster]").count(), 1, "隐藏案例提前加载了海报");
+  // Place the controls where the floating back-to-top button used to overlap them.
+  await video.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().bottom - innerHeight + 8, behavior: "instant" }));
+  await page.waitForFunction(() => {
+    const clip = document.querySelector("#case-rover video");
+    const { bottom, left, width } = clip.getBoundingClientRect();
+    return [.35, .75, .95].every(x => document.elementFromPoint(left + width * x, bottom - 22) === clip);
+  });
+  const count = await page.evaluate(() => history.length);
+  await page.locator('.case-nav [aria-controls="case-rover"]').press("ArrowRight");
+  await page.waitForURL("**/head.html#case-fleet");
+  assert.equal(await page.evaluate(() => history.length), count, "案例切换不应新增历史记录");
+  await page.locator('[aria-controls="adaptive-test"]').click();
+  await page.waitForURL("**/head.html#adaptive-test");
+  await page.locator("#adaptive-test").waitFor({ state: "visible" });
+}
+
+async function publications(page) {
+  // Use the current catalogue so the test survives an annual publication update.
+  const record = page.locator("[data-paper-collection] .research-record").first();
+  const { query, year, direction } = await record.evaluate(el => ({
+    query: el.querySelector("h4 a").textContent.trim().split(/\s+/).slice(0, 3).join(" "),
+    year: el.querySelector("p").textContent.trim().slice(0, 4),
+    direction: el.closest("[data-paper-collection]").id.slice("papers-".length),
+  }));
+  await page.locator("#paper-search").fill(query);
+  await page.locator("#paper-year").selectOption(year);
+  await page.locator("#paper-direction").selectOption(direction);
+  await record.waitFor({ state: "visible" });
+  const hash = new URL(page.url()).hash;
+  const params = new URLSearchParams(hash.split("?")[1]);
+  assert.deepEqual(Object.fromEntries(params), { q: query, year, direction }, "论文筛选链接");
+  await record.locator(".paper-cite").click();
+  await page.locator("#paper-citation[open]").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator("[data-paper-reset]").click();
+  await page.waitForURL("**/research.html#publications");
+  await page.goBack();
+  await page.waitForFunction(h => location.hash === h && document.querySelector("#paper-direction").value, hash);
+  assert.deepEqual(await page.locator("#paper-search, #paper-year, #paper-direction").evaluateAll(
+    items => items.map(item => item.value)), [query, year, direction], "后退后还原组合检索");
+  await record.waitFor({ state: "visible" });
+}
+
+async function members(page) {
+  // Exercise focus and history without logging profile contents or persisting screenshots.
+  const card = page.locator("[data-member-list] .member-card").first();
+  await card.press("Enter");
+  await page.locator("#member-profile[open]").waitFor();
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => location.hash === "#members" &&
+    !document.querySelector("#member-profile").open && document.activeElement.matches(".member-card"));
+}
+
+async function run(browser, base, width, height) {
+  const mobile = width < 700;
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+  const problems = new Set();
+  page.on("pageerror", e => problems.add(e.message));
+  page.on("response", r => {
+    if (r.status() >= 400 && r.url().startsWith(base)) problems.add(r.status() + " " + r.url().slice(base.length));
+  });
+  async function open(relative) {
+    const response = await page.goto(base + relative, { waitUntil: "domcontentloaded" });
+    if (response) assert(response.ok(), relative + " HTTP " + response.status());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), relative + " 横向溢出");
+  }
+
+  try {
+    await open("index.html");
+    await home(page);
+    await cases(page, mobile);
+    await open("training.html#student-album");
+    await page.locator(".album-controls [data-next]").click();
+    await page.waitForURL(/#album-photo-\d+$/);
+    await open("research.html#publications");
+    await publications(page);
+    await open("team.html#members");
+    await members(page);
+    await open("news.html");
+    const entry = page.locator(".news-history-list li[id]").last();
+    const id = await entry.getAttribute("id");
+    await open("news.html#" + id);
+    await page.waitForFunction(id => {
+      const item = document.getElementById(id);
+      const { top, bottom } = item.getBoundingClientRect();
+      return item.closest("details").open && top >= 0 && bottom <= innerHeight;
+    }, id);
+    assert.deepEqual([...problems], [], "页面异常或站内资源错误");
+    console.log(width + "×" + height + " 通过 · 首页、案例、视频控件、相册、论文、成员弹窗、新闻定位");
+  } finally {
+    await page.close();
+  }
+}
+
+async function main() {
+  let server, browser;
+  try {
+    let base = process.argv[2];
+    if (!base) {
+      server = http.createServer(serve);
+      await new Promise((resolve, reject) => server.once("error", reject).listen(0, "127.0.0.1", resolve));
+      base = "http://127.0.0.1:" + server.address().port + "/";
+    } else {
+      const url = new URL(base);
+      assert(["http:", "https:"].includes(url.protocol), "请输入站点根网址");
+      base = new URL(url.pathname.replace(/\/?$/, "/"), url.origin).href;
+    }
+    const chrome = [process.env.ProgramFiles, process.env["ProgramFiles(x86)"], process.env.LOCALAPPDATA]
+      .filter(Boolean).map(dir => path.join(dir, "Google/Chrome/Application/chrome.exe")).find(file => fs.existsSync(file));
+    browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || chrome });
+    await run(browser, base, 390, 844);
+    await run(browser, base, 1440, 960);
+  } finally {
+    await browser?.close();
+    server?.close();
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

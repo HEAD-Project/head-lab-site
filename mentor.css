@@ -71,3 +71,48 @@
   .mentor-gallery label { grid-row: 3; }
   .mentor-gallery label img { aspect-ratio: 1.8; }
 }
+
+/* Research, study and industry visitors follow different paths to the same lab. */
+.admission-routes {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(22px,4vw,64px);
+  margin-top:clamp(25px,3.2vw,42px);
+}
+.admission-routes > div {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  padding-top:18px;
+  border-top:1px solid #658c9c80;
+}
+.admission-routes h3 { font-size:clamp(1.2rem,1.6vw,1.45rem); line-height:1.35; }
+.admission-routes p:lang(zh) { color:#c4d6e3; line-height:1.72; text-align:start; }
+.admission-routes a, .lab-contact a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--teal);
+  font-weight:650;
+}
+.admission-routes a { margin-top:auto; }
+.admission-routes a::after { content:"→" / ""; margin-left:10px; }
+.admission-routes a:hover, .lab-contact a:hover { color:white; }
+.join-section .join-actions {
+  gap:14px 24px;
+  align-items:center;
+  padding-top:24px;
+  border-top:1px solid #658c9c80;
+}
+.lab-contact { display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap; }
+.lab-contact a { color:#edf7ff; font-size:1rem; }
+.lab-contact .copy-status { margin:0; }
+.lab-contact .copy-status:empty { display:none; }
+[data-retry-members] { background:#e5f5f2; color:var(--teal-dark); }
+@media (max-width:760px) {
+  .admission-routes { grid-template-columns:1fr; gap:18px; }
+  .admission-routes > div { gap:6px; }
+  .join-section .join-actions { margin-top:20px; gap:12px; }
+  .lab-contact { gap:6px 12px; }
+}

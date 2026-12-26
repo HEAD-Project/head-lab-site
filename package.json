@@ -1,0 +1,13 @@
+{
+  "name": "head-lab-site",
+  "private": true,
+  "scripts": {
+    "build": "python -B tools/build.py",
+    "images": "node tools/images.cjs",
+    "test": "python -B tools/build.py --check && node tools/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  }
+}

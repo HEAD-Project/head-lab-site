@@ -106,7 +106,9 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
   background: linear-gradient(145deg, #12283a, #0e2132);
 }
 .platform-page .story-card h4 { color: #f3fbff; font-size: clamp(1.28rem, 1.9vw, 1.64rem); }
-.story-card p { margin-top: 8px; color: #c4d7e8; line-height: 1.75; }
+.story-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+.story-heading span { color: #a3bdcd; font-size: .95rem; font-weight: 600; }
+.story-card p { text-align: start; margin-top: 8px; color: #c4d7e8; line-height: 1.75; }
 .story-trace {
   position: relative;
   display: grid;
@@ -145,8 +147,13 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
   color: #c0d6e7;
   font-size: .9rem;
 }
+.story-tool {
+  color: var(--story-accent); font-weight: 650; white-space: nowrap;
+  border-radius: 3px; transition: background-color .2s, color .2s;
+}
+.story-tool:is(:hover, :focus-visible) { background-color: #81e9d52b; color: white; }
 .story-output dt { color: var(--story-accent); font-weight: 720; }
-.story-output dd { margin: 0; }
+.story-output dd { text-align: start; margin: 0; }
 .story-inline-figure { max-width: 760px; margin-top: 16px; }
 .story-inline-figure .image-view { overflow: hidden; border-radius: 4px; background: #ecf4f6; }
 .story-inline-figure img { width: 100%; }
@@ -414,6 +421,8 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
 .head-project-list > div { display: grid; grid-template-columns: minmax(0, .58fr) minmax(0, 1fr); gap: 5px 24px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--line); }
 .head-project-list dt { color: var(--teal-dark); font-weight: 730; }
 .head-project-list dd { margin: 0; color: var(--ink); }
+.head-project-list p[id] { scroll-margin-top: var(--chapter-bar); }
+.head-project-list p:target { background: #e1f5f1; border-radius: 2px; box-shadow: 0 0 0 3px #e1f5f1; }
 .head-project-list p + p { margin-top: 5px; }
 .head-projects { padding-bottom: clamp(48px, 5vw, 78px); }
 .head-field {

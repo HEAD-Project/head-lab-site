@@ -1,0 +1,102 @@
+{
+  "selected": {
+    "diagnosis": [
+      {
+        "id": "paper-head-35",
+        "summary": "期望积分离散梯度用于模型缺陷诊断。"
+      },
+      {
+        "id": "paper-head-53",
+        "summary": "使用最大熵 Shapley 值解释机器学习换道模型。"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "paper-head-11",
+        "summary": "扩散先验蒸馏与鲁棒驾驶场景重建，为三维场景生成提供支撑。"
+      },
+      {
+        "id": "paper-head-31",
+        "summary": "联合动态与静态参数高效生成安全关键场景。"
+      }
+    ],
+    "multivehicle": [
+      {
+        "id": "paper-head-26",
+        "summary": "直接比较多车辆知识融合方法。"
+      },
+      {
+        "id": "paper-head-27",
+        "summary": "车路协同多时序轨迹预测，服务多车协同。"
+      }
+    ],
+    "transfer": [
+      {
+        "id": "paper-head-08",
+        "summary": "围绕知识机制和迁移瓶颈研究域适应。"
+      },
+      {
+        "id": "paper-head-13",
+        "summary": "因果不变表示学习，面向未知域及虚实迁移。"
+      }
+    ],
+    "control": [
+      {
+        "id": "paper-head-20",
+        "summary": "重型车辆全轮转向自适应路径跟踪。"
+      },
+      {
+        "id": "paper-head-50",
+        "summary": "强化学习与模型预测控制结合的车辆跟驰方法。"
+      }
+    ],
+    "human": [
+      {
+        "id": "paper-head-19",
+        "summary": "人类智能增强自动驾驶方法综述。"
+      },
+      {
+        "id": "paper-head-38",
+        "summary": "将人类驾驶知识引入拥堵交通强化学习换道。"
+      }
+    ],
+    "continual": [
+      {
+        "id": "paper-head-15",
+        "summary": "任务向量引导参数分配与持续学习。"
+      },
+      {
+        "id": "paper-head-16",
+        "summary": "自动驾驶自学习方法及应用综述。"
+      },
+      {
+        "id": "paper-head-51",
+        "summary": "数据闭环视角下自进化驾驶综述。"
+      }
+    ],
+    "end-to-end": [
+      {
+        "id": "paper-head-09",
+        "summary": "通过世界模型预测与决策精化进行端到端驾驶。"
+      },
+      {
+        "id": "paper-head-34",
+        "summary": "连续时间神经网络用于自进化端到端驾驶。"
+      }
+    ]
+  },
+  "additional_links": {
+    "paper-head-13": [
+      {
+        "title": "arXiv 预印本",
+        "url": "https://arxiv.org/abs/2601.20355"
+      }
+    ],
+    "paper-head-32": [
+      {
+        "title": "中文译文",
+        "url": "https://www.engineering.org.cn/engi/CN/1159843385777381895"
+      }
+    ]
+  }
+}

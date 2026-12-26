@@ -8,46 +8,11 @@
   const status = bar.querySelector('[role="status"]');
   const intro = document.querySelector("[data-opening]");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  let slides = [...feed.children];
+  const slides = [...feed.children];
   let index = 0;
   let playing = !motion.matches;
   let inView = !("IntersectionObserver" in window);
   let reading = false;
-
-  // Keep the inline headlines usable offline. On the live site, follow the dated news cards.
-  async function refresh() {
-    if (location.protocol === "file:") return;
-    const response = await fetch(bar.querySelector(".bulletin-more").href, { cache: "no-cache" });
-    if (!response.ok) return;
-    const template = document.createElement("template");
-    template.innerHTML = await response.text();
-    const articles = new Map();
-    for (const article of template.content.querySelectorAll(".news-spotlight > a, .news-card > a")) {
-      const href = article.getAttribute("href");
-      const date = article.querySelector("time")?.dateTime;
-      const title = article.querySelector("h2, h3")?.textContent.trim();
-      if (!/^news-[\w-]+\.html$/.test(href) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !title) continue;
-      articles.set(href, { href, date, title });
-    }
-    const latest = [...articles.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-    if (latest.length < 2 || feed.matches(":focus-within")) return;
-    const next = latest.map(({ href, date, title }) => {
-      const existing = slides.find(a => a.getAttribute("href") === href && a.querySelector("time").dateTime === date);
-      if (existing) return existing;
-      const link = slides[0].cloneNode(true);
-      link.setAttribute("href", href);
-      link.querySelector("time").dateTime = date;
-      link.querySelector("time").textContent = date.replaceAll("-", ".");
-      link.querySelector("span").textContent = title.replace(/^(喜报|学术会议|征稿宣传|科创赋能)\s*[|｜丨]\s*/, "");
-      return link;
-    });
-    if (slides.length === next.length && slides.every((slide, i) => slide === next[i])) return;
-    slides = next;
-    index = 0;
-    feed.replaceChildren(...slides);
-    select();
-    restart();
-  }
 
   // One clock drives both the ring and the change of headline, including pause/resume.
   const clock = bar.querySelector(".bulletin-progress").animate(
@@ -147,5 +112,4 @@
   }
   controls.hidden = false;
   autoplay(playing);
-  refresh().catch(() => { /* The original, locally linked stories remain available. */ });
 })();
