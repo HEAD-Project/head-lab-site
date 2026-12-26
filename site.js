@@ -535,7 +535,20 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
     const count = $("[data-member-state-count]", button);
     count.textContent = rosterCounts[button.dataset.memberState] + " 位";
   });
-  total.textContent = new Set(adloMembers.map(member => member.name)).size + " 位成员";
+  const uniqueMembers = new Set(adloMembers.map(member => member.name));
+  total.textContent = uniqueMembers.size + " 位成员";
+  const rosterNote = $("[data-roster-note]", memberDirectory);
+  const overlap = adloMembers.length - uniqueMembers.size;
+  if (overlap && rosterNote) {
+    const graduates = new Set(adloMembers.filter(m => m.status === "alumni").map(m => m.name));
+    const returningPostdocs = adloMembers.filter(m =>
+      m.status === "current" && m.degree === "博士后" && graduates.has(m.name)
+    ).length;
+    $("[data-roster-overlap]", rosterNote).textContent = returningPostdocs === overlap
+      ? overlap + " 位毕业生现为组内博士后，"
+      : "同一成员可在两栏中显示，";
+    rosterNote.hidden = false;
+  }
 
   function memberId(member) {
     return member.profileId ?? "member-" + member.name;
@@ -635,6 +648,12 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
   function updateMemberState(state) {
     memberState = state;
     rosterButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.memberState === state)));
+    buttons.forEach(button => {
+      const filter = button.dataset.memberFilter;
+      button.hidden = filter !== "all" && !memberGroups.some(group =>
+        group.id === filter && group.members.some(member => member.status === state)
+      );
+    });
     updateFilter("all");
   }
 
@@ -730,6 +749,6 @@ if (memberDirectory && typeof adloMembers !== "undefined") {
   buttons.forEach(button => {
     button.addEventListener("click", () => updateFilter(button.dataset.memberFilter));
   });
-  renderMembers();
+  updateMemberState(memberState);
   syncProfile();
 }

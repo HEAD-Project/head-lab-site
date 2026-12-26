@@ -748,7 +748,12 @@ figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; padding-
 .copy-status { display: inline-block; margin-left: 8px; color: #a2f2e2; font-size: .88rem; }
 .site-footer { color: #adc2d5; background: var(--navy); padding-block: 30px; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.footer-inner > p { font-size: .88rem; text-wrap: balance; }
+/* Keep the institution name clear of the fixed return control, including on narrow pages. */
+.footer-inner > p {
+  font-size: .88rem;
+  text-wrap: balance;
+  margin-inline-end: max(0px, 6.75rem + max(16px, env(safe-area-inset-right)) - max(3.6vw, (100vw - var(--frame)) / 2));
+}
 
 .detail-hero { padding-block: clamp(68px,9vw,130px); background: radial-gradient(ellipse at 80% 34%,#153c53,#0b1b30 57%,#081323 100%); color: #e7f3ff; }
 .detail-hero-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 52px; align-items: center; }
@@ -835,6 +840,7 @@ figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; padding-
   .section-head .text-link { max-width: 9.2rem; text-align: right; }
   .head-heading, .team-layout, .news-grid, .join-layout, .detail-hero-inner { grid-template-columns: 1fr; }
   .hero-grid { padding-block: 39px 24px; }
+  .hero-content .hero-introduction { text-align: start; text-justify: none; }
   .hero-label { margin-bottom: 17px; }
   .hero-expansion { margin-top: 12px; }
   .hero-actions, .join-actions { margin-top: 25px; }
@@ -848,6 +854,7 @@ figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; padding-
   .news-feature > div { padding: 18px 19px; }
   .join-layout { gap: 28px; }
   .footer-inner { align-items: flex-start; flex-direction: column; }
+  .footer-inner > p { margin-inline-end: calc(36px + max(16px, env(safe-area-inset-right))); }
   .detail-photo { transform: none; }
   .parallax-media [data-parallax] { transform: none; }
   .timeline summary { grid-template-columns: minmax(0, 1fr) 18px; align-items: baseline; gap: 4px 10px; }

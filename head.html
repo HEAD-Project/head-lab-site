@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#081221">
   <meta name="description" content="HEAD 是面向智能系统性能自主进化的软件工具，集建模、仿真、测评、诊断、优化于一体，支持智能系统研发、认证与运行。">
   <title>HEAD V1.0 · HEAD实验室</title>
-  <link rel="stylesheet" href="site.css?v=f205428d62">
+  <link rel="stylesheet" href="site.css?v=6718c80906">
   <link rel="stylesheet" href="platform.css?v=7022e31707">
   <link rel="stylesheet" href="teaching.css?v=e98ddd57bf">
-  <link rel="stylesheet" href="cases.css?v=aab5104702">
-  <script defer src="site.js?v=c5be9ba1fc"></script>
-  <script defer src="search.js?v=9f459977e2"></script>
+  <link rel="stylesheet" href="cases.css?v=cc98101709">
+  <script defer src="site.js?v=a4d40b38b7"></script>
+  <script defer src="search.js?v=fb2a094a6a"></script>
   <script defer src="lifecycle.js"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
   <script defer src="cases.js?v=78dcffafcd"></script>
@@ -550,17 +550,17 @@
         </div>
         <div class="case-panels">
           <article class="case-panel" id="case-quadruped" aria-labelledby="quadruped-title">
-            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/quadruped.webp?v=a3b434520b" src="media/applications/quadruped.mp4?v=185260e8e4" aria-label="机器狗运动控制仿真演示，新版界面合成演示">
+            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/quadruped.webp?v=a3b434520b" src="media/applications/quadruped.mp4?v=185260e8e4" aria-label="机器狗沿参考路径行走并减速停车，工作台合成演示">
               <a href="media/applications/quadruped.mp4?v=185260e8e4">打开机器狗运动控制演示视频</a>
             </video>
             <div class="case-copy">
               <h4 id="quadruped-title">机器狗运动控制</h4>
-              <p>让机器狗按同一组指令直行、转弯、加速。对照目标速度与实际速度，观察提速和转向时机身能否保持平衡。</p>
+              <p>机器狗沿参考路径起步、直行，随后减速停车。对照实际轨迹与参考路径，观察跟踪偏差和机身姿态的变化。</p>
               <h5>复测指标</h5>
               <dl>
-                <div><dt>跟踪误差</dt><dd>实际速度与指令速度的偏差</dd></div>
-                <div><dt>姿态倾角</dt><dd>运动过程中机身的倾斜程度</dd></div>
-                <div><dt>跌倒次数</dt><dd>完成一组动作时发生的跌倒次数</dd></div>
+                <div><dt>跟踪误差</dt><dd>实际轨迹与参考路径的偏差</dd></div>
+                <div><dt>速度偏差</dt><dd>实际速度与目标速度之差</dd></div>
+                <div><dt>姿态倾角</dt><dd>机身在行进和停车时的倾斜程度</dd></div>
               </dl>
             </div>
           </article>
@@ -580,17 +580,17 @@
             </div>
           </article>
           <article class="case-panel" id="case-rover" aria-labelledby="rover-title">
-            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/rover.webp?v=6154fbc58f" src="media/applications/rover.mp4?v=c7b1d1c34d" aria-label="月球越野车路径跟踪仿真演示，新版界面合成演示">
-              <a href="media/applications/rover.mp4?v=c7b1d1c34d">打开月球越野车路径跟踪演示视频</a>
+            <video controls playsinline muted preload="none" width="1280" height="720" poster="media/applications/rover.webp?v=6154fbc58f" src="media/applications/rover.mp4?v=c7b1d1c34d" aria-label="UTV 越野车路径跟踪，工作台合成演示" aria-describedby="rover-caption">
+              <a href="media/applications/rover.mp4?v=c7b1d1c34d">打开越野车路径跟踪演示视频</a>
             </video>
             <div class="case-copy">
-              <h4 id="rover-title">月球越野车路径跟踪</h4>
-              <p>在月球重力条件下，让 VIPER 月球车沿指定弯道行驶。对照参考路径和实际轨迹，定位车辆偏离路线的位置，并检查车身姿态。</p>
-              <h5>复测指标</h5>
+              <h4 id="rover-title">越野车路径跟踪</h4>
+              <p>UTV 越野车沿标记路径驶过起伏地形。观察车辆偏离路径的位置及车身姿态的变化。<small class="case-note" id="rover-caption">工作台曲线来自另一组仿真，仅作界面演示。</small></p>
+              <h5>评测指标</h5>
               <dl>
                 <div><dt>路径完成度</dt><dd>车辆沿指定路线完成的行程比例</dd></div>
                 <div><dt>横向误差</dt><dd>车辆相对参考路径的横向偏移</dd></div>
-                <div><dt>行驶稳定性</dt><dd>转弯时车身姿态的变化</dd></div>
+                <div><dt>行驶稳定性</dt><dd>通过起伏路面时车身姿态的变化</dd></div>
               </dl>
             </div>
           </article>

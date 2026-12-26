@@ -131,12 +131,6 @@
   color: #647488;
 }
 
-/* Leave the floating return button clear of the footer on the research page. */
-.footer-inner > p { margin-inline-end: max(0px, 7.75rem - max(3.6vw, (100vw - var(--frame)) / 2)); }
-@media (max-width: 600px) {
-  .footer-inner > p { margin-inline-end: 3.25rem; }
-}
-
 @media (max-width: 670px) {
   .research-hero-grid, .research-grid-results, .research-aside { grid-template-columns: minmax(0, 1fr); }
   .research-hero-grid { gap: 24px; }

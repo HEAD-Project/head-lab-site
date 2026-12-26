@@ -34,6 +34,10 @@
 .case-nav[hidden] + .case-panels .case-panel + .case-panel { margin-top: 45px; }
 .case-copy h4 { font-size: clamp(1.4rem,2.05vw,1.85rem); }
 .case-copy p { color: #c4d6e7; margin-block: 14px clamp(20px,2.6vw,36px); line-height: 1.8; }
+.case-copy .case-note {
+  display: block; margin-top: 8px; color: #a9c4d9; font-size: .875rem;
+  line-height: 1.6; text-align: start; text-wrap: pretty;
+}
 .case-copy h5 { font-size: 1rem; color: var(--teal); }
 .case-copy dl { margin: 10px 0 0; }
 .case-copy dl div {
