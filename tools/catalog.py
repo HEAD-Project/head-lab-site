@@ -124,6 +124,22 @@ def render_catalog(source, data, featured):
     return replace_one(source, r'<!-- publication-list -->.*?<!-- /publication-list -->', "\n".join(lines))
 
 
+def render_member_directions(team, research, prefix):
+    """Reverse only explicit team links, using the localized research headings."""
+    page = html.fromstring(research)
+    links = ['<template id="member-directions">']
+    for direction in page.xpath('//details[@class="direction"]'):
+        members = dict.fromkeys(
+            href.split("#", 1)[1] for href in direction.xpath('.//dl[@class="direction-topics"]//a/@href')
+            if href.startswith(prefix + 'team.html#member-'))
+        if members:
+            title = direction.xpath('./summary//span[@class="direction-title"]')[0].text_content()
+            links.append(f'    <a href="{prefix}research.html#{escape(direction.get("id"))}" '
+                         f'data-members="{escape(" ".join(members))}">{label(title)}</a>')
+    links.append('  </template>')
+    return replace_one(team, r'<template id="member-directions">.*?</template>', "\n".join(links))
+
+
 def render_projects(pages, projects):
     lines = ['<dl class="head-project-list">']
     groups, academic = defaultdict(list), []

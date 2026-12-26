@@ -24,11 +24,11 @@
 
   <!-- /site-meta -->
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
-  <link rel="stylesheet" href="platform.css?v=56e69c923f">
+  <link rel="stylesheet" href="platform.css?v=34e9c2fa8d">
   <link rel="stylesheet" href="teaching.css?v=9ed87eb47a">
   <link rel="stylesheet" href="cases.css?v=6e3a9e9f0f">
-  <script defer src="site.js?v=223dabda5f"></script>
-  <script defer src="search.js?v=54a4dca465"></script>
+  <script defer src="site.js?v=1345c90b18"></script>
+  <script defer src="search.js?v=68ffd09602"></script>
   <script defer src="lifecycle.js?v=5d181263a2"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
   <script defer src="head-interactions.js?v=8571a46485"></script>
@@ -36,7 +36,7 @@
   <!-- locale -->
   <link rel="stylesheet" href="language.css?v=6ebf3cf826">
   <script defer src="i18n-head.js?v=16757af4c7"></script>
-  <script defer src="i18n.js?v=2b8a492b2c"></script>
+  <script defer src="i18n.js?v=ed67b23a4b"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
@@ -203,15 +203,15 @@
         </header>
         <p class="lead-copy">We study how <strong>individual agents learn independently, multiple agents evolve together, and groups of agents adapt to one another</strong>. As tasks and environments change, how do these systems acquire knowledge, recognize their limits, and keep improving?</p>
         <div class="head-theory">
-          <article class="head-theory-row" data-reveal>
+          <article class="head-theory-row" id="theory-learn" data-reveal>
             <div><header class="head-theory-heading"><h4>Learn</h4><p class="head-topic-description">Apply prior knowledge to new tasks</p></header><p>We study how AI learns from experience across four dimensions: cognition, time, capabilities, and autonomy. Models learn how the world works while retaining as much prior knowledge as possible. As tasks and environments change, they can combine and transfer existing skills and explore new solutions within safety constraints.</p></div>
             <figure class="head-figure"><a href="media/figures/learn-en.svg" data-figure-en="media/figures/learn-en.svg" data-figure-source="media/head-theory-learning-dimensions.png" class="image-view" data-image-view="Four dimensions of learning" aria-label="Enlarge the four dimensions of learning"><img src="media/figures/learn-en.svg" data-figure-en="media/figures/learn-en.svg" alt="The four dimensions of learning link cognition to world models, time to continual learning, capabilities to skill acquisition, and autonomy to safe exploration." width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>Four dimensions of learning</figcaption></figure>
           </article>
-          <article class="head-theory-row" data-reveal>
+          <article class="head-theory-row" id="theory-diagnose" data-reveal>
             <div><header class="head-theory-heading"><h4>Recognize limits</h4><p class="head-topic-description">Identify risks and assess what a model can handle</p></header><p>We use feature attribution to identify which scenario variables are associated with failures. A matrix records how earlier models performed under different conditions. With these records and a few new tests, we estimate failure risk in untested scenarios and choose the most informative ones to test next. Each round helps us refine our estimate of the model’s limits.</p></div>
             <figure class="head-figure"><a href="media/figures/diagnose-en.svg" data-figure-en="media/figures/diagnose-en.svg" data-figure-source="media/head-theory-feature-attribution.png" class="image-view" data-image-view="Feature attribution and fault diagnosis using positive-definite Shapley values" aria-label="Enlarge the diagram of feature attribution and fault diagnosis using positive-definite Shapley values"><img src="media/figures/diagnose-en.svg" data-figure-en="media/figures/diagnose-en.svg" alt="Extracting driving skills and using positive-definite Shapley values to assess feature contributions and identify model weaknesses" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>Feature attribution and fault diagnosis using positive-definite Shapley values</figcaption></figure>
           </article>
-          <article class="head-theory-row" data-reveal>
+          <article class="head-theory-row" id="theory-evolve" data-reveal>
             <div><header class="head-theory-heading"><h4>Evolve</h4><p class="head-topic-description">Improve performance through continual learning</p></header><p>We generate training examples that target the weaknesses we find. Inspired by the way new synapses form, we study how networks can expand their capacity as tasks change. We evaluate each update on new scenarios and run regression tests on earlier ones to check for both gains and losses.</p></div>
             <figure class="head-figure"><a href="media/figures/evolve-en.svg" data-figure-en="media/figures/evolve-en.svg" data-figure-source="media/head-theory-continual-evolution.png" class="image-view" data-image-view="A feedback loop for continual learning and fault diagnosis" aria-label="Enlarge the continual learning and fault diagnosis diagram"><img src="media/figures/evolve-en.svg" data-figure-en="media/figures/evolve-en.svg" alt="Generating informative test cases, diagnosing faults, analyzing performance, and updating the model as conditions change" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>A feedback loop for continual learning and fault diagnosis</figcaption></figure>
           </article>

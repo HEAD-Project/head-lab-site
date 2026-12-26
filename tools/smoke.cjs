@@ -55,8 +55,37 @@ function serve(req, res) {
   }
 }
 
+async function previewConcepts(page, prefix) {
+  const jump = page.locator(".gallery-jump");
+  const original = await jump.getAttribute("href");
+  for (const key of ["learn", "diagnose", "evolve"]) {
+    const keyword = page.locator('[data-concept="' + key + '"]');
+    await keyword.press("Enter");
+    assert.equal(await keyword.getAttribute("aria-pressed"), "true");
+    assert.equal(await jump.getAttribute("href"), prefix + "head.html#theory-" + key);
+    const diagram = page.locator(".hero-concept.is-shown img");
+    await diagram.evaluate(img => img.decode());
+    assert.equal(await diagram.getAttribute("src"), "media/figures/" + key + (prefix ? "-en" : "") + ".svg");
+    await keyword.press("Escape");
+    assert.equal(await jump.getAttribute("href"), original);
+  }
+}
+
+async function education(page) {
+  await page.locator('.student-questions [href="#choosing"]').click();
+  assert(await page.locator("#masters").isVisible());
+  await page.locator('.stage-path [href="#postdoc"]').click();
+  await page.locator('.student-questions [href="#exploring"]').click();
+  assert(await page.locator("#postdoc").isVisible(), "保留手动选中的学段");
+  assert.equal(await page.locator(".project-gallery").count(), 4);
+  assert.equal(await page.locator(".project-stage video[src]").count(), 0, "按需加载项目演示");
+  assert.deepEqual(await page.locator(".report-chapters button").evaluateAll(
+    buttons => buttons.map(button => Number(button.dataset.cue))), [0, 87, 232, 491, 564]);
+}
+
 async function home(page) {
   const gallery = page.locator("[data-hero-gallery]");
+  await previewConcepts(page, "");
   const slides = gallery.locator("[data-gallery-slide]");
   for (const slide of await slides.all()) {
     const href = await slide.getAttribute("data-gallery-href");
@@ -294,9 +323,13 @@ async function bilingualFigures(page, open) {
   assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
   await open("training.html?lang=en#outcomes");
   await page.waitForURL("**/en-training.html#outcomes");
+  await education(page);
   assert.equal(await page.locator(".award-list strong").filter({hasText:/^National first prize$/}).count(), 2);
   assert.doesNotMatch(await page.locator(".award-list").innerText(), /CollegeEnergy|InternationalStudent|KeeYoung|StudentInnovation/);
   await open("en-team.html#members");
+  const associations = await page.locator("#member-directions").evaluate(t =>
+    [...t.content.querySelectorAll("a")].map(link => link.getAttribute("href")));
+  assert(associations.length && associations.every(href => href.startsWith("en-research.html#direction-")));
   await page.locator("[data-member-state=alumni]").click();
   const destinations = page.locator(".member-card-destination");
   assert(await destinations.count());
@@ -304,6 +337,8 @@ async function bilingualFigures(page, open) {
   assert.match(employers, /ROBOTERA/);
   for (const name of ["杭州智元研究院", "绍兴招商服务局"]) assert(employers.includes(name));
   assert.doesNotMatch(employers.replace(/杭州智元研究院|绍兴招商服务局/gu, ""), /\p{Script=Han}/u);
+  await open("en-index.html");
+  await previewConcepts(page, "en-");
   await open("en-news.html");
   await newsTopics(page);
   const news = await page.locator("main").textContent();
@@ -333,6 +368,7 @@ async function run(browser, base, width, height) {
     await cases(page, mobile);
     if (!mobile) await workbenches(page);
     await open("training.html#student-album");
+    await education(page);
     await page.locator(".album-controls [data-next]").click();
     await page.waitForURL(/#album-photo-\d+$/);
     if (mobile) await mobileText(page);

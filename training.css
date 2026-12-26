@@ -314,6 +314,21 @@
 .student-questions.interactive .answer { grid-area:2 / 2; padding:clamp(18px,2vw,32px) 0 18px; }
 .student-questions .answer h3 { font-size:clamp(1.32rem,2.2vw,2rem); text-wrap:pretty; }
 .answer p { font-size:clamp(1rem,1.3vw,1.12rem); line-height:1.95; }
+.stage-jump {
+  display:inline-flex;
+  align-items:center;
+  gap:.55em;
+  min-height:42px;
+  margin-top:8px;
+  color:var(--teal-dark);
+  font-size:.95rem;
+  font-weight:650;
+}
+.stage-jump::after { content:"→"; font-size:1.12em; }
+@media (prefers-reduced-motion:no-preference) {
+  .stage-jump::after { transition:transform .2s ease; }
+  .stage-jump:is(:hover,:focus-visible)::after { transform:translateX(4px); }
+}
 .mentoring-quote { margin-top: var(--space); }
 /* On wide screens the quotation completes the Q&A beside the photograph. */
 @media (min-width:801px) {
@@ -401,8 +416,32 @@
 .student-work .switch-choices a { font-size:1.18rem; }
 .student-work .switch-panel { display:grid; grid-template-columns: .86fr 1fr; gap:var(--space); padding-top:28px; }
 .student-work .switch-panel[hidden] { display:none; }
-.student-work img { aspect-ratio:1.7; }
-.student-work #evaluation img { aspect-ratio:auto; object-fit:contain; }
+.student-work .project-gallery { align-self:center; }
+.project-stage { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:var(--media-radius); background:#e5edf2; }
+.project-stage > * { position:absolute; inset:0; width:100%; height:100%; }
+.project-stage img { height:100%; object-position:50% 45%; }
+.project-stage video { display:block; object-fit:contain; background:var(--deep); }
+.project-options { display:flex; gap:5px; flex-wrap:wrap; color:var(--muted); }
+.project-options button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.45em;
+  min-height:38px; padding:6px 12px; border:0; border-radius:6px; background:transparent;
+  font-size:.91rem; font-weight:600; line-height:1.35; transition:color .16s, background-color .16s;
+}
+.project-options button[aria-pressed="true"] { color:var(--teal-dark); background:#daefeb; }
+.project-options svg { flex:none; width:1.1em; height:1.1em; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; fill:none; }
+#practice .project-options { flex-wrap:nowrap; }
+#practice .project-options button { white-space:nowrap; padding-inline:9px; }
+@media (max-width:480px), (min-width:801px) and (max-width:946px) {
+  #practice .project-options { display:grid; grid-template-columns:auto auto auto; gap:2px; }
+  #practice .project-options button { font-size:.84rem; padding-inline:4px; }
+  #practice .project-options button:not(:last-child) svg { display:none; }
+}
+@media (hover:hover) {
+  .project-options button:hover { color:var(--teal-dark); background:#e6f4f2; }
+}
+@media (pointer:coarse), (max-width:600px) {
+  .project-options button { min-height:44px; padding-inline:9px; font-size:.875rem; }
+}
 .project-copy h4 { font-size:clamp(1.35rem,2.2vw,1.95rem); line-height:1.34; }
 .project-copy p { font-size:1.05rem; }
 .project-links { display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:14px; }
@@ -411,15 +450,24 @@
 .beyond-contest { display:grid; grid-template-columns:709fr 488fr 504fr; gap:var(--gutter); margin-top:34px; }
 .beyond-contest img { height:auto; }
 @media (min-width:801px) {
-  .student-work .edu-photo { align-self:center; }
-  .student-work .switch-panel:not(#evaluation) .edu-photo { display:flex; flex-direction:column; align-self:stretch; }
-  .student-work .switch-panel:not(#evaluation) .image-view { flex:auto; aspect-ratio:1.7; }
-  .student-work .switch-panel:not(#evaluation) img { position:absolute; inset:0; height:100%; }
   .project-copy { display:grid; grid-template-rows:auto auto 1fr auto; gap:clamp(12px,1.35vw,20px); }
   .project-copy p:is(:lang(zh),:lang(en)), .project-links { margin:0; }
   .project-copy p:is(:lang(zh),:lang(en)) { max-width:31em; font-size:clamp(1rem,1.26vw,1.125rem); text-align:start; text-wrap:pretty; }
   .project-copy p+p { align-self:center; }
   .project-links { gap:6px clamp(12px,1.45vw,22px); }
+  .student-work .project-copy p:lang(en) { line-height:1.65; }
+}
+@media (min-width:801px) and (max-width:1150px) {
+  .student-work .project-copy:lang(en) { gap:10px; }
+  .student-work .project-copy p:lang(en) { font-size:.985rem; line-height:1.56; }
+  .student-work .project-links:lang(en) .text-link { font-size:.92rem; line-height:1.38; }
+}
+@media (min-width:801px) and (max-width:940px) {
+  .student-work .switch-panel:lang(en) { row-gap:10px; grid-template-rows:auto auto 1fr auto; }
+  .student-work .project-copy:lang(en) { display:contents; }
+  .student-work .project-copy:lang(en) h4 { grid-area:1 / 1 / 2 / -1; margin-bottom:4px; }
+  .student-work .project-gallery:lang(en) { grid-area:2 / 1 / 5 / 2; }
+  .student-work .project-copy p:lang(en) { grid-column:2; }
 }
 .project-copy p+p { position:relative; padding-left:2em; }
 .project-copy p+p svg {
@@ -538,6 +586,44 @@
 .report-controls input { min-width: 0; height: 34px; margin: 0; accent-color: #087762; cursor: pointer; }
 .report-controls [data-progress-report] { flex: 1; }
 .report-controls [data-level] { width: 58px; }
+.report-chapters {
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(2px,.45vw,8px);
+  align-items:stretch;
+  container-type:inline-size;
+}
+.report-chapters button {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  background:#f0f5f6;
+  border:0;
+  border-radius:6px;
+  padding:8px 2px;
+  font-size:clamp(.8rem,3.25cqi,.95rem);
+  font-weight:600;
+  line-height:1.3;
+  color:#294a5d;
+  text-wrap:balance;
+}
+.report-chapters button span {
+  font-size:clamp(.72rem,2.6cqi,.81rem);
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  color:#4a6879;
+}
+.report-chapters button:is(:hover,:focus-visible) { background:#def1ee; color:#075e55; }
+.report-chapters button[aria-current] { background:#09665c; color:#fff; }
+.report-chapters button[aria-current] span { color:#c5f6eb; }
+@media (prefers-reduced-motion:no-preference) {
+  .report-chapters button { transition:color .18s,background-color .18s; }
+}
+@media (max-width:360px) {
+  .report-chapters button { padding-inline:1px; font-size:.76rem; }
+}
 .album-player video:not([controls]) { cursor: pointer; }
 .album-player video:fullscreen { object-fit: contain; background: black; border-radius: 0; }
 @media (max-width: 1180px), (pointer: coarse) {

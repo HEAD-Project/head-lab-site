@@ -235,6 +235,30 @@
 .member-grid > li { display:grid; grid-template-columns:minmax(0,1fr); }
 .member-card:has(.member-card-destination) { grid-template-rows:auto 1fr; }
 .member-card-destination { align-self:start; }
+.member-direction {
+  display:flex;
+  align-items:center;
+  gap:.55em;
+  width:fit-content;
+  max-width:100%;
+  min-height:36px;
+  font-size:.92rem;
+  font-weight:640;
+  line-height:1.45;
+  color:var(--teal-dark);
+  white-space:normal;
+  text-wrap:pretty;
+  scroll-margin-block-start:clamp(96px,18vw,166px);
+}
+.member-direction::after { content:"→" / ""; flex:none; }
+.member-direction:is(:hover,:focus-visible) { color:#073b3a; }
+@media (prefers-reduced-motion:no-preference) {
+  .member-direction::after { transition:transform .2s; }
+  .member-direction:is(:hover,:focus-visible)::after { transform:translateX(3px); }
+}
+@media (pointer:coarse) {
+  .member-direction { min-height:44px; }
+}
 [data-retry-members] { background:#e5f5f2; color:var(--teal-dark); }
 @media (max-width:760px) {
   .join-section { padding-block:40px; }

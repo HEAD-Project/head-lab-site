@@ -53,6 +53,7 @@
   line-height: 1.4;
 }
 .platform-page #framework { scroll-margin-top: var(--chapter-bar); }
+.head-theory-row[id] { scroll-margin-top:var(--chapter-bar); }
 .platform-lifecycle { background: #f5f9fb; border-bottom: 1px solid var(--line); }
 .platform-lifecycle .lead-copy { margin-bottom: 0; line-height: 1.75; }
 .platform-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 34px); margin-top: clamp(26px, 3.4vw, 43px); }

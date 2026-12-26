@@ -9,7 +9,7 @@ from urllib.parse import urlsplit, unquote
 from lxml import html
 
 from english import dictionary, english_page, english_rows, untranslated
-from catalog import render_catalog, render_projects
+from catalog import render_catalog, render_member_directions, render_projects
 from indexer import search_rows, encode
 from pages import BASE, render_news, layout, sitemap
 
@@ -133,6 +133,9 @@ def build():
     if [row[2] for row in rows] != [row[2] for row in english]:
         raise ValueError("English and Chinese search destinations differ")
     pages.update({"en-" + name: source for name, source in translated.items()})
+    for prefix in ("", "en-"):
+        pages[prefix + "team.html"] = render_member_directions(
+            pages[prefix + "team.html"], pages[prefix + "research.html"], prefix)
     indexes = {"search-index.js": encode(rows), "search-index-en.js": encode(english)}
     search = re.sub(r'search-index(?:-en)?\.js(?:\?v=[a-f0-9]+)?',
                     lambda m: m[0].split("?")[0]+"?v="+fingerprint(indexes[m[0].split("?")[0]]), read("search.js"))

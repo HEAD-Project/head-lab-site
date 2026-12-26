@@ -24,13 +24,13 @@
   <script data-locale-redirect>if(new URLSearchParams(location.search).get("lang")==="en"){const target=new URL("en-team.html",location.href);target.search=location.search;target.searchParams.delete("lang");target.hash=location.hash;location.replace(target.href)}</script>
   <!-- /site-meta -->
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
-  <link rel="stylesheet" href="mentor.css?v=73b9a2414a">
+  <link rel="stylesheet" href="mentor.css?v=6c65fcb57b">
   <script defer src="members.js?v=8c43e25951"></script>
-  <script defer src="site.js?v=223dabda5f"></script>
-  <script defer src="search.js?v=54a4dca465"></script>
+  <script defer src="site.js?v=1345c90b18"></script>
+  <script defer src="search.js?v=68ffd09602"></script>
   <!-- locale -->
   <link rel="stylesheet" href="language.css?v=6ebf3cf826">
-  <script defer src="i18n.js?v=2b8a492b2c"></script>
+  <script defer src="i18n.js?v=ed67b23a4b"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
@@ -233,6 +233,16 @@
       </div>
     </section>
   </main>
+  <template id="member-directions">
+    <a href="research.html#direction-diagnosis" data-members="member-%E6%9D%8E%E8%92%99 member-%E6%9D%8E%E5%A5%95%E5%BA%B7 member-%E4%BC%8D%E7%A7%8B%E7%A2%A7">自动驾驶算法缺陷诊断</a>
+    <a href="research.html#direction-scenarios" data-members="member-%E8%81%82%E4%BD%B3%E7%A3%8A member-%E5%8F%B6%E5%89%91%E6%9D%B0 member-%E9%97%B5%E9%9D%99 member-%E9%99%88%E6%98%8A%E5%A4%A9 member-%E8%80%BF%E5%AE%B6%E6%81%92 member-%E5%BC%A0%E6%98%B1%E6%B4%8B">自动驾驶场景生成方法</a>
+    <a href="research.html#direction-multivehicle" data-members="member-%E5%91%A8%E4%B8%8A%E8%88%AA member-%E6%9D%9C%E4%BC%9F">自动驾驶多车知识学习</a>
+    <a href="research.html#direction-transfer" data-members="member-%E6%9D%A8%E5%AD%90%E8%89%BA member-%E6%A2%81%E8%B6%8A">智能系统跨域知识迁移</a>
+    <a href="research.html#direction-control" data-members="member-%E6%9D%8E%E6%9C%8B member-%E9%99%88%E8%AF%97%E9%98%B3 member-%E6%B1%AA%E7%90%A6%E6%B6%B5">数据驱动车辆控制算法</a>
+    <a href="research.html#direction-human" data-members="member-%E6%9D%8E%E5%B0%9A%E6%96%87 member-%E7%94%B0%E6%99%BA%E5%AE%87 member-%E5%94%90%E5%AD%90%E8%B1%AA member-%E7%8E%8B%E5%A4%A9%E6%88%90">人类智能增强自动驾驶</a>
+    <a href="research.html#direction-continual" data-members="member-%E5%AD%99%E5%98%89%E6%99%A8 member-%E4%BB%A3%E5%AE%87%E8%88%AA member-%E5%BD%AD%E6%80%80%E9%BE%99 member-%E5%BD%AD%E6%98%8A%E6%A5%A0 member-%E5%B4%94%E8%89%BA%E9%A6%A8 member-%E4%B8%87%E5%BC%9B member-%E5%B4%94%E4%BD%B3%E5%87%9D member-%E9%82%A2%E5%AE%B6%E9%93%AD member-%E6%9D%9C%E6%98%8A%E6%B4%8B">自动驾驶闭环持续学习</a>
+    <a href="research.html#direction-end-to-end" data-members="member-%E6%9D%9C%E5%98%89%E5%BD%A4 member-%E6%A0%97%E7%83%A8 member-%E7%99%BD%E7%8E%89%E9%BE%99 member-%E5%90%B4%E6%94%BF%E9%A3%9E member-%E6%BD%98%E5%B8%85%E5%B8%8C member-%E5%BC%A0%E6%98%8A%E5%8D%9A">端到端学习型自动驾驶</a>
+  </template>
   <dialog class="member-profile" id="member-profile" aria-labelledby="member-profile-name">
     <div class="member-profile-content">
       <header class="member-profile-header">

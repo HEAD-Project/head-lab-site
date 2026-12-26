@@ -159,6 +159,10 @@ if (gallery) {
   const marks = slides.map(() => meter.appendChild(document.createElement("i")));
   meter.hidden = false;
   const pause = $("[data-gallery-pause]", gallery);
+  const concepts = $$(".hero-introduction [data-concept]");
+  const diagrams = concepts.map(word => document.getElementById("preview-" + word.dataset.concept));
+  let preview = null;
+  let pinned = null;
   let current = 0;
   let rotating = !reducedMotion.matches;
   let inView = !("IntersectionObserver" in window);
@@ -166,6 +170,7 @@ if (gallery) {
   let timer;
 
   function showPhoto(direction, announce = false) {
+    if (preview) displayConcept(null);
     current = (current + direction + slides.length) % slides.length;
     slides.forEach((slide, index) => {
       marks[index].classList.toggle("active", index === current);
@@ -180,14 +185,70 @@ if (gallery) {
 
   function schedulePhoto() {
     clearTimeout(timer);
-    if (!rotating || !inView || hovering || document.activeElement === destination || document.hidden || opening?.open) return;
+    if (!rotating || preview || !inView || hovering || document.activeElement === destination || document.hidden || opening?.open) return;
     timer = setTimeout(() => {
       if (!opening?.open) showPhoto(1);
       schedulePhoto();
     }, 7500);
   }
 
+  // Preview an idea without changing the three-photo sequence, its position or pause state.
+  function displayConcept(word, lock = null) {
+    pinned = lock;
+    preview = word;
+    const diagram = diagrams[concepts.indexOf(word)];
+    for (const [index, panel] of diagrams.entries()) {
+      panel.classList.toggle("is-shown", panel === diagram);
+      panel.setAttribute("aria-hidden", String(panel !== diagram));
+      concepts[index].setAttribute("aria-pressed", String(concepts[index] === word));
+    }
+    slides[current].setAttribute("aria-hidden", String(!!word));
+    gallery.classList.toggle("is-previewing", !!word);
+    caption.textContent = diagram ? diagram.dataset.label : slides[current].dataset.gallerySlide;
+    destination.href = (diagram || slides[current]).dataset.galleryHref;
+    if (lock) status.textContent = caption.textContent;
+    schedulePhoto();
+  }
+  for (const [i, word] of concepts.entries()) {
+    word.tabIndex = 0;
+    word.setAttribute("role", "button");
+    word.setAttribute("aria-controls", diagrams[i].id);
+    word.setAttribute("aria-pressed", "false");
+    word.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") displayConcept(word);
+    });
+    word.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse" && !pinned && preview === word) displayConcept(null);
+    });
+    word.addEventListener("focus", () => {
+      if (word.matches(":focus-visible")) displayConcept(word);
+    });
+    word.addEventListener("blur", e => {
+      if (!pinned && preview === word && e.relatedTarget !== destination) displayConcept(null);
+    });
+    word.addEventListener("click", () => {
+      const next = pinned === word ? null : word;
+      displayConcept(next, next);
+      if (next && smallScreen.matches && viewport.getBoundingClientRect().bottom > innerHeight) {
+        gallery.scrollIntoView({ block:"nearest", behavior:reducedMotion.matches ? "instant" : "smooth" });
+      }
+    });
+    word.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) word.click();
+    });
+  }
+  document.addEventListener("pointerdown", e => {
+    if (preview && !e.target.closest("[data-concept], [data-hero-gallery]")) displayConcept(null);
+  });
+  document.addEventListener("keydown", e => {
+    if (preview && e.key === "Escape") displayConcept(null);
+  });
+  destination.addEventListener("blur", () => { if (preview) displayConcept(null); });
+
   function setRotation(enabled) {
+    if (preview) displayConcept(null);
     rotating = enabled;
     pause.classList.toggle("paused", !enabled);
     pause.title = enabled ? "暂停轮播" : "播放轮播";
@@ -837,6 +898,7 @@ if (memberDirectory && typeof adloMembers === "undefined") {
   const profileDegree = $("[data-profile-degree]", dialog);
   const profileFields = $("[data-profile-fields]", dialog);
   const profileEmpty = $("[data-profile-empty]", dialog);
+  const directions = $("#member-directions")?.content.querySelectorAll("a") ?? [];
   const categories = [
     { id: "postdoc", title: "博士后", degrees: ["博士后"] },
     { id: "doctor", title: "博士", degrees: ["博士", "硕转博"] },
@@ -1007,6 +1069,9 @@ if (memberDirectory && typeof adloMembers === "undefined") {
 
   function setProfile(member) {
     const details = memberEnglish ? memberEnglish.profile(member) : member;
+    const links = [...directions].filter(link =>
+      link.dataset.members.split(" ").includes(encodeURIComponent(memberId(member)))
+    );
     const contact = [
       member.wechat && (memberEnglish ? "WeChat · " : "微信：") + member.wechat,
       member.email && (memberEnglish ? "Email · " : "邮箱：") + member.email,
@@ -1014,20 +1079,26 @@ if (memberDirectory && typeof adloMembers === "undefined") {
     const fields = [
       ["毕业去向", details.graduationDestination],
       ["教育经历", details.education],
-      ["研究方向", details.research],
+      ["研究方向", details.research, links],
       ["联系方式", contact],
       ["生日", details.birthday],
       ["家乡", details.hometown],
       ["成果与荣誉", details.achievements],
       ["兴趣爱好", details.interests],
-    ].filter(([, content]) => content);
+    ].filter(([, content, areas]) => content || areas?.length);
     const fragment = document.createDocumentFragment();
-    for (const [title, content] of fields) {
+    for (const [title, content, areas] of fields) {
       const group = document.createElement("div");
       const label = document.createElement("dt");
       const description = document.createElement("dd");
       label.textContent = title;
-      description.textContent = content;
+      description.textContent = content ?? "";
+      for (const source of areas ?? []) {
+        const link = source.cloneNode(true);
+        link.removeAttribute("data-members");
+        link.className = "member-direction";
+        description.append(link);
+      }
       group.append(label, description);
       fragment.append(group);
     }
@@ -1073,6 +1144,11 @@ if (memberDirectory && typeof adloMembers === "undefined") {
   });
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
+    const area = event.target.closest(".member-direction");
+    if (!area || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // WebKit may otherwise realign the member hash at the top when returning from research.
+    const profileView = { hash: location.hash, area: area.hash, y: scrollY, top: dialog.scrollTop, width: innerWidth };
+    history.replaceState({ ...history.state, profileView }, "");
   });
   dialog.addEventListener("close", () => {
     // A queued close event can arrive after a different profile has opened.
@@ -1100,7 +1176,19 @@ if (memberDirectory && typeof adloMembers === "undefined") {
     link.addEventListener("click", () => { memberDirectory.open = true; });
   });
   window.addEventListener("hashchange", syncProfile);
-  window.addEventListener("pageshow", () => requestAnimationFrame(restoreRoster));
+  window.addEventListener("pageshow", () => requestAnimationFrame(() => {
+    restoreRoster();
+    const view = history.state?.profileView;
+    if (!dialog.open || view?.hash !== location.hash) return;
+    const area = $$(".member-direction", dialog).find(link => link.hash === view.area);
+    if (view.width === innerWidth) {
+      window.scrollTo({ top: view.y, behavior: "instant" });
+      dialog.scrollTop = view.top;
+      area?.focus({ preventScroll: true });
+    } else {
+      area?.focus();
+    }
+  }));
   window.addEventListener("popstate", () => requestAnimationFrame(restoreRoster));
   search.addEventListener("input", () => {
     renderMembers();

@@ -1,8 +1,69 @@
 "use strict";
 
+// Keep project photos available without JS. Fetch a clip only on the first request.
+(() => {
+  const galleries = document.querySelectorAll(".student-work .project-gallery");
+  const clips = [...document.querySelectorAll(".project-stage video")];
+  const visible = clip => clip.getBoundingClientRect().bottom > 0 && clip.getBoundingClientRect().top < innerHeight;
+  const offscreen = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
+  }) : null;
+  for (const clip of clips) {
+    offscreen?.observe(clip);
+    clip.addEventListener("play", () => {
+      for (const other of clips) if (other !== clip) other.pause();
+    });
+  }
+  trackInlineVideo(clips, clip => !clip.paused && visible(clip), clip => {
+    if (!clip.paused) clip.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+  for (const gallery of galleries) {
+    const options = gallery.querySelector(".project-options");
+    const buttons = [...options.querySelectorAll("button")];
+    const views = buttons.map(button => document.getElementById(button.getAttribute("aria-controls")));
+    function display(index) {
+      buttons.forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === index));
+        if (i !== index && views[i] instanceof HTMLVideoElement) views[i].pause();
+        views[i].hidden = i !== index;
+      });
+      const clip = views[index];
+      if (clip instanceof HTMLVideoElement) {
+        if (!clip.hasAttribute("src")) clip.src = clip.dataset.src;
+        // Native controls remain available if inline playback is blocked.
+        clip.play().catch(() => {});
+      }
+    }
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => display(index));
+      button.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const next = {ArrowLeft:(index + buttons.length - 1) % buttons.length,
+          ArrowRight:(index + 1) % buttons.length, Home:0, End:buttons.length - 1}[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        buttons[next].focus({preventScroll:true});
+        display(next);
+      });
+    });
+    gallery.querySelector(".project-label").hidden = true;
+    options.hidden = false;
+  }
+})();
+
 // Each view has a stable URL. With scripting off, the same links jump to the full content.
 (() => {
   const groups = [];
+  let stageChosen = false;
+  // Follow the question's own link until someone explicitly chooses a training stage.
+  function followQuestion(group, panel) {
+    if (stageChosen || !group.classList.contains("student-questions")) return;
+    const target = panel.querySelector(".stage-jump")?.hash;
+    const path = groups.find(item => item.group.classList.contains("stage-path"));
+    if (!path || !target) return;
+    const next = path.choices.findIndex(item => item.hash === target);
+    if (next >= 0) path.select(next);
+  }
 
   // Mirror the rail’s scroll position without moving it when a visitor previews a petal.
   const flower = document.querySelector(".petal-nav");
@@ -44,7 +105,11 @@
         choice.tabIndex = n === index ? 0 : -1;
         panels[n].hidden = n !== index;
       });
-      if (changeURL) history.replaceState(history.state, "", choices[index].hash);
+      if (changeURL) {
+        if (group.classList.contains("stage-path")) stageChosen = true;
+        history.replaceState(history.state, "", choices[index].hash);
+      }
+      followQuestion(group, panels[index]);
     }
 
     choices.forEach((choice, n) => {
@@ -74,11 +139,14 @@
     select(Math.max(0, choices.findIndex(choice => choice.hash === location.hash)));
     groups.push({ group, choices, select });
   }
+  const initialQuestion = document.querySelector(".student-questions .switch-panel:target");
+  if (initialQuestion) followQuestion(initialQuestion.closest(".student-questions"), initialQuestion);
 
   function revealLinkedPanel() {
     for (const {group, choices, select} of groups) {
       const index = choices.findIndex(choice => choice.hash === location.hash);
       if (index >= 0) {
+        if (group.classList.contains("stage-path")) stageChosen = true;
         select(index);
         group.scrollIntoView({ block: "start", behavior: "instant" });
       }
@@ -95,6 +163,8 @@
   const full = main.querySelector("img");
   const caption = album.querySelector(".album-main figcaption");
   const controls = album.querySelector(".report-controls");
+  const chapters = album.querySelector(".report-chapters");
+  const cues = [...chapters.querySelectorAll("[data-cue]")];
   const play = controls.querySelector("[data-play]");
   const seek = controls.querySelector("[data-progress-report]");
   const sound = controls.querySelector("[data-sound]");
@@ -133,8 +203,11 @@
   }
   function togglePlay() {
     if (!video.paused) return video.pause();
-    video.play().catch(() => {
-      if (player.hidden) return;
+    playVideo();
+  }
+  function playVideo() {
+    video.play().catch(error => {
+      if (player.hidden || error.name === "AbortError") return;
       // Keep the browser controls available for platforms with limited media APIs.
       video.controls = true;
       setPlayerActive(false);
@@ -143,6 +216,27 @@
   }
   video.controls = false;
   start.hidden = false;
+  let pendingCue = null;
+  function markCue(time) {
+    // Allow for a single decoded frame around a seek boundary (21 fps).
+    const selected = cues.filter(button => Number(button.dataset.cue) <= time + .045).pop();
+    for (const button of cues) {
+      if (button === selected) {
+        if (!button.hasAttribute("aria-current")) button.setAttribute("aria-current", "time");
+      } else button.removeAttribute("aria-current");
+    }
+  }
+  for (const button of cues) {
+    button.addEventListener("click", () => {
+      const seconds = Number(button.dataset.cue);
+      pendingCue = seconds;
+      if (video.readyState) video.currentTime = seconds;
+      markCue(seconds);
+      if (!video.controls) setPlayerActive(true);
+      revealPlayer();
+      playVideo();
+    });
+  }
   start.addEventListener("click", () => {
     setPlayerActive(true);
     revealPlayer();
@@ -155,18 +249,28 @@
   video.addEventListener("pause", () => updateButton(play, true, "继续播放"));
   video.addEventListener("ended", () => {
     setPlayerActive(false);
+    markCue(0);
     video.load();
   });
   video.addEventListener("loadedmetadata", () => {
+    if (pendingCue !== null) video.currentTime = pendingCue;
     seek.max = video.duration;
     total.textContent = clock(Math.round(video.duration));
   });
-  video.addEventListener("timeupdate", () => {
-    current.textContent = clock(video.currentTime);
-    seek.value = video.currentTime;
+  function updateProgress() {
+    // Ignore timeupdate events from the old frame while a chapter is buffering.
+    if (pendingCue !== null && !video.seeking && Math.abs(video.currentTime - pendingCue) < 2) pendingCue = null;
+    const time = pendingCue ?? video.currentTime;
+    markCue(time);
+    current.textContent = clock(time);
+    seek.value = time;
     seek.setAttribute("aria-valuetext", current.textContent + " / " + total.textContent);
-  });
+  }
+  // On its first seek WebKit can still report the start of the clip at seeked.
+  video.addEventListener("seeked", updateProgress);
+  video.addEventListener("timeupdate", updateProgress);
   seek.addEventListener("input", () => {
+    pendingCue = null;
     if (video.readyState) video.currentTime = Number(seek.value);
   });
   sound.addEventListener("click", () => {
@@ -216,6 +320,7 @@
     const hash = "#" + (photo.id || album.id);
     if (manual && location.hash !== hash) history.replaceState(history.state, "", hash);
     if (!photo.isVideo) {
+      pendingCue = null;
       video.pause();
       setPlayerActive(false);
       main.href = full.src = photo.src;
@@ -225,6 +330,8 @@
       main.setAttribute("aria-label", "放大查看" + photo.caption);
     }
     player.hidden = !photo.isVideo;
+    chapters.hidden = !photo.isVideo;
+    if (photo.isVideo) markCue(video.currentTime);
     main.hidden = photo.isVideo;
     if (manual && photo.isVideo) revealPlayer();
     caption.replaceChildren(...photo.label.cloneNode(true).childNodes);

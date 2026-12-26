@@ -24,11 +24,11 @@
   <script data-locale-redirect>if(new URLSearchParams(location.search).get("lang")==="en"){const target=new URL("en-head.html",location.href);target.search=location.search;target.searchParams.delete("lang");target.hash=location.hash;location.replace(target.href)}</script>
   <!-- /site-meta -->
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
-  <link rel="stylesheet" href="platform.css?v=56e69c923f">
+  <link rel="stylesheet" href="platform.css?v=34e9c2fa8d">
   <link rel="stylesheet" href="teaching.css?v=9ed87eb47a">
   <link rel="stylesheet" href="cases.css?v=6e3a9e9f0f">
-  <script defer src="site.js?v=223dabda5f"></script>
-  <script defer src="search.js?v=54a4dca465"></script>
+  <script defer src="site.js?v=1345c90b18"></script>
+  <script defer src="search.js?v=68ffd09602"></script>
   <script defer src="lifecycle.js?v=5d181263a2"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
   <script defer src="head-interactions.js?v=8571a46485"></script>
@@ -36,7 +36,7 @@
   <!-- locale -->
   <link rel="stylesheet" href="language.css?v=6ebf3cf826">
   <script defer src="i18n-head.js?v=16757af4c7"></script>
-  <script defer src="i18n.js?v=2b8a492b2c"></script>
+  <script defer src="i18n.js?v=ed67b23a4b"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
@@ -206,15 +206,15 @@
         </header>
         <p class="lead-copy">HEAD 沿着<strong>单体自主发育、多体协同进化、群体共融共生</strong>的研究路线，探索智能系统在任务变化和动态环境中如何获取知识、辨识能力边界并持续演进。</p>
         <div class="head-theory">
-          <article class="head-theory-row" data-reveal>
+          <article class="head-theory-row" id="theory-learn" data-reveal>
             <div><header class="head-theory-heading"><h4>会学习</h4><p class="head-topic-description">融会贯通，举一反三</p></header><p>团队从认知、时间、能力和自主四个维度，探索人工智能如何从经验中学习。通过对世界运行规律的理解，逐步积累知识，在学习新知识的同时减少对已有知识的遗忘。面对新的任务和环境，算法能够灵活迁移和组合已有经验，并在安全可控的条件下自主探索，不断拓展解决问题的能力。</p></div>
             <figure class="head-figure"><a href="media/figures/learn.svg" data-figure-en="media/figures/learn-en.svg" data-figure-source="media/head-theory-learning-dimensions.png" class="image-view" data-image-view="「会学习」的四个维度" aria-label="放大查看「会学习」的四个维度"><img src="media/figures/learn.svg" data-figure-en="media/figures/learn-en.svg" alt="认知、时间、能力和自主四个维度分别对应世界模型、持续学习、技能驱动和安全探索" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>「会学习」的四个维度</figcaption></figure>
           </article>
-          <article class="head-theory-row" data-reveal>
+          <article class="head-theory-row" id="theory-diagnose" data-reveal>
             <div><header class="head-theory-heading"><h4>知不足</h4><p class="head-topic-description">洞察风险，认清边界</p></header><p>用特征归因分析哪些场景变量与失效有关。把历史模型在各工况下的表现组织成病例响应矩阵，以少量实测推断未测工况的失效风险，再选择高价值场景补测，逐轮更新对能力边界的判断。</p></div>
             <figure class="head-figure"><a href="media/figures/diagnose.svg" data-figure-en="media/figures/diagnose-en.svg" data-figure-source="media/head-theory-feature-attribution.png" class="image-view" data-image-view="基于正定 Shapley 值的特征归因与缺陷诊断" aria-label="查看大图：基于正定 Shapley 值的特征归因与缺陷诊断"><img src="media/figures/diagnose.svg" data-figure-en="media/figures/diagnose-en.svg" alt="提取驾驶技能，并用正定 Shapley 值分析特征贡献与模型缺陷" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>基于正定 Shapley 值的特征归因与缺陷诊断</figcaption></figure>
           </article>
-          <article class="head-theory-row" data-reveal>
+          <article class="head-theory-row" id="theory-evolve" data-reveal>
             <div><header class="head-theory-heading"><h4>能进化</h4><p class="head-topic-description">持续学习，拓展性能</p></header><p>根据已识别的缺陷生成针对性训练样本，研究类突触动态生长方法，让网络随任务变化增添学习能力。以新工况表现和历史工况回归结果共同检验每次更新，兼顾能力提升与既有知识保持。</p></div>
             <figure class="head-figure"><a href="media/figures/evolve.svg" data-figure-en="media/figures/evolve-en.svg" data-figure-source="media/head-theory-continual-evolution.png" class="image-view" data-image-view="持续学习与缺陷诊断闭环" aria-label="查看大图：持续学习与缺陷诊断闭环"><img src="media/figures/evolve.svg" data-figure-en="media/figures/evolve-en.svg" alt="在动态环境中衔接高价值用例生成、缺陷诊断、性能分析与持续学习" width="1200" height="600" loading="lazy" decoding="async"></a><figcaption>持续学习与缺陷诊断闭环</figcaption></figure>
           </article>
