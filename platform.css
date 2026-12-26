@@ -21,9 +21,15 @@
   .platform-page .detail-hero-inner {
     width: min(1480px, 92.8%);
     grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-    align-items: end;
+    align-items: stretch;
   }
-  .detail-hero-media figcaption { line-height: 1.72rem; }
+  .detail-hero-inner > div { display:flex; flex-direction:column; }
+  .detail-hero .hero-label { margin-bottom:12px; }
+  .platform-page .detail-hero h1 { font-size:clamp(4.6rem,5.7vw,6rem); }
+  .detail-expansion { margin-top:8px; }
+  .detail-intro { flex:1; align-content:space-between; margin-top:20px; }
+  .detail-hero-media { display:flex; flex-direction:column; justify-content:center; }
+  .detail-hero-media figcaption { flex:1 0 auto; max-height:4.85rem; align-items:end; line-height:1.72rem; }
 }
 .platform-page .section-head, .head-chapter-heading { margin-bottom: 19px; }
 .head-chapter-heading h2 {
@@ -63,24 +69,73 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
 }
 .platform-stage-media figcaption { padding-top: 12px; color: var(--muted); font-size: .9375rem; line-height: 1.6; text-wrap: balance; }
 
-.platform-stage-media figcaption span { display: inline-block; }
+.platform-stage-media figcaption span { display: inline; }
+@media (min-width:761px) and (max-width:900px) {
+  .platform-stage-media figcaption { font-size:.9rem; }
+}
 
 .head-figure { min-width: 0; border-radius: var(--media-radius); overflow: hidden; border: 1px solid var(--line); background: white; }
 .head-figure img { width: 100%; }
 .head-figure figcaption { padding: 8px 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; line-height: 1.5; }
-.head-theory { border-top: 1px solid var(--line); }
+.head-theory { border-top: 1px solid var(--line); counter-reset: theory-figure; }
 .head-theory-row, .head-tech-feature {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
   align-items: center;
   gap: clamp(21px, 4vw, 62px);
 }
-.head-theory-row { padding-block: clamp(19px, 3.1vw, 39px); border-bottom: 1px solid var(--line); }
+.head-theory-row { counter-increment: theory-figure; padding-block: clamp(22px, 2.75vw, 37px); border-bottom: 1px solid var(--line); }
 .head-theory-heading { margin-bottom: 12px; padding: 8px 14px; border-inline-start: 3px solid #77b9ae; background: #e8f3f1; }
 .head-theory-heading h4 { color: #075e55; font-size: clamp(1.28rem, 2vw, 1.65rem); }
 .head-theory-heading .head-topic-description { margin-top: 2px; color: #344f61; font-size: clamp(1rem, 1.3vw, 1.12rem); font-weight: 650; text-align: start; }
 .head-tech-feature h4, .head-tech-grid h4 { margin-bottom: 9px; }
 .head-theory-row p, .head-tech-feature p, .head-tech-grid p { color: var(--muted); line-height: 1.75; }
+/* Keep the caption at the foot of its text column. The adjacent diagram
+   retains its natural proportions, including the complete plot labels. */
+@media (min-width:961px) {
+  .head-theory-row {
+    align-items:stretch;
+    grid-template-columns:minmax(0, .96fr) minmax(0, 1.04fr);
+    grid-template-rows:1fr auto;
+    row-gap:16px;
+  }
+  .head-theory-row .head-figure { display:contents; }
+  .head-theory-row .image-view {
+    grid-area:1 / 2 / 3 / 3; display:grid; align-items:center;
+    border:1px solid var(--line); border-radius:var(--media-radius);
+    overflow:hidden; background:white;
+  }
+  .head-theory-row .head-figure figcaption {
+    grid-area:2 / 1;
+    display:flex; align-items:baseline; gap:14px;
+    text-wrap:pretty; padding:12px 0 0; font-size:.95rem;
+  }
+  .head-theory-row figcaption::before {
+    content:"图 " counter(theory-figure,decimal-leading-zero);
+    flex:none; font-variant-numeric:tabular-nums; font-weight:660;
+    color:var(--teal-dark);
+  }
+  .head-theory-heading { margin-bottom:clamp(14px,1.7vw,24px); padding:12px 18px; }
+  .head-theory-heading h4 { font-size:clamp(1.5rem,2.25vw,1.95rem); }
+  .head-theory-row > div > p { font-size:clamp(1rem,1.24vw,1.1rem); line-height:1.8; }
+  .head-technology-overview {
+    display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+    gap:0 clamp(28px,4vw,58px);
+  }
+  .head-tech-feature { display:contents; }
+  .head-tech-feature .head-figure {
+    grid-area:1 / 2 / 4 / 3; display:flex; flex-direction:column;
+  }
+  .head-tech-feature .image-view { display:grid; align-items:center; flex:1; background:#f3f8fa; }
+  .head-technology-overview .head-chapter-heading { margin-bottom:14px; }
+  .head-technology-overview .lead-copy { margin-bottom:22px; line-height:1.75; }
+  .head-tech-feature > div { align-self:end; border-top:1px solid #c6d9df; padding-top:18px; }
+  .head-tech-feature h4 { color:var(--teal-dark); }
+  .head-tech-grid { grid-column:1 / -1; }
+}
+@media (min-width:761px) and (max-width:960px) {
+  .head-theory-row, .head-tech-feature { gap:22px; }
+}
 .head-reference { margin-top: 20px; }
 .head-reference a { color: var(--teal-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .head-technology-overview { padding-bottom: clamp(47px, 6vw, 84px); }
@@ -157,7 +212,10 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
 .story-inline-figure { max-width: 760px; margin-top: 16px; }
 .story-inline-figure .image-view { overflow: hidden; border-radius: 4px; background: #ecf4f6; }
 .story-inline-figure img { width: 100%; }
-.story-inline-figure figcaption { color: #abc6d8; }
+.story-inline-figure figcaption { color: #abc6d8; text-wrap: balance; }
+@media (max-width: 480px) {
+  .platform-page .head-figure figcaption { text-wrap: balance; }
+}
 
 @media (min-width: 761px) and (min-height: 580px) {
   .js .story {
@@ -501,6 +559,17 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
 /* Desktop workbench. The original architecture and all six articles remain
    available without script, and each article retains its public deep link. */
 .platform-page .detail-hero { padding-block: clamp(54px, 5.6vw, 92px); }
+@media (min-width:1080px) and (max-width:1350px) {
+  /* On a laptop the three paragraphs alone match the height of the 16:9 preview. */
+  .platform-page .detail-hero { padding-block:44px; }
+  .platform-page .detail-hero-inner { grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr); gap:0 2.6vw; }
+  .detail-hero-inner > div { display:contents; }
+  .detail-hero .hero-label, .detail-brand { grid-column:1/-1; }
+  .detail-brand { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 24px; margin-bottom:26px; }
+  .detail-intro { gap:10px; margin-top:0; }
+  .detail-intro > p { line-height:1.68; }
+  .detail-expansion { margin-top:0; font-size:1.25rem; }
+}
 .platform-page :is(.head-units,.platform-lifecycle,.method-detail,.head-technology-overview) {
   padding-block: clamp(50px, 5.6vw, 88px);
 }
@@ -650,9 +719,7 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
 
 /* The model-size chart is plotted from the four published values. */
 .history-track.has-chart { position:relative; padding-top:132px; }
-.phase-trend {
-  position:absolute; top:0; left:calc(var(--phase-gap) / -2); right:calc(var(--phase-gap) / -2); height:115px;
-}
+.phase-trend { position:absolute; inset:0 0 auto; height:115px; }
 .phase-trend svg { display:block; width:100%; height:100%; }
 .phase-trend span {
   position:absolute;

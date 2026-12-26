@@ -67,8 +67,37 @@
   text-align:start;
   text-wrap:pretty;
 }
+.pi-topics strong { font-weight:inherit; }
+.pi-topic { white-space:nowrap; }
+.pi-topic svg { display:none; }
+/* Align the identity with the portrait top, and the last research topic
+   with the photo caption. Keep each group at natural line height. */
+@media (min-width: 521px) {
+  .pi-card > div { align-self:stretch; display:flex; flex-direction:column; }
+  .pi-card .pi-role { margin:0; }
+  .pi-card .pi-topics:lang(zh) {
+    position:relative; display:grid; gap:clamp(5px,.55vw,9px);
+    margin-top:auto; padding-top:24px; line-height:1.5;
+  }
+  .pi-topics strong { font-size:1.05rem; font-weight:680; color:var(--ink); margin-bottom:3px; }
+  .pi-topics .pi-prose { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .pi-topics .pi-topic { display:flex; gap:12px; align-items:center; white-space:normal; line-height:1.55; }
+  .pi-topic svg {
+    display:block; flex:none; width:1.36em; height:1.36em;
+    color:var(--teal-dark); fill:none; stroke:currentColor;
+    stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7;
+  }
+}
+@media (min-width:941px) {
+  .team-layout .pi-card h3 { margin-top:clamp(12px,1.35vw,22px); }
+  .pi-card .pi-affiliation { margin-top:12px; }
+  .pi-card .pi-topics:lang(zh) { gap:clamp(9px,1.05vw,16px); font-size:clamp(1rem,1.2vw,1.1rem); }
+  .pi-topics strong { display:flex; align-items:center; gap:14px; color:var(--teal-dark); }
+  .pi-topics strong::after { content:""; height:1px; flex:1; background:#c9dce0; }
+  .pi-topics .pi-topic { min-height:clamp(28px,2.7vw,40px); }
+}
 .team-section .member-directory {
-  margin-top:clamp(40px,4.8vw,72px);
+  margin-top:clamp(30px,3.3vw,48px);
   border:0;
   padding:0;
   background:none;
@@ -107,8 +136,11 @@
   min-width: 0;
 }
 .mentor-gallery input { bottom: 16px; }
-.mentor-gallery figure { display: none; }
-.mentor-gallery input:checked + label + figure { display: contents; }
+/* All captions contribute to the same grid row, so selecting a short caption
+   cannot change the height or the crop of the portrait beside it. */
+.mentor-gallery figure { display: contents; }
+.mentor-gallery input:not(:checked) + label + figure .image-view { display:none; }
+.mentor-gallery input:not(:checked) + label + figure figcaption { visibility:hidden; }
 .mentor-gallery .image-view { grid-area: 1 / 1 / 2 / -1; overflow: hidden; border-radius: var(--media-radius); }
 .mentor-gallery .image-view img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .mentor-gallery figcaption { grid-area: 2 / 1; display: grid; gap: 3px; padding: 0; text-wrap: pretty; }
@@ -140,7 +172,11 @@
   .mentor-gallery .image-view { align-self:stretch; }
   .mentor-gallery .image-view img { height:100%; }
 }
-@media (min-width: 941px) and (max-width: 1050px), (max-width: 500px) {
+@media (min-width:941px) and (max-width:1140px) {
+  .mentor-gallery { grid-template-columns:minmax(0,1fr) repeat(4,44px); }
+  .mentor-gallery figcaption span { text-wrap:balance; }
+}
+@media (max-width: 500px) {
   .mentor-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .mentor-gallery figcaption { grid-area: 2 / 1 / 3 / -1; }
   .mentor-gallery label { grid-row: 3; }
@@ -171,6 +207,7 @@
 }
 .admission-routes h3 { font-size:clamp(1.2rem,1.6vw,1.45rem); line-height:1.35; }
 .admission-routes p:lang(zh) { color:#c4d6e3; line-height:1.72; text-align:start; }
+#admissions .admission-routes p { margin-top:0; text-wrap:pretty; }
 .admission-routes a, .lab-contact a {
   display:inline-flex;
   align-items:center;
@@ -182,8 +219,12 @@
 .admission-routes a::after { content:"→" / ""; margin-left:10px; }
 .admission-routes a:hover, .lab-contact a:hover { color:white; }
 .join-section .join-actions {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
   gap:14px 24px;
   align-items:center;
+  margin-top:clamp(16px,2vw,28px);
   padding-top:24px;
   border-top:1px solid #658c9c80;
 }
@@ -191,10 +232,15 @@
 .lab-contact a { color:#edf7ff; font-size:1rem; }
 .lab-contact .copy-status { margin:0; }
 .lab-contact .copy-status:empty { display:none; }
+.member-grid > li { display:grid; grid-template-columns:minmax(0,1fr); }
+.member-card:has(.member-card-destination) { grid-template-rows:auto 1fr; }
+.member-card-destination { align-self:start; }
 [data-retry-members] { background:#e5f5f2; color:var(--teal-dark); }
 @media (max-width:760px) {
+  .join-section { padding-block:40px; }
   .admission-routes { grid-template-columns:1fr; gap:18px; }
   .admission-routes > div { gap:6px; }
+  #admissions .admission-routes p { text-wrap:balance; }
   .join-section .join-actions { margin-top:20px; gap:12px; }
   .lab-contact { gap:6px 12px; }
 }

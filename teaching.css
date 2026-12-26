@@ -1,4 +1,4 @@
-.head-teaching { border-block: 1px solid var(--line); background: white; }
+.head-teaching { border-block:1px solid var(--line); background:white; padding-block:clamp(50px,5.6vw,88px); }
 .teaching-labs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -64,11 +64,20 @@
   .teaching-kit input { display: none; }
   .teaching-kit label { cursor: default; }
 }
-.teaching-labs p { color: var(--muted); line-height: 1.78; }
+.teaching-labs p { color:var(--muted); line-height:1.75; }
+@media (min-width:941px) {
+  .teaching-labs article { grid-template-rows:auto auto 1fr; }
+  .teaching-labs h4 { align-self:start; }
+  @supports (grid-template-rows:subgrid) {
+    .teaching-labs { row-gap:15px; }
+    .teaching-labs article { grid-row:span 3; grid-template-rows:subgrid; }
+    .teaching-labs h4 { align-self:stretch; }
+  }
+}
 .teaching-practice {
   display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: clamp(24px, 4vw, 56px);
   padding: clamp(24px, 3vw, 44px);
   background: linear-gradient(120deg, #0b1c2d, #102d42);
@@ -119,8 +128,19 @@
 .teaching-route .course-play { font-size: 1rem; min-width: 6.4em; }
 .course-progress { accent-color: var(--teal); cursor: pointer; min-width: 0; width: 100%; flex: 1; height: 32px; margin: 0; }
 .course-progress:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+@media (min-width:941px) {
+  .teaching-brief { display:flex; flex-direction:column; }
+  .teaching-brief p { font-size:clamp(1rem,1.25vw,1.1rem); line-height:1.76; }
+  .teaching-choices { margin-block:auto; padding-block:18px; }
+  .teaching-route { display:flex; flex-direction:column; justify-content:space-between; }
+  .teaching-practice.is-ready .teaching-tasks article { display:flex; flex-direction:column; justify-content:space-between; }
+}
 @media (min-width: 941px) and (max-width: 1150px) {
-  .teaching-practice { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  .teaching-practice { gap:26px; }
+  .teaching-brief h3 { font-size:1.42rem; margin-bottom:10px; }
+  .teaching-brief p { line-height:1.67; }
+  .teaching-choices { padding-block:14px; }
+  .teaching-tasks { padding-top:12px; }
   .teaching-labs h4 { font-size: 1.13rem; }
 }
 @media (max-width: 940px) {
@@ -137,7 +157,7 @@
   .teaching-kit { grid-area: auto; }
   .teaching-practice { padding: 21px 15px 15px; gap: 12px; }
   .teaching-choices { gap: 6px; margin-block: 17px; }
-  .teaching-choices button { padding: 8px 4px; font-size: .94rem; }
+  .teaching-choices button { padding:8px 4px; font-size:min(.94rem,4.7vw); min-width:0; }
   .teaching-tasks { padding-top: 14px; }
   .teaching-route figcaption { gap: 8px; padding-top: 10px; font-size: .875rem; }
   .teaching-route .course-play { font-size: .925rem; min-width: 5.7em; padding: 6px 7px; }
@@ -145,7 +165,7 @@
 @media (min-width: 941px) and (max-width: 1090px), (min-width: 651px) and (max-width: 707px), (max-width: 345px) {
   .teaching-kit label { font-size: .9rem; gap: .5em; }
 }
-@media (max-width: 410px), (min-width: 941px) and (max-width: 1050px) {
+@media (max-width: 410px) {
   .teaching-brief .course-divider { display: none; }
   .teaching-brief h3 .keep-together { display: block; margin-top: 2px; }
 }
