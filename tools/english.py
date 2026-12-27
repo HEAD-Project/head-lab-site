@@ -178,6 +178,9 @@ def english_page(name, source, words):
     doc.set('lang','en')
     doc.xpath('//*[@data-language]')[0].set('href',name)
     translate(doc.find('body'), words)
+    # Award titles use separate lines on desktop but read as a single phrase on phones.
+    for br in doc.xpath('//div[@class="award-featured"]//h4/span/following-sibling::wbr'):
+        br.getprevious().tail = ' '
     for node in doc.xpath('//main//*[not(*) and normalize-space()]'):
         value = (node.text or '').strip()
         prefix, separator, original = value.partition(' · ')

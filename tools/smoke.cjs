@@ -77,10 +77,10 @@ async function education(page) {
   await page.locator('.stage-path [href="#postdoc"]').click();
   await page.locator('.student-questions [href="#exploring"]').click();
   assert(await page.locator("#postdoc").isVisible(), "保留手动选中的学段");
-  assert.equal(await page.locator(".project-gallery").count(), 4);
-  assert.equal(await page.locator(".project-stage video[src]").count(), 0, "按需加载项目演示");
-  assert.deepEqual(await page.locator(".report-chapters button").evaluateAll(
-    buttons => buttons.map(button => Number(button.dataset.cue))), [0, 87, 232, 491, 564]);
+  assert.equal(await page.locator("#outcomes [data-switch], #outcomes .project-gallery, #outcomes video, #student-album video").count(), 0);
+  assert(await page.locator("#student-awards-title").isVisible());
+  assert.equal(await page.locator("#student-album .album-thumb").count(), 9);
+  assert.equal(await page.locator('#student-album .album-thumb [aria-pressed="true"]').count(), 1);
 }
 
 async function home(page) {

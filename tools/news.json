@@ -42,14 +42,14 @@
     "page": "news-2026-ican-national-first-prize.html",
     "category": "荣誉与奖项",
     "published": "2026-12-06",
-    "cover": "media/news/2026-ican-national-first-prize-dd9fea83966c.webp",
-    "alt": "参赛成员在 iCAN 全国总决赛现场展示同济大学旗帜",
-    "width": 918,
-    "height": 612,
-    "style": "news-event-photo",
-    "card_title": "<span class=\"keep-together\">ApeX 主动缺陷诊断系统</span><span class=\"keep-together\">获 iCAN 全国一等奖</span>",
+    "cover": "media/news/2026-innovation-competition-awards-cover.webp",
+    "alt": "",
+    "width": 798,
+    "height": 339,
+    "style": "is-contained",
+    "card_title": "<span class=\"keep-together\">课题组获 iCAN </span><span class=\"keep-together\">大学生创新创业大赛</span><span class=\"keep-together\">全国一等奖</span>",
     "headline": "课题组获 iCAN 大学生<wbr>创新创业大赛<wbr>全国一等奖",
-    "excerpt": "如何在实车测试中重现复杂险情？团队用自研运动基座控制模拟车辆、行人和非机动车的运动轨迹，检验自动驾驶系统能否及时避让。"
+    "excerpt": "全国总决赛于 11 月 27 日至 29 日在北京举行。课题组继上海赛区一等奖后再获全国一等奖，两位教师获评优秀指导老师。"
   },
   {
     "page": "news-aaai-2027-paper-acceptance.html",
@@ -90,13 +90,12 @@
     "page": "news-2026-innovation-competition-awards.html",
     "category": "荣誉与奖项",
     "published": "2026-11-18",
-    "cover": "media/news/2026-innovation-competition-awards-a2b0a5e9aabc36fb716da770.webp",
-    "alt": "能诊慧断项目成员在中国国际大学生创新大赛上海赛区决赛现场合影",
-    "width": 761,
-    "height": 507,
-    "style": "news-event-photo",
-    "card_title": "「能诊慧断」和 ApeX 分获两项赛事上海赛区奖项",
-    "excerpt": "「能诊慧断」获中国国际大学生创新大赛（2026）上海赛区金奖，ApeX 获第二十届 iCAN 大学生创新创业大赛上海赛区一等奖。"
+    "cover": "media/news/2026-innovation-competition-awards-cover.webp",
+    "alt": "",
+    "width": 798,
+    "height": 339,
+    "style": "is-contained",
+    "card_title": "<span class=\"keep-together\">课题组在两项</span><span class=\"keep-together\">大学生创新创业赛事</span><span class=\"keep-together\">上海赛区获奖</span>"
   },
   {
     "page": "news-automotive-engineering-call-for-papers.html",
