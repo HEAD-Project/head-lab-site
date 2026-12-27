@@ -141,7 +141,8 @@ if (newsTopics) {
   restore();
   newsTopics.hidden = choices.length < 3;
   window.addEventListener("popstate", restore);
-  window.addEventListener("pageshow", restore);
+  // The initial restore already ran. A late image load must not cancel a pending filter choice.
+  window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
 }
 
 const gallery = $("[data-hero-gallery]");
