@@ -23,13 +23,13 @@
   <meta property="og:image:alt" content="HEAD 实验室师生在草地上合影">
   <script data-locale-redirect>if(new URLSearchParams(location.search).get("lang")==="en"){const target=new URL("en-index.html",location.href);target.search=location.search;target.searchParams.delete("lang");target.hash=location.hash;location.replace(target.href)}</script>
   <!-- /site-meta -->
-  <link rel="preload" href="media/drive-atlas.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
-  <link rel="preload" href="media/drive-atlas-small.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="preload" href="media/decision.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" href="media/decision-compact.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
   <link rel="stylesheet" href="home.css?v=e344a6cbb7">
-  <link rel="stylesheet" href="opening.css?v=ccfb58b38c">
+  <link rel="stylesheet" href="opening.css?v=8dfb1ad14d">
   <link rel="stylesheet" href="bulletin.css?v=fb9a1786c6">
-  <script defer src="opening.js?v=f7d0a2eb54"></script>
+  <script defer src="opening.js?v=d916150f07"></script>
   <script defer src="site.js?v=785dbd5c84"></script>
   <script defer src="search.js?v=1e0c6f6268"></script>
   <script defer src="bulletin.js?v=ba05f8149b"></script>
@@ -124,9 +124,7 @@
       <div class="cover-scene" aria-hidden="true">
         <div class="cover-drive">
           <div class="cover-landscape"></div>
-          <svg class="cover-route" viewBox="0 0 2000 1000" fill="none" stroke="currentColor" stroke-linecap="round">
-            <path pathLength="1" d="M-19.9,957.8 148.6,929 369.2,893.9 656.2,851.1 1176.8,776 1437.4,734.8 1579.5,707.8 1681,683.2 1756.1,660.3 1792.7,646.3 1816.3,635.2 1838.4,621.6 1848.4,613.2 1856.5,603 1860.3,590.6 1857.2,578 1849.2,567.7 1828.2,552.4 1804.7,540.9 1768,527.2 1730.4,516 1679.5,503.3 1589.7,485.1 1473.2,465.8 1214,428.3 1162.4,419.2 1137.1,412.7 1132.4,400.6 1157,391.9 1182.6,386.6 1286.8,372 1496.3,349.1 1535.2,342.6 1547.1,337.4 1535.7,330.9 1483.7,323.3 1219.5,301.9"/>
-          </svg>
+          <canvas class="cover-route" aria-hidden="true"></canvas>
         </div>
       </div>
       <div class="cover-frame frame">

@@ -1,15 +1,15 @@
-/* The opening and the resting homepage share the same composition. */
+/* Composition shared by the intro and the interactive resting state. */
 .lab-cover {
-  --sky: #061322;
-  --view: 1vh;
-  --cover-height: clamp(570px, calc(100 * var(--view) - 76px), min(60vw, 1040px));
-  position: relative;
+  --vh: 1vh;
+  --bottom: clamp(18px, 3.6vh, 50px);
+  --cover-height: clamp(530px, calc(100 * var(--vh) - 72px), min(77vw, 1100px));
   isolation: isolate;
+  position: relative;
+  background: #040d1a;
   color: #f2f9ff;
-  background: var(--sky);
 }
 @supports (height: 1svh) {
-  .lab-cover { --view: 1svh; }
+  .lab-cover { --vh: 1svh; }
 }
 .js #main > .lab-cover:first-child { border: 0; }
 .cover-frame {
@@ -17,90 +17,74 @@
   min-height: var(--cover-height);
   display: flex;
   align-items: center;
-  padding: var(--header) 0 calc(var(--header) + 1.6vw);
 }
 .cover-scene {
   position: absolute;
   inset: 0;
-  z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  z-index: -1;
 }
-.cover-drive {
-  position: absolute;
-  width: clamp(100%, 200 * var(--view), 113%);
-  aspect-ratio: 2;
-  top: 50%;
-  left: 70%;
-  --offset: translate(-70%, -50%);
-  transform: var(--offset);
-  transform-origin: 71% 61%;
-  -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 83%, transparent 100%);
-  mask-image: linear-gradient(transparent, #000 13%, #000 83%, transparent 100%);
-}
+.cover-drive { position: absolute; transform: var(--offset); }
 .cover-landscape, .cover-route { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cover-landscape { background: url("media/drive-atlas.webp") center / 100% 100% no-repeat; }
-.cover-route { opacity: 0; color: #d9fffc; stroke-width: 3.2; }
-.cover-copy { position: relative; }
+.cover-landscape { background: url("media/decision.webp") 50% 50% / 100% 100% no-repeat; }
+
 .cover-copy h1 {
   display: flex;
   align-items: baseline;
-  font-size: clamp(6.25rem, 9.1vw, 9.35rem);
-  line-height: 1.03;
+  justify-content: inherit;
+  line-height: 1.05;
+  font-size: clamp(5rem, 8.86vw, 9.33rem);
   font-weight: 600;
   white-space: nowrap;
-  column-gap: .15em;
+  gap: .195em;
 }
 .cover-brand {
-  font-family: "Arial", "Helvetica Neue", sans-serif;
+  font-family: "Helvetica Neue",Arial,sans-serif;
   font-weight: 700;
-  letter-spacing: -.026em;
-  margin-left: -.066em;
+  letter-spacing: -.032em;
+  margin-left: -.06em;
 }
-.cover-lab { font-size: .31em; letter-spacing: .027em; }
-html[lang=en] .cover-lab { font-size: .58em; font-weight: 410; letter-spacing: -.045em; }
-.cover-name {
-  font: 400 clamp(1.09rem, 1.62vw, 1.72rem)/1.45 "Segoe UI", Arial, sans-serif;
-  letter-spacing: .048em;
-  color: #b3cce0;
-  margin-top: .27em;
+.cover-lab { font-size: .318em; font-weight: 500; letter-spacing: .03em; }
+html[lang=en] .cover-lab { font-size: .52em; font-weight: 390; letter-spacing: -.028em; }
+.cover-copy .cover-name {
+  font: 400 clamp(1rem, 1.53vw, 1.66rem)/1.4 "Segoe UI", Arial, sans-serif;
+  letter-spacing: .063em;
+  color: #b8cfe0;
+  margin-top: .64em;
   white-space: nowrap;
 }
 .cover-mission {
-  margin-top: clamp(22px,3vw,50px);
   display: flex;
   align-items: center;
-  font-size: clamp(1.15rem, 1.64vw, 1.72rem);
-  font-weight: 510;
-  letter-spacing: .095em;
-  line-height: 1.4;
+  white-space: nowrap;
+  line-height: 1.35;
+  font-size: clamp(1.08rem, 1.44vw, 1.52rem);
+  letter-spacing: .1em;
+  font-weight: 470;
+  color: #e2effa;
 }
-.cover-mission a {
-  display: inline-flex;
-  align-items: center;
-  position: relative;
-  min-height: 44px;
-  transition: color .25s, text-shadow .25s;
-}
-.cover-mission a + a { margin-left: 1.85em; }
+.cover-mission a { display: inline-flex; align-items: center; position: relative; min-height: 44px; transition: color .25s; }
+.cover-mission a + a { margin-left: 2.45em; }
 .cover-mission a + a::before {
   content: "";
   position: absolute;
-  left: -.97em;
-  width: .16em;
-  height: .16em;
-  background: var(--teal);
-  border-radius: 100%;
+  left: -1.32em;
+  width: .18em;
+  height: .18em;
+  background: #72cfc5;
+  border-radius: 50%;
 }
-html[lang=en] .cover-mission { letter-spacing: .005em; font-weight: 450; }
-html[lang=en] .cover-mission a + a { margin-left: 1.5em; }
-html[lang=en] .cover-mission a + a::before { left: -.8em; }
-.cover-mission a:is(:hover,:focus-visible) { color: #92f4e4; text-shadow: 0 0 22px #58e7f459; }
+html[lang=en] .cover-mission { letter-spacing: .014em; font-weight: 450; }
+html[lang=en] .cover-mission a + a { margin-left: 1.78em; }
+html[lang=en] .cover-mission a + a::before { left: -.98em; }
+.cover-mission a:is(:hover,:focus-visible) { color: #8aefdf; }
+
 .cover-controls {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: clamp(23px,4vh,55px);
+  bottom: var(--bottom);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -121,83 +105,74 @@ html[lang=en] .cover-mission a + a::before { left: -.8em; }
 .cover-more:is(:hover,:focus-visible) svg { transform: translateY(4px); }
 .cover-replay .skip-mark, .is-playing .cover-replay .replay-mark { display: none; }
 .is-playing .cover-replay .skip-mark { display: block; }
-@media (min-width: 1700px) {
-  .cover-drive { width: min(100%, 2240px); left: 50%; --offset: translate(-50%, -50%); }
-  .cover-scene { background: linear-gradient(110deg, #061322, #0b1d33); }
-  .cover-scene::after { content:""; position:absolute; inset:0; background: linear-gradient(90deg,#061322 8%,transparent 51%); }
+/* Keep the inline animation registered to the perspective of the 3D scene. */
+.cover-scene { background: radial-gradient(ellipse at 70% 54%, #071b32, transparent 72%); }
+.cover-frame { padding-block: var(--header); }
+.cover-copy { position: relative; }
+.cover-mission { margin-top: clamp(21px, 3.14vw, 50px); }
+.cover-drive {
+  width: min(103%, 1940px, 1.9 * var(--cover-height));
+  aspect-ratio: 1800 / 1120;
+  left: clamp(50%, 61% - 196px, 53%);
+  top: 49%;
+  --offset: translate(-50%, -50%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 35%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent 4%, #000 35%, #000 93%, transparent);
 }
-@media (min-width: 2160px) {
-  .cover-drive { -webkit-mask-image: radial-gradient(ellipse 48% 54% at 51% 50%, #000 73%, transparent 100%); mask-image: radial-gradient(ellipse 56% 54% at 55% 50%, #000 65%, transparent 100%); }
+.cover-landscape {
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
 }
 @media (min-width: 761px) and (max-width: 1040px) {
-  .cover-copy h1 { font-size: 9.2vw; }
-  .cover-name { font-size: 1.89vw; letter-spacing: .01em; }
-  .cover-mission { font-size: 1.94vw; }
-  .cover-drive { width: 115%; left: 72%; }
+  .cover-drive { width: min(107%, 1.9 * var(--cover-height)); }
+  .cover-copy h1 { font-size: 9.5vw; }
+  .cover-copy .cover-name { font-size: 1.85vw; letter-spacing: .035em; }
+  .cover-mission { font-size: 1.91vw; }
 }
 @media (max-width: 760px) {
-  .lab-cover {
-    --scene-height: min(92vw, 444px);
-    --cover-height: clamp(calc(303px + var(--scene-height)), calc(89 * var(--view)), calc(370px + var(--scene-height)));
-  }
-  .cover-frame { align-items: flex-start; justify-content: center; padding: max(104px, calc((var(--cover-height) - var(--scene-height)) * .37)) 0 calc(var(--scene-height) + 24px); }
-  .cover-drive { width: calc(2 * var(--scene-height)); height: var(--scene-height); top: auto; bottom: 48px; left: max(50%, 100% - .58 * var(--scene-height)); --offset: translate(-71%, 0); }
-  .cover-landscape { background-image: url("media/drive-atlas-small.webp"); }
-  .cover-copy h1 { justify-content: center; font-size: min(19.6vw, 100px); }
-  .cover-copy .cover-name { text-align: center; font-size: min(4.36vw, 20px); letter-spacing: .02em; margin-top: .55em; }
-  .cover-mission { justify-content: center; font-size: min(4.7vw, 22px); margin-top: 15px; }
-  .cover-controls { bottom: max(12px,env(safe-area-inset-bottom)); }
-  .cover-more { font-size: .85rem; gap: 9px; }
-  .cover-more svg { height: 19px; }
+  .lab-cover { --cover-height: clamp(462px, calc(100 * var(--vh) - 100px), min(115vw + 325px, 900px)); --bottom: 12px; }
+  .cover-frame { justify-content: center; align-items: flex-start; padding-top: max(81px, calc(.166 * var(--cover-height))); }
+  .cover-copy h1 { justify-content: center; font-size: min(17vw, 88px, .118 * var(--cover-height)); }
+  .cover-copy .cover-name { margin-top: .61em; text-align: center; font-size: min(4.21vw,20px, .028 * var(--cover-height)); letter-spacing: .035em; }
+  .cover-mission { margin-top: clamp(2px, calc(.07 * var(--cover-height) - 34px), 12px); justify-content: center; font-size: min(4.4vw, 21px); }
+  .cover-drive { top: 65.4%; left: 50%; width: min(177%, .98 * var(--cover-height)); --offset: translate(-66.4%,-50%); }
+  .cover-scene { background: radial-gradient(ellipse 70% 52% at 55% 67%, #061a31, transparent); }
+  .cover-landscape { background-image: url("media/decision-compact.webp"); }
+  .cover-more { font-size: .84rem; gap: 6px; }
+  .cover-more svg { height: 18px; }
   .cover-replay { border-color: transparent; }
 }
-@media (max-width: 460px) and (max-height: 690px) {
-  .lab-cover { --scene-height: clamp(72vw, 100 * var(--view) - 308px, 92vw); }
-}
-@media (max-height: 540px) and (min-aspect-ratio: 7/5) {
-  .lab-cover { --cover-height: max(310px, 100 * var(--view)); }
-  .cover-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#061322ed, transparent 27%); }
-  .cover-frame { padding-block: 70px 54px; justify-content: flex-start; align-items: center; }
-  .cover-copy h1 { font-size: min(9vw, 20vh); justify-content: flex-start; }
-  .cover-copy .cover-name { text-align: left; font-size: min(2vw, 4vh); }
-  .cover-mission { margin-top: 6px; font-size: min(2.1vw, 4vh); justify-content: flex-start; }
-  .cover-drive { width: 103%; height: auto; left: 73%; bottom: auto; top: 49%; --offset: translate(-70%, -50%); }
-  .cover-controls { bottom: 6px; }
-  .cover-replay { border-color: transparent; }
+@media (max-height: 559px) and (min-aspect-ratio: 13/10) {
+  .lab-cover { --cover-height: max(316px, 100 * var(--vh)); --bottom: 4px; }
+  .cover-frame { padding-block: 70px 42px; justify-content: flex-start; align-items: center; }
+  .cover-copy h1 { font-size: min(8.9vw, 18 * var(--vh)); justify-content: flex-start; }
+  .cover-copy .cover-name { text-align: left; font-size: min(1.98vw, 4 * var(--vh)); }
+  .cover-mission { margin-top: 7px; font-size: min(2.2vw, 4 * var(--vh)); justify-content: flex-start; }
+  .cover-drive { width: min(106%, 177 * var(--vh)); left: 71%; top: 54%; --offset: translate(-68%, -50%); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .is-playing .cover-drive { animation: camera-settle 2.65s cubic-bezier(.16,.57,.25,1) both; }
-  .is-playing .cover-landscape { animation: expose-terrain 1.85s .16s cubic-bezier(.35,.03,.19,1) both; }
-  .is-playing .cover-route {
-    stroke-dasharray: .25 1.05;
-    animation: drive-route 2.08s cubic-bezier(.36,.15,.21,.98) both;
-    filter: drop-shadow(0 0 4px #4bffe5) drop-shadow(0 0 12px #01bdff);
+  .is-playing .cover-drive { animation: camera-settle 3.85s cubic-bezier(.16,.57,.25,1) both; }
+  .is-playing .cover-landscape { animation: reveal-field 1.1s ease-out both; }
+  .is-playing :is(.cover-brand, .cover-lab, .cover-name, .cover-mission a) {
+    animation: settle-type .94s var(--cue,.1s) cubic-bezier(.21,.72,.21,1) both;
   }
-  .is-playing :is(.cover-brand,.cover-lab,.cover-name,.cover-mission a) {
-    animation: settle-type .95s var(--cue,.1s) cubic-bezier(.21,.72,.21,1) both;
-  }
-  .cover-lab { --cue:.21s; }
-  .cover-name { --cue:.34s; }
-  .cover-mission a { --cue:.54s; }
-  .cover-mission a:nth-child(2) { --cue:.66s; }
-  .cover-mission a:nth-child(3) { --cue:.78s; }
+  .cover-lab { --cue: .18s; }
+  .cover-name { --cue: .32s; }
+  .cover-mission a { --cue: .45s; }
+  .cover-mission a:nth-child(2) { --cue: .76s; }
+  .cover-mission a:nth-child(3) { --cue: 1.03s; }
 }
 @keyframes camera-settle {
-  from { transform: var(--offset) scale(1.065); }
+  from { transform: var(--offset) scale(1.058); }
   to { transform: var(--offset) scale(1); }
 }
-@keyframes expose-terrain {
-  from { opacity: 0; }
+@keyframes reveal-field {
+  from { opacity: .22; }
   to { opacity: 1; }
 }
-@keyframes drive-route {
-  from { stroke-dashoffset: .25; opacity: 0; }
-  14%, 66% { opacity: 1; }
-  to { stroke-dashoffset: -1; opacity: 0; }
-}
 @keyframes settle-type {
-  from { opacity: 0; transform: translateY(17px); }
+  from { opacity: 0; transform: translateY(11px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
