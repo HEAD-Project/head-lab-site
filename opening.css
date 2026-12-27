@@ -27,7 +27,7 @@
 }
 .cover-drive { position: absolute; transform: var(--offset); }
 .cover-landscape, .cover-route { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cover-landscape { background: url("media/decision.webp") 50% 50% / 100% 100% no-repeat; }
+.cover-landscape { background: url("media/decision.webp?v=7a85bdd9b9") 50% 50% / 100% 100% no-repeat; }
 
 .cover-copy h1 {
   display: flex;
@@ -137,7 +137,7 @@ html[lang=en] .cover-mission a + a::before { left: -.98em; }
   .cover-mission { margin-top: clamp(2px, calc(.07 * var(--cover-height) - 34px), 12px); justify-content: center; font-size: min(4.4vw, 21px); }
   .cover-drive { top: 65.4%; left: 50%; width: min(177%, .98 * var(--cover-height)); --offset: translate(-66.4%,-50%); }
   .cover-scene { background: radial-gradient(ellipse 70% 52% at 55% 67%, #061a31, transparent); }
-  .cover-landscape { background-image: url("media/decision-compact.webp"); }
+  .cover-landscape { background-image: url("media/decision-compact.webp?v=0020a8078f"); }
   .cover-more { font-size: .84rem; gap: 6px; }
   .cover-more svg { height: 18px; }
   .cover-replay { border-color: transparent; }
@@ -154,6 +154,7 @@ html[lang=en] .cover-mission a + a::before { left: -.98em; }
 @media (prefers-reduced-motion: no-preference) {
   .is-playing .cover-drive { animation: camera-settle 3.85s cubic-bezier(.16,.57,.25,1) both; }
   .is-playing .cover-landscape { animation: reveal-field 1.1s ease-out both; }
+  .is-playing .cover-route { animation: enter-route .45s ease-out both; }
   .is-playing :is(.cover-brand, .cover-lab, .cover-name, .cover-mission a) {
     animation: settle-type .94s var(--cue,.1s) cubic-bezier(.21,.72,.21,1) both;
   }
@@ -164,8 +165,12 @@ html[lang=en] .cover-mission a + a::before { left: -.98em; }
   .cover-mission a:nth-child(3) { --cue: 1.03s; }
 }
 @keyframes camera-settle {
-  from { transform: var(--offset) scale(1.058); }
+  from { transform: var(--offset) scale(1.032); }
   to { transform: var(--offset) scale(1); }
+}
+@keyframes enter-route {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes reveal-field {
   from { opacity: .22; }

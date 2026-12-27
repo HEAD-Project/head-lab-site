@@ -24,11 +24,34 @@
     return x+t*(d*m+t*(3*(z-x)-d*(2*m+n)+t*(2*(x-z)+d*(m+n))));
   }
 
-  // Precompute the tangent-continuous centreline and four alternative manoeuvres.
+  // Measure distance in the road plane, compensating for vertical foreshortening.
+  // The light then eases through the bends without snapping to a new heading.
+  const projection = .45;
   const rows = [];
-  for (let y = end; y <= start; y++) {
-    const fork = ease((stop-y)/116)*ease((y-382)/151);
-    rows[y] = { x: locationX(y), fork: fork*(148+(y-540)*.5) };
+  let length = 0;
+  for (let y = start; y >= end; y--) {
+    const x = locationX(y);
+    if (y < start) length += Math.hypot(1/projection,x-rows[y+1].x);
+    const fan = ease((stop-y)/140)*ease((y-382)/145);
+    rows[y] = { x, fork: fan*(142+(y-540)*.48), length };
+  }
+  function position(from,to,fraction) {
+    const distance = rows[from].length + fraction*(rows[to].length-rows[from].length);
+    let lo = to, hi = from;
+    while (hi-lo > 1) {
+      const mid = (lo+hi) >> 1;
+      if (rows[mid].length > distance) lo = mid;
+      else hi = mid;
+    }
+    return hi - (distance-rows[hi].length)/(rows[lo].length-rows[hi].length);
+  }
+
+  // Interpolate the last sample of both proposals, even on high-DPI displays.
+  function trackX(y,offset) {
+    if (!offset) return locationX(y);
+    const row = Math.floor(y);
+    const spread = rows[row].fork + (rows[row+1].fork-rows[row].fork)*(y-row);
+    return locationX(y) + offset*spread;
   }
   function line(x0,y0,x1,y1,stops) {
     const gradient = ctx.createLinearGradient(x0,y0,x1,y1);
@@ -55,45 +78,55 @@
       const { x, fork } = rows[y];
       ctx.lineTo(x + offset*fork,y);
     }
-    if (!offset) ctx.lineTo(locationX(to),to);
+    ctx.lineTo(trackX(to,offset),to);
     ctx.lineWidth = width;
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = color;
     ctx.stroke();
   }
-  function marker(x,y,scan,shine) {
-    // The heading follows the road. Project the scan disc onto the road plane.
+  function marker(x,y,scan,shine,drift) {
     ctx.save();
     ctx.translate(x,y);
-    halo(0,0,175,"#1474fa",.63,.52);
-    halo(0,0,85,"#09e8ff",.62,.58);
-    ctx.scale(1,.48);
-    const heading = Math.atan2(-1/.48, locationX(y-1)-x);
-    ctx.rotate(heading);
-    ctx.strokeStyle = line(-120,0,120,0,[[0,"#54c7ff00"],[.51,"#80dbff88"],[1,"#b3fffb"]]);
-    for (const [r,a] of [[87,.82],[105,.3],[90+122*scan,Math.sin(scan*Math.PI)*.79]]) {
+    halo(0,0,142,"#1172e3",.52,.55);
+    halo(0,0,80,"#03cfed",.51,.58);
+
+    // A single glancing reflection on the sensing plane, open at the rear.
+    ctx.save();
+    ctx.scale(1,projection);
+    ctx.rotate(Math.atan2(-1/projection,locationX(y-1)-x));
+    ctx.strokeStyle = line(-66,0,95,0,[[0,"#58bdff00"],[.5,"#72e0f461"],[1,"#bafffa"]]);
+    for (const [r,a] of [[86,.65],[86+108*scan,Math.sin(scan*Math.PI)*.65]]) {
       if (a < .01) continue;
       ctx.beginPath();
-      ctx.arc(0,0,r,-2.32,2.32);
+      ctx.arc(0,0,r,-2.6,2.6);
       ctx.globalAlpha = a;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
     }
+    ctx.restore();
+
+    // Carry the colour and tangent of the wake into the rounded leading light.
+    ctx.rotate(Math.atan2(-2,locationX(y-1)-locationX(y+1)));
+    ctx.scale(1+drift*.24,1-drift*.1);
+    halo(-18,0,115,"#04caef",.52,.205);
+    halo(4,0,52,"#50faeb",.5+shine*.24,.48);
     ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = "source-over";
-    function facet(points,color) {
+    for (const sign of [-1,1]) {
+      ctx.save();
+      ctx.scale(1,sign);
+      ctx.fillStyle = line(-104,0,48,0,[
+        [0,"#1c7eff00"],[.49,"#30cff05e"],[.87,"#a5ffff"],[1,"#ebffff"]
+      ]);
       ctx.beginPath();
-      points.forEach(([u,v]) => ctx.lineTo(u,v));
-      ctx.closePath();
-      ctx.fillStyle = color;
+      ctx.moveTo(-111,10);
+      ctx.bezierCurveTo(-51,11,-15,29,37,5);
+      ctx.quadraticCurveTo(44,1,39,-.65);
+      ctx.bezierCurveTo(0,-1,-26,11,-111,10);
       ctx.fill();
+      ctx.restore();
     }
-    const tip = [63,0], keel = [-16,0], port = [-48,-43], starboard = [-48,43];
-    facet([tip,keel,starboard],line(-38,38,25,-5,[[0,"#1877c1"],[.49,"#4fefea"],[1,"#f3ffff"]]));
-    facet([tip,port,keel],line(-48,-30,24,0,[[0,"#79c6f6"],[.43,"#e7ffff"],[1,"#fff"]]));
-    facet([port,[-16,-3],tip,keel],"#f6ffff");
-    ctx.globalCompositeOperation = "lighter";
-    halo(60,0,24,"#54f7ee",.47+shine*.45,1.5);
+    halo(9,0,48,"#ebffff",.76,.18);
+    halo(28,0,22,"#77fff1",.45,.7);
     ctx.restore();
   }
 
@@ -102,51 +135,48 @@
     ctx.globalCompositeOperation = "lighter";
     ctx.lineCap = "round";
     const t = elapsed/1000, pulse = Math.sin(Math.PI*phase);
-    const move = 1-Math.pow(1-clamp((t-.04)/2.3),2.55);
-    const y = start-(start-stop)*move;
-    const proposals = ease((t-1.05)/1.11);
-    const solution = ease((t-1.59)/2.04);
-    const target = stop-(stop-end)*solution;
-    const scan = cue === 2 ? phase : ease((t-1.4)/1.39);
-    const alpha = ease(t/.45);
+    const entry = clamp((t-.035)/2.12);
+    const move = 1-Math.pow(1-entry,2.28);
+    const y = position(start,stop,move);
+    const proposals = ease((t-1.14)/1.04);
+    const solution = ease((t-1.72)/1.96);
+    const target = position(stop,end,solution);
+    const scan = cue === 2 ? phase : ease((t-1.18)/1.57);
+    const alpha = ease(t/.52);
     const glow = cue === 3 ? pulse : Math.sin(solution*Math.PI);
-    const level = cue === 1 ? pulse : Math.sin(proposals*Math.PI*.84)*(1-solution);
-    const ink = line(0,stop,0,end,[[0,"#95fff6"],[.36,"#52eee0"],[.64,"#67bcff"],[1,"#5ebaff00"]]);
-    const wake = line(0,y,0,start+.1,[[0,"#abffff"],[.27,"#31d8f1"],[1,"#006ad600"]]);
-    const sampled = line(0,stop,0,380,[[0,"#8adfff00"],[.26,"#76ceff"],[.60,"#69bbff"],[1,"#71c5ff00"]]);
-    const bottom = Math.round(stop-(stop-382)*proposals);
-    for (const offset of [-.94,-.61,.61,.94]) {
-      stroke(stop,bottom,offset,1.55,sampled,.32+level*.62);
-      const head = cue === 1 ? Math.round(stop-312*phase) : bottom;
-      halo(rows[head].x+offset*rows[head].fork,head,15,"#58daff",level*.8);
+    const level = cue === 1 ? pulse : ease((t-1.08)/.58)*(1-ease((t-1.95)/.84));
+    const ink = line(0,stop,0,end,[[0,"#9cfff6"],[.34,"#53efdf"],[.64,"#69c3f8"],[1,"#5ebaff00"]]);
+    const wake = line(0,y,0,start+.1,[[0,"#67f8ed"],[.38,"#21c4ea"],[1,"#006ad600"]]);
+
+    // Let the alternative paths disappear once the route has been selected.
+    if (level > .001) {
+      const sampled = line(0,stop,0,380,[[0,"#8adfff00"],[.24,"#7ad2ff"],[.63,"#69bbff"],[1,"#71c5ff00"]]);
+      const bottom = position(stop,382,proposals);
+      const head = cue === 1 ? position(stop,382,ease(phase)) : bottom;
+      for (const offset of [-.88,.88]) {
+        stroke(stop,bottom,offset,1.9,sampled,level*.81);
+        halo(trackX(head,offset),head,18,"#65dcff",level*.74);
+      }
     }
-    for (const [width,weight] of [[34,.055],[17,.092],[8,.19],[3.3,.84],[1.2,.68]]) {
+    for (const [width,weight] of [[40,.04],[18,.087],[8,.17],[3.3,.79],[1.2,.64]]) {
       stroke(start,y,0,width,wake,weight*alpha);
-      stroke(stop,target,0,width*.78,ink,weight*(.9+glow*.1));
+      stroke(stop,target,0,width*.77,ink,weight*(.89+glow*.11));
     }
-    for (const s of [-1,1]) {
-      ctx.save();
-      ctx.translate(0,s*6);
-      stroke(start,y,0,1,wake,.43);
-      ctx.translate(0,s*7);
-      stroke(start,y,0,.9,wake,.26);
-      ctx.restore();
-    }
-    const front = cue === 3 ? stop-(stop-end)*phase : target;
-    halo(locationX(front),front,58,"#16ddeb",glow*.66,.63);
-    halo(locationX(front),front,8,"#eeffff",glow);
-    for (const p of [541,383,298]) {
-      const visible = ease((p-target)/44);
-      if (visible === 0) continue;
-      const r = 2.3+(p-298)*.01;
-      halo(rows[p].x,p,r*6,"#3becf4",visible*.74);
+    const front = cue === 3 ? position(stop,end,ease(phase)) : target;
+    halo(locationX(front),front,57,"#16ddeb",glow*.60,.63);
+    halo(locationX(front),front,10,"#eeffff",glow);
+    for (const p of [547,365]) {
+      const visible = ease((p-target)/46);
+      if (!visible) continue;
+      const r = p === 547 ? 4 : 3;
+      halo(rows[p].x,p,r*6,"#3becf4",visible*.57);
       ctx.fillStyle = "#edffff";
       ctx.globalAlpha = visible;
       ctx.beginPath();
       ctx.arc(rows[p].x,p,r,0,2*Math.PI);
       ctx.fill();
     }
-    if (y < start) marker(locationX(y),y,scan,glow);
+    if (y < start) marker(locationX(y),y,scan,glow,1-move);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
   }
