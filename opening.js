@@ -55,6 +55,7 @@
       const { x, fork } = rows[y];
       ctx.lineTo(x + offset*fork,y);
     }
+    if (!offset) ctx.lineTo(locationX(to),to);
     ctx.lineWidth = width;
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = color;
@@ -101,11 +102,11 @@
     ctx.globalCompositeOperation = "lighter";
     ctx.lineCap = "round";
     const t = elapsed/1000, pulse = Math.sin(Math.PI*phase);
-    const move = 1-Math.pow(1-clamp((t-.04)/2.62),2.45);
-    const y = Math.round(start-(start-stop)*move);
+    const move = 1-Math.pow(1-clamp((t-.04)/2.3),2.55);
+    const y = start-(start-stop)*move;
     const proposals = ease((t-1.05)/1.11);
     const solution = ease((t-1.59)/2.04);
-    const target = Math.round(stop-(stop-end)*solution);
+    const target = stop-(stop-end)*solution;
     const scan = cue === 2 ? phase : ease((t-1.4)/1.39);
     const alpha = ease(t/.45);
     const glow = cue === 3 ? pulse : Math.sin(solution*Math.PI);
@@ -113,8 +114,8 @@
     const ink = line(0,stop,0,end,[[0,"#95fff6"],[.36,"#52eee0"],[.64,"#67bcff"],[1,"#5ebaff00"]]);
     const wake = line(0,y,0,start+.1,[[0,"#abffff"],[.27,"#31d8f1"],[1,"#006ad600"]]);
     const sampled = line(0,stop,0,380,[[0,"#8adfff00"],[.26,"#76ceff"],[.60,"#69bbff"],[1,"#71c5ff00"]]);
+    const bottom = Math.round(stop-(stop-382)*proposals);
     for (const offset of [-.94,-.61,.61,.94]) {
-      const bottom = Math.round(stop-(stop-382)*proposals);
       stroke(stop,bottom,offset,1.55,sampled,.32+level*.62);
       const head = cue === 1 ? Math.round(stop-312*phase) : bottom;
       halo(rows[head].x+offset*rows[head].fork,head,15,"#58daff",level*.8);
@@ -131,9 +132,9 @@
       stroke(start,y,0,.9,wake,.26);
       ctx.restore();
     }
-    const front = cue === 3 ? Math.round(stop-(stop-end)*phase) : target;
-    halo(rows[front].x,front,58,"#16ddeb",glow*.66,.63);
-    halo(rows[front].x,front,8,"#eeffff",glow);
+    const front = cue === 3 ? stop-(stop-end)*phase : target;
+    halo(locationX(front),front,58,"#16ddeb",glow*.66,.63);
+    halo(locationX(front),front,8,"#eeffff",glow);
     for (const p of [541,383,298]) {
       const visible = ease((p-target)/44);
       if (visible === 0) continue;
@@ -145,7 +146,7 @@
       ctx.arc(rows[p].x,p,r,0,2*Math.PI);
       ctx.fill();
     }
-    if (y < start) marker(rows[y].x,y,scan,glow);
+    if (y < start) marker(locationX(y),y,scan,glow);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
   }
