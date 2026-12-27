@@ -154,9 +154,6 @@ if (gallery) {
   const destination = $(".gallery-jump", gallery);
   const position = $("[data-gallery-position]", gallery);
   const status = $("[data-gallery-status]", gallery);
-  const meter = $("[data-gallery-meter]", gallery);
-  const marks = slides.map(() => meter.appendChild(document.createElement("i")));
-  meter.hidden = false;
   const pause = $("[data-gallery-pause]", gallery);
   const concepts = $$(".hero-introduction [data-concept]");
   const diagrams = concepts.map(word => document.getElementById("preview-" + word.dataset.concept));
@@ -172,13 +169,12 @@ if (gallery) {
     if (preview) displayConcept(null);
     current = (current + direction + slides.length) % slides.length;
     slides.forEach((slide, index) => {
-      marks[index].classList.toggle("active", index === current);
       slide.classList.toggle("is-current", index === current);
       slide.setAttribute("aria-hidden", String(index !== current));
     });
     caption.textContent = slides[current].dataset.gallerySlide;
     destination.setAttribute("href", slides[current].dataset.galleryHref);
-    position.textContent = `${current + 1} / ${slides.length}`;
+    position.textContent = [current + 1, slides.length].map(n => String(n).padStart(2, "0")).join(" / ");
     if (announce) status.textContent = `第 ${current + 1} 张，共 ${slides.length} 张，${caption.textContent}`;
   }
 
@@ -297,9 +293,9 @@ if (gallery) {
   });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
+      inView = entry.intersectionRatio >= .5;
       schedulePhoto();
-    }, { threshold: .25 }).observe(viewport);
+    }, { threshold: .5 }).observe(viewport);
   }
   setRotation(rotating);
 }
@@ -308,14 +304,24 @@ if (gallery) {
 const topics = $(".home-overviews");
 if (topics) {
   const items = $$(".home-overview", topics);
+  // Wait for a deliberate hover, but never delay keyboard or deep-link navigation.
+  let pending;
+  const cancelPreview = () => clearTimeout(pending);
   function feature(item) {
-    if (!item || item.classList.contains("is-selected")) return;
-    for (const other of items) other.classList.toggle("is-selected", other === item);
+    cancelPreview();
+    if (item.classList.contains("is-selected")) return;
+    for (const other of items) {
+      other.classList.toggle("was-selected", other.classList.contains("is-selected"));
+      other.classList.toggle("is-selected", other === item);
+    }
   }
   for (const item of items) {
     item.addEventListener("pointerenter", e => {
-      if (e.pointerType === "mouse") feature(item);
+      if (e.pointerType !== "mouse" || !hoverPointer.matches || smallScreen.matches) return;
+      cancelPreview();
+      pending = setTimeout(() => feature(item), 120);
     });
+    item.addEventListener("pointerleave", cancelPreview);
     item.addEventListener("focusin", () => feature(item));
   }
   const fromHash = () => feature(items.find(item => "#" + item.id === location.hash) || items[0]);

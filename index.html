@@ -26,16 +26,16 @@
   <link rel="preload" href="media/decision.webp?v=7a85bdd9b9" as="image" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" href="media/decision-compact.webp?v=0020a8078f" as="image" media="(max-width: 760px)" fetchpriority="high">
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
-  <link rel="stylesheet" href="home.css?v=e344a6cbb7">
+  <link rel="stylesheet" href="home.css?v=835df7fb96">
   <link rel="stylesheet" href="opening.css?v=cb28706e0b">
-  <link rel="stylesheet" href="bulletin.css?v=fb9a1786c6">
+  <link rel="stylesheet" href="bulletin.css?v=b0bd6f2e3e">
   <script defer src="opening.js?v=a68c69653a"></script>
-  <script defer src="site.js?v=785dbd5c84"></script>
+  <script defer src="site.js?v=9c043653b9"></script>
   <script defer src="search.js?v=1e0c6f6268"></script>
-  <script defer src="bulletin.js?v=ba05f8149b"></script>
+  <script defer src="bulletin.js?v=1e3557267b"></script>
   <!-- locale -->
   <link rel="stylesheet" href="language.css?v=c033d94acc">
-  <script defer src="i18n.js?v=65ffd40582"></script>
+  <script defer src="i18n.js?v=e29bcea0b7"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
@@ -154,14 +154,7 @@
     </section>
 
     <section class="bulletin frame" id="updates" aria-labelledby="updates-title" aria-roledescription="轮播">
-      <h2 id="updates-title">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="14" cy="14" r="2.8" fill="currentColor" stroke="none"/>
-          <path d="M9.4 9.4a6.5 6.5 0 0 0 0 9.2m9.2-9.2a6.5 6.5 0 0 1 0 9.2"/>
-          <path d="M6.1 6.1a11.2 11.2 0 0 0 0 15.8m15.8-15.8a11.2 11.2 0 0 1 0 15.8" opacity=".68"/>
-        </svg>
-        最新动态
-      </h2>
+      <h2 id="updates-title">最新动态</h2>
       <div class="bulletin-window" id="bulletin-feed">
         <a href="news-2026-saic-driving-evolution.html"><time datetime="2026-12-21">2026.12.21</time><span>黄岩军教授在上汽技术论坛<wbr>作自动驾驶自进化报告</span></a>
         <a href="news-2026-automotive-innovation-review.html" aria-hidden="true" inert><time datetime="2026-12-18">2026.12.18</time><span>李尚文等的论文获评<wbr>年度高影响力综述论文</span></a>
@@ -223,7 +216,6 @@
               <a class="gallery-jump" href="team.html#members"><span data-gallery-caption>实验室团队合影</span><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
               <span class="hero-gallery-position" data-gallery-position hidden aria-hidden="true"></span>
             </div>
-            <span class="gallery-meter" data-gallery-meter hidden aria-hidden="true"></span>
             <div class="hero-gallery-controls" data-gallery-controls role="group" aria-label="图片轮播控制" hidden>
               <button type="button" data-gallery-prev aria-label="上一张" title="上一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
               <button type="button" data-gallery-pause aria-label="暂停轮播"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.25"/><path class="pause-icon" d="M10 8.8v6.4m4-6.4v6.4"/><path class="play-icon" d="M10 8v8l6-4Z" fill="currentColor" stroke="none"/></svg></button>
@@ -238,35 +230,35 @@
     <section class="home-overviews frame" data-reveal id="site-topics" aria-label="专题总览">
       <article class="home-overview" id="head" aria-labelledby="head-overview-title">
         <a class="overview-link" href="head.html" aria-label="了解详情：HEAD 平台">
-          <div class="overview-thumb overview-diagram"><picture><source media="(max-width: 940px)" srcset="media/previews/architecture-288.webp 288w, media/previews/architecture-640.webp 640w" sizes="(max-width: 740px) 96px, 308px"><img src="media/platform/ui-20261220/architecture.svg" alt="HEAD 总体框架图，HEAD-Engine 居中连接五大模块" width="1760" height="880" loading="lazy" decoding="async"></picture></div>
+          <div class="overview-thumb overview-art"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/cover-engine-mini.svg"><img src="media/previews/cover-engine.svg" alt="HEAD-Engine 与五个功能模块协同工作" width="1000" height="620" loading="lazy" decoding="async"></picture></div>
           <h2 id="head-overview-title">HEAD 平台</h2>
           <span class="overview-button">了解详情</span>
         </a>
       </article>
       <article class="home-overview" id="team" aria-labelledby="team-overview-title">
         <a class="overview-link" href="team.html" aria-label="了解详情：团队概况">
-          <div class="overview-thumb"><img src="media/group-teachers-day.jpg" alt="教师节期间，实验室成员在同济大学大厅合影" width="1707" height="1280" loading="lazy" decoding="async"></div>
+          <div class="overview-thumb"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/class-photo-288.webp 288w, media/previews/class-photo-640.webp 640w" sizes="(max-width: 740px) 32vw, 220px"><img src="media/group-campus.webp" alt="HEAD 实验室成员合影" width="1920" height="1090" loading="lazy" decoding="async"></picture></div>
           <h2 id="team-overview-title">团队概况</h2>
           <span class="overview-button">了解详情</span>
         </a>
       </article>
       <article class="home-overview" id="training" aria-labelledby="training-overview-title">
         <a class="overview-link" href="training.html" aria-label="了解详情：人才培养">
-          <div class="overview-thumb overview-diagram"><picture><img src="media/figures/education.svg" data-figure-en="media/figures/education-en.svg" alt="有组织人才培养模式，从本科到博士后分层递进" width="1200" height="600" loading="lazy" decoding="async"></picture></div>
+          <div class="overview-thumb overview-art"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/cover-education-mini.svg"><img src="media/previews/cover-education.svg" alt="从本科到博士后的四个培养阶段" width="1000" height="620" loading="lazy" decoding="async"></picture></div>
           <h2 id="training-overview-title">人才培养</h2>
           <span class="overview-button">了解详情</span>
         </a>
       </article>
       <article class="home-overview" id="research" aria-labelledby="research-overview-title">
         <a class="overview-link" href="research.html" aria-label="了解详情：科学研究">
-          <div class="overview-thumb overview-diagram"><picture><img src="media/figures/research.svg" data-figure-en="media/figures/research-en.svg" alt="学习型自动驾驶算法与持续进化保障框架" width="1200" height="600" loading="lazy" decoding="async"></picture></div>
+          <div class="overview-thumb overview-art"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/cover-research-mini.svg"><img src="media/previews/cover-research.svg" alt="自动驾驶车辆感知环境并规划行驶轨迹" width="1000" height="620" loading="lazy" decoding="async"></picture></div>
           <h2 id="research-overview-title">科学研究</h2>
           <span class="overview-button">了解详情</span>
         </a>
       </article>
       <article class="home-overview" id="news" aria-labelledby="news-overview-title">
         <a class="overview-link" href="news.html" aria-label="了解详情：新闻动态">
-          <div class="overview-thumb"><picture><source media="(max-width: 940px)" srcset="media/previews/forum-288.webp 288w, media/previews/forum-640.webp 640w" sizes="(max-width: 740px) 96px, 308px"><img src="media/news/2026-saic-driving-evolution-3220fa3affe5.png" alt="黄岩军教授在上汽集团技术创新高峰论坛作主旨报告" width="721" height="462" loading="lazy" decoding="async"></picture></div>
+          <div class="overview-thumb"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/forum-288.webp 288w, media/previews/forum-640.webp 640w" sizes="(max-width: 740px) 32vw, 220px"><img src="media/news/2026-saic-driving-evolution-dd287be18535.png" alt="黄岩军教授在上汽集团技术创新高峰论坛作主旨报告" width="688" height="458" loading="lazy" decoding="async"></picture></div>
           <h2 id="news-overview-title">新闻动态</h2>
           <span class="overview-button">了解详情</span>
         </a>

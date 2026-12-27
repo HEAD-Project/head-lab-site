@@ -26,16 +26,16 @@
   <link rel="preload" href="media/decision.webp?v=7a85bdd9b9" as="image" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" href="media/decision-compact.webp?v=0020a8078f" as="image" media="(max-width: 760px)" fetchpriority="high">
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
-  <link rel="stylesheet" href="home.css?v=e344a6cbb7">
+  <link rel="stylesheet" href="home.css?v=835df7fb96">
   <link rel="stylesheet" href="opening.css?v=cb28706e0b">
-  <link rel="stylesheet" href="bulletin.css?v=fb9a1786c6">
+  <link rel="stylesheet" href="bulletin.css?v=b0bd6f2e3e">
   <script defer src="opening.js?v=a68c69653a"></script>
-  <script defer src="site.js?v=785dbd5c84"></script>
+  <script defer src="site.js?v=9c043653b9"></script>
   <script defer src="search.js?v=1e0c6f6268"></script>
-  <script defer src="bulletin.js?v=ba05f8149b"></script>
+  <script defer src="bulletin.js?v=1e3557267b"></script>
   <!-- locale -->
   <link rel="stylesheet" href="language.css?v=c033d94acc">
-  <script defer src="i18n.js?v=65ffd40582"></script>
+  <script defer src="i18n.js?v=e29bcea0b7"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
@@ -151,11 +151,7 @@
     </section>
 
     <section class="bulletin frame" id="updates" aria-labelledby="updates-title" aria-roledescription="Carousel">
-      <h2 id="updates-title"><svg viewbox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="14" cy="14" r="2.8" fill="currentColor" stroke="none"></circle>
-          <path d="M9.4 9.4a6.5 6.5 0 0 0 0 9.2m9.2-9.2a6.5 6.5 0 0 1 0 9.2"></path>
-          <path d="M6.1 6.1a11.2 11.2 0 0 0 0 15.8m15.8-15.8a11.2 11.2 0 0 1 0 15.8" opacity=".68"></path>
-        </svg>Latest</h2>
+      <h2 id="updates-title">Latest</h2>
       <div class="bulletin-window" id="bulletin-feed">
         <a href="en-news-2026-saic-driving-evolution.html"><time datetime="2026-12-21">21 Dec 2026</time><span>Yanjun Huang discusses self-evolving driving systems at SAIC Motor</span></a>
         <a href="en-news-2026-automotive-innovation-review.html" aria-hidden="true" inert><time datetime="2026-12-18">18 Dec 2026</time><span>Shangwen Li and colleagues honored for a high-impact review</span></a>
@@ -217,7 +213,6 @@
               <a class="gallery-jump" href="en-team.html#members"><span data-gallery-caption>Our team</span><svg viewbox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"></path></svg></a>
               <span class="hero-gallery-position" data-gallery-position hidden aria-hidden="true"></span>
             </div>
-            <span class="gallery-meter" data-gallery-meter hidden aria-hidden="true"></span>
             <div class="hero-gallery-controls" data-gallery-controls role="group" aria-label="Photo slideshow controls" hidden>
               <button type="button" data-gallery-prev aria-label="Previous image" title="Previous image"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"></path></svg></button>
               <button type="button" data-gallery-pause aria-label="Pause slideshow"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.25"></circle><path class="pause-icon" d="M10 8.8v6.4m4-6.4v6.4"></path><path class="play-icon" d="M10 8v8l6-4Z" fill="currentColor" stroke="none"></path></svg></button>
@@ -232,35 +227,35 @@
     <section class="home-overviews frame" data-reveal id="site-topics" aria-label="Explore our work">
       <article class="home-overview" id="head" aria-labelledby="head-overview-title">
         <a class="overview-link" href="en-head.html" aria-label="Learn more · HEAD Platform">
-          <div class="overview-thumb overview-diagram"><picture><source media="(max-width: 940px)" srcset="media/figures/architecture-small-en.svg"><img src="media/figures/architecture-en.svg" alt="HEAD architecture with HEAD-Engine at the center connecting five modules" width="1760" height="880" loading="lazy" decoding="async"></picture></div>
+          <div class="overview-thumb overview-art"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/cover-engine-mini.svg"><img src="media/previews/cover-engine.svg" alt="HEAD-Engine coordinates five modules" width="1000" height="620" loading="lazy" decoding="async"></picture></div>
           <h2 id="head-overview-title">HEAD Platform</h2>
           <span class="overview-button">Learn more</span>
         </a>
       </article>
       <article class="home-overview" id="team" aria-labelledby="team-overview-title">
         <a class="overview-link" href="en-team.html" aria-label="Learn more · Team">
-          <div class="overview-thumb"><img src="media/group-teachers-day.jpg" alt="Lab members gather at Tongji University for Teachers’ Day." width="1707" height="1280" loading="lazy" decoding="async"></div>
+          <div class="overview-thumb"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/class-photo-288.webp 288w, media/previews/class-photo-640.webp 640w" sizes="(max-width: 740px) 32vw, 220px"><img src="media/group-campus.webp" alt="HEAD Lab group photo" width="1920" height="1090" loading="lazy" decoding="async"></picture></div>
           <h2 id="team-overview-title">Team</h2>
           <span class="overview-button">Learn more</span>
         </a>
       </article>
       <article class="home-overview" id="training" aria-labelledby="training-overview-title">
         <a class="overview-link" href="en-training.html" aria-label="Learn more · Education">
-          <div class="overview-thumb overview-diagram"><picture><img src="media/figures/education-en.svg" data-figure-en="media/figures/education-en.svg" alt="Research training from undergraduate study to postdoctoral work" width="1200" height="600" loading="lazy" decoding="async"></picture></div>
+          <div class="overview-thumb overview-art"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/cover-education-mini.svg"><img src="media/previews/cover-education.svg" alt="Four stages of research training, from undergraduate study to postdoctoral research" width="1000" height="620" loading="lazy" decoding="async"></picture></div>
           <h2 id="training-overview-title">Education</h2>
           <span class="overview-button">Learn more</span>
         </a>
       </article>
       <article class="home-overview" id="research" aria-labelledby="research-overview-title">
         <a class="overview-link" href="en-research.html" aria-label="Learn more · Research">
-          <div class="overview-thumb overview-diagram"><picture><img src="media/figures/research-en.svg" data-figure-en="media/figures/research-en.svg" alt="A framework for testing and improving learning-based autonomous driving systems" width="1200" height="600" loading="lazy" decoding="async"></picture></div>
+          <div class="overview-thumb overview-art"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/cover-research-mini.svg"><img src="media/previews/cover-research.svg" alt="An autonomous vehicle senses its surroundings and plans a path" width="1000" height="620" loading="lazy" decoding="async"></picture></div>
           <h2 id="research-overview-title">Research</h2>
           <span class="overview-button">Learn more</span>
         </a>
       </article>
       <article class="home-overview" id="news" aria-labelledby="news-overview-title">
         <a class="overview-link" href="en-news.html" aria-label="Learn more · News">
-          <div class="overview-thumb"><picture><source media="(max-width: 940px)" srcset="media/previews/forum-288.webp 288w, media/previews/forum-640.webp 640w" sizes="(max-width: 740px) 96px, 308px"><img src="media/news/2026-saic-driving-evolution-3220fa3affe5.png" alt="Professor Yanjun Huang delivers a keynote at the technology forum hosted by SAIC Motor" width="721" height="462" loading="lazy" decoding="async"></picture></div>
+          <div class="overview-thumb"><picture><source media="(max-width: 940px), (pointer: coarse)" srcset="media/previews/forum-288.webp 288w, media/previews/forum-640.webp 640w" sizes="(max-width: 740px) 32vw, 220px"><img src="media/news/2026-saic-driving-evolution-dd287be18535.png" alt="Professor Yanjun Huang delivers a keynote at the technology forum hosted by SAIC Motor" width="688" height="458" loading="lazy" decoding="async"></picture></div>
           <h2 id="news-overview-title">News</h2>
           <span class="overview-button">Learn more</span>
         </a>

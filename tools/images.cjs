@@ -25,11 +25,12 @@ async function build() {
     education: 'training-organized-model.png',
     research: 'head-research-learning-framework.png',
     team: 'group-outdoors.webp',
+    'class-photo': 'group-teachers-day.jpg',
     forum: 'news/2026-saic-driving-evolution-3220fa3affe5.png'
   };
   for (const [name, file] of Object.entries(originals)) {
     const src = await readSource(file);
-    const format = file.endsWith('.webp') || name === 'forum'
+    const format = file.endsWith('.webp') || file.endsWith('.jpg') || name === 'forum'
       ? {quality: 88, effort: 6, smartSubsample: true}
       : {lossless: true, effort: 6};
     for (const width of [288, 640]) {
