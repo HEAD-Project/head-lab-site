@@ -1,4 +1,11 @@
 /* Home masthead and featured sections */
+/* Touch browsers can skip backdrop blur on sticky layers. The header still
+   fades in with scroll, but the news ticker stays legible only below it. */
+@media (max-width: 940px), (pointer: coarse) {
+  .js .site-header::before {
+    background: linear-gradient(115deg, #081423, #0b2035 64%, #102e40);
+  }
+}
 .hero {
   position: relative;
   isolation: isolate;
