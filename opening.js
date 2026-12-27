@@ -1,4 +1,4 @@
-// The road, trajectories and projected marker share the terrain's 1800 × 1120 view.
+// The road, trajectories and light trail share the terrain's 1800 × 1120 view.
 (() => {
   const cover = document.querySelector(".lab-cover");
   const canvas = cover?.querySelector(".cover-route");
@@ -84,50 +84,38 @@
     ctx.strokeStyle = color;
     ctx.stroke();
   }
-  function marker(x,y,scan,shine,drift) {
+  // Add light directly to the projected spline. The highlight has no outline
+  // or fixed glyph, and the outside strokes fall off before the core.
+  function lightOnRoad(y,scan,shine,drift) {
+    const x = locationX(y);
+    const angle = Math.atan2(-2,locationX(y-1)-locationX(y+1));
+    const bloom = Math.sin(scan*Math.PI);
+    const radius = 76+24*drift+10*bloom;
+    const upper = y-radius, lower = Math.min(start,Math.ceil(y+radius));
+    const band = line(0,y-radius,0,y+radius,[
+      [0,"#259ce800"],[.16,"#2daae525"],[.36,"#48f2f68f"],[.5,"#d9fffe"],
+      [.68,"#3afde69e"],[.85,"#21b7de2b"],[1,"#0784d800"]
+    ]);
     ctx.save();
     ctx.translate(x,y);
-    halo(0,0,142,"#1172e3",.52,.55);
-    halo(0,0,80,"#03cfed",.51,.58);
-
-    // A single glancing reflection on the sensing plane, open at the rear.
-    ctx.save();
-    ctx.scale(1,projection);
-    ctx.rotate(Math.atan2(-1/projection,locationX(y-1)-x));
-    ctx.strokeStyle = line(-66,0,95,0,[[0,"#58bdff00"],[.5,"#72e0f461"],[1,"#bafffa"]]);
-    for (const [r,a] of [[86,.65],[86+108*scan,Math.sin(scan*Math.PI)*.65]]) {
-      if (a < .01) continue;
-      ctx.beginPath();
-      ctx.arc(0,0,r,-2.6,2.6);
-      ctx.globalAlpha = a;
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
-    }
+    ctx.rotate(angle);
+    halo(0,0,190,"#008fef",.49,.43);
+    halo(0,0,132,"#06e6cb",.45+shine*.18,.25);
+    halo(0,0,78,"#b9fffb",.48,.087);
     ctx.restore();
-
-    // Carry the colour and tangent of the wake into the rounded leading light.
-    ctx.rotate(Math.atan2(-2,locationX(y-1)-locationX(y+1)));
-    ctx.scale(1+drift*.24,1-drift*.1);
-    halo(-18,0,115,"#04caef",.52,.205);
-    halo(4,0,52,"#50faeb",.5+shine*.24,.48);
-    ctx.globalAlpha = 1;
-    for (const sign of [-1,1]) {
-      ctx.save();
-      ctx.scale(1,sign);
-      ctx.fillStyle = line(-104,0,48,0,[
-        [0,"#1c7eff00"],[.49,"#30cff05e"],[.87,"#a5ffff"],[1,"#ebffff"]
-      ]);
-      ctx.beginPath();
-      ctx.moveTo(-111,10);
-      ctx.bezierCurveTo(-51,11,-15,29,37,5);
-      ctx.quadraticCurveTo(44,1,39,-.65);
-      ctx.bezierCurveTo(0,-1,-26,11,-111,10);
-      ctx.fill();
-      ctx.restore();
+    for (const [width,power] of [[33,.033],[22,.047],[14,.068],[9,.125],[5,.39],[2.4,.88]]) {
+      stroke(lower,upper,0,width,band,power);
     }
-    halo(9,0,48,"#ebffff",.76,.18);
-    halo(28,0,22,"#77fff1",.45,.7);
-    ctx.restore();
+    if (bloom > .005) {
+      for (const side of [-1,1]) {
+        const edge = side*(12+68*scan);
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(angle);
+        halo(0,edge,125,"#51dbee",bloom*.28,.052);
+        ctx.restore();
+      }
+    }
   }
 
   function paint(elapsed, cue = 0, phase = 0) {
@@ -176,7 +164,7 @@
       ctx.arc(rows[p].x,p,r,0,2*Math.PI);
       ctx.fill();
     }
-    if (y < start) marker(locationX(y),y,scan,glow,1-move);
+    if (y < start) lightOnRoad(y,scan,glow,1-move);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
   }
