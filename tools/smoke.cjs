@@ -184,7 +184,7 @@ async function cases(page, mobile) {
     await page.waitForURL("**/head.html#applications");
   }
   const controls = page.locator(".case-nav button");
-  assert.equal(await controls.count(), 6, "应用案例数量");
+  assert.equal(await controls.count(), 7, "应用案例数量");
   await page.locator('.case-nav [aria-controls="case-rover"]').click();
   await page.waitForURL("**/head.html#case-rover");
   if (mobile) {
@@ -214,6 +214,13 @@ async function cases(page, mobile) {
   });
   const count = await page.evaluate(() => history.length);
   await page.locator('.case-nav [aria-controls="case-rover"]').press("ArrowRight");
+  await page.waitForURL("**/head.html#case-lunar");
+  const lunar = page.locator("#case-lunar video");
+  await lunar.waitFor({ state: "visible" });
+  assert.match(await lunar.getAttribute("src"), /lunar-viper\.mp4/);
+  assert.notEqual(await lunar.getAttribute("data-poster"), await video.getAttribute("data-poster"));
+  assert.ok(await video.evaluate(el => el.paused), "切换到月球车时越野车应暂停");
+  await page.locator('.case-nav [aria-controls="case-lunar"]').press("ArrowRight");
   await page.waitForURL("**/head.html#case-fleet");
   assert.equal(await page.evaluate(() => history.length), count, "案例切换不应新增历史记录");
   await page.locator('[aria-controls="adaptive-test"]').click();

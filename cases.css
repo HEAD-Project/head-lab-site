@@ -19,7 +19,7 @@
 .casebook .lead-copy { color: #c2d4e5; text-align:start; }
 .casebook .case-copy p:is(:lang(zh),:lang(en)) { text-align:start; }
 .case-nav {
-  display: grid; grid-template-columns: repeat(6,minmax(0,1fr));
+  display: grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr);
   gap: clamp(10px,1.25vw,18px); margin-block: 24px 0;
 }
 .case-nav button {
@@ -72,9 +72,11 @@
     fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.5;
   }
   .case-copy dd:is(:lang(zh),:lang(en)) { font-size:1rem; line-height:1.5; }
-  .case-nav { gap:clamp(8px,1vw,14px); margin-top:clamp(18px,1.8vw,28px); }
+  .case-nav { gap:clamp(6px,.75vw,12px); margin-top:clamp(18px,1.8vw,28px); }
+}
+@media (width > 1140px) {
   .case-nav button {
-    grid-template-columns:minmax(0,42%) auto; align-items:center; padding:6px;
+    grid-template-columns:minmax(0,min(40%,100% - 6.15em)) auto; align-items:center; padding:6px; min-height:44px;
     border:1px solid transparent; background:#d6eeff0b;
     font-size:clamp(.875rem,1.15vw,1rem); color:#d2e3ef;
   }
@@ -88,7 +90,6 @@
   .case-copy dl div { gap:1px; }
   .case-copy dt { font-size:1rem; }
   .case-copy dd:is(:lang(zh),:lang(en)) { font-size:.9rem; }
-  .case-nav button { padding:5px; }
 }
 @media (960px < width <= 1020px) {
   .case-panel { grid-template-columns:minmax(0,1fr) 334px; gap:24px; }
@@ -206,8 +207,10 @@
   .rsi-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media(max-width: 700px) {
-  .case-nav { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-block: 21px; }
-  .case-nav button { font-size: .875rem; }
+  /* Four vehicle cases, then three system cases. Each row fills the player width. */
+  .case-nav { display:flex; flex-wrap:wrap; gap:clamp(6px,1.9vw,10px); margin-block: 21px; }
+  .case-nav button { flex:1 0 21%; min-width:0; font-size:.875rem; }
+  .case-nav button:nth-child(n+5) { flex-basis:30%; }
   .case-nav span { padding-block: 5px; }
   .case-copy dl div { font-size: .94rem; grid-template-columns: 5.6em minmax(0,1fr); gap: 8px; }
   .rsi-metrics { grid-template-columns: minmax(0,1fr); }
@@ -222,6 +225,11 @@
   .grant-titles strong { color: #106662; font-size: .9rem; }
   .grant-titles span { text-wrap: balance; }
   .case-nav button { font-size: clamp(.8rem,3.45vw,.875rem); }
+}
+@media (max-width: 359px) {
+  /* Share the short UTV label's spare space with its neighbouring English labels. */
+  .case-nav:lang(en) button[aria-controls="case-rover"] { flex-basis:13%; }
+  .case-nav:lang(en) button:nth-child(-n+4) img { height:calc(13.5vw - 5px); }
 }
 
 .case-panel video { scroll-margin-top: var(--chapter-bar); }

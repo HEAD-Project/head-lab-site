@@ -26,17 +26,17 @@
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
   <link rel="stylesheet" href="platform.css?v=34e9c2fa8d">
   <link rel="stylesheet" href="teaching.css?v=9ed87eb47a">
-  <link rel="stylesheet" href="cases.css?v=6e3a9e9f0f">
+  <link rel="stylesheet" href="cases.css?v=8143b579cc">
   <script defer src="site.js?v=785dbd5c84"></script>
-  <script defer src="search.js?v=e5d24b0b68"></script>
+  <script defer src="search.js?v=1e0c6f6268"></script>
   <script defer src="lifecycle.js?v=5d181263a2"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
   <script defer src="head-interactions.js?v=8571a46485"></script>
   <script defer src="cases.js?v=6cae09996d"></script>
   <!-- locale -->
   <link rel="stylesheet" href="language.css?v=c033d94acc">
-  <script defer src="i18n-head.js?v=16757af4c7"></script>
-  <script defer src="i18n.js?v=8b177f5514"></script>
+  <script defer src="i18n-head.js?v=2de6483932"></script>
+  <script defer src="i18n.js?v=65ffd40582"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
@@ -661,6 +661,21 @@
               </dl>
             </div>
           </article>
+          <article class="case-panel" id="case-lunar" aria-labelledby="lunar-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" data-poster="media/applications/lunar-viper.webp?v=40a7e8d67a" src="media/applications/lunar-viper.mp4?v=598aae6e6b" aria-label="VIPER 月球车路径跟踪仿真演示">
+              <a href="media/applications/lunar-viper.mp4?v=598aae6e6b">打开月球车路径跟踪演示视频</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="lunar-title">月球车路径跟踪</h4>
+              <p>在模拟月球重力下，VIPER 月球车沿弯道行驶。对比实际轨迹与参考路径，观察转弯时的横向偏差和车身侧倾。</p>
+              <h5>评测指标</h5>
+              <dl>
+                <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10V3l8 2.5L4 8m0 6h18a3.5 3.5 0 0 1 0 7H10a3.5 3.5 0 0 0 0 7h12"/><circle cx="25" cy="28" r="2.5"/></svg>路径完成度</dt><dd>月球车已行驶的路径占全程的比例</dd></div>
+                <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4v24m22-24v24" stroke-dasharray="3 4"/><path d="M5 16h22M9 12l-4 4 4 4m14-8 4 4-4 4M16 6v5m0 10v5"/></svg>横向误差</dt><dd>月球车相对参考路径的横向偏移</dd></div>
+                <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26h26M3 22l25-9M20 26a17 17 0 0 0-1-6" /><g transform="rotate(-20 15 15)"><rect x="7" y="8" width="16" height="6" rx="1"/><path d="M10 14v3m10-3v3M15 8V4m-3 0h6"/></g></svg>车身侧倾角</dt><dd>转弯时车身绕纵轴倾斜的角度</dd></div>
+              </dl>
+            </div>
+          </article>
           <article class="case-panel" id="case-fleet" aria-labelledby="fleet-title">
             <video controls playsinline muted preload="none" width="1280" height="720" data-poster="media/applications/fleet.webp?v=6d80b15a6d" src="media/applications/fleet.mp4?v=476b6284d2" aria-label="多台自动导引车协同调度仿真演示，新版界面合成演示">
               <a href="media/applications/fleet.mp4?v=476b6284d2">打开多台自动导引车协同调度演示视频</a>
@@ -711,6 +726,7 @@
           <button type="button" aria-controls="case-quadruped"><img src="media/platform/ui-20261220/trial-quadruped.webp?v=fd5eb436ba" width="256" height="144" alt="" loading="lazy"><span>机器狗</span></button>
           <button type="button" aria-controls="case-suspension"><img src="media/platform/ui-20261220/trial-suspension.webp" width="256" height="144" alt="" loading="lazy"><span>智能悬架</span></button>
           <button type="button" aria-controls="case-rover"><img src="media/platform/ui-20261220/trial-rover.webp?v=85943c67e6" width="256" height="144" alt="" loading="lazy"><span>越野车</span></button>
+          <button type="button" aria-controls="case-lunar"><img src="media/platform/ui-20261220/trial-lunar-viper.webp?v=0a5499375a" width="256" height="144" alt="" loading="lazy"><span>月球车</span></button>
           <button type="button" aria-controls="case-fleet"><img src="media/platform/ui-20261220/trial-fleet.webp" width="256" height="144" alt="" loading="lazy"><span>多 AGV 调度</span></button>
           <button type="button" aria-controls="case-chassis"><img src="media/platform/ui-20261220/trial-chassis.webp" width="256" height="144" alt="" loading="lazy"><span>底盘控制</span></button>
           <button type="button" aria-controls="case-energy"><img src="media/platform/ui-20261220/trial-energy.webp" width="256" height="144" alt="" loading="lazy"><span>能量管理</span></button>

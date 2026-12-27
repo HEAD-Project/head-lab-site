@@ -67,6 +67,7 @@ window.HEAD_EN = {
   "科研项目与工程验证": "Research projects and engineering validation",
   "机器狗运动控制": "Quadruped motion control",
   "转向与悬架联合设计": "Steering and suspension design",
+  "月球车路径跟踪": "Lunar rover path tracking",
   "越野车路径跟踪": "Off-road path tracking",
   "多台自动导引车协同调度": "AGV fleet scheduling",
   "车辆底盘动力学控制": "Vehicle dynamics control",

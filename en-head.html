@@ -26,17 +26,17 @@
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
   <link rel="stylesheet" href="platform.css?v=34e9c2fa8d">
   <link rel="stylesheet" href="teaching.css?v=9ed87eb47a">
-  <link rel="stylesheet" href="cases.css?v=6e3a9e9f0f">
+  <link rel="stylesheet" href="cases.css?v=8143b579cc">
   <script defer src="site.js?v=785dbd5c84"></script>
-  <script defer src="search.js?v=e5d24b0b68"></script>
+  <script defer src="search.js?v=1e0c6f6268"></script>
   <script defer src="lifecycle.js?v=5d181263a2"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
   <script defer src="head-interactions.js?v=8571a46485"></script>
   <script defer src="cases.js?v=6cae09996d"></script>
   <!-- locale -->
   <link rel="stylesheet" href="language.css?v=c033d94acc">
-  <script defer src="i18n-head.js?v=16757af4c7"></script>
-  <script defer src="i18n.js?v=8b177f5514"></script>
+  <script defer src="i18n-head.js?v=2de6483932"></script>
+  <script defer src="i18n.js?v=65ffd40582"></script>
   <script defer src="language.js?v=473e1624bf"></script>
   <!-- /locale -->
 </head>
@@ -648,11 +648,26 @@
             <div class="case-copy">
               <h4 id="rover-title">Off-road path tracking</h4>
               <p>A UTV follows a marked route over uneven terrain. <span class="keep-together">Watch where </span><span class="keep-together">it deviates from the path</span> and how the vehicle tilts.<small class="case-note" id="rover-caption"> The plots illustrate the interface using data from a separate simulation.</small></p>
-              <h5>evaluation metrics</h5>
+              <h5>Evaluation metrics</h5>
               <dl>
                 <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M4 10V3l8 2.5L4 8m0 6h18a3.5 3.5 0 0 1 0 7H10a3.5 3.5 0 0 0 0 7h12"></path><circle cx="25" cy="28" r="2.5"></circle></svg>Completion</dt><dd>Fraction of the route covered</dd></div>
                 <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M5 4v24m22-24v24" stroke-dasharray="3 4"></path><path d="M5 16h22M9 12l-4 4 4 4m14-8 4 4-4 4M16 6v5m0 10v5"></path></svg>Lateral error</dt><dd>Lateral offset from the reference path</dd></div>
                 <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M2 18h5l3-9 4 15 4-19 4 18 3-9 2 4h3"></path><path d="M3 27h26" stroke-dasharray="2 4"></path></svg>Stability</dt><dd>Changes in body orientation over uneven terrain</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="case-panel" id="case-lunar" aria-labelledby="lunar-title">
+            <video controls playsinline muted preload="none" width="1280" height="720" data-poster="media/applications/lunar-viper.webp?v=40a7e8d67a" src="media/applications/lunar-viper.mp4?v=598aae6e6b" aria-label="Simulation of the VIPER lunar rover following a curved path">
+              <a href="media/applications/lunar-viper.mp4?v=598aae6e6b">Open the lunar rover path tracking video</a>
+            </video>
+            <div class="case-copy">
+              <h4 id="lunar-title">Lunar rover path tracking</h4>
+              <p>VIPER follows a bend under simulated lunar gravity. Compare its trajectory with the reference path and track lateral error and body roll.</p>
+              <h5>Evaluation metrics</h5>
+              <dl>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M4 10V3l8 2.5L4 8m0 6h18a3.5 3.5 0 0 1 0 7H10a3.5 3.5 0 0 0 0 7h12"></path><circle cx="25" cy="28" r="2.5"></circle></svg>Completion</dt><dd>Fraction of the route completed by the rover</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M5 4v24m22-24v24" stroke-dasharray="3 4"></path><path d="M5 16h22M9 12l-4 4 4 4m14-8 4 4-4 4M16 6v5m0 10v5"></path></svg>Lateral error</dt><dd>Lateral offset from the reference path</dd></div>
+                <div><dt><svg viewbox="0 0 32 32" aria-hidden="true"><path d="M3 26h26M3 22l25-9M20 26a17 17 0 0 0-1-6"></path><g transform="rotate(-20 15 15)"><rect x="7" y="8" width="16" height="6" rx="1"></rect><path d="M10 14v3m10-3v3M15 8V4m-3 0h6"></path></g></svg>Roll angle</dt><dd>Rotation about the rover’s longitudinal axis</dd></div>
               </dl>
             </div>
           </article>
@@ -706,6 +721,7 @@
           <button type="button" aria-controls="case-quadruped"><img src="media/platform/ui-20261220/trial-quadruped.webp?v=fd5eb436ba" width="256" height="144" alt="" loading="lazy"><span>Quadruped</span></button>
           <button type="button" aria-controls="case-suspension"><img src="media/platform/ui-20261220/trial-suspension.webp" width="256" height="144" alt="" loading="lazy"><span>Suspension</span></button>
           <button type="button" aria-controls="case-rover"><img src="media/platform/ui-20261220/trial-rover.webp?v=85943c67e6" width="256" height="144" alt="" loading="lazy"><span>UTV</span></button>
+          <button type="button" aria-controls="case-lunar"><img src="media/platform/ui-20261220/trial-lunar-viper.webp?v=0a5499375a" width="256" height="144" alt="" loading="lazy"><span>Lunar rover</span></button>
           <button type="button" aria-controls="case-fleet"><img src="media/platform/ui-20261220/trial-fleet.webp" width="256" height="144" alt="" loading="lazy"><span>AGV fleet</span></button>
           <button type="button" aria-controls="case-chassis"><img src="media/platform/ui-20261220/trial-chassis.webp" width="256" height="144" alt="" loading="lazy"><span>Chassis</span></button>
           <button type="button" aria-controls="case-energy"><img src="media/platform/ui-20261220/trial-energy.webp" width="256" height="144" alt="" loading="lazy"><span>Energy</span></button>
