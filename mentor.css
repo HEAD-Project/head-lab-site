@@ -174,10 +174,9 @@
   .pi-role .faculty-home { text-align:center; text-wrap:balance; }
   .pi-card .pi-affiliation { justify-content:center; gap:0 8px; }
   .pi-card p.pi-topics { padding-top:3px; }
-  .pi-topics:lang(zh) strong, .pi-topic:lang(zh) { display:block; }
+  .pi-topic:lang(zh) { display:block; white-space:normal; }
   .pi-topics:lang(en) { hyphens:auto; }
-  .pi-topics:lang(zh) .pi-prose { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  .pi-topic:lang(zh) { white-space:normal; }
+  .pi-topic:lang(zh) + .pi-prose { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .mentor-gallery { margin:0; justify-self:center; }
   .js .mentor-gallery[data-browse] { display:block; width:auto; }
   .js .mentor-gallery[data-browse] figure:not(:first-child) { display:none; }
@@ -220,19 +219,66 @@
   .team-section.section { padding-block:32px; }
 }
 
-/* The large photos and their captions appear only when the visitor opens the album. */
-dialog.image-dialog.has-album[open] { grid-template-rows:auto minmax(0,1fr) auto; }
-.image-dialog.has-album .image-stage:not(.is-zoomed) img { max-height:calc(100dvh - 188px); margin:auto; }
-.image-dialog .image-stage:not(.is-zoomed) img[src$="/faculty-address-2022.jpg"] { max-width:600px; }
-.image-dialog .image-stage:not(.is-zoomed) img[src$="/ceai-2024.jpg"] { max-width:800px; }
+/* Match the 2022 address photo. Changing sources or captions must not move the controls. */
+dialog.image-dialog.has-album[open] {
+  --album-title:52px;
+  /* 600 × 360 image, 36px horizontal breathing room, 50px pager and 22px frame. */
+  width:min(658px, 100% - 30px);
+  height:min(calc(432px + var(--album-title)), 100dvh - 30px);
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:var(--album-title) minmax(0,1fr) auto;
+}
+dialog.image-dialog.has-album:lang(en) { --album-title:72px; }
+.image-dialog.has-album .image-dialog-top p {
+  max-height:100%;
+  overflow:auto;
+  line-height:1.4;
+  text-wrap:balance;
+}
+.image-dialog.has-album .image-stage:not(.is-zoomed) {
+  container-type:size;
+  grid-template-rows:minmax(0,1fr);
+  justify-items:center;
+  overflow:hidden;
+}
+.image-dialog.has-album .image-stage:not(.is-zoomed) img {
+  width:min(600px, 100%, 100cqh * 5 / 3);
+  height:auto;
+  max-height:100%;
+  aspect-ratio:5 / 3;
+  object-fit:cover;
+}
+/* Keep full-length subjects and the event lettering inside the shared frame. */
+.image-dialog.has-album img[src$="/chen-cambridge-workshop-2024.jpg"],
+.image-dialog.has-album img[src$="/ceai-2024.jpg"] { object-position:center bottom; }
+.image-dialog.has-album img[src$="/science-camp-2024.png"] { object-position:center 82%; }
 .image-dialog .photo-pager { display:flex; justify-content:center; gap:12px; align-items:center; padding-top:6px; }
 .photo-pager span { min-width:4em; font-size:.875rem; color:#cedce4; text-align:center; font-variant-numeric:tabular-nums; }
 .image-dialog .photo-pager button { border:0; width:44px; padding:10px; color:var(--teal); }
 .photo-pager svg { display:block; fill:none; stroke:currentColor; stroke-width:1.6; }
 .photo-pager button:is(:hover,:focus-visible) { background:#ffffff15; }
 @media (max-width:940px) {
-  body > dialog.image-dialog.has-album[open] { grid-template-rows:auto minmax(0,1fr) auto auto; }
-  .image-dialog.has-album .image-stage:not(.is-zoomed) img { max-height:none; }
+  body > dialog.image-dialog.has-album[open] {
+    --album-title:clamp(60px, 195px - 21vw, 122px);
+    --album-controls:106px;
+    width:min(658px, 100%);
+    height:min(100dvh, var(--album-title) + min(60vw, 360px) + var(--album-controls) + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+    margin:auto;
+    border-radius:8px;
+    grid-template-rows:calc(var(--album-title) + env(safe-area-inset-top)) minmax(0,1fr) auto auto;
+  }
+  body > dialog.image-dialog.has-album[open]:lang(en) { --album-title:clamp(82px, 273px - 28vw, 186px); }
+  .image-dialog.has-album .image-dialog-top { align-items:start; }
+  .image-dialog.has-album .image-dialog-top p { padding-top:5px; }
+}
+@media (min-width:540px) and (max-width:940px) and (orientation:landscape) {
+  body > dialog.image-dialog.has-album[open] {
+    --album-controls:56px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:calc(var(--album-title) + env(safe-area-inset-top)) minmax(0,1fr) auto;
+  }
+  .image-dialog.has-album :is(.image-dialog-top, .image-stage) { grid-column:1 / -1; }
+  .image-dialog.has-album .photo-pager { padding-bottom:calc(6px + env(safe-area-inset-bottom)); }
 }
 
 

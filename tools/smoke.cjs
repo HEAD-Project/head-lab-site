@@ -342,11 +342,22 @@ async function faculty(page, english = false) {
     assert.equal(new Set(paths).size, 4);
     await images.first().click();
     const viewer = page.locator(".image-dialog[open]");
+    const frame = () => viewer.evaluate(async dialog => {
+      const img = dialog.querySelector("img");
+      await img.decode();
+      return [dialog, img, dialog.querySelector(".photo-pager")].map(el => {
+        const { x, y, width, height } = el.getBoundingClientRect();
+        return [x, y, width, height];
+      });
+    });
+    const initial = await frame();
     await viewer.locator(".photo-pager button").last().click();
     assert.equal(await viewer.locator("img").getAttribute("src"), paths[1]);
+    assert.deepEqual(await frame(), initial, "导师相册翻页时弹窗、图片和翻页按钮应保持原位");
     await page.keyboard.press("ArrowLeft");
     assert.equal(await viewer.locator("img").getAttribute("src"), paths[0]);
     await page.keyboard.press("Escape");
+    await viewer.waitFor({ state: "hidden" });
   }
 }
 

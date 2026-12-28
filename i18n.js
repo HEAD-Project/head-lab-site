@@ -740,7 +740,7 @@ window.HEAD_EN = {
   "显示后面的章节": "Show next sections",
   "放大": "Zoom in",
   "适应屏幕": "Fit to screen",
-  "查看原图": "Full diagram",
+  "查看原图": "View original",
   "图片预览，按回车缩放，放大后可拖动或用方向键查看": "Press Enter to zoom. Drag or use the arrow keys to move around the enlarged image.",
   "已复制": "Copied",
   "邮箱已复制": "Email address copied",

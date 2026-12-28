@@ -208,9 +208,9 @@ def english_page(name, source, words):
         period.text = f'{MONTHS[int(month)-1][:3]} {year}'
         period.tail = ' · '
         milestone.find('strong').tail = ' released'
-    # Keep a complete sentence per mentor for assistive technology and search.
+    # Use English punctuation and spacing in each mentor's research areas.
     for card in doc.xpath('//*[@class="pi-card"]'):
-        for node, mark in zip(card.xpath('.//*[@class="pi-prose"]'), (' include ', ', ', ', and ', '.')):
+        for node, mark in zip(card.xpath('.//*[@class="pi-prose"]'), (': ', ', ', ', and ', '.')):
             node.text = mark
     for node in doc.xpath('//*[@class="pi-topic"]/*[last()]'):
         if node.tail:
@@ -248,7 +248,7 @@ def english_page(name, source, words):
 def excerpt(node):
     # Word boundaries between neighbouring labels, controls and descriptions matter in English.
     chunks = [part.strip() for part in node.itertext() if part.strip()]
-    return re.sub(r'\s+([,.;!?])', r'\1', ' '.join(chunks))
+    return re.sub(r'\s+([,.;:!?])', r'\1', ' '.join(chunks))
 
 
 def english_rows(pages, topics, stories, projects, members, words):
