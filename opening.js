@@ -10,7 +10,7 @@
   const skip = button.querySelector("span").textContent;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const duration = 3850, viewWidth = 1800, viewHeight = 1120;
-  const start = 938, end = 178, stop = 694;
+  const start = 938, end = 178, stop = 694, merge = 382;
   const road = [[130,1560,-2],[250,1270,-3.6],[362,948,0],[560,1412,0],
                 [722,1056,-3.51],[942,102,-5.1],[1120,-850,-5.5]];
   const clamp = x => Math.max(0,Math.min(x,1));
@@ -18,11 +18,18 @@
     x = clamp(x);
     return x*x*(3-2*x);
   }
-  function locationX(y) {
-    const i = road.findIndex(point => point[0] > y);
-    const [a,x,m] = road[i-1], [b,z,n] = road[i], d = b-a, t = (y-a)/d;
+  function locationX(y, path = road) {
+    const i = path.findIndex(point => point[0] > y);
+    const [a,x,m] = path[i-1], [b,z,n] = path[i], d = b-a, t = (y-a)/d;
     return x+t*(d*m+t*(3*(z-x)-d*(2*m+n)+t*(2*(x-z)+d*(m+n))));
   }
+
+  // Match the road tangent at both ends and the inner trail's bend radius at the apex.
+  // Each spline knot holds [y, x, dx/dy] in the terrain's coordinate system.
+  const roadKnot = y => [y, locationX(y), (locationX(y+1)-locationX(y-1))/2];
+  const outerTurn = [
+    roadKnot(merge), [500,1385,3.089], [577,1488,0], [636,1404.8,-3.525], roadKnot(stop)
+  ];
 
   // Measure distance in the road plane, compensating for vertical foreshortening.
   // The light then eases through the bends without snapping to a new heading.
@@ -34,8 +41,8 @@
     if (y < start) length += Math.hypot(1/projection,x-rows[y+1].x);
     // Spread the inside turn over a longer arc so it keeps curving past the apex.
     const span = 142+(y-540)*.48;
-    const inner = x - span*ease((stop-y)/200)*ease((y-382)/172);
-    const outer = x + .88*span*ease((stop-y)/140)*ease((y-382)/145);
+    const inner = x - span*ease((stop-y)/200)*ease((y-merge)/172);
+    const outer = y > merge && y < stop ? locationX(y,outerTurn) : x;
     rows[y] = { x, inner, outer, length };
   }
   function position(from,to,fraction) {
@@ -141,8 +148,8 @@
     // Let the alternative paths disappear once the route has been selected.
     if (level > .001) {
       const sampled = line(0,stop,0,380,[[0,"#8adfff00"],[.24,"#7ad2ff"],[.63,"#69bbff"],[1,"#71c5ff00"]]);
-      const bottom = position(stop,382,proposals);
-      const head = cue === 1 ? position(stop,382,ease(phase)) : bottom;
+      const bottom = position(stop,merge,proposals);
+      const head = cue === 1 ? position(stop,merge,ease(phase)) : bottom;
       for (const track of ["inner","outer"]) {
         stroke(stop,bottom,track,1.9,sampled,level*.81);
         halo(trackX(head,track),head,18,"#65dcff",level*.74);
