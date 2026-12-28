@@ -79,6 +79,21 @@ async function education(page) {
   assert(await page.locator("#postdoc").isVisible(), "保留手动选中的学段");
   assert.equal(await page.locator("#outcomes [data-switch], #outcomes .project-gallery, #outcomes video").count(), 0);
   assert(await page.locator("#student-awards-title").isVisible());
+  const checkQuote = (el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    // Compare line centers so that the larger numerals in the quotation do not count as a wrap.
+    const centers = [...range.getClientRects()].filter(r => r.width).map(r => r.top + r.height / 2);
+    const oneLine = Math.max(...centers) - Math.min(...centers) < parseFloat(getComputedStyle(el).fontSize);
+    return el.scrollWidth <= el.clientWidth + 1 && (innerWidth < 1200 || oneLine);
+  };
+  assert(await page.locator(".mentoring-quote blockquote").evaluate(checkQuote), "导师引语换行或溢出");
+  for (const tab of await page.locator(".voices .switch-choices a").all()) {
+    await tab.click();
+    const panel = page.locator(await tab.getAttribute("href"));
+    assert(await panel.isVisible());
+    assert(await panel.locator("blockquote").evaluate(checkQuote), "学生引语换行或溢出");
+  }
   const album = page.locator("#student-album");
   assert.doesNotMatch(await page.locator(".forum-band").innerText(), /[「」]/);
   assert.equal(await album.locator(".album-thumb").count(), 10);
@@ -252,6 +267,11 @@ async function cases(page, mobile) {
 }
 
 async function newsTopics(page) {
+  assert(await page.locator(".news-masthead").evaluate(section => {
+    const left = selector => section.querySelector(selector).getBoundingClientRect().left;
+    return Math.abs(left("h1") - left(".news-spotlight-copy")) < 1 &&
+      Math.abs(left(".news-subtitle") - left(".news-spotlight .news-image")) < 1;
+  }), "新闻标题和说明应分别对齐正文和图片");
   const buttons = page.locator(".news-topics button");
   if (await buttons.count() < 3) return;
   for (const button of await buttons.all()) {

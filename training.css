@@ -1,59 +1,58 @@
 .mentoring-quote {
   grid-column: 1 / -1;
-  min-width: 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(18px, 2.3vw, 36px);
-  padding: clamp(26px, 3vw, 42px) clamp(24px, 3.3vw, 48px);
+  position: relative;
+  container-type: inline-size;
+  min-width: 0;
+  margin-top: var(--space);
+  gap: 6px clamp(10px, 1vw, 16px);
+  padding: clamp(16px, 1.6vw, 24px) clamp(11px, 1.3vw, 20px);
   border-radius: var(--media-radius);
   background: radial-gradient(ellipse at 15% 0%, #d4f2eb, transparent 73%), linear-gradient(102deg, #e5f5f1, #f1f6f9);
 }
-.mentoring-mark { width: clamp(42px, 5.3vw, 74px); color: #15847880; }
+.mentoring-mark { width: clamp(24px, 6cqi, 40px); color: #15847880; }
 .mentoring-quote blockquote {
   margin: 0;
+  min-width: 0;
+  container-type: inline-size;
   color: #10364a;
-  font: 650 clamp(1.22rem, 2.1vw, 1.92rem)/1.6 "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Microsoft YaHei", serif;
+  font: 650 1rem/1.55 "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Microsoft YaHei", serif;
+  text-wrap: balance;
 }
-.mentoring-quote blockquote span { display: inline-block; white-space: nowrap; }
+/* Scale against the space left after the mark and attribution, not the page. */
+.mentoring-quote blockquote span { font-size: clamp(.85rem, 4.22cqi, 1.36rem); }
+.mentoring-quote blockquote:lang(en) span { font-size: clamp(.94rem, 2.55cqi, 1.25rem); }
 .mentoring-quote blockquote strong {
-  margin-inline: .08em;
+  margin-inline: .09em;
   color: #007566;
-  font: bold 1.48em/1 Georgia, "Times New Roman", serif;
+  font: bold 1.34em/1 Georgia, "Times New Roman", serif;
   letter-spacing: -.04em;
+  vertical-align: -.035em;
 }
 .mentoring-quote figcaption {
-  display: grid;
-  gap: 2px;
-  padding: 0 0 0 clamp(20px, 2.3vw, 34px);
-  border-left: 1px solid #a6cecb;
-  color: #436172;
-  font-size: .95rem;
+  justify-self: end;
+  padding: 0;
+  color: #153c50;
+  font-size: clamp(.88rem, 2.5cqi, 1rem);
+  font-weight: 600;
   line-height: 1.55;
-  text-align: end;
+  white-space: nowrap;
 }
-.mentoring-quote figcaption strong { font-size: 1.18rem; color: #153c50; letter-spacing: .06em; }
-@media (max-width: 1000px) {
-  .mentoring-quote { grid-template-columns: auto minmax(0, 1fr); gap: 15px 20px; }
-  .mentoring-quote blockquote { font-size: clamp(1.25rem, 3.1vw, 1.75rem); }
-  .mentoring-quote figcaption {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: flex-end;
-    gap: 2px 12px;
-    padding: 0;
-    border: 0;
-  }
+@container (max-width: 29rem) {
+  .mentoring-mark { position: absolute; left: 10px; width: 52px; opacity: .19; }
+  .mentoring-quote :is(blockquote, figcaption) { grid-column: 1 / -1; }
+  .mentoring-quote blockquote:lang(zh) span { display: inline-block; }
+  .mentoring-quote blockquote strong { font-size: 1.26em; margin-inline: .06em; }
 }
-@media (max-width: 710px) {
-  .mentoring-quote { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px clamp(14px, 5vw, 32px); }
-  .mentoring-mark { width: 35px; }
-  .mentoring-quote blockquote { font-size: min(clamp(1.08rem, 5.5vw, 1.7rem), 6vw); line-height: 1.75; }
-  .mentoring-quote blockquote span { display: block; white-space: normal; text-wrap: balance; }
-  .mentoring-quote figcaption { display: grid; gap: 1px; font-size: .9rem; margin-top: 5px; }
-  .mentoring-quote figcaption strong { font-size: 1.06rem; }
+@container (29rem < width <= 45rem) {
+  .mentoring-quote:lang(en) figcaption { grid-column: 1 / -1; }
+  .mentoring-quote:lang(en) blockquote { grid-column: 2 / -1; }
+}
+@media (max-width: 374px) {
+  .mentoring-quote { padding-inline: 8px; }
+  .mentoring-quote blockquote:lang(zh) span { letter-spacing: -.02em; }
 }
 
 .training-table-wrap { overflow-x: auto; scrollbar-width: thin; border: 1px solid var(--line); }
@@ -319,36 +318,28 @@
   .stage-jump::after { transition:transform .2s ease; }
   .stage-jump:is(:hover,:focus-visible)::after { transform:translateX(4px); }
 }
-.mentoring-quote { margin-top: var(--space); }
-/* On wide screens the quotation completes the Q&A beside the photograph. */
+/* Reserve a full row for the longer English quotation and for tablets. */
 @media (min-width:801px) {
   .student-questions.interactive {
     grid-template-columns:minmax(0, min(46%, 532px)) minmax(0, 1fr);
     grid-template-rows:auto 1fr auto;
   }
   .student-questions.interactive .switch-choices a { padding-top:0; }
-  .student-questions.interactive .edu-photo { grid-area:1/1/4/2; display:flex; flex-direction:column; }
-  .student-questions.interactive .image-view { flex:1; }
+  .student-questions.interactive .edu-photo { display:flex; flex-direction:column; }
+  .student-questions.interactive .image-view { flex:1; min-height:clamp(220px,25vw,290px); }
   .student-questions.interactive .edu-photo img { position:absolute; inset:0; height:100%; }
   .student-questions.interactive .answer { align-self:center; padding-block:clamp(15px,1.6vw,22px); }
-  .student-questions.interactive .mentoring-quote {
-    grid-area:3/2; grid-template-columns:auto 1fr auto; margin:0;
-    padding:clamp(14px,1.3vw,19px); gap:clamp(10px,1vw,16px);
-  }
-  .mentoring-mark { width:clamp(30px,3.1vw,46px); }
-  .mentoring-quote blockquote { font-size:clamp(1rem,1.5vw,1.36rem); }
-  .mentoring-quote blockquote span { display:block; white-space:normal; text-wrap:balance; }
-  .mentoring-quote figcaption { grid-column:auto; align-self:end; padding:0; border:none; }
-  .mentoring-quote figcaption strong { font-size:1rem; }
+  .student-questions.interactive .mentoring-quote { grid-area:3/1/4/-1; margin-top:20px; }
   .answer p:is(:lang(zh),:lang(en)) { text-align:start; text-wrap:balance; }
+}
+@media (min-width:1131px) {
+  .student-questions.interactive:lang(zh) .edu-photo { grid-area:1/1/4/2; }
+  .student-questions.interactive:lang(zh) .mentoring-quote { grid-area:3/2; margin:0; }
 }
 /* Keep both sides of the table in view when the two-column layout is narrow. */
 #starting img { object-position: 32% center; }
 @media (min-width:801px) and (max-width:1130px) {
-  .student-questions.interactive .edu-photo { grid-area:1/1/3/2; }
-  .student-questions.interactive .mentoring-quote { grid-area:3/1/4/-1; margin-top:20px; }
   .student-questions.interactive .answer { padding-bottom:0; }
-  .student-questions.interactive .image-view { min-height:clamp(220px,25vw,290px); }
   .student-questions.interactive .answer p { line-height:1.72; }
 }
 @media (min-width:600px) and (max-width:800px) {
@@ -659,7 +650,7 @@
 }
 .voices-end {
   display:grid;
-  grid-template-columns:clamp(316px,30vw,380px) minmax(0,1fr);
+  grid-template-columns:clamp(235px,28vw,380px) minmax(0,1fr);
   align-items:center;
   gap:var(--space);
   margin-top:clamp(48px,5vw,82px);
@@ -673,12 +664,12 @@
 }
 .voices-end::after {
   content:"”" / "";
-  font:540px/1 Georgia,serif;
-  color:#8fede31a;
+  font:clamp(180px,21vw,315px)/1 Georgia,serif;
+  color:#8fede310;
   position:absolute;
   z-index:-1;
   right:0;
-  bottom:-247px;
+  bottom:-.39em;
   pointer-events:none;
 }
 /* The source PDF places the 512 × 473 raster in a 184.35 × 137.4 point frame. */
@@ -708,7 +699,8 @@
   .voices-end > div, .voices.interactive, .voices.interactive .switch-panel {
     display:flex; flex-direction:column; align-self:stretch; flex:1;
   }
-  .voices .switch-panel { justify-content:space-between; }
+  .voices-end:lang(en) { grid-template-columns:clamp(220px,20vw,300px) minmax(0,1fr); }
+  .voices.interactive blockquote { margin-block:auto; }
 }
 .voices-end h3 { line-height:1.3; }
 .voices .switch-choices {
@@ -739,7 +731,7 @@
 .voices blockquote {
   margin: 0;
   font-family: "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  font-size: clamp(1.08rem, 3.5cqi, 1.68rem);
+  font-size: clamp(.91rem, 3.24cqi, 1.5rem);
   font-weight: 500;
   line-height: 1.7;
   letter-spacing: .018em;
@@ -747,13 +739,24 @@
   text-wrap: balance;
   line-break: strict;
 }
-@container (max-width: 565px) {
-  .voices blockquote { font-size: clamp(1rem, 5cqi, 1.24rem); line-height: 1.78; }
+.voices blockquote:lang(en) {
+  font-size: clamp(.9rem, 2cqi, 1.125rem);
+  letter-spacing: -.01em;
+}
+/* Keep the credit in place when switching between longer quotations. */
+@container (max-width: 43.5rem) {
+  .voices blockquote:lang(en) { font-size: 1rem; min-block-size: 2lh; align-content: center; }
+}
+@container (max-width: 27rem) {
+  .voices blockquote:lang(zh) { font-size: 1rem; }
+  .voices blockquote:lang(en) { min-block-size: 3lh; }
+}
+@container (max-width: 17.5rem) {
+  .voices blockquote:lang(en) { min-block-size: 4lh; }
 }
 @container (max-width: 398px) {
   .voices .switch-choices { padding:3px; gap:1px; }
   .voices .switch-choices a { font-size:clamp(.83rem,4.4cqi,1rem); letter-spacing:0; }
-  .voices-end::after { font-size:340px; bottom:-150px; }
   .voices blockquote .keep-together { white-space:normal; }
   .voices blockquote { overflow-wrap:anywhere; }
   .voices-end .credit { font-size:.86rem; }
