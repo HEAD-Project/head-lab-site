@@ -24,14 +24,14 @@
 
   <!-- /site-meta -->
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
-  <link rel="stylesheet" href="training.css?v=2f60ad12e8">
+  <link rel="stylesheet" href="training.css?v=aef35d6a9e">
   <script defer src="site.js?v=791a6907ca"></script>
   <script defer src="search.js?v=1e0c6f6268"></script>
-  <script defer src="training.js?v=c5999aade8"></script>
+  <script defer src="training.js?v=7569211ae1"></script>
   <!-- locale -->
-  <link rel="stylesheet" href="language.css?v=c033d94acc">
-  <script defer src="i18n.js?v=e29bcea0b7"></script>
-  <script defer src="language.js?v=473e1624bf"></script>
+  <link rel="stylesheet" href="language.css?v=eb84800dfe">
+  <script defer src="i18n.js?v=2f36e6df8e"></script>
+  <script defer src="language.js?v=a772ea4556"></script>
   <!-- /locale -->
 </head>
 <body>
@@ -209,6 +209,14 @@
     <a id="tab-choosing" href="#choosing">Master’s</a>
     <a id="tab-exploring" href="#exploring">Doctoral</a>
   </div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute" focusable="false">
+    <defs>
+      <filter id="mentoring-detail" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <fegaussianblur in="SourceGraphic" stddeviation="1.2" result="local" edgemode="duplicate"></fegaussianblur>
+        <fecomposite in="SourceGraphic" in2="local" operator="arithmetic" k2="1.6" k3="-.6"></fecomposite>
+      </filter>
+    </defs>
+  </svg>
   <div id="starting" class="switch-panel">
     <figure class="edu-photo "><a class="image-view" href="media/training-mentoring.png" data-image-view="Discussing a research plan in person" aria-label="Enlarge image · Discussing a research plan in person"><img src="media/training-mentoring.png" width="532" height="334" alt="Discussing a research plan in person" loading="lazy" decoding="async"></a><figcaption>Discussing a research plan in person</figcaption></figure><div class="answer"><h3>How do I get started in research?</h3><p>Start with an experiment you can run yourself. Review the literature and plan the work with your supervisor and graduate students. Then design a controlled experiment and explain why the two tests gave different results.</p><a class="stage-jump" href="#undergraduate">Four-year undergraduate plan</a></div>
   </div>
@@ -297,8 +305,8 @@
       <div class="forum-band">
         <div>
           <h3>Explaining a paper in three minutes</h3>
-          <p>Can you explain a paper in three minutes? Students describe the problem the authors set out to solve, how they tested their method and what questions remain.</p>
-          <p>Guest lectures, mentoring sessions and student research programs give students a chance to meet peers, explore new work in their field and plan for graduate study or a career.</p>
+          <p>In a three-minute presentation, students explain the problem a paper addresses, how the authors tested their approach and which questions remain open.</p>
+          <p>Guest lectures, mentoring sessions and student research programs help students meet their peers, explore advances in their field and plan for graduate study or a career.</p>
         </div>
         <div class="event-photos forum-photos">
           <figure id="album-photo-3" class="edu-photo event-photo"><a class="image-view" href="media/mentor/science-camp-2024.png" data-image-view="Opening lecture at the Shanghai Youth Science Camp" aria-label="Enlarge image · Opening lecture"><img src="media/mentor/science-camp-2024.png" width="1080" height="720" alt="Yanjun Huang delivers the opening lecture at the Shanghai Youth Science Camp" loading="lazy" decoding="async"></a><figcaption>Opening lecture at the Shanghai Youth Science Camp</figcaption></figure>
@@ -389,16 +397,41 @@
       <div class="album" data-album id="student-album">
         <div class="album-feature">
           <figure class="edu-photo album-main">
-            <a class="image-view album-photo" href="media/education/awards-ceremony.jpg" data-image-view="Students and faculty at Tongji University’s 2024 student presentations" aria-label="Enlarge image · Students and faculty at Tongji University’s 2024 student presentations"><img src="media/education/awards-ceremony.jpg" width="514" height="340" alt="Students and faculty at the student presentations at Tongji" loading="lazy" decoding="async"></a>
-            <figcaption aria-live="polite">Students and faculty at Tongji University’s 2024 student presentations</figcaption>
+            <div class="album-player">
+              <video controls playsinline webkit-playsinline preload="none" width="960" height="540" poster="media/education/student-report-stage.jpg" src="media/education/student-report-2024.mp4?v=stage-02" aria-label="Students and faculty on stage at Tongji’s 2024 student presentations">
+                <a href="media/education/student-report-2024.mp4?v=stage-02">Open the presentation video</a>
+              </video>
+              <button type="button" class="album-start" hidden aria-label="Play the presentation">
+                <svg viewbox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M9 5.8a1.5 1.5 0 0 1 2.23-1.3l17 10.2a1.5 1.5 0 0 1 0 2.6l-17 10.2A1.5 1.5 0 0 1 9 26.2Z"></path></svg>
+              </button>
+            </div>
+            <a class="image-view album-photo" hidden href="media/education/team-outdoors.jpg" data-image-view="Lab outing" aria-label="Enlarge image · Lab outing"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="Preparing lunch outdoors" loading="lazy" decoding="async"></a>
+            <figcaption aria-live="polite">Students and faculty on stage at Tongji’s 2024 student presentations</figcaption>
+            <div class="report-controls" role="group" aria-label="Video controls" hidden>
+              <button type="button" data-play aria-label="Pause" title="Pause"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="3"></path></svg><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l13-8Z" fill="currentColor" stroke="none"></path></svg></button>
+              <span class="report-time">0:00</span>
+              <input type="range" data-progress-report min="0" max="1" step="0.1" value="0" aria-label="Playback position">
+              <span class="report-total">10:10</span>
+              <button type="button" data-sound aria-label="Mute" title="Mute"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"></path></svg><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"></path></svg></button>
+              <input type="range" data-level min="0" max="1" step="0.05" value="1" aria-label="Volume">
+              <button type="button" data-fullscreen aria-label="Full screen" title="Full screen"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"></path></svg></button>
+            </div>
             <div class="album-controls" role="group" aria-label="Browse lab activities">
               <button type="button" data-previous aria-label="Previous item"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"></path></svg></button>
-              <span aria-live="polite" aria-atomic="true">01 / 09</span>
+              <span aria-live="polite" aria-atomic="true">01 / 10</span>
               <button type="button" data-next aria-label="Next item"><svg viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"></path></svg></button>
+            </div>
+            <div class="report-chapters" role="group" aria-label="Presentation chapters" hidden>
+              <button type="button" data-cue="0"><span>0:00</span>Intro</button>
+              <button type="button" data-cue="87"><span>1:27</span>Student talk</button>
+              <button type="button" data-cue="232"><span>3:52</span>Field trials</button>
+              <button type="button" data-cue="491"><span>8:11</span>Faculty talk</button>
+              <button type="button" data-cue="564"><span>9:24</span>Finale</button>
             </div>
           </figure>
         </div>
         <div class="album-grid" aria-label="Lab photo gallery">
+          <figure class="edu-photo album-thumb" data-video><a href="media/education/student-report-2024.mp4?v=stage-02" aria-label="Play the joint presentation by students and faculty at Tongji in 2024"><img src="media/education/student-report-stage.jpg" width="960" height="540" alt="Students and their supervisor discuss autonomous farm machinery at Tongji in 2024" loading="lazy" decoding="async"></a><figcaption>Students and faculty on stage at Tongji’s 2024 student presentations</figcaption></figure>
           <figure id="album-photo-5" class="edu-photo album-thumb"><a class="image-view" href="media/education/awards-ceremony.jpg" data-image-view="Students and faculty at Tongji University’s 2024 student presentations" aria-label="Enlarge image · Students and faculty at Tongji University’s 2024 student presentations"><img src="media/education/awards-ceremony.jpg" width="514" height="340" alt="Students and faculty at the student presentations at Tongji" loading="lazy" decoding="async"></a><figcaption>Students and faculty at Tongji University’s 2024 student presentations</figcaption></figure>
           <figure id="album-photo-1" class="edu-photo album-thumb"><a class="image-view" href="media/education/team-outdoors.jpg" data-image-view="Lab outing" aria-label="Enlarge image · Lab outing"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="Preparing lunch outdoors" loading="lazy" decoding="async"></a><figcaption>Lab outing</figcaption></figure>
           <figure id="album-photo-6" class="edu-photo album-thumb"><a class="image-view" href="media/group-teachers-day.jpg" data-image-view="Teachers’ Day" aria-label="Enlarge image · Teachers’ Day"><img src="media/group-teachers-day.jpg" width="1707" height="1280" alt="Teachers’ Day at Tongji" loading="lazy" decoding="async"></a><figcaption>Teachers’ Day</figcaption></figure>

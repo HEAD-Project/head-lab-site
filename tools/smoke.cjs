@@ -77,9 +77,16 @@ async function education(page) {
   await page.locator('.stage-path [href="#postdoc"]').click();
   await page.locator('.student-questions [href="#exploring"]').click();
   assert(await page.locator("#postdoc").isVisible(), "保留手动选中的学段");
-  assert.equal(await page.locator("#outcomes [data-switch], #outcomes .project-gallery, #outcomes video, #student-album video").count(), 0);
+  assert.equal(await page.locator("#outcomes [data-switch], #outcomes .project-gallery, #outcomes video").count(), 0);
   assert(await page.locator("#student-awards-title").isVisible());
-  assert.equal(await page.locator("#student-album .album-thumb").count(), 9);
+  const album = page.locator("#student-album");
+  assert.doesNotMatch(await page.locator(".forum-band").innerText(), /[「」]/);
+  assert.equal(await album.locator(".album-thumb").count(), 10);
+  assert.match(await album.locator("video").getAttribute("src"), /student-report-2024\.mp4/);
+  assert(await album.locator("video[playsinline]").isVisible());
+  assert(await album.locator(".album-start").isVisible());
+  assert.equal(await album.locator(".report-chapters [data-cue]").count(), 5);
+  assert.equal(await album.locator(".album-thumb").first().getAttribute("data-video"), "");
   assert.equal(await page.locator('#student-album .album-thumb [aria-pressed="true"]').count(), 1);
 }
 
@@ -325,6 +332,10 @@ async function bilingualFigures(page, open) {
   await page.locator(".search-box input").fill("quadruped");
   await page.locator('.search-hit[href="en-head.html#case-quadruped"]').first().click();
   await page.waitForURL("**/en-head.html#case-quadruped");
+  if (page.viewportSize().width >= 1080) {
+    const intro = page.locator("#release .detail-intro p");
+    assert(await intro.evaluateAll(nodes => nodes.length === 3 && nodes.every(n => getComputedStyle(n).textAlign === "justify")));
+  }
   await page.locator("[data-language]").click();
   await page.waitForURL("**/head.html#case-quadruped");
   assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
@@ -378,6 +389,11 @@ async function run(browser, base, width, height) {
     await education(page);
     await page.locator(".album-controls [data-next]").click();
     await page.waitForURL(/#album-photo-\d+$/);
+    assert(await page.locator(".album-photo").isVisible());
+    assert(await page.locator("#student-album video").evaluate(el => el.paused));
+    await page.locator(".album-controls [data-previous]").click();
+    await page.waitForURL(/#student-album$/);
+    assert(await page.locator(".album-player").isVisible());
     if (mobile) await mobileText(page);
     await open("research.html#publications");
     await publications(page);

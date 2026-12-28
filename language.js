@@ -115,6 +115,46 @@
   }
   document.querySelectorAll("a[href]").forEach(localLink);
   update(document.body);
+  // Some embedded browsers cannot hyphenate English. Measure only on width
+  // changes, batch reads before writes, and relax alignment as a last resort.
+  if ("ResizeObserver" in window) {
+    const widths = new WeakMap();
+    const range = document.createRange();
+    function hasWideSpace(block) {
+      const style = getComputedStyle(block);
+      if (style.textAlign !== "justify" || block.clientHeight < 1.5 * parseFloat(style.lineHeight)) return false;
+      const limit = 1.25 * parseFloat(style.fontSize);
+      const walk = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      for (let node; (node = walk.nextNode());) {
+        for (const space of node.data.matchAll(/ /g)) {
+          range.setStart(node, space.index);
+          range.setEnd(node, space.index + 1);
+          if (range.getBoundingClientRect().width > limit) return true;
+        }
+      }
+      return false;
+    }
+    const measure = new ResizeObserver(entries => {
+      let blocks = [];
+      for (const {target, contentRect: {width}} of entries) {
+        if (!width || widths.get(target) === width) continue;
+        widths.set(target, width);
+        blocks.push(target);
+      }
+      if (!blocks.length) return;
+      requestAnimationFrame(() => {
+        for (const block of blocks) delete block.dataset.spacing;
+        for (const spacing of ["compact", "open", "natural"]) {
+          blocks = blocks.filter(hasWideSpace);
+          if (!blocks.length) break;
+          for (const block of blocks) block.dataset.spacing = spacing;
+        }
+      });
+    });
+    for (const block of document.querySelectorAll("main p, main dd, .news-article-body li")) {
+      if (block.textContent.length >= 32 && !block.closest(".research-record, .head-project-list, .member-profile-fields")) measure.observe(block);
+    }
+  }
   // Translate captions, search results, paper counts and controls created after load.
   const observer = new MutationObserver(changes => {
     for (const change of changes) {

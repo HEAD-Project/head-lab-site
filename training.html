@@ -24,14 +24,14 @@
   <script data-locale-redirect>if(new URLSearchParams(location.search).get("lang")==="en"){const target=new URL("en-training.html",location.href);target.search=location.search;target.searchParams.delete("lang");target.hash=location.hash;location.replace(target.href)}</script>
   <!-- /site-meta -->
   <link rel="stylesheet" href="site.css?v=15a99cbfd7">
-  <link rel="stylesheet" href="training.css?v=2f60ad12e8">
+  <link rel="stylesheet" href="training.css?v=aef35d6a9e">
   <script defer src="site.js?v=791a6907ca"></script>
   <script defer src="search.js?v=1e0c6f6268"></script>
-  <script defer src="training.js?v=c5999aade8"></script>
+  <script defer src="training.js?v=7569211ae1"></script>
   <!-- locale -->
-  <link rel="stylesheet" href="language.css?v=c033d94acc">
-  <script defer src="i18n.js?v=e29bcea0b7"></script>
-  <script defer src="language.js?v=473e1624bf"></script>
+  <link rel="stylesheet" href="language.css?v=eb84800dfe">
+  <script defer src="i18n.js?v=2f36e6df8e"></script>
+  <script defer src="language.js?v=a772ea4556"></script>
   <!-- /locale -->
 </head>
 <body>
@@ -209,6 +209,14 @@
     <a id="tab-choosing" href="#choosing">硕士生</a>
     <a id="tab-exploring" href="#exploring">博士生</a>
   </div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute" focusable="false">
+    <defs>
+      <filter id="mentoring-detail" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="local" edgeMode="duplicate"/>
+        <feComposite in="SourceGraphic" in2="local" operator="arithmetic" k2="1.6" k3="-.6"/>
+      </filter>
+    </defs>
+  </svg>
   <div id="starting" class="switch-panel">
     <figure class="edu-photo "><a class="image-view" href="media/training-mentoring.png" data-image-view="面对面讨论研究计划" aria-label="放大查看面对面讨论研究计划"><img src="media/training-mentoring.png" width="532" height="334" alt="面对面讨论研究计划" loading="lazy" decoding="async"></a><figcaption>面对面讨论研究计划</figcaption></figure><div class="answer"><h3>第一次做科研，从哪里开始？</h3><p>从一项能亲手完成的实验入手。跟着导师和研究生查资料、<span class="keep-together">定计划</span>，再自己设计<span class="keep-together">对照实验</span>，学会解释两次测试结果为何不同。</p><a class="stage-jump" href="#undergraduate">查看本科四年安排</a></div>
   </div>
@@ -297,8 +305,8 @@
       <div class="forum-band">
         <div>
           <h3>把一篇论文讲给同伴听</h3>
-          <p>三分钟能把一篇论文讲清楚吗？在<span class="keep-together">「3 分钟论文交流」</span>中，同学们要讲清研究解决了什么问题、方法如何验证，还有哪些疑问值得继续讨论。</p>
-          <p>「同车行大讲堂」「研途护航计划」和创新人才培育活动，为学生提供了与同行交流、了解学科前沿和规划升学就业的机会。</p>
+          <p>在 <span class="keep-together">3 分钟论文交流</span>中，同学们要讲清论文解决了什么问题、如何验证研究方法，还有哪些疑问值得讨论。</p>
+          <p>同车行大讲堂、研途护航计划和创新人才培育活动，让同学们与同行交流，了解学科前沿，规划升学与就业。</p>
         </div>
         <div class="event-photos forum-photos">
           <figure id="album-photo-3" class="edu-photo event-photo"><a class="image-view" href="media/mentor/science-camp-2024.png" data-image-view="青少年高校科学营上海营开营第一课" aria-label="放大查看科学营开营第一课"><img src="media/mentor/science-camp-2024.png" width="1080" height="720" alt="黄岩军教授在上海营开营式上讲授《汽车人的中国梦》" loading="lazy" decoding="async"></a><figcaption>青少年高校科学营上海营开营第一课</figcaption></figure>
@@ -310,12 +318,12 @@
         <summary>项目、课程与竞赛如何衔接？</summary>
               <div class="training-table-wrap" tabindex="0" role="region" aria-label="三纵三横培养表">
         <table class="training-table">
-          <caption>「三纵三横」双创人才培养</caption>
+          <caption>三纵三横双创人才培养</caption>
           <thead><tr><th scope="col">阶段</th><th scope="col">项目</th><th scope="col">课程</th><th scope="col">竞赛</th></tr></thead>
           <tbody>
             <tr><th scope="row">基础</th><td data-label="项目">大学生创新训练计划</td><td data-label="课程">基础实验、专业实验</td><td data-label="竞赛">数模、力学、程序设计竞赛</td></tr>
             <tr><th scope="row">实践</th><td data-label="项目">智能小车循迹与避障</td><td data-label="课程">课程设计、专业实习</td><td data-label="竞赛">iCAN、工程创意竞赛</td></tr>
-            <tr><th scope="row">创新</th><td data-label="项目">科研课题、企业命题</td><td data-label="课程">AI 工程实践、毕业设计</td><td data-label="竞赛">国创赛、「挑战杯」</td></tr>
+            <tr><th scope="row">创新</th><td data-label="项目">科研课题、企业命题</td><td data-label="课程">AI 工程实践、毕业设计</td><td data-label="竞赛">国创赛、挑战杯</td></tr>
           </tbody>
         </table>
       </div>
@@ -389,16 +397,41 @@
       <div class="album" data-album id="student-album">
         <div class="album-feature">
           <figure class="edu-photo album-main">
-            <a class="image-view album-photo" href="media/education/awards-ceremony.jpg" data-image-view="2024 年同济大学优秀大学生报告会合影" aria-label="放大查看同济大学优秀大学生报告会合影"><img src="media/education/awards-ceremony.jpg" width="514" height="340" alt="师生在同济大学优秀大学生报告会合影" loading="lazy" decoding="async"></a>
-            <figcaption aria-live="polite">2024 年同济大学优秀大学生报告会合影</figcaption>
+            <div class="album-player">
+              <video controls playsinline webkit-playsinline preload="none" width="960" height="540" poster="media/education/student-report-stage.jpg" src="media/education/student-report-2024.mp4?v=stage-02" aria-label="2024年同济大学优秀大学生报告会，师生同台分享">
+                <a href="media/education/student-report-2024.mp4?v=stage-02">打开报告会视频</a>
+              </video>
+              <button type="button" class="album-start" hidden aria-label="播放报告会视频">
+                <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M9 5.8a1.5 1.5 0 0 1 2.23-1.3l17 10.2a1.5 1.5 0 0 1 0 2.6l-17 10.2A1.5 1.5 0 0 1 9 26.2Z"/></svg>
+              </button>
+            </div>
+            <a class="image-view album-photo" hidden href="media/education/team-outdoors.jpg" data-image-view="课题组户外活动" aria-label="放大查看课题组户外活动"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="师生在户外一起准备午餐" loading="lazy" decoding="async"></a>
+            <figcaption aria-live="polite">2024年同济大学<wbr><span class="keep-together">优秀大学生报告会，</span><wbr><span class="keep-together">师生同台分享</span></figcaption>
+            <div class="report-controls" role="group" aria-label="报告会视频控制" hidden>
+              <button type="button" data-play aria-label="暂停" title="暂停"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l13-8Z" fill="currentColor" stroke="none"/></svg></button>
+              <span class="report-time">0:00</span>
+              <input type="range" data-progress-report min="0" max="1" step="0.1" value="0" aria-label="播放进度">
+              <span class="report-total">10:10</span>
+              <button type="button" data-sound aria-label="静音" title="静音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></svg></button>
+              <input type="range" data-level min="0" max="1" step="0.05" value="1" aria-label="音量">
+              <button type="button" data-fullscreen aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></button>
+            </div>
             <div class="album-controls" role="group" aria-label="切换师生活动">
               <button type="button" data-previous aria-label="上一项"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-              <span aria-live="polite" aria-atomic="true">01 / 09</span>
+              <span aria-live="polite" aria-atomic="true">01 / 10</span>
               <button type="button" data-next aria-label="下一项"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+            <div class="report-chapters" role="group" aria-label="报告会章节" hidden>
+              <button type="button" data-cue="0"><span>0:00</span>开场短片</button>
+              <button type="button" data-cue="87"><span>1:27</span>学生分享</button>
+              <button type="button" data-cue="232"><span>3:52</span>田间试验</button>
+              <button type="button" data-cue="491"><span>8:11</span>导师分享</button>
+              <button type="button" data-cue="564"><span>9:24</span>师生同台</button>
             </div>
           </figure>
         </div>
         <div class="album-grid" aria-label="师生活动相册">
+          <figure class="edu-photo album-thumb" data-video><a href="media/education/student-report-2024.mp4?v=stage-02" aria-label="播放2024年同济大学优秀大学生报告会，师生同台分享"><img src="media/education/student-report-stage.jpg" width="960" height="540" alt="2024年同济大学优秀大学生报告会上，导师与学生同台分享无人农机项目经历" loading="lazy" decoding="async"></a><figcaption>2024年同济大学<wbr><span class="keep-together">优秀大学生报告会，</span><wbr><span class="keep-together">师生同台分享</span></figcaption></figure>
           <figure id="album-photo-5" class="edu-photo album-thumb"><a class="image-view" href="media/education/awards-ceremony.jpg" data-image-view="2024 年同济大学优秀大学生报告会合影" aria-label="放大查看同济大学优秀大学生报告会合影"><img src="media/education/awards-ceremony.jpg" width="514" height="340" alt="师生在同济大学优秀大学生报告会合影" loading="lazy" decoding="async"></a><figcaption>2024 年同济大学优秀大学生报告会合影</figcaption></figure>
           <figure id="album-photo-1" class="edu-photo album-thumb"><a class="image-view" href="media/education/team-outdoors.jpg" data-image-view="课题组户外活动" aria-label="放大查看课题组户外活动"><img src="media/education/team-outdoors.jpg" width="3300" height="2475" alt="师生在户外一起准备午餐" loading="lazy" decoding="async"></a><figcaption>课题组户外活动</figcaption></figure>
           <figure id="album-photo-6" class="edu-photo album-thumb"><a class="image-view" href="media/group-teachers-day.jpg" data-image-view="教师节合影" aria-label="放大查看教师节合影"><img src="media/group-teachers-day.jpg" width="1707" height="1280" alt="教师节师生在同济大学大厅合影" loading="lazy" decoding="async"></a><figcaption>教师节合影</figcaption></figure>

@@ -53,6 +53,30 @@ html[lang=en] .head-theory-row figcaption::before {
 }
 html[lang=en] main :is(h1,h2,h3,h4) { text-wrap:balance; }
 html[lang=en] main :is(p,figcaption,dd) { text-wrap:pretty; }
+/* Justify prose by words. Leave headings, captions, metrics, lists of
+   names and publication records at their natural spacing. */
+html[lang=en] main :is(
+  .hero-introduction, .detail-intro p, .lead-copy, .head-theory-row p:not(.head-topic-description),
+  .head-tech-feature p, .head-tech-grid p, .story-intro, .story-card p,
+  .head-units-heading p, .field-overview p, .case-copy p, .teaching-labs p,
+  .teaching-brief p, .teaching-tasks p, .experiment-description p, .bench-methods,
+  .protocol-description p, .rsi-metrics dd, .bench-question,
+  .secondary-copy, .join-section p, .intro-copy > p:not(.values,.eyebrow), .answer p,
+  .roadmap p, .stage-path dd, .resource-grid p, .service p, .forum-band p,
+  .direction-detail, .research-lead, .research-source, .research-support p,
+  .research-hero p:not(.eyebrow), .news-intro, .news-spotlight-copy p, .news-card-content p,
+  .news-article-body p, .news-article-body li, .news-history > .frame > p, .wechat p
+):not([data-spacing="natural"]) {
+  text-align: justify;
+  text-align-last: start;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+html[lang=en] main [data-spacing="compact"] { letter-spacing: -.014em; word-spacing: -.025em; }
+html[lang=en] main [data-spacing="open"] { letter-spacing: .012em; }
 html[lang=en] .phase-trend span::before { content:"Model "; }
 html[lang=en] .head-theory-heading { flex-wrap:wrap; }
 html[lang=en] .intro-copy .values { white-space:normal; }

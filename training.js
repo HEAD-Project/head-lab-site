@@ -120,37 +120,192 @@
 
   const album = document.querySelector("[data-album]");
   const main = album.querySelector(".album-photo");
+  const player = album.querySelector(".album-player");
+  const video = player.querySelector("video");
+  const start = player.querySelector(".album-start");
   const full = main.querySelector("img");
   const caption = album.querySelector(".album-main figcaption");
+  const controls = album.querySelector(".report-controls");
+  const chapters = album.querySelector(".report-chapters");
+  const cues = [...chapters.querySelectorAll("[data-cue]")];
+  const play = controls.querySelector("[data-play]");
+  const seek = controls.querySelector("[data-progress-report]");
+  const sound = controls.querySelector("[data-sound]");
+  const level = controls.querySelector("[data-level]");
+  const fullscreen = controls.querySelector("[data-fullscreen]");
+  const current = controls.querySelector(".report-time");
+  const total = controls.querySelector(".report-total");
+  const clock = seconds => Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+
+  const rail = document.querySelector(".content-rail");
+  const revealPlayer = trackInlineVideo([video], () => {
+    const box = player.getBoundingClientRect();
+    return !player.hidden && box.top < innerHeight && box.bottom > rail.getBoundingClientRect().bottom;
+  }, () => {
+    const box = player.getBoundingClientRect();
+    const bottom = controls.hidden ? box.bottom : controls.getBoundingClientRect().bottom;
+    if (box.top < rail.getBoundingClientRect().bottom || bottom > innerHeight) {
+      player.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
+  // Keep the controls off the subtitles in the inline view.
+  function setPlayerActive(running) {
+    controls.hidden = !running;
+    caption.hidden = running;
+    start.hidden = running;
+  }
+  function updateButton(button, alternate, label) {
+    button.classList.toggle("alternate", alternate);
+    if (document.documentElement.lang === "en") label = window.HEAD_EN?.[label] || label;
+    button.title = label;
+    button.setAttribute("aria-label", label);
+  }
+  function updateSound() {
+    const silent = video.muted || video.volume === 0;
+    updateButton(sound, silent, silent ? "取消静音" : "静音");
+    level.value = video.muted ? 0 : video.volume;
+  }
+  function togglePlay() {
+    if (!video.paused) return video.pause();
+    playVideo();
+  }
+  function playVideo() {
+    video.play().catch(error => {
+      if (player.hidden || error.name === "AbortError") return;
+      // Keep the browser controls available for platforms with limited media APIs.
+      video.controls = true;
+      setPlayerActive(false);
+      start.hidden = true;
+    });
+  }
+  video.controls = false;
+  start.hidden = false;
+  let pendingCue = null;
+  function markCue(time) {
+    // Allow for a single decoded frame around a seek boundary (21 fps).
+    const selected = cues.filter(button => Number(button.dataset.cue) <= time + .045).pop();
+    for (const button of cues) {
+      if (button === selected) {
+        if (!button.hasAttribute("aria-current")) button.setAttribute("aria-current", "time");
+      } else button.removeAttribute("aria-current");
+    }
+  }
+  for (const button of cues) {
+    button.addEventListener("click", () => {
+      const seconds = Number(button.dataset.cue);
+      pendingCue = seconds;
+      if (video.readyState) video.currentTime = seconds;
+      markCue(seconds);
+      if (!video.controls) setPlayerActive(true);
+      revealPlayer();
+      playVideo();
+    });
+  }
+  start.addEventListener("click", () => {
+    setPlayerActive(true);
+    revealPlayer();
+    play.focus({ preventScroll:true });
+    togglePlay();
+  });
+  play.addEventListener("click", togglePlay);
+  video.addEventListener("click", () => { if (!video.controls) togglePlay(); });
+  video.addEventListener("play", () => updateButton(play, false, "暂停"));
+  video.addEventListener("pause", () => updateButton(play, true, "继续播放"));
+  video.addEventListener("ended", () => {
+    pendingCue = null;
+    setPlayerActive(false);
+    markCue(0);
+    video.load();
+  });
+  video.addEventListener("loadedmetadata", () => {
+    if (pendingCue !== null) video.currentTime = pendingCue;
+    seek.max = video.duration;
+    total.textContent = clock(Math.round(video.duration));
+  });
+  function updateProgress() {
+    // Ignore timeupdate events from the old frame while a chapter is buffering.
+    if (pendingCue !== null && !video.seeking && Math.abs(video.currentTime - pendingCue) < 2) pendingCue = null;
+    const time = pendingCue ?? video.currentTime;
+    markCue(time);
+    current.textContent = clock(time);
+    seek.value = time;
+    seek.setAttribute("aria-valuetext", current.textContent + " / " + total.textContent);
+  }
+  // On its first seek WebKit can still report the start of the clip at seeked.
+  video.addEventListener("seeked", updateProgress);
+  video.addEventListener("timeupdate", updateProgress);
+  seek.addEventListener("input", () => {
+    pendingCue = null;
+    if (video.readyState) video.currentTime = Number(seek.value);
+  });
+  sound.addEventListener("click", () => {
+    if (!video.volume) { video.volume = 1; video.muted = false; }
+    else video.muted = !video.muted;
+  });
+  level.addEventListener("input", () => {
+    video.volume = Number(level.value);
+    video.muted = !video.volume;
+  });
+  video.addEventListener("volumechange", updateSound);
+  updateSound();
+  fullscreen.hidden = !(video.requestFullscreen || video.webkitEnterFullscreen);
+  fullscreen.addEventListener("click", async () => {
+    video.controls = true;
+    try {
+      if (video.requestFullscreen) await video.requestFullscreen();
+      else video.webkitEnterFullscreen();
+    } catch { video.controls = false; }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    video.controls = document.fullscreenElement === video;
+  });
+  video.addEventListener("webkitendfullscreen", () => { video.controls = false; });
   const counter = album.querySelector(".album-controls span");
   const photos = [...album.querySelectorAll(".album-thumb")].map((figure, n) => {
     const source = figure.querySelector("a");
     const thumb = source.querySelector("img");
     const button = document.createElement("button");
     button.type = "button";
+    const isVideo = figure.hasAttribute("data-video");
     const label = figure.querySelector("figcaption");
     // The caption may contain an untranslated event title. Use the English media
     // description for the control so screen readers can announce the action.
     button.setAttribute("aria-label", document.documentElement.lang === "en"
-      ? "Show photo · " + (thumb.alt || label.textContent)
-      : "切换到" + label.textContent);
+      ? (isVideo ? "Play video · " : "Show photo · ") + (thumb.alt || label.textContent)
+      : "切换到" + (isVideo ? "视频，" : "") + label.textContent);
     button.append(thumb);
     source.replaceWith(button);
-    button.addEventListener("click", () => show(n));
-    return { src: thumb.src, alt: thumb.alt, caption: label.textContent, label, button, id: figure.id };
+    button.addEventListener("click", () => {
+      show(n);
+      if (isVideo && video.paused) {
+        if (!video.controls) setPlayerActive(true);
+        playVideo();
+      }
+    });
+    return { src: thumb.src, alt: thumb.alt, caption: label.textContent, label, button, isVideo, id: figure.id };
   });
   let active = 0;
   function show(index, manual = true) {
     active = (index + photos.length) % photos.length;
     const photo = photos[active];
-    const hash = "#" + photo.id;
+    const hash = "#" + (photo.id || album.id);
     if (manual && location.hash !== hash) history.replaceState(history.state, "", hash);
-    main.href = full.src = photo.src;
-    full.alt = photo.alt;
-    main.dataset.imageView = photo.caption;
-    main.style.setProperty("--album-image", 'url("' + photo.src + '")');
-    main.setAttribute("aria-label", document.documentElement.lang === "en"
-      ? "Enlarge photo · " + (photo.alt || photo.caption) : "放大查看" + photo.caption);
+    if (!photo.isVideo) {
+      pendingCue = null;
+      video.pause();
+      setPlayerActive(false);
+      main.href = full.src = photo.src;
+      full.alt = photo.alt;
+      main.dataset.imageView = photo.caption;
+      main.style.setProperty("--album-image", 'url("' + photo.src + '")');
+      main.setAttribute("aria-label", document.documentElement.lang === "en"
+        ? "Enlarge photo · " + (photo.alt || photo.caption) : "放大查看" + photo.caption);
+    }
+    player.hidden = !photo.isVideo;
+    chapters.hidden = !photo.isVideo;
+    if (photo.isVideo) markCue(video.currentTime);
+    main.hidden = photo.isVideo;
+    if (manual && photo.isVideo) revealPlayer();
     caption.replaceChildren(...photo.label.cloneNode(true).childNodes);
     counter.textContent = [active + 1, photos.length].map(n => String(n).padStart(2, "0")).join(" / ");
     photos.forEach(({button}, n) => button.setAttribute("aria-pressed", String(n === active)));
@@ -159,7 +314,7 @@
   album.querySelector("[data-next]").addEventListener("click", () => show(active + 1));
   album.addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+    if (e.target === video || controls.contains(e.target) || !["ArrowRight","ArrowLeft"].includes(e.key)) return;
     e.preventDefault();
     show(active + (e.key === "ArrowLeft" ? -1 : 1));
     if (e.target.closest(".album-thumb")) photos[active].button.focus({preventScroll:true});
