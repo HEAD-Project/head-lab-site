@@ -32,8 +32,11 @@
   for (let y = start; y >= end; y--) {
     const x = locationX(y);
     if (y < start) length += Math.hypot(1/projection,x-rows[y+1].x);
-    const fan = ease((stop-y)/140)*ease((y-382)/145);
-    rows[y] = { x, fork: fan*(142+(y-540)*.48), length };
+    // Spread the inside turn over a longer arc so it keeps curving past the apex.
+    const span = 142+(y-540)*.48;
+    const inner = x - span*ease((stop-y)/200)*ease((y-382)/172);
+    const outer = x + .88*span*ease((stop-y)/140)*ease((y-382)/145);
+    rows[y] = { x, inner, outer, length };
   }
   function position(from,to,fraction) {
     const distance = rows[from].length + fraction*(rows[to].length-rows[from].length);
@@ -47,11 +50,11 @@
   }
 
   // Interpolate the last sample of both proposals, even on high-DPI displays.
-  function trackX(y,offset) {
-    if (!offset) return locationX(y);
+  function trackX(y,track) {
+    if (track === "x") return locationX(y);
     const row = Math.floor(y);
-    const spread = rows[row].fork + (rows[row+1].fork-rows[row].fork)*(y-row);
-    return locationX(y) + offset*spread;
+    const x = rows[row][track];
+    return x + (rows[row+1][track]-x)*(y-row);
   }
   function line(x0,y0,x1,y1,stops) {
     const gradient = ctx.createLinearGradient(x0,y0,x1,y1);
@@ -71,14 +74,13 @@
     ctx.fillRect(-radius,-radius,2*radius,2*radius);
     ctx.restore();
   }
-  function stroke(from,to,offset,width,color,alpha) {
+  function stroke(from,to,track,width,color,alpha) {
     if (from <= to || alpha < .002) return;
     ctx.beginPath();
     for (let y = from; y >= to; y--) {
-      const { x, fork } = rows[y];
-      ctx.lineTo(x + offset*fork,y);
+      ctx.lineTo(rows[y][track],y);
     }
-    ctx.lineTo(trackX(to,offset),to);
+    ctx.lineTo(trackX(to,track),to);
     ctx.lineWidth = width;
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = color;
@@ -104,7 +106,7 @@
     halo(0,0,78,"#b9fffb",.48,.087);
     ctx.restore();
     for (const [width,power] of [[33,.033],[22,.047],[14,.068],[9,.125],[5,.39],[2.4,.88]]) {
-      stroke(lower,upper,0,width,band,power);
+      stroke(lower,upper,"x",width,band,power);
     }
     if (bloom > .005) {
       for (const side of [-1,1]) {
@@ -141,14 +143,14 @@
       const sampled = line(0,stop,0,380,[[0,"#8adfff00"],[.24,"#7ad2ff"],[.63,"#69bbff"],[1,"#71c5ff00"]]);
       const bottom = position(stop,382,proposals);
       const head = cue === 1 ? position(stop,382,ease(phase)) : bottom;
-      for (const offset of [-.88,.88]) {
-        stroke(stop,bottom,offset,1.9,sampled,level*.81);
-        halo(trackX(head,offset),head,18,"#65dcff",level*.74);
+      for (const track of ["inner","outer"]) {
+        stroke(stop,bottom,track,1.9,sampled,level*.81);
+        halo(trackX(head,track),head,18,"#65dcff",level*.74);
       }
     }
     for (const [width,weight] of [[40,.04],[18,.087],[8,.17],[3.3,.79],[1.2,.64]]) {
-      stroke(start,y,0,width,wake,weight*alpha);
-      stroke(stop,target,0,width*.77,ink,weight*(.89+glow*.11));
+      stroke(start,y,"x",width,wake,weight*alpha);
+      stroke(stop,target,"x",width*.77,ink,weight*(.89+glow*.11));
     }
     const front = cue === 3 ? position(stop,end,ease(phase)) : target;
     halo(locationX(front),front,57,"#16ddeb",glow*.60,.63);
