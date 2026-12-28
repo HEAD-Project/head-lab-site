@@ -112,7 +112,6 @@ html[lang=en] .stage-path .switch-choices small { white-space:normal; }
 html[lang=en] .content-rail a { letter-spacing:normal; }
 html[lang=en] .member-card-degree { flex-wrap:wrap; }
 html[lang=en] .member-card-degree span { white-space:normal; }
-html[lang=en] .pi-card h3 { font-size:clamp(1.5rem,2.8vw,2.35rem); }
 @media(max-width:640px) {
   html[lang=en] .content-rail { --contents-width:4.75rem; }
   html[lang=en] .content-rail .chapter-menu { width:var(--contents-width); }

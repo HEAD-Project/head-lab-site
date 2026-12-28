@@ -23,206 +23,218 @@
 .team-hero h1 { font-size:clamp(2.45rem,4.7vw,4.2rem); letter-spacing:-.035em; }
 .team-section.section { padding-block:clamp(34px, 4vw, 60px); border:0; }
 .join-section h2 { font-size:clamp(2rem,3vw,2.75rem); font-weight:730; letter-spacing:-.015em; line-height:1.22; }
-.team-layout {
-  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
-  gap:clamp(24px,4vw,64px);
-}
-.team-layout[id] { scroll-margin-top:var(--chapter-bar); }
-.team-layout + .team-layout {
-  margin-top:clamp(28px,3.2vw,48px);
-  border-top:1px solid var(--line);
-  padding-top:clamp(28px,3.2vw,48px);
-}
-.pi-card .faculty-home {
-  display:inline-flex;
-  align-items:center;
-  gap:.4em;
-  color:inherit;
-  font-weight:inherit;
-  letter-spacing:normal;
-  line-height:1.45;
-  text-wrap:pretty;
-}
-.faculty-home svg {
-  order:1;
-  width:.86em;
-  flex:none;
-  stroke:currentColor;
-  fill:none;
-  stroke-width:1.8;
-  transition:transform .2s ease;
-}
-.faculty-home:is(:hover,:focus-visible) svg { transform:translate(2px,-2px); }
-#mentor-chen .mentor-gallery img { object-position:65% 50%; }
-.team-layout .pi-card {
+/* Equal columns and shared baselines keep the faculty introduction compact. */
+.faculty-pair {
+  --gutter:clamp(32px,5.6vw,88px);
   display:grid;
-  grid-template-columns:45% minmax(0,1fr);
-  gap:clamp(18px,2.4vw,38px);
-  align-items:center;
-  padding:0;
-  border:none;
-  background:none;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px var(--gutter);
+  position:relative;
 }
-.pi-card > div { min-width:0; }
-.team-layout .pi-card img {
+.faculty-pair::after {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 50%;
+  width:1px;
+  background:var(--line);
+}
+.team-layout[id] {
+  display:grid;
+  align-items:stretch;
+  grid-template-columns:clamp(116px,11vw,144px) minmax(0,1fr);
+  grid-template-rows:auto auto 1fr auto;
+  gap:10px clamp(16px,1.7vw,26px);
+  min-width:0;
+  scroll-margin-top:var(--chapter-bar);
+}
+.team-layout .pi-card, .team-layout .pi-card > div:not(.pi-portrait) { display:contents; }
+.pi-card .pi-portrait {
+  grid-area:1 / 1 / -1;
+  position:relative;
+  min-height:clamp(155px,14vw,196px);
+}
+.pi-card .pi-portrait img {
+  position:absolute;
+  inset:0;
   width:100%;
-  max-width:none;
   height:100%;
-  min-height:0;
+  max-width:none;
+  border-radius:6px;
   object-fit:cover;
-  object-position:center 33%;
-  border-radius:var(--media-radius);
+  object-position:50% 31%;
+}
+.pi-identity {
+  display:flex;
+  align-items:baseline;
+  gap:3px 14px;
+  flex-wrap:wrap;
+}
+.pi-identity:lang(en) { flex-direction:column; }
+.pi-identity h3 {
+  font-size:clamp(1.35rem,1.7vw,1.6rem);
+  font-weight:680;
+  letter-spacing:0;
+  line-height:1.28;
 }
 .pi-card .pi-role {
   margin:0;
-  font-size:.96rem;
-  font-weight:650;
-  letter-spacing:.09em;
+  font-size:.875rem;
   color:var(--teal-dark);
+  font-weight:550;
+  line-height:1.45;
 }
-.team-layout .pi-card h3 {
-  margin-top:10px;
-  font-size:clamp(2.15rem,3.4vw,3.25rem);
-  line-height:1.26;
-  font-weight:730;
-  letter-spacing:.02em;
+.faculty-home { display:inline-flex; align-items:center; gap:.28em; }
+.faculty-home svg {
+  width:.82em; flex:none; order:1;
+  fill:none; stroke:currentColor; stroke-width:1.7;
 }
-.pi-card .pi-affiliation { font-size:clamp(1rem,1.3vw,1.18rem); font-weight:600; }
-.pi-card .secondary-copy:is(:lang(zh),:lang(en)) {
-  margin-top:clamp(16px,1.8vw,26px);
-  line-height:1.9;
-  text-align:start;
+.faculty-home:is(:hover,:focus-visible) { color:var(--ink); }
+.pi-card .pi-affiliation {
+  display:flex;
+  gap:2px 12px;
+  flex-wrap:wrap;
+  margin:0;
+  font-size:.96rem;
+  line-height:1.5;
   text-wrap:pretty;
 }
-.pi-topics strong { font-weight:inherit; }
-.pi-topic { white-space:nowrap; }
-.pi-topic svg { display:none; }
-/* Align the identity with the portrait top, and the last research topic
-   with the photo caption. Keep each group at natural line height. */
-@media (min-width: 521px) {
-  .pi-card > div { align-self:stretch; display:flex; flex-direction:column; }
-  .pi-card .pi-role { margin:0; }
-  .pi-card .pi-topics:is(:lang(zh),:lang(en)) {
-    position:relative; display:grid; gap:clamp(5px,.55vw,9px);
-    margin-top:auto; padding-top:24px; line-height:1.5;
-  }
-  .pi-topics strong { font-size:1.05rem; font-weight:680; color:var(--ink); margin-bottom:3px; }
-  .pi-topics .pi-prose { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
-  .pi-topics .pi-topic { display:flex; gap:12px; align-items:center; white-space:normal; line-height:1.55; }
-  .pi-topic svg {
-    display:block; flex:none; width:1.36em; height:1.36em;
-    color:var(--teal-dark); fill:none; stroke:currentColor;
-    stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7;
-  }
+.pi-honor { white-space:nowrap; }
+.pi-card p.pi-topics {
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.68;
+  margin:0;
+  text-align:start;
+  text-wrap:pretty;
+  align-self:start;
 }
-@media (min-width:941px) {
-  .team-layout .pi-card h3 { margin-top:clamp(12px,1.35vw,22px); }
-  .pi-card .pi-affiliation { margin-top:12px; }
-  .pi-card .pi-topics:is(:lang(zh),:lang(en)) { gap:clamp(9px,1.05vw,16px); font-size:clamp(1rem,1.2vw,1.1rem); }
-  .pi-topics strong { display:flex; align-items:center; gap:14px; color:var(--teal-dark); }
-  .pi-topics strong::after { content:""; height:1px; flex:1; background:#c9dce0; }
-  .pi-topics .pi-topic { min-height:clamp(28px,2.7vw,40px); }
+.pi-topics strong { color:#384e5e; font-weight:600; }
+.pi-topic svg { display:none; }
+.pi-topics strong { letter-spacing:normal; }
+.pi-topic:lang(zh) { white-space:nowrap; }
+.mentor-gallery {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  width:min(100%,326px);
+  margin-top:4px;
+  align-self:end;
+}
+.mentor-gallery .image-view { border-radius:4px; }
+.mentor-gallery .image-view::after { display:none; }
+.mentor-gallery img {
+  display:block;
+  aspect-ratio:1.55;
+  width:100%;
+  height:auto;
+  min-height:42px;
+  object-fit:cover;
+  border-radius:4px;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .mentor-gallery .image-view { transition:transform .2s,box-shadow .2s; }
+  .mentor-gallery .image-view:hover { transform:translateY(-2px); box-shadow:0 4px 10px #08354924; }
+}
+.mentor-gallery .photo-count { display:none; }
+@media (max-width:1159px) {
+  .team-layout[id] { grid-template-columns:92px minmax(0,1fr); }
+  .pi-card .pi-portrait { grid-area:1 / 1 / 3 / 2; min-height:122px; }
+  .pi-card .pi-affiliation:lang(zh) { display:block; }
+  .pi-card .pi-honor { display:block; }
+  .pi-identity { align-self:start; flex-direction:column; }
+  .pi-card .pi-affiliation { align-self:start; font-size:.9rem; }
+  .pi-card .pi-topics, .mentor-gallery { grid-column:1 / -1; }
+  .mentor-gallery { width:min(100%,310px); }
+}
+@media (max-width:700px) {
+  .faculty-pair { --gutter:clamp(20px,5.3vw,32px); row-gap:7px; }
+  .team-layout[id] {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto 1fr auto;
+    gap:7px;
+    text-align:center;
+  }
+  .pi-card .pi-portrait {
+    grid-area:auto;
+    justify-self:center;
+    width:clamp(78px,22vw,100px);
+    min-height:0;
+    aspect-ratio:4/5;
+    margin-bottom:4px;
+  }
+  .pi-identity { align-self:start; align-items:center; gap:5px; }
+  .pi-identity h3 { font-size:clamp(1.03rem,4.9vw,1.26rem); }
+  .pi-card .pi-role, .pi-card .pi-affiliation, .pi-card p.pi-topics {
+    font-size:clamp(.8125rem,3.45vw,.9rem);
+    line-height:1.52;
+    text-align:center;
+    text-align-last:auto;
+    text-wrap:balance;
+  }
+  .pi-role .faculty-home { text-align:center; text-wrap:balance; }
+  .pi-card .pi-affiliation { justify-content:center; gap:0 8px; }
+  .pi-card p.pi-topics { padding-top:3px; }
+  .pi-topics:lang(zh) strong, .pi-topic:lang(zh) { display:block; }
+  .pi-topics:lang(en) { hyphens:auto; }
+  .pi-topics:lang(zh) .pi-prose { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .pi-topic:lang(zh) { white-space:normal; }
+  .mentor-gallery { margin:0; justify-self:center; }
+  .js .mentor-gallery[data-browse] { display:block; width:auto; }
+  .js .mentor-gallery[data-browse] figure:not(:first-child) { display:none; }
+  .mentor-gallery[data-browse] .image-view {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    min-height:44px;
+    color:var(--teal-dark);
+    font-size:.84rem;
+    font-weight:550;
+  }
+  .mentor-gallery[data-browse] img { width:37px; height:28px; min-height:0; }
+  .mentor-gallery[data-browse] .photo-count { display:inline; }
+}
+@supports (grid-template-rows:subgrid) {
+  .team-layout[id] { grid-template-rows:subgrid; grid-row:span 4; }
+  @media (max-width:700px) { .team-layout[id] { grid-row:span 5; } }
 }
 .team-section .member-directory {
-  margin-top:clamp(30px,3.3vw,48px);
+  margin-top:clamp(24px,3vw,40px);
   border:0;
-  padding:0;
+  border-top:1px solid var(--line);
+  padding:clamp(12px,1.6vw,22px) 0 0;
   background:none;
 }
 .member-directory summary { font-size:clamp(1.45rem,2vw,1.9rem); }
 .member-directory .member-total { font-size:1rem; }
-@media (max-width:940px) {
-  .team-layout { grid-template-columns:1fr; gap:28px; }
-  .team-layout .pi-card { grid-template-columns:min(34%,210px) minmax(0,1fr); }
-  .team-layout .pi-card img { height:100%; aspect-ratio:2/3; }
-}
 @media (max-width:520px) {
   .team-hero::before { inset-inline-start:14%; opacity:.28; }
-  .team-layout .pi-card { grid-template-columns:36% minmax(0,1fr); row-gap:14px; }
-  .pi-card > div { display:contents; }
-  .team-layout .pi-card img { grid-area:1 / 1 / span 3; }
-  .pi-card .pi-role { align-self:end; font-size:.93rem; }
-  .team-layout .pi-card h3 { margin:0; font-size:clamp(1.7rem,7.8vw,2.4rem); }
-  .pi-card .pi-affiliation { margin:0; align-self:start; font-size:.96rem; }
-  .pi-card .secondary-copy:is(:lang(zh),:lang(en)) { grid-column:1 / -1; margin:0; }
-  .team-layout .pi-card:lang(en) { row-gap:10px; }
-  .pi-card .pi-role:lang(en) { font-size:.875rem; }
-  .pi-card .pi-topics:is(:lang(zh),:lang(en)) { display:grid; gap:5px; line-height:1.45; }
-  .pi-card .pi-prose { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
-  .pi-topics strong { color:var(--teal-dark); font-weight:650; }
-  .pi-topics .pi-topic { display:flex; align-items:center; gap:10px; white-space:normal; }
-  .pi-topic svg { display:block; flex:none; width:20px; height:20px; fill:none; stroke:var(--teal-dark); stroke-width:1.6; }
   .member-directory summary { flex-wrap:wrap; font-size:1.27rem; }
   .member-directory .member-total { font-size:.9rem; }
 }
-@media (max-width: 650px) {
-  .member-controls label, .member-controls input, .member-filters { width: 100%; }
-  .member-filters button { flex: 1; padding-inline: 4px; }
+@media (max-width:650px) {
+  .member-controls label, .member-controls input, .member-filters { width:100%; }
+  .member-filters button { flex:1; padding-inline:4px; }
 }
-
-/* One full-size activity photo, its caption and four keyboard-selectable previews. */
-.mentor-gallery {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) repeat(4, clamp(44px, 4.1vw, 60px));
-  align-items: center;
-  gap: 12px 8px;
-  min-width: 0;
-}
-.mentor-gallery input { bottom: 16px; }
-/* All captions contribute to the same grid row, so selecting a short caption
-   cannot change the height or the crop of the portrait beside it. */
-.mentor-gallery figure { display: contents; }
-.mentor-gallery input:not(:checked) + label + figure .image-view { display:none; }
-.mentor-gallery input:not(:checked) + label + figure figcaption { visibility:hidden; }
-.mentor-gallery .image-view { grid-area: 1 / 1 / 2 / -1; overflow: hidden; border-radius: var(--media-radius); }
-.mentor-gallery .image-view img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.mentor-gallery figcaption { grid-area: 2 / 1; display: grid; gap: 3px; padding: 0; text-wrap: pretty; }
-.mentor-gallery figcaption strong { font-size: 1rem; color: var(--ink); }
-.mentor-gallery label {
-  grid-row: 2;
-  position: relative;
-  cursor: pointer;
-  display: grid;
-  align-items: center;
-  min-height: 44px;
-}
-.mentor-gallery label img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: 2px;
-  opacity: .7;
-  transition: opacity .18s ease;
-}
-.mentor-gallery label:hover img, .mentor-gallery input:checked + label img { opacity: 1; }
-.mentor-gallery input:checked + label img { outline: 2px solid var(--teal-dark); outline-offset: 2px; }
-.mentor-gallery input:focus-visible + label { outline: 2px dashed var(--ink); outline-offset: 4px; }
-/* Limit enlargement of the two smaller photos in the source presentation. */
-.image-dialog:has(img[src$="/faculty-address-2022.jpg"]) { max-width: 620px; }
-.image-dialog:has(img[src$="/ceai-2024.jpg"]) { max-width: 800px; }
-@media (min-width:941px) {
-  .mentor-gallery { grid-template-rows:minmax(0,1fr) auto; }
-  .mentor-gallery .image-view { align-self:stretch; }
-  .mentor-gallery .image-view img { height:100%; }
-}
-@media (min-width:941px) and (max-width:1140px) {
-  .mentor-gallery { grid-template-columns:minmax(0,1fr) repeat(4,44px); }
-  .mentor-gallery figcaption span { text-wrap:balance; }
-}
-@media (max-width: 500px) {
-  .mentor-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .mentor-gallery figcaption { grid-area: 2 / 1 / 3 / -1; }
-  .mentor-gallery label { grid-row: 3; }
-  .mentor-gallery label img { aspect-ratio: 1.8; }
-}
-
 @media (min-width:1051px) and (max-height:820px) {
   .team-hero { padding-block:27px; }
   .team-section.section { padding-block:32px; }
-  .mentor-gallery .image-view img { aspect-ratio:1.59; }
-  .team-layout .pi-card { grid-template-columns:42% minmax(0,1fr); }
 }
+
+/* The large photos and their captions appear only when the visitor opens the album. */
+dialog.image-dialog.has-album[open] { grid-template-rows:auto minmax(0,1fr) auto; }
+.image-dialog.has-album .image-stage:not(.is-zoomed) img { max-height:calc(100dvh - 188px); margin:auto; }
+.image-dialog .image-stage:not(.is-zoomed) img[src$="/faculty-address-2022.jpg"] { max-width:600px; }
+.image-dialog .image-stage:not(.is-zoomed) img[src$="/ceai-2024.jpg"] { max-width:800px; }
+.image-dialog .photo-pager { display:flex; justify-content:center; gap:12px; align-items:center; padding-top:6px; }
+.photo-pager span { min-width:4em; font-size:.875rem; color:#cedce4; text-align:center; font-variant-numeric:tabular-nums; }
+.image-dialog .photo-pager button { border:0; width:44px; padding:10px; color:var(--teal); }
+.photo-pager svg { display:block; fill:none; stroke:currentColor; stroke-width:1.6; }
+.photo-pager button:is(:hover,:focus-visible) { background:#ffffff15; }
+@media (max-width:940px) {
+  body > dialog.image-dialog.has-album[open] { grid-template-rows:auto minmax(0,1fr) auto auto; }
+  .image-dialog.has-album .image-stage:not(.is-zoomed) img { max-height:none; }
+}
+
 
 /* Research, study and industry visitors follow different paths to the same lab. */
 .admission-routes {

@@ -311,10 +311,23 @@ async function faculty(page, english = false) {
   const first = page.locator("#mentor-chen");
   assert.equal(await first.locator(".faculty-home").getAttribute("href"), "https://see.tongji.edu.cn/info/1076/1709.htm");
   assert.equal(await first.locator(".pi-topic").count(), 3);
-  await first.locator('label[for="chen-photo-2"]').click();
-  assert(await first.locator("#chen-photo-2").isChecked());
-  assert(await page.locator("#mentor-1").isChecked(), "两位导师的相册独立切换");
-  await first.locator('label[for="chen-photo-1"]').click();
+  const pair = page.locator(".faculty-pair");
+  assert(await pair.evaluate(el => {
+    const [a, b] = [...el.children].map(item => item.getBoundingClientRect());
+    return Math.abs(a.top - b.top) < 1 && a.right <= b.left && Math.abs(a.width - b.width) < 1;
+  }), "两位导师等宽并排");
+  for (const gallery of await pair.locator(".mentor-gallery").all()) {
+    const images = gallery.locator("[data-image-view]");
+    const paths = await images.evaluateAll(nodes => nodes.map(a => a.href));
+    assert.equal(new Set(paths).size, 4);
+    await images.first().click();
+    const viewer = page.locator(".image-dialog[open]");
+    await viewer.locator(".photo-pager button").last().click();
+    assert.equal(await viewer.locator("img").getAttribute("src"), paths[1]);
+    await page.keyboard.press("ArrowLeft");
+    assert.equal(await viewer.locator("img").getAttribute("src"), paths[0]);
+    await page.keyboard.press("Escape");
+  }
 }
 
 async function members(page) {

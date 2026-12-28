@@ -745,6 +745,45 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
     const fitHeight = `calc((100dvh - 108px) * ${w / h} + 22px)`;
     dialog.style.setProperty("--preview-width", `min(${Math.round(limit) + 22}px, max(290px, ${fitHeight}))`);
   });
+  let albumLinks = [], albumIndex, pager;
+  function displayPhoto(link) {
+    original.href = link.href;
+    const source = $(".figure-source", dialog);
+    source.hidden = !link.dataset.figureSource;
+    if (source.hidden) source.removeAttribute("href");
+    else source.href = link.dataset.figureSource;
+    setZoom(false);
+    fullImage.alt = $("img", link)?.alt ?? "";
+    const occasion = link.nextElementSibling?.querySelector("span");
+    caption.textContent = albumLinks.length && occasion
+      ? occasion.textContent + " · " + link.dataset.imageView
+      : link.dataset.imageView;
+    if (albumLinks.length) $("span", pager).textContent = (albumIndex + 1) + " / " + albumLinks.length;
+    fullImage.src = link.href;
+  }
+  const galleries = $$(".mentor-gallery");
+  if (galleries.length) {
+    pager = document.createElement("div");
+    pager.className = "photo-pager";
+    pager.hidden = true;
+    pager.innerHTML = `<button type="button" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`;
+    stage.after(pager);
+    for (const gallery of galleries) gallery.dataset.browse = "";
+    function movePhoto(step) {
+      if (!albumLinks.length) return;
+      albumIndex = (albumIndex + step + albumLinks.length) % albumLinks.length;
+      displayPhoto(albumLinks[albumIndex]);
+    }
+    $$("button", pager).forEach((button, i) => button.addEventListener("click", () => movePhoto(i ? 1 : -1)));
+    dialog.addEventListener("keydown", event => {
+      if (!albumLinks.length || stage.classList.contains("is-zoomed") || event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      movePhoto(event.key === "ArrowLeft" ? -1 : 1);
+    });
+  }
   for (const link of viewableImages) {
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -754,15 +793,12 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
         storySteps[activeStory].card.scrollIntoView({ block: "center", behavior: "instant" });
       }
       openerTop = link.getBoundingClientRect().top;
-      original.href = link.href;
-      const source = $(".figure-source", dialog);
-      source.hidden = !link.dataset.figureSource;
-      if (source.hidden) source.removeAttribute("href");
-      else source.href = link.dataset.figureSource;
-      setZoom(false);
-      fullImage.alt = $("img", link)?.alt ?? "";
-      caption.textContent = link.dataset.imageView;
-      fullImage.src = link.href;
+      const album = link.closest(".mentor-gallery");
+      albumLinks = album ? $$("[data-image-view]", album) : [];
+      albumIndex = albumLinks.indexOf(link);
+      dialog.classList.toggle("has-album", !!album);
+      if (pager) pager.hidden = !album;
+      displayPhoto(link);
       dialog.showModal();
       stage.scrollTo(0, 0);
     });
