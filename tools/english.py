@@ -25,7 +25,7 @@ ATTRS = ('data-label', 'placeholder', 'title', 'aria-label', 'data-image-view',
 MONTHS = 'January February March April May June July August September October November December'.split()
 COVERS = {
     'index': ('HEAD Lab · Tongji University', 'At Tongji University, HEAD Lab studies how intelligent systems learn, recognize their limits and improve over time. Meet the team and explore our work in autonomous driving and AI.'),
-    'team': ('Team · HEAD Lab', 'Meet our team at Tongji University and explore opportunities for graduate study, postdoctoral research and industry collaboration.'),
+    'team': ('Team · HEAD Lab', 'Meet our faculty and team members at Tongji University and explore opportunities for graduate study, postdoctoral research and industry collaboration.'),
     'head': ('HEAD Platform · HEAD Lab', 'Learn how HEAD helps intelligent systems improve their own performance through modeling, simulation, evaluation, diagnosis and optimization.'),
     'research': ('Research · HEAD Lab', 'Explore our research at Tongji University, including publications, patents, funded projects, academic talks and collaborations.'),
     'training': ('Education · HEAD Lab', 'Learn how students at HEAD Lab progress from running their first experiments to leading projects and mentoring other researchers.'),
@@ -208,9 +208,10 @@ def english_page(name, source, words):
         period.text = f'{MONTHS[int(month)-1][:3]} {year}'
         period.tail = ' · '
         milestone.find('strong').tail = ' released'
-    # Desktop uses a sentence. The mobile layout hides punctuation and displays a list.
-    for node, mark in zip(doc.xpath('//*[@class="pi-prose"]'), (' include ', ', ', ', and ', '.')):
-        node.text = mark
+    # Keep a complete sentence per mentor for assistive technology and search.
+    for card in doc.xpath('//*[@class="pi-card"]'):
+        for node, mark in zip(card.xpath('.//*[@class="pi-prose"]'), (' include ', ', ', ', and ', '.')):
+            node.text = mark
     for node in doc.xpath('//*[@class="pi-topic"]/*[last()]'):
         if node.tail:
             node.tail = node.tail[:1].lower() + node.tail[1:]

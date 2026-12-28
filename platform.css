@@ -18,8 +18,8 @@
   background: none;
 }
 .platform-page .detail-hero { padding-block: clamp(54px, 5.6vw, 92px); }
-/* The title spans both columns. Scale the copy to the available measure
-   so its first and last lines frame the preview and caption together. */
+/* Keep the name inside the text column. Align the first and last lines
+   of the introduction with the preview and its caption. */
 @media (min-width: 1080px) {
   .platform-page .detail-hero { padding-block: clamp(42px, 4vw, 68px); }
   .platform-page .detail-hero-inner {
@@ -31,11 +31,14 @@
   }
   .platform-page .detail-hero-inner:lang(en) { grid-template-columns: 46.4% minmax(0, 1fr); }
   .detail-hero-inner > div { display: contents; }
-  .detail-hero .hero-label, .detail-brand { grid-column: 1 / -1; }
+  .detail-hero .hero-label { grid-column: 1 / -1; }
+  .detail-brand, .detail-intro { grid-column: 1; }
   .detail-hero .hero-label { margin-bottom: 1.1rem; }
-  .detail-brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; margin-bottom: clamp(24px, 2.7cqw, 36px); }
-  .platform-page .detail-hero h1 { font-size: clamp(4.35rem, 6.65cqw, 5.35rem); margin-inline-start: -.06em; line-height: 1; }
-  .detail-expansion { margin: 0; font-size: clamp(1.15rem, 1.67cqw, 1.33rem); }
+  .detail-brand { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px .85cqw; margin-bottom: clamp(22px, 2.4cqw, 32px); }
+  .platform-page .detail-hero h1 { font-size: clamp(3.6rem, 5.72cqw, 4.6rem); margin-inline-start: -.06em; line-height: 1; }
+  .detail-expansion { margin: 0; font-size: clamp(.91rem, 1.45cqw, 1.16rem); }
+  .detail-brand:lang(en) h1 { font-size: clamp(3.8rem, 6.1cqw, 4.9rem); }
+  .detail-brand:lang(en) .detail-expansion { font-size: clamp(.96rem, 1.54cqw, 1.23rem); }
   .detail-intro { margin: 0; align-content: space-between; gap: .88em; font-size: clamp(.95rem, 1.472cqw, 1.18rem); }
   .detail-intro:lang(en) { font-size: clamp(.91rem, 1.35cqw, 1.1rem); }
   .detail-intro > p { line-height: 1.74; }
@@ -113,7 +116,7 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
 .head-theory-row p, .head-tech-feature p, .head-tech-grid p { color: var(--muted); line-height: 1.75; }
 /* Keep the caption at the foot of its text column. The adjacent diagram
    retains its natural proportions, including the complete plot labels. */
-@media (min-width:961px) {
+@media (min-width:761px) {
   .head-theory-row {
     align-items:stretch;
     grid-template-columns:minmax(0, .96fr) minmax(0, 1.04fr);
@@ -155,7 +158,13 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
   .head-tech-grid { grid-column:1 / -1; }
 }
 @media (min-width:761px) and (max-width:960px) {
-  .head-theory-row, .head-tech-feature { gap:22px; }
+  .head-theory-row { gap:12px 22px; }
+  .head-theory-heading { padding:8px 12px; margin-bottom:12px; }
+  .head-technology-overview { column-gap:22px; }
+  .head-technology-overview .head-chapter-heading,
+  .head-technology-overview .lead-copy { grid-column: 1 / -1; }
+  .head-tech-feature .head-figure { grid-area:3 / 2; }
+  .head-tech-feature > div { align-self:stretch; padding-top:12px; }
 }
 .head-reference { margin-top: 20px; }
 .head-reference a { color: var(--teal-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
@@ -689,8 +698,8 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
 .engine-net [aria-pressed=true] span { color:#0e4853; }
 .engine-net button:focus-visible { outline-color:#c8fff4; }
 .engine-transfer { align-items:baseline; border-top:1px solid #c7edfc2e; padding-block:16px; font-size:.93rem; }
-.engine-transfer span { color:var(--teal); white-space:nowrap; font-weight:650; }
-.engine-transfer p:is(:lang(zh),:lang(en)) { min-height:3.3em; text-align:start; color:#c3dae7; }
+.engine-transfer > span { color:var(--teal); white-space:nowrap; font-weight:650; }
+.engine-transfer p:is(:lang(zh),:lang(en)) { min-height:3.3em; text-align:start; text-wrap:balance; color:#c3dae7; }
 #framework.is-interactive .workbench-grid { display:grid; grid-template-columns:minmax(0,1fr); }
 .is-interactive .workbench-card { grid-area:1/1; align-self:stretch; }
 .is-interactive .workbench-card[hidden] { display:block!important; visibility:hidden; pointer-events:none; }

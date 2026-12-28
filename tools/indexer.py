@@ -44,7 +44,9 @@ def search_rows(pages, topics, stories, projects, members, *, extract=text):
                 content = " ".join(item.xpath('.//img/@alt | ./@aria-label | ./@alt')) + " 照片"
             if fragment == "publications":
                 content = text(item.xpath('./p[@class="research-lead"]')[0])
-            if name == "team.html":
+            if name == "team.html" and fragment.startswith("mentor-"):
+                content = " ".join(extract(p) for p in item.xpath('./article/div/p'))
+            elif name == "team.html":
                 content = " ".join(extract(p) for p in item.xpath('.//p[not(.//a)]') if "@" not in text(p))
             if fragment in ("updates", "site-topics", "articles", "other", "history", "members"):
                 content = title

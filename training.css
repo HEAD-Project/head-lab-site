@@ -180,7 +180,7 @@
 .intro-copy .values:is(:lang(zh),:lang(en)) { margin: 22px 0 16px; color: #85e3d4; font-size: clamp(.98rem, 1.32vw, 1.2rem); font-weight: 660; text-align: start; }
 .values span { white-space: nowrap; }
 .intro-copy > p:last-child { color: #d9e7ee; font-size: clamp(1rem, 1.23vw, 1.08rem); line-height: 1.95; }
-@media (min-width: 961px) {
+@media (min-width: 801px) {
   .edu-intro { grid-template-columns:.9fr 1.1fr; }
   .intro-copy { align-self:stretch; display:flex; flex-direction:column; justify-content:space-between; }
   .intro-copy > p:last-child { text-wrap:pretty; }

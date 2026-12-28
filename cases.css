@@ -158,6 +158,17 @@
 @media (prefers-reduced-motion:no-preference) {
   .loop-cycle .is-current { stroke-dasharray:8 5; animation:flow-line 1.4s linear 2; }
 }
+@media (min-width:961px) {
+  .experiment { align-items:stretch; }
+  .evolution-loops, .experiment-description { display:flex; flex-direction:column; }
+  .evolution-loops svg { flex:1; min-height:0; }
+  .experiment-steps { display:grid; flex:1; }
+  .experiment-steps li { align-content:center; }
+}
+@media (min-width:961px) and (max-width:1200px) {
+  .experiment { gap:24px; padding:22px; grid-template-columns:minmax(0,1fr) minmax(0,1.16fr); }
+  .experiment-steps li:is(:lang(zh),:lang(en)) { gap:7px; padding-block:10px; }
+}
 @media (max-width:960px) {
   .experiment { grid-template-columns:minmax(0,1fr); }
   .evolution-loops { max-width:560px; width:100%; margin-inline:auto; }

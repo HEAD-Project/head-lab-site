@@ -61,7 +61,7 @@ html[lang=en] main :is(
   .head-units-heading p, .field-overview p, .case-copy p, .teaching-labs p,
   .teaching-brief p, .teaching-tasks p, .experiment-description p, .bench-methods,
   .protocol-description p, .rsi-metrics dd, .bench-question,
-  .secondary-copy, .join-section p, .intro-copy > p:not(.values,.eyebrow), .answer p,
+  .secondary-copy:not(.pi-topics), .join-section p, .intro-copy > p:not(.values,.eyebrow), .answer p,
   .roadmap p, .stage-path dd, .resource-grid p, .service p, .forum-band p,
   .direction-detail, .research-lead, .research-source, .research-support p,
   .research-hero p:not(.eyebrow), .news-intro, .news-spotlight-copy p, .news-card-content p,
@@ -112,14 +112,7 @@ html[lang=en] .stage-path .switch-choices small { white-space:normal; }
 html[lang=en] .content-rail a { letter-spacing:normal; }
 html[lang=en] .member-card-degree { flex-wrap:wrap; }
 html[lang=en] .member-card-degree span { white-space:normal; }
-html[lang=en] .pi-card #pi-name { font-size:clamp(1.5rem,2.8vw,2.35rem); }
-@media(max-width:520px) {
-  html[lang=en] .pi-card .pi-prose { display:none; }
-  html[lang=en] .pi-card .pi-topics { display:grid; gap:4px; line-height:1.4; }
-  html[lang=en] .pi-topics strong { color:var(--teal-dark); font-weight:650; }
-  html[lang=en] .pi-topics .pi-topic { display:flex; align-items:center; gap:10px; }
-  html[lang=en] .pi-topic svg { display:block; flex:none; width:20px; fill:none; stroke:var(--teal-dark); stroke-width:1.6; }
-}
+html[lang=en] .pi-card h3 { font-size:clamp(1.5rem,2.8vw,2.35rem); }
 @media(max-width:640px) {
   html[lang=en] .content-rail { --contents-width:4.75rem; }
   html[lang=en] .content-rail .chapter-menu { width:var(--contents-width); }

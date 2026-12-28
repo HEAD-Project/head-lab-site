@@ -54,6 +54,31 @@ main :where(p, li, dd, .direction-summary):lang(zh) {
 main :where(h1, h2, h3, h4, h5, h6, figcaption, dt, td, .research-record p:first-of-type) { text-wrap: balance; }
 main :where(.eyebrow, .research-record p, .direction-papers li, .head-project-list p, .member-profile-fields dd, .head-model-scale, .news-meta, .news-history-list li, .workbench-role, .head-version-description, .member-directory-note, .training-values li):lang(zh),
 main [lang="en"] { text-align: start; }
+/* Prose follows column edges at every width. Do not stretch headings,
+   captions, citations, short metadata or the last line of a paragraph. */
+html:lang(zh) main :is(
+  .hero-introduction, .detail-intro p, .lead-copy, .head-theory-row > div > p,
+  .head-tech-feature p, .head-tech-grid p, .story-intro, .story-card p,
+  .head-units-heading p, .field-overview p, .case-copy > p, .teaching-labs p,
+  .teaching-brief p, .teaching-tasks p, .experiment-description p, .experiment-steps li > span,
+  .bench-methods, .bench-question, .protocol-description p, .rsi-metrics dd,
+  .join-section p, .intro-copy > p:last-child, .answer p, .roadmap p,
+  .stage-path dd, .resource-grid p, .service p, .forum-band p, .direction-detail,
+  .research-lead, .research-support p, .research-hero p:not(.eyebrow),
+  .news-intro, .news-spotlight-copy p, .news-card-content p, .news-article-body p,
+  .news-article-body li, .news-history > .frame > p, .wechat p,
+  .research-aside .secondary-copy, .research-source:not(:has(a:only-child))
+) {
+  --zh-prose: 1;
+  text-align: var(--zh-flow, justify);
+  text-align-last: start;
+  text-justify: inter-character;
+  text-wrap: wrap;
+  line-break: strict;
+}
+@supports not (text-justify: inter-character) {
+  html:lang(zh) { --zh-flow: start; }
+}
 .keep-together { white-space: nowrap; }
 .frame { width: min(var(--frame), calc(100% - 7.2vw)); margin-inline: auto; }
 .section { padding-block: clamp(63px, 6.4vw, 100px); }

@@ -184,7 +184,23 @@ async function workbenches(page) {
   assert.equal(await page.locator(".loop-captions g.is-current").count(), 1, "实验步骤与闭环图联动");
 }
 
+async function checkPlatformIntro(page) {
+  const intro = page.locator("#release .detail-intro");
+  assert(await intro.locator("p").evaluateAll(ps =>
+    ps.length === 3 && ps.every(p => getComputedStyle(p).textAlign === "justify")));
+  if (page.viewportSize().width < 1080) return;
+  const offsets = await intro.evaluate(node => {
+    const text = node.getBoundingClientRect();
+    const label = new Range();
+    label.selectNodeContents(document.querySelector(".detail-expansion"));
+    const media = document.querySelector(".detail-hero-media").getBoundingClientRect();
+    return [label.getBoundingClientRect().right - text.right, media.top - text.top, media.bottom - text.bottom];
+  });
+  assert(offsets.every(value => Math.abs(value) < 2), "HEAD 全称与正文右沿、工作台与正文上下沿对齐");
+}
+
 async function cases(page, mobile) {
+  await checkPlatformIntro(page);
   if (mobile) {
     await page.locator(".chapter-menu:visible").first().click();
     await page.locator('.chapter-picker[open] a[href="#applications"]').click();
@@ -289,6 +305,18 @@ async function publications(page) {
   await record.waitFor({ state: "visible" });
 }
 
+async function faculty(page, english = false) {
+  assert.deepEqual(await page.locator(".team-layout .pi-card h3").allTextContents(),
+    english ? ["Hong Chen", "Yanjun Huang"] : ["陈虹", "黄岩军"]);
+  const first = page.locator("#mentor-chen");
+  assert.equal(await first.locator(".faculty-home").getAttribute("href"), "https://see.tongji.edu.cn/info/1076/1709.htm");
+  assert.equal(await first.locator(".pi-topic").count(), 3);
+  await first.locator('label[for="chen-photo-2"]').click();
+  assert(await first.locator("#chen-photo-2").isChecked());
+  assert(await page.locator("#mentor-1").isChecked(), "两位导师的相册独立切换");
+  await first.locator('label[for="chen-photo-1"]').click();
+}
+
 async function members(page) {
   // Exercise focus and history without logging profile contents or persisting screenshots.
   const card = page.locator("[data-member-list] .member-card").first();
@@ -332,10 +360,7 @@ async function bilingualFigures(page, open) {
   await page.locator(".search-box input").fill("quadruped");
   await page.locator('.search-hit[href="en-head.html#case-quadruped"]').first().click();
   await page.waitForURL("**/en-head.html#case-quadruped");
-  if (page.viewportSize().width >= 1080) {
-    const intro = page.locator("#release .detail-intro p");
-    assert(await intro.evaluateAll(nodes => nodes.length === 3 && nodes.every(n => getComputedStyle(n).textAlign === "justify")));
-  }
+  await checkPlatformIntro(page);
   await page.locator("[data-language]").click();
   await page.waitForURL("**/head.html#case-quadruped");
   assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
@@ -345,6 +370,7 @@ async function bilingualFigures(page, open) {
   assert.equal(await page.locator(".award-list strong").filter({hasText:/^National first prize$/}).count(), 2);
   assert.doesNotMatch(await page.locator(".award-list").innerText(), /CollegeEnergy|InternationalStudent|KeeYoung|StudentInnovation/);
   await open("en-team.html#members");
+  await faculty(page, true);
   const associations = await page.locator("#member-directions").evaluate(t =>
     [...t.content.querySelectorAll("a")].map(link => link.getAttribute("href")));
   assert(associations.length && associations.every(href => href.startsWith("en-research.html#direction-")));
@@ -399,6 +425,7 @@ async function run(browser, base, width, height) {
     await publications(page);
     if (mobile) await mobileDiagram(page);
     await open("team.html#members");
+    await faculty(page);
     await members(page);
     await open("news.html");
     await newsTopics(page);

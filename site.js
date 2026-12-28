@@ -76,11 +76,13 @@ function protectParagraphEnds() {
   for (const block of $$("main :is(p, li, dd, .direction-summary):lang(zh)")) {
     const node = block.lastChild;
     if (node?.nodeType !== Node.TEXT_NODE || block.matches(".story-trace li, .news-meta, .eyebrow")) continue;
-    const tail = node.data.match(/\p{Script=Han}{2,3}[。！？）】》”’]*\s*$/u);
-    if (tail?.index && !/flex|grid/.test(getComputedStyle(block).display)) tails.push([node, tail.index]);
+    const tail = node.data.match(/(?:\d{1,5}\s*[日年月字章节项篇名人个场次辆页]|\p{Script=Han}{2,3})[。！？）】》”’]*\s*$/u);
+    if (tail && (tail.index || node.previousSibling) && !/flex|grid/.test(getComputedStyle(block).display)) {
+      tails.push([node, tail.index]);
+    }
   }
   for (const [node, index] of tails) {
-    const end = node.splitText(index);
+    const end = index ? node.splitText(index) : node;
     const span = document.createElement("span");
     span.className = "keep-together";
     end.replaceWith(span);
@@ -88,6 +90,78 @@ function protectParagraphEnds() {
   }
 }
 protectParagraphEnds();
+
+// WebKit versions without inter-character justification can put all the
+// spare width into a single space after a Latin acronym. Use their native
+// line breaks and distribute small gaps across the Chinese text only.
+function fitChineseProse() {
+  if (!document.documentElement.matches(":lang(zh)") || CSS.supports("text-justify: inter-character") ||
+      !("ResizeObserver" in window)) return;
+  const widths = new WeakMap();
+  const range = new Range();
+  function measure(block, width) {
+    const style = getComputedStyle(block);
+    if (!style.getPropertyValue("--zh-prose") || block.clientHeight < 1.5 * parseFloat(style.lineHeight)) return [];
+    const lines = [];
+    const em = parseFloat(style.fontSize);
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    for (let node; (node = walker.nextNode());) {
+      let run;
+      for (const token of node.data.matchAll(/\p{Script=Han}|[a-zA-Z0-9]+|[^\s]/gu)) {
+        range.setStart(node, token.index);
+        range.setEnd(node, token.index + token[0].length);
+        const rect = range.getBoundingClientRect();
+        if (!rect.width) continue;
+        let line = lines.at(-1);
+        if (!line || Math.abs(line.y - rect.y) > em / 2) {
+          line = { y:rect.y, left:rect.left, count:0, runs:[] };
+          lines.push(line);
+          run = null;
+        }
+        line.right = rect.right;
+        if (!/\p{Script=Han}/u.test(token[0])) { run = null; continue; }
+        if (!run || run.end !== token.index) {
+          run = { node, start:token.index };
+          line.runs.push(run);
+        }
+        run.end = token.index + token[0].length;
+        line.count++;
+      }
+    }
+    return lines.slice(0,-1).flatMap(line => {
+      if (line.count < 6) return [];
+      const space = (width - (line.right - line.left) - 1) / line.count;
+      if (space <= 0 || space > em * .14) return [];
+      return line.runs.map(run => ({ ...run, space }));
+    });
+  }
+  const observer = new ResizeObserver(entries => {
+    const changed = entries.filter(({target, contentRect}) =>
+      contentRect.width && widths.get(target) !== contentRect.width);
+    if (!changed.length) return;
+    requestAnimationFrame(() => {
+      for (const {target, contentRect} of changed) {
+        widths.set(target, contentRect.width);
+        const previous = target.querySelectorAll(".zh-run");
+        for (const run of previous) run.replaceWith(...run.childNodes);
+        if (previous.length) target.normalize();
+      }
+      const runs = changed.flatMap(({target, contentRect}) => measure(target, contentRect.width));
+      for (const {node, start, end, space} of runs.reverse()) {
+        const span = document.createElement("span");
+        span.className = "zh-run";
+        span.style.letterSpacing = space.toFixed(3) + "px";
+        range.setStart(node, start);
+        range.setEnd(node, end);
+        range.surroundContents(span);
+      }
+    });
+  });
+  for (const block of $$("main p, main dd, .news-article-body li, .experiment-steps li > span")) {
+    if (getComputedStyle(block).getPropertyValue("--zh-prose") && block.textContent.length >= 14) observer.observe(block);
+  }
+}
+document.addEventListener("DOMContentLoaded", () => document.fonts.ready.then(fitChineseProse), { once: true });
 
 const newsTopics = $(".news-topics");
 if (newsTopics) {
