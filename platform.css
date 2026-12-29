@@ -462,9 +462,43 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
   .phase-gallery { row-gap: 10px; }
 }
 .history-phase ul { margin: 0; padding: 0; list-style: none; color: #40576b; }
-.history-phase li:is(:lang(zh),:lang(en)) { text-align: start; padding-left: 14px; position: relative; line-height: 1.65; }
+.history-phase li:is(:lang(zh),:lang(en)) {
+  --marker-space: 14px;
+  position: relative;
+  padding-left: var(--marker-space);
+  line-height: 1.65;
+  text-align: start;
+  text-wrap: balance;
+}
+@media (max-width: 345px), (min-width: 1191px) and (max-width: 1250px) {
+  .history-phase li { font-size: .9375rem; }
+}
+/* Give the short Chinese entries a common measure without stretching them across a wide column. */
+@media (min-width: 1025px) {
+  .history-phase li:lang(zh) {
+    width: fit-content;
+    min-width: min(100%, calc(15.4em + var(--marker-space)));
+    text-align-last: justify;
+  }
+}
 .history-phase li::before { position: absolute; left: 0; top: .68em; width: 5px; height: 5px; content: ""; background: #288b82; border-radius: 50%; }
 .history-phase li + li { margin-top: 6px; }
+/* Share the date, heading, release, gallery and four bullet rows between adjacent phases. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 671px) {
+    .history-track { row-gap: 0; }
+    .history-phase, .history-phase ul {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+    }
+    .history-phase { grid-row: span 8; }
+    .history-phase ul { grid-row: span 4; }
+  }
+  @media (min-width: 671px) and (max-width: 1190px) {
+    .history-phase:nth-of-type(n+3) { margin-top: 36px; }
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .phase-gallery img { animation: show-phase .26s ease-out; }
   .phase-index { transition: background-color .2s; }
