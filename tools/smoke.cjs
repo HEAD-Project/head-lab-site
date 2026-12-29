@@ -330,8 +330,17 @@ async function faculty(page, english = false) {
     english ? ["Hong Chen", "Yanjun Huang"] : ["陈虹", "黄岩军"]);
   const first = page.locator("#mentor-chen");
   assert.equal(await first.locator(".faculty-home").getAttribute("href"), "https://see.tongji.edu.cn/info/1076/1709.htm");
-  assert.equal(await first.locator(".pi-topic").count(), 3);
   const pair = page.locator(".faculty-pair");
+  assert.deepEqual(await pair.locator(".pi-affiliation > span:first-child").allTextContents(),
+    Array(2).fill(english ? "Tenured Distinguished Professor" : "长聘特聘教授"));
+  assert.deepEqual(await pair.locator(".pi-honor").allTextContents(),
+    ["IEEE Fellow", english ? "Master’s and PhD advisor" : "硕博导"]);
+  assert.deepEqual(await first.locator(".pi-topic").allTextContents(), english
+    ? ["advanced control theory and methods", "automotive control", "autonomous driving", "MPC chips"]
+    : ["先进控制理论与方法", "汽车控制", "自动驾驶", "MPC芯片"]);
+  assert.deepEqual(await page.locator("#mentor-huang .pi-topic").allTextContents(), english
+    ? ["AI and autonomous driving", "technologies for self-evolving intelligent systems", "industrial software"]
+    : ["人工智能与自动驾驶", "智能系统自进化技术", "工业软件"]);
   assert(await pair.evaluate(el => {
     const [a, b] = [...el.children].map(item => item.getBoundingClientRect());
     return Math.abs(a.top - b.top) < 1 && a.right <= b.left && Math.abs(a.width - b.width) < 1;

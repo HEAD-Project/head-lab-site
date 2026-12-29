@@ -208,13 +208,17 @@ def english_page(name, source, words):
         period.text = f'{MONTHS[int(month)-1][:3]} {year}'
         period.tail = ' · '
         milestone.find('strong').tail = ' released'
-    # Use English punctuation and spacing in each mentor's research areas.
+    # Each faculty list has one label separator followed by one per topic boundary.
     for card in doc.xpath('//*[@class="pi-card"]'):
-        for node, mark in zip(card.xpath('.//*[@class="pi-prose"]'), (': ', ', ', ', and ', '.')):
-            node.text = mark
-    for node in doc.xpath('//*[@class="pi-topic"]/*[last()]'):
-        if node.tail:
-            node.tail = node.tail[:1].lower() + node.tail[1:]
+        label, *separators = card.xpath('.//*[@class="pi-prose"]')
+        label.text = ': '
+        for node in separators:
+            node.text = ', '
+        if separators:
+            separators[-1].text = ', and ' if len(separators) > 1 else ' and '
+        for topic in card.xpath('.//*[@class="pi-topic"]'):
+            if topic.text and not topic.text[:2].isupper():
+                topic.text = topic.text[:1].lower() + topic.text[1:]
     slug = name.removesuffix('.html')
     data = {el.get('property'):el for el in doc.xpath('//meta[starts-with(@property,"og:")]')}
     if slug in COVERS:
