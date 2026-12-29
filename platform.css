@@ -575,7 +575,7 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
 }
 .field-heading .overview-button:is(:hover, :focus-visible) { background-color: #093d3b; border-color: #093d3b; }
 .field-overview > p { margin: 14px 0 19px; line-height: 1.75; color: #40576b; }
-.field-partners { display: grid; flex: 1; margin: 0; border-bottom: 1px solid #cadbe1; }
+.field-partners { display: grid; grid-auto-rows: 1fr; flex: 1; margin: 0; border-bottom: 1px solid #cadbe1; }
 .field-partners > div {
   display: grid;
   grid-template-columns: 4.2em minmax(0, 1fr);
@@ -745,10 +745,14 @@ video:not(:fullscreen) { border-radius: var(--media-radius); }
 .is-interactive .workbench-card[hidden] { display:block!important; visibility:hidden; pointer-events:none; }
 .is-interactive .workbench-card summary { padding:15px 19px; }
 .is-interactive .workbench-card ul { padding:0 19px 16px 2.34rem; font-size:.95rem; }
-.is-interactive .workbench-card li:is(:lang(zh),:lang(en)) { text-align:start; }
+.is-interactive .workbench-card li:is(:lang(zh),:lang(en)) { text-align:start; text-wrap:balance; }
 .is-interactive .workbench-card li + li { margin-top:4px; }
 .is-interactive .workbench-name span { color:var(--teal-dark); font-size:1rem; font-weight:680; }
 .is-interactive .workbench-card figcaption { position:absolute; width:1px; height:1px; overflow:hidden; padding:0; clip-path:inset(50%); }
+@media (1020px < width <= 1240px) {
+  #framework.is-interactive { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+  .is-interactive .workbench-card ul { font-size:.9125rem; padding-inline:2.1rem 14px; }
+}
 @media(max-width:1020px) {
   #framework.is-interactive { grid-template-columns:minmax(0,1fr); }
   .engine-net { max-width:690px; margin:12px auto; }

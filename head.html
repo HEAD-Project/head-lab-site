@@ -24,19 +24,19 @@
   <script data-locale-redirect>if(new URLSearchParams(location.search).get("lang")==="en"){const target=new URL("en-head.html",location.href);target.search=location.search;target.searchParams.delete("lang");target.hash=location.hash;location.replace(target.href)}</script>
   <!-- /site-meta -->
   <link rel="stylesheet" href="site.css?v=2be4a9ed92">
-  <link rel="stylesheet" href="platform.css?v=4a21095696">
+  <link rel="stylesheet" href="platform.css?v=6613a56b48">
   <link rel="stylesheet" href="teaching.css?v=c3c1a45219">
-  <link rel="stylesheet" href="cases.css?v=3e50510635">
-  <script defer src="site.js?v=cf34e240c7"></script>
-  <script defer src="search.js?v=f490e982ae"></script>
+  <link rel="stylesheet" href="cases.css?v=8cd6f57231">
+  <script defer src="site.js?v=4282b18318"></script>
+  <script defer src="search.js?v=9a1aeb3489"></script>
   <script defer src="lifecycle.js?v=5d181263a2"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
   <script defer src="head-interactions.js?v=8571a46485"></script>
   <script defer src="cases.js?v=6cae09996d"></script>
   <!-- locale -->
   <link rel="stylesheet" href="language.css?v=9b22f837c8">
-  <script defer src="i18n-head.js?v=eef4906b8f"></script>
-  <script defer src="i18n.js?v=875da80124"></script>
+  <script defer src="i18n-head.js?v=34d8e9594e"></script>
+  <script defer src="i18n.js?v=f6cfb18ba5"></script>
   <script defer src="language.js?v=17d74384a1"></script>
   <!-- /locale -->
 </head>
@@ -368,7 +368,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>HEAD-Engine</strong><span>35 项</span></span><span class="workbench-role">调度核心 · 任务编排与闭环评测</span></summary>
                 <ul>
-                  <li>运行单场景和批量任务，按资源配置并行评测</li><li>查看驾驶评分、运行记录和轨迹回放</li><li>以标准接口衔接 MetaDrive 物理仿真、ROS 后端和生成视景</li>
+                  <li>按可用资源调度单场景试验与批量任务，支持并行评测</li><li>查看各项驾驶评分与任务运行日志，回放车辆行驶轨迹</li><li>通过标准接口连接 MetaDrive 物理仿真、ROS 与生成视景</li>
                 </ul>
               </details>
             </article>
@@ -377,7 +377,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoScene</strong><span>20 项</span></span><span class="workbench-role">场景生成智能体 · 构建测试工况</span></summary>
                 <ul>
-                  <li>导入地图和轨迹，编辑车辆、行人、非机动车及其路线</li><li>设定交通事件触发条件，配置规则驱动、轨迹回放或数据驱动行为</li><li>联动地图与场景流程，扩展场景生成算法、实物软目标和三维场景接入</li>
+                  <li>导入地图与轨迹，编辑车辆、行人及非机动车的行驶路线</li><li>设定交通事件触发条件，配置规则、回放或数据驱动行为</li><li>联动地图与场景编辑，接入生成算法、软目标和三维场景</li>
                 </ul>
               </details>
             </article>
@@ -386,7 +386,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoOnboard</strong><span>18 项</span></span><span class="workbench-role">虚实试验智能体 · 接入驾驶模型</span></summary>
                 <ul>
-                  <li>登记驾驶模型、检查运行环境和权重，支持规则专家、PLUTO、VAD 和 PPO 专家等算法</li><li>通过分层接口衔接定位、感知、规划、控制和底盘</li><li>根据试验需求接入仿真、虚实结合与实车环境，记录运行反馈</li>
+                  <li>核验环境与权重，接入规则专家、PLUTO、VAD 和 PPO</li><li>通过分层接口衔接定位、感知、规划、控制和底盘系统</li><li>按需接入仿真、虚实结合与实车试验，记录模型运行反馈</li>
                 </ul>
               </details>
             </article>
@@ -395,7 +395,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoData</strong><span>19 项</span></span><span class="workbench-role">数据管理智能体 · 追溯试验记录</span></summary>
                 <ul>
-                  <li>统一导入多源场景和轨迹，保留原始文件、来源和校验信息</li><li>逐帧回看轨迹，同步对比同一场景的多个版本</li><li>管理训练、验证与测试样本池，根据评测反馈筛选难例并调整样本权重</li>
+                  <li>导入多源场景和轨迹，保留原始文件、来源和校验信息</li><li>逐帧回放车辆行驶轨迹，同步对比同一场景的不同版本</li><li>管理训练和评测样本，依据评测结果筛选难例并调整权重</li>
                 </ul>
               </details>
             </article>
@@ -404,7 +404,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoDiagnose</strong><span>24 项</span></span><span class="workbench-role">主动诊断智能体 · 辨识能力边界</span></summary>
                 <ul>
-                  <li>整理历史案例和多项评测指标，设置测试预算</li><li>通过 D-optimal 设计选出首轮测试工况，对照 SVD、TabPFN 等方法的选场效果</li><li>复核失效案例与原始回放，输出诊断依据及复测建议</li>
+                  <li>梳理历史测试案例与各项评测指标，设定本轮测试预算</li><li>对比 D-optimal、SVD 和 TabPFN 方法的首轮选场效果</li><li>对照原始回放复核失效案例，列出诊断依据与复测建议</li>
                 </ul>
               </details>
             </article>
@@ -413,7 +413,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoEvo</strong><span>34 项</span></span><span class="workbench-role">策略优化智能体 · 训练与复测</span></summary>
                 <ul>
-                  <li>通过可视化节点编排选场、评测、诊断、训练和验证，复用历史执行结果</li><li>串联 PPO 专家训练、独立验证及模型交付</li><li>在 AutoEvo Harness 原型中配置可用工具、实验记录、预算和人工审批</li>
+                  <li>编排选场、评测、诊断、训练与验证流程，复用历史结果</li><li>串联 PPO 专家策略的训练、独立验证与模型交付流程</li><li>在 Harness 原型中设置工具、日志、预算与人工审批</li>
                 </ul>
               </details>
             </article>
@@ -595,10 +595,10 @@
             </div>
             <p>团队开展实车虚景在环和实物软目标集群试验，覆盖单车联调、虚实对抗与实车实景验证。</p>
             <dl class="field-partners">
-              <div><dt>东风汽车</dt><dd>开展 E70、<span class="keep-together">悦享小巴</span>、<span class="keep-together">奕派 007</span> 等车型的实车联调</dd></div>
-              <div><dt>吉利汽车</dt><dd>在<span class="keep-together">星越 L</span>、<span class="keep-together">几何 C</span> 上验证算法，<span class="keep-together">推进 10 辆实车</span>的规模化部署</dd></div>
-              <div><dt>吉林大学</dt><dd>联合调试车载 FPGA <span class="keep-together">硬件加速装置</span></dd></div>
-              <div><dt>智己汽车</dt><dd>研究驾驶风格辨识与<span class="keep-together">个性化偏好学习</span></dd></div>
+              <div><dt>东风汽车</dt><dd>开展 E70、悦享小巴和<span class="keep-together">奕派 007</span> 等车型的实车联合调试</dd></div>
+              <div><dt>吉利汽车</dt><dd>在<span class="keep-together">星越 L</span>、<span class="keep-together">几何 C</span> 上验证算法，推进 10&nbsp;辆实车的部署</dd></div>
+              <div><dt>吉林大学</dt><dd>联合调试车载计算系统中基于 FPGA 的硬件加速装置</dd></div>
+              <div><dt>智己汽车</dt><dd>研究驾驶风格辨识方法，学习不同驾驶人的个性化偏好</dd></div>
             </dl>
           </div>
           <figure class="head-figure"><a href="media/head-vehicle-hardware.webp" class="image-view" data-image-view="车载硬件联合调试" aria-label="查看大图：车载硬件联合调试"><img src="media/head-vehicle-hardware.webp" alt="试验车内用于车载硬件联调的设备和连接线路" width="1387" height="1040" loading="lazy" decoding="async"></a><figcaption>车载硬件联合调试</figcaption></figure>
@@ -900,9 +900,9 @@
             <p>选取架构不同、具有自然缺陷的驾驶算法作为起点，统一资源预算、环境反馈方式和闭环迭代次数。</p>
             <ol class="experiment-steps">
               <li><strong>缺陷诊断</strong><span>分析驾驶表现与历史反馈，定位失效场景和行为偏差。</span></li>
-              <li><strong>实验设计</strong><span>生成针对性场景，挖掘相关数据，分配计算资源。</span></li>
+              <li><strong>实验设计</strong><span>生成针对性测试场景，挖掘相关数据并分配计算资源。</span></li>
               <li><strong>算法改进</strong><span>选择优化方法，调用外部工具，训练策略或重构算法。</span></li>
-              <li><strong>闭环验证</strong><span>复测改进后的算法，记录性能变化与资源消耗。</span></li>
+              <li><strong>闭环验证</strong><span>复测改进后的驾驶算法，记录性能变化与资源使用量。</span></li>
             </ol>
             <div class="experiment-return"><span>根据验证结果调整下一轮实验</span></div>
           </div>

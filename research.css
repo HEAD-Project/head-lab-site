@@ -127,6 +127,7 @@
 }
 .research-legacy-anchor { display: block; height: 0; }
 .research-legacy-anchor, #publications .research-record { scroll-margin-top: var(--chapter-bar); }
+.direction-heading .direction-summary { text-align:start; text-wrap:balance; }
 .direction-paper-heading {
   display:flex; align-items:baseline; justify-content:space-between;
   gap:4px 12px; flex-wrap:wrap; margin-bottom:9px;

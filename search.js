@@ -167,7 +167,7 @@ window.headPaperSearch = (() => {
     if (!entries && !loading) {
       loading = true;
       const script = document.createElement("script");
-      script.src = english ? "search-index-en.js?v=82d7eb264e" : "search-index.js?v=7e407257ae";
+      script.src = english ? "search-index-en.js?v=49fd2c86cc" : "search-index.js?v=5db66dfaa4";
       script.onload = script.onerror = () => {
         loading = false;
         if (Array.isArray(window.headSearchIndex)) entries = window.headSearchIndex.map(build);

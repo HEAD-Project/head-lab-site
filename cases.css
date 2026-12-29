@@ -152,6 +152,7 @@
 }
 .experiment-steps li::before { content:counter(step, decimal-leading-zero); color:#497987; font-weight:540; font-size:.9rem; }
 .experiment-steps strong { color:#096d64; }
+#benchmark .experiment-steps li > span { --zh-prose:initial; text-align:start; text-wrap:balance; }
 .experiment-steps li.is-current { color:#0b5955; background:linear-gradient(90deg,transparent,#e1f5ef 50%, transparent); }
 .experiment-return { color:var(--teal-dark); font-weight:640; display:flex; align-items:center; gap:9px; }
 .experiment-return::before { content:"↺"; font-size:1.4rem; }
@@ -168,6 +169,7 @@
 @media (min-width:961px) and (max-width:1200px) {
   .experiment { gap:24px; padding:22px; grid-template-columns:minmax(0,1fr) minmax(0,1.16fr); }
   .experiment-steps li:is(:lang(zh),:lang(en)) { gap:7px; padding-block:10px; }
+  .experiment-steps:lang(zh) li > span { font-size:clamp(.94rem,1.48vw,1rem); }
 }
 @media (max-width:960px) {
   .experiment { grid-template-columns:minmax(0,1fr); }

@@ -359,6 +359,18 @@
 .stage-path dl div + div { border-top:1px solid var(--line); }
 .stage-path dt { font-weight:700; color:var(--teal-dark); line-height:1.75; }
 .stage-path dd { margin:0; line-height:1.7; }
+#undergraduate dd, #student-activities p {
+  --zh-prose:initial;
+  text-align:start;
+  text-wrap:balance;
+}
+#undergraduate dl div { align-items:baseline; }
+@media (940px < width <= 1240px) {
+  .roadmap { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap:var(--gutter); }
+  .stage-path { padding-inline:16px; }
+  #undergraduate dl { font-size:clamp(.925rem,1.35vw,1rem); }
+  #student-activities p { font-size:clamp(.92rem,1.41vw,1rem); }
+}
 @media (min-width:941px) {
   .roadmap > div:first-child, .stage-path.interactive, .stage-path.interactive .switch-panel, .stage-path.interactive dl {
     display:flex; flex-direction:column;

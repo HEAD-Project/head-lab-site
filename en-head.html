@@ -24,19 +24,19 @@
 
   <!-- /site-meta -->
   <link rel="stylesheet" href="site.css?v=2be4a9ed92">
-  <link rel="stylesheet" href="platform.css?v=4a21095696">
+  <link rel="stylesheet" href="platform.css?v=6613a56b48">
   <link rel="stylesheet" href="teaching.css?v=c3c1a45219">
-  <link rel="stylesheet" href="cases.css?v=3e50510635">
-  <script defer src="site.js?v=cf34e240c7"></script>
-  <script defer src="search.js?v=f490e982ae"></script>
+  <link rel="stylesheet" href="cases.css?v=8cd6f57231">
+  <script defer src="site.js?v=4282b18318"></script>
+  <script defer src="search.js?v=9a1aeb3489"></script>
   <script defer src="lifecycle.js?v=5d181263a2"></script>
   <script defer src="teaching.js?v=6e15b76093"></script>
   <script defer src="head-interactions.js?v=8571a46485"></script>
   <script defer src="cases.js?v=6cae09996d"></script>
   <!-- locale -->
   <link rel="stylesheet" href="language.css?v=9b22f837c8">
-  <script defer src="i18n-head.js?v=eef4906b8f"></script>
-  <script defer src="i18n.js?v=875da80124"></script>
+  <script defer src="i18n-head.js?v=34d8e9594e"></script>
+  <script defer src="i18n.js?v=f6cfb18ba5"></script>
   <script defer src="language.js?v=17d74384a1"></script>
   <!-- /locale -->
 </head>
@@ -363,7 +363,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>HEAD-Engine</strong><span>35 features</span></span><span class="workbench-role">Core engine · Task scheduling and closed-loop evaluation</span></summary>
                 <ul>
-                  <li>Run a single scenario or a batch of tests and allocate resources for parallel evaluation</li><li>Review driving scores and run logs, and replay trajectories</li><li>Use standard interfaces to connect the MetaDrive physics engine, the ROS backend, and generated camera views</li>
+                  <li>Schedule single or batch tests for parallel execution</li><li>Review driving scores and logs, then replay vehicle paths</li><li>Link MetaDrive physics, ROS and generated views via APIs</li>
                 </ul>
               </details>
             </article>
@@ -372,7 +372,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoScene</strong><span>20 features</span></span><span class="workbench-role">Scenario generation agent · Test scenario design</span></summary>
                 <ul>
-                  <li>Import maps and trajectories, then edit the routes and settings of vehicles, pedestrians, and cyclists</li><li>Define event triggers and choose between rule-based behavior, trajectory replay, and data-driven behavior</li><li>Integrate scenario generators, soft targets, and 3D scenes into map and scenario workflows</li>
+                  <li>Import maps and tracks, then edit road users’ routes</li><li>Set triggers for rules, replay and data-driven behavior</li><li>Link maps, scenario generators, soft targets and 3D scenes</li>
                 </ul>
               </details>
             </article>
@@ -381,7 +381,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoOnboard</strong><span>18 features</span></span><span class="workbench-role">Testing agent · Driving model integration</span></summary>
                 <ul>
-                  <li>Register models and check their runtime environments and weights. Supported models include rule-based experts, PLUTO, VAD, and PPO experts</li><li>Use layered interfaces to link localization, perception, planning, and control to the vehicle chassis</li><li>Record feedback from simulations, physical vehicle tests, and trials that combine the two</li>
+                  <li>Check model weights and run PLUTO, VAD and PPO</li><li>Link localization, perception, planning and chassis control</li><li>Log model feedback from virtual, hybrid and road tests</li>
                 </ul>
               </details>
             </article>
@@ -390,7 +390,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoData</strong><span>19 features</span></span><span class="workbench-role">Data management agent · Experiment tracking</span></summary>
                 <ul>
-                  <li>Import scenarios and trajectories from multiple sources while preserving the original files, their provenance, and verification records</li><li>Replay trajectories frame by frame and compare several versions of a scenario in sync</li><li>Manage training, validation, and test data. Use evaluation results to select difficult examples and adjust sample weights</li>
+                  <li>Import scenarios and tracks with source and integrity data</li><li>Replay tracks frame by frame across scenario versions</li><li>Use test results to select hard cases and adjust weights</li>
                 </ul>
               </details>
             </article>
@@ -399,7 +399,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoDiagnose</strong><span>24 features</span></span><span class="workbench-role">Diagnostic agent · Identifying model limits</span></summary>
                 <ul>
-                  <li>Organize past cases and evaluation metrics, then set a testing budget</li><li>Use D-optimal design to select the initial test scenarios and compare its effectiveness with SVD and TabPFN</li><li>Review failures alongside the original replays, document the evidence, and recommend follow-up tests</li>
+                  <li>Review past cases and set metrics and a test budget</li><li>Compare D-optimal, SVD and TabPFN for test selection</li><li>Check failure replays, cite evidence and plan retests</li>
                 </ul>
               </details>
             </article>
@@ -408,7 +408,7 @@
               <details>
                 <summary><span class="workbench-name"><strong>AutoEvo</strong><span>34 features</span></span><span class="workbench-role">Policy optimization agent · Training and retesting</span></summary>
                 <ul>
-                  <li>Connect nodes for scenario selection, evaluation, diagnosis, training, and validation in a visual workflow. Reuse results from earlier runs</li><li>Link PPO expert training, independent validation, and model delivery in a single workflow</li><li>Configure tools, experiment logs, resource budgets, and approval steps in the AutoEvo Harness prototype</li>
+                  <li>Build visual workflows and reuse results from prior runs</li><li>Train and independently test PPO policies before delivery</li><li>Set tools, logs, budgets and approvals (Harness prototype)</li>
                 </ul>
               </details>
             </article>
@@ -590,10 +590,10 @@
             </div>
             <p>We run vehicle trials with virtual traffic and groups of soft targets. We test system integration on individual vehicles, study adversarial encounters with virtual road users, and validate performance in real traffic.</p>
             <dl class="field-partners">
-              <div><dt>Dongfeng Motor</dt><dd>Tested the E70, <span class="keep-together">Yuexiang shuttle</span> and <span class="keep-together">eπ 007</span>  in joint integration trials</dd></div>
-              <div><dt>Geely Auto</dt><dd>Validated algorithms on the <span class="keep-together">Xingyue L</span> and <span class="keep-together">Geometry C</span>  in preparation for <span class="keep-together">deployment on </span>ten vehicles</dd></div>
-              <div><dt>Jilin University</dt><dd>Jointly tested onboard FPGA  <span class="keep-together">accelerators</span></dd></div>
-              <div><dt>IM Motors</dt><dd>Studied how to identify driving styles and <span class="keep-together">learn individual driver preferences</span></dd></div>
+              <div><dt>Dongfeng Motor</dt><dd>Run integration tests on the E70, Yuexiang shuttle and eπ 007</dd></div>
+              <div><dt>Geely Auto</dt><dd>Test on the Xingyue L and Geometry C before a 10-car rollout</dd></div>
+              <div><dt>Jilin University</dt><dd>Jointly test FPGA hardware accelerators for in-vehicle use</dd></div>
+              <div><dt>IM Motors</dt><dd>Identify driving styles and learn individual driver preferences</dd></div>
             </dl>
           </div>
           <figure class="head-figure"><a href="media/figures/vehicle-hardware-en.svg" class="image-view" data-image-view="Onboard hardware integration" aria-label="Enlarge the onboard hardware setup"><img src="media/figures/vehicle-hardware-en.svg" alt="Equipment and wiring for hardware integration in a test vehicle" width="1387" height="1040" loading="lazy" decoding="async"></a><figcaption>Onboard hardware integration</figcaption></figure>
@@ -894,10 +894,10 @@
             <h4 id="cycle-heading">One experimental cycle</h4>
             <p>Start with driving algorithms that have different architectures and inherent weaknesses. Give each system the same resource budget, the same type of environmental feedback, and the same number of closed-loop iterations.</p>
             <ol class="experiment-steps">
-              <li><strong>Diagnose</strong><span>Use driving performance and past feedback to identify failure scenarios and deviations from expected behavior.</span></li>
-              <li><strong>Design</strong><span>Generate targeted scenarios, find relevant data, and allocate computing resources.</span></li>
-              <li><strong>Improve</strong><span>Choose an optimization method, use external tools, and train the policy or restructure the algorithm.</span></li>
-              <li><strong>Validate</strong><span>Retest the updated algorithm and record changes in performance and resource use.</span></li>
+              <li><strong>Diagnose</strong><span>Identify failure scenarios and driving errors using performance data and past feedback.</span></li>
+              <li><strong>Design</strong><span>Generate targeted scenarios, mine relevant data and allocate computing resources.</span></li>
+              <li><strong>Improve</strong><span>Choose a method and use external tools to train a policy or restructure the algorithm.</span></li>
+              <li><strong>Validate</strong><span>Retest the updated driving algorithm and track performance changes and resource use.</span></li>
             </ol>
             <div class="experiment-return"><span>Use validation results to plan the next experiment</span></div>
           </div>

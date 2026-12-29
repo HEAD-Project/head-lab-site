@@ -298,7 +298,11 @@ dialog.image-dialog.has-album:lang(en) { --album-title:72px; }
 }
 .admission-routes h3 { font-size:clamp(1.2rem,1.6vw,1.45rem); line-height:1.35; }
 .admission-routes p:is(:lang(zh),:lang(en)) { color:#c4d6e3; line-height:1.72; text-align:start; }
-#admissions .admission-routes p { margin-top:0; text-wrap:pretty; }
+#admissions .admission-routes p { margin-top:0; text-align:start; text-wrap:balance; --zh-prose:initial; }
+@media (760px < width <= 1100px) {
+  .admission-routes { column-gap:22px; }
+  #admissions .admission-routes p { font-size:clamp(.9375rem,1.55vw,1rem); }
+}
 .admission-routes a, .lab-contact a {
   display:inline-flex;
   align-items:center;
@@ -362,7 +366,6 @@ dialog.image-dialog.has-album:lang(en) { --album-title:72px; }
   .join-section { padding-block:40px; }
   .admission-routes { grid-template-columns:1fr; gap:18px; }
   .admission-routes > div { gap:6px; }
-  #admissions .admission-routes p { text-wrap:balance; }
   .join-section .join-actions { margin-top:20px; gap:12px; }
   .lab-contact { gap:6px 12px; }
 }

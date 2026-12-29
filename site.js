@@ -833,6 +833,9 @@ if (viewableImages.length && typeof HTMLDialogElement !== "undefined" && "showMo
   });
   dialog.addEventListener("close", () => {
     if (dialog.open || !opener?.isConnected) return;
+    // A queued close event must not steal focus from the next interaction.
+    const focus = document.activeElement;
+    if (focus !== document.body && focus !== opener && !dialog.contains(focus)) return;
     opener.focus({ preventScroll: true });
     const offset = opener.getBoundingClientRect().top - openerTop;
     if (Math.abs(offset) > 1) window.scrollBy({ top: offset, behavior: "instant" });
