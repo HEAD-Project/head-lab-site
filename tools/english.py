@@ -179,9 +179,12 @@ def english_page(name, source, words):
     doc.xpath('//*[@data-language]')[0].set('href',name)
     translate(doc.find('body'), words)
     # The same metric label occurs mid-sentence and as a stand-alone heading.
-    for heading in doc.xpath('//div[@class="case-copy"]/h5'):
+    for heading in doc.xpath('//div[@class="case-copy"]//dt | //div[@class="case-copy"]/h5'):
         if heading.text:
             heading.text = heading.text[:1].upper() + heading.text[1:]
+        elif len(heading) and heading[-1].tail:
+            label = heading[-1].tail
+            heading[-1].tail = label[:1].upper() + label[1:]
     # Award titles use separate lines on desktop but read as a single phrase on phones.
     for br in doc.xpath('//div[@class="award-featured"]//h4/span/following-sibling::wbr'):
         br.getprevious().tail = ' '

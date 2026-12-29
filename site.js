@@ -95,10 +95,30 @@ protectParagraphEnds();
 // spare width into a single space after a Latin acronym. Use their native
 // line breaks and distribute small gaps across the Chinese text only.
 function fitChineseProse() {
-  if (!document.documentElement.matches(":lang(zh)") || CSS.supports("text-justify: inter-character") ||
-      !("ResizeObserver" in window)) return;
+  if (!document.documentElement.matches(":lang(zh)") || !("ResizeObserver" in window)) return;
+  const native = CSS.supports("text-justify: inter-character");
   const widths = new WeakMap();
   const range = new Range();
+  // A name, model number or other unbreakable phrase can force a browser
+  // to spread the preceding line too far. Check runs of full-width glyphs
+  // before falling back to bounded spacing in the affected paragraph.
+  function needsFallback(block) {
+    if (!native) return true;
+    const style = getComputedStyle(block);
+    if (style.textAlign !== "justify" || block.clientHeight < 1.5 * parseFloat(style.lineHeight)) return false;
+    const limit = parseFloat(style.fontSize) * 1.125;
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    for (let node; (node = walker.nextNode());) {
+      for (const run of node.data.matchAll(/\p{Script=Han}{2,}/gu)) {
+        range.setStart(node, run.index);
+        range.setEnd(node, run.index + run[0].length);
+        let advance = 0;
+        for (const rect of range.getClientRects()) advance += rect.width;
+        if (advance > limit * run[0].length) return true;
+      }
+    }
+    return false;
+  }
   function measure(block, width) {
     const style = getComputedStyle(block);
     if (!style.getPropertyValue("--zh-prose") || block.clientHeight < 1.5 * parseFloat(style.lineHeight)) return [];
@@ -131,7 +151,7 @@ function fitChineseProse() {
     return lines.slice(0,-1).flatMap(line => {
       if (line.count < 6) return [];
       const space = (width - (line.right - line.left) - 1) / line.count;
-      if (space <= 0 || space > em * .14) return [];
+      if (space <= 0 || space > em * .075) return [];
       return line.runs.map(run => ({ ...run, space }));
     });
   }
@@ -142,11 +162,16 @@ function fitChineseProse() {
     requestAnimationFrame(() => {
       for (const {target, contentRect} of changed) {
         widths.set(target, contentRect.width);
+        if (native) target.style.removeProperty("--zh-flow");
         const previous = target.querySelectorAll(".zh-run");
         for (const run of previous) run.replaceWith(...run.childNodes);
         if (previous.length) target.normalize();
       }
-      const runs = changed.flatMap(({target, contentRect}) => measure(target, contentRect.width));
+      const fallback = changed.filter(({target}) => needsFallback(target));
+      if (native) {
+        for (const {target} of fallback) target.style.setProperty("--zh-flow", "start");
+      }
+      const runs = fallback.flatMap(({target, contentRect}) => measure(target, contentRect.width));
       for (const {node, start, end, space} of runs.reverse()) {
         const span = document.createElement("span");
         span.className = "zh-run";

@@ -61,7 +61,7 @@ html:lang(zh) main :is(
   .head-tech-feature p, .head-tech-grid p, .story-intro, .story-card p,
   .head-units-heading p, .field-overview p, .case-copy > p, .teaching-labs p,
   .teaching-brief p, .teaching-tasks p, .experiment-description p, .experiment-steps li > span,
-  .bench-methods, .bench-question, .protocol-description p, .rsi-metrics dd,
+  .bench-methods, .bench-question, .protocol-description p,
   .join-section p, .intro-copy > p:last-child, .answer p, .roadmap p,
   .stage-path dd, .resource-grid p, .service p, .forum-band p, .direction-detail,
   .research-lead, .research-support p, .research-hero p:not(.eyebrow),

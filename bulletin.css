@@ -102,6 +102,9 @@
 .bulletin-more svg { order: 1; transition: transform .2s; }
 .bulletin-more:is(:hover, :focus-visible) svg { transform: translateX(3px); }
 
+@media (601px <= width <= 1050px) {
+  .bulletin-window a { align-items:baseline; padding-block:8px; }
+}
 @media (max-width: 760px) {
   .bulletin { grid-template-columns: 1fr auto auto; column-gap: 15px; padding-block: 3px 8px; }
   .bulletin h2 { font-size: .94rem; gap: 9px; }

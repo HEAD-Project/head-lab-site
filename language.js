@@ -115,15 +115,16 @@
   }
   document.querySelectorAll("a[href]").forEach(localLink);
   update(document.body);
-  // Some embedded browsers cannot hyphenate English. Measure only on width
-  // changes, batch reads before writes, and relax alignment as a last resort.
+  // The text can reflow at a fixed column width when the font size changes.
+  // Batch reads before writes and relax alignment as a last resort.
   if ("ResizeObserver" in window) {
-    const widths = new WeakMap();
+    const measures = new WeakMap();
     const range = document.createRange();
     function hasWideSpace(block) {
       const style = getComputedStyle(block);
       if (style.textAlign !== "justify" || block.clientHeight < 1.5 * parseFloat(style.lineHeight)) return false;
-      const limit = 1.25 * parseFloat(style.fontSize);
+      // Keep a justified line only while its word spaces stay close to normal.
+      const limit = .6 * parseFloat(style.fontSize);
       const walk = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
       for (let node; (node = walk.nextNode());) {
         for (const space of node.data.matchAll(/ /g)) {
@@ -137,8 +138,10 @@
     const measure = new ResizeObserver(entries => {
       let blocks = [];
       for (const {target, contentRect: {width}} of entries) {
-        if (!width || widths.get(target) === width) continue;
-        widths.set(target, width);
+        if (!width) continue;
+        const measureEm = width / parseFloat(getComputedStyle(target).fontSize);
+        if (measures.get(target) === measureEm) continue;
+        measures.set(target, measureEm);
         blocks.push(target);
       }
       if (!blocks.length) return;
@@ -151,9 +154,11 @@
         }
       });
     });
-    for (const block of document.querySelectorAll("main p, main dd, .news-article-body li")) {
-      if (block.textContent.length >= 32 && !block.closest(".research-record, .head-project-list, .member-profile-fields")) measure.observe(block);
-    }
+    document.fonts.ready.then(() => {
+      for (const block of document.querySelectorAll("main p, main dd, .news-article-body li")) {
+        if (block.textContent.length >= 32 && !block.closest(".research-record, .head-project-list, .member-profile-fields")) measure.observe(block);
+      }
+    });
   }
   // Translate captions, search results, paper counts and controls created after load.
   const observer = new MutationObserver(changes => {

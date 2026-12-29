@@ -376,10 +376,42 @@
 .service p, .resource-grid p { margin:10px 0 14px; }
 .service .text-link, .resource-grid .text-link { margin-top:auto; }
 
-.resource-grid { display:grid; grid-template-columns:1.54fr 1.776fr 1.776fr; gap:var(--gutter); }
+.resource-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gutter); }
 .resource-grid figure { margin-bottom:20px; width:100%; }
 .resource-grid img { aspect-ratio:16 / 9; object-fit:contain; }
-.resource-grid .textbook img { aspect-ratio:1.54; }
+/* Extend only the blank edges of the cover. Keep the whole book visible. */
+.resource-grid .textbook img { background:#0066a1 url("media/education/autonomous-systems.jpg") center / 100% 100% no-repeat; }
+@media (max-width:800px) {
+  .resource-grid .textbook img { aspect-ratio:auto; }
+}
+/* Grid rows follow the tallest caption or heading in the same group. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width:601px) {
+    .service { row-gap:0; }
+    .service article, .service article > div {
+      display:grid;
+      grid-template-rows:subgrid;
+      row-gap:0;
+      align-items:start;
+    }
+    .service article { grid-row:span 4; }
+    .service article > div { grid-row:span 3; margin-top:18px; }
+    .service .text-link { justify-self:start; }
+  }
+  @media (min-width:601px) and (max-width:940px) {
+    .service article > div { margin-top:10px; }
+  }
+  @media (min-width:801px) {
+    .resource-grid { row-gap:0; }
+    .resource-grid article { display:grid; grid-row:span 4; grid-template-rows:subgrid; align-items:start; }
+    .resource-grid .text-link { justify-self:start; }
+  }
+  @media (min-width:901px) {
+    .award-featured { row-gap:10px; }
+    .award-featured article { grid-row:span 2; grid-template-rows:subgrid; }
+  }
+  .outcome-statistics > div { display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0; }
+}
 .forum-band {
   margin-top: var(--space);
   padding: clamp(20px, 3.1vw, 42px);
@@ -781,7 +813,9 @@
   .edu-section h3 { font-size:1.25rem; }
   .roadmap { grid-template-columns:minmax(0,1fr); }
   .roadmap figure { width:min(100%,690px); margin-inline:auto; }
-  .service article { gap:10px; }
+  @supports not (grid-template-rows:subgrid) {
+    .service article { gap:10px; }
+  }
 }
 @media (max-width:800px) {
   .edu-hero::before {
@@ -796,8 +830,9 @@
   .student-questions.interactive .answer { grid-area:2 / 1; }
   .student-questions.interactive .edu-photo { grid-area:3 / 1; }
   .resource-grid { grid-template-columns:minmax(0,1fr); gap:24px; }
-  .resource-grid article { display:block; }
-  .resource-grid figure { float:left; width:42%; margin:0 22px 10px 0; }
+  .resource-grid article { display:grid; grid-template-columns:42% minmax(0,1fr); column-gap:22px; align-content:start; }
+  .resource-grid figure { grid-area:1 / 1 / 4 / 2; margin:0; }
+  .resource-grid .text-link { justify-self:start; }
   .resource-grid p:is(:lang(zh),:lang(en)) { margin-block:5px; }
   .voices-end { grid-template-columns: 1fr; gap:18px; }
   .voices-end > figure { width:min(100%, 415px); margin-inline:auto; }
@@ -815,8 +850,10 @@
   .stage-path h4 { font-size:1.08rem; }
   .stage-path dl div { padding-block:10px; }
   .service { grid-template-columns:1fr; gap:32px; }
+  .service article { gap:10px; }
   .service img { aspect-ratio:auto; }
-  .resource-grid figure { float:none; margin:0 0 14px; width:100%; }
+  .resource-grid article { display:block; }
+  .resource-grid figure { margin:0 0 14px; }
   .outcome-statistics { gap:6px 12px; }
   .outcome-statistics dt { font-size:clamp(.81rem,3.9vw,.92rem); }
   .voices-end { padding:22px 16px; }

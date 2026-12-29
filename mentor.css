@@ -307,6 +307,13 @@ dialog.image-dialog.has-album:lang(en) { --album-title:72px; }
   font-weight:650;
 }
 .admission-routes a { margin-top:auto; }
+@supports (grid-template-rows:subgrid) {
+  @media (min-width:761px) {
+    .admission-routes { row-gap:10px; }
+    .admission-routes > div { display:grid; grid-row:span 3; grid-template-rows:subgrid; }
+    .admission-routes a { justify-self:start; }
+  }
+}
 .admission-routes a::after { content:"→" / ""; margin-left:10px; }
 .admission-routes a:hover, .lab-contact a:hover { color:white; }
 .join-section .join-actions {

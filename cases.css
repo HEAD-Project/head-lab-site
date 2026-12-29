@@ -52,7 +52,7 @@
 }
 .case-copy dt { font-weight: 650; }
 .case-copy dt svg { display:none; }
-.case-copy dd:is(:lang(zh),:lang(en)) { margin: 0; font-size: .95rem; color: #c4d6e7; line-height: 1.65; text-align: start; }
+.case-copy dd:is(:lang(zh),:lang(en)) { margin: 0; font-size: .95rem; color: #c4d6e7; line-height: 1.65; text-align: start; text-wrap: balance; }
 
 @media (width > 960px) {
   .case-intro .lead-copy { text-wrap:balance; }
@@ -200,7 +200,12 @@
 }
 .rsi-metrics > div { border-top: 1px solid #c4d7df; padding-block: 17px 21px; }
 .rsi-metrics dt { font-weight: 700; font-size: 1.05rem; color: var(--teal-dark); }
-.rsi-metrics dd:is(:lang(zh),:lang(en)) { margin: 5px 0 0; color: #40576b; text-align: start; }
+.rsi-metrics dd:is(:lang(zh),:lang(en)) { margin: 5px 0 0; color: #40576b; text-align: start; text-wrap: balance; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 701px) {
+    .rsi-metrics > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  }
+}
 .bench-question { border-left: 3px solid #128878; padding-left: 18px; }
 
 @media(max-width: 960px) {
@@ -237,7 +242,13 @@
   .grant-titles span { text-wrap: balance; }
   .case-nav button { font-size: clamp(.8rem,3.45vw,.875rem); }
 }
+/* Leave room for English instrument names without narrowing the definitions on small phones. */
+@media (min-width: 360px) and (max-width: 960px) {
+  .case-copy:lang(en) dl div { grid-template-columns: 9em minmax(0,1fr); column-gap: 14px; }
+}
 @media (max-width: 359px) {
+  .case-copy:lang(zh) dl div { grid-template-columns: 5.15em minmax(0,1fr); }
+  .case-copy:lang(en) dl div { grid-template-columns: 1fr; row-gap: 2px; }
   /* Share the short UTV label's spare space with its neighbouring English labels. */
   .case-nav:lang(en) button[aria-controls="case-rover"] { flex-basis:13%; }
   .case-nav:lang(en) button:nth-child(-n+4) img { height:calc(13.5vw - 5px); }

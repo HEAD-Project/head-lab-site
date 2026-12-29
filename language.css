@@ -60,7 +60,7 @@ html[lang=en] main :is(
   .head-tech-feature p, .head-tech-grid p, .story-intro, .story-card p,
   .head-units-heading p, .field-overview p, .case-copy p, .teaching-labs p,
   .teaching-brief p, .teaching-tasks p, .experiment-description p, .bench-methods,
-  .protocol-description p, .rsi-metrics dd, .bench-question,
+  .protocol-description p, .bench-question,
   .secondary-copy:not(.pi-topics), .join-section p, .intro-copy > p:not(.values,.eyebrow), .answer p,
   .roadmap p, .stage-path dd, .resource-grid p, .service p, .forum-band p,
   .direction-detail, .research-lead, .research-source, .research-support p,
@@ -186,7 +186,7 @@ html[lang=en] .nav-submenu { max-height:calc(100dvh - var(--header) - 10px); ove
   html[lang=en] .case-copy dl { margin-top:12px; row-gap:clamp(10px,1.15vw,18px); flex-grow:1; align-content:space-between; }
   html[lang=en] .case-copy dl div { row-gap:2px; }
 }
-@media (961px <= width <= 1200px), (1200px < width <= 1300px) and (max-height:790px) {
+@media (960px < width <= 1300px) {
   html[lang=en] .case-copy p { margin-block:6px 8px; line-height:1.5; }
   html[lang=en] .case-copy .case-note { margin-top:4px; line-height:1.4; }
   html[lang=en] .case-copy dl { margin-top:7px; row-gap:8px; }

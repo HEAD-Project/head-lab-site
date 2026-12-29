@@ -760,7 +760,7 @@ window.HEAD_EN = {
   "兴趣爱好": "Interests",
   "输入姓名": "Enter a name",
   "没有匹配的成员": "No team members found",
-  "公开专利记录": "Published patent records",
+  "公开专利记录": "Patent records",
   "代表性项目": "Selected projects",
   "全部论文": "All papers",
   "题名、作者、刊物、DOI，空格分隔": "Title, author, journal, conference or DOI",

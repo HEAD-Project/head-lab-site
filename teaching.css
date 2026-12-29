@@ -169,6 +169,14 @@
   .teaching-brief .course-divider { display: none; }
   .teaching-brief h3 .keep-together { display: block; margin-top: 2px; }
 }
+@supports (grid-template-rows:subgrid) {
+  .teaching-practice.is-ready .teaching-tasks article {
+    display:grid;
+    grid-row:1 / span 2;
+    grid-template-rows:subgrid;
+    align-items:start;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .teaching-practice.is-ready .teaching-tasks article[aria-hidden="false"] { animation: teaching-in .24s ease-out; }
   @keyframes teaching-in { from { opacity: .3; transform: translateY(4px); } to { opacity: 1; transform: none; } }
